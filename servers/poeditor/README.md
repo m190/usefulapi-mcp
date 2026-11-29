@@ -1,0 +1,70 @@
+# POEditor MCP by usefulapi
+
+Use your [POEditor](https://poeditor.com) account from Claude, Cursor, or any MCP client. Read projects, languages, terms and contributors, export translation files, and add or overwrite terms and translations. Hosted, no local install: connect with your own credentials.
+
+**Live endpoint:** `https://poeditor.usefulapi.io/mcp` · **Homepage:** https://usefulapi.io
+
+## Connect
+
+- **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://poeditor.usefulapi.io/mcp`.
+- **Claude Code:** `claude mcp add --transport http poeditor https://poeditor.usefulapi.io/mcp`, then run `/mcp` to log in.
+- **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=poeditor&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpoeditor.usefulapi.io%2Fmcp%22%7D).
+- **Cursor and other clients:** add the URL as a remote MCP server:
+
+```json
+{
+  "mcpServers": {
+    "poeditor": {
+      "url": "https://poeditor.usefulapi.io/mcp"
+    }
+  }
+}
+```
+
+Add only the URL. Do not add an `Authorization` header or an API key to the client config: the server signs you in with OAuth, and the login page asks for your POEditor credentials.
+
+Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.io/poeditor/
+
+<!-- connect:end (generated above, edit below) -->
+
+On first connect you provide a **POEditor API token** (Account settings → API Access in POEditor). The server validates it and stores it per user. No keys go in config files.
+
+## Tools
+
+| Tool | Type | What it does |
+|------|------|--------------|
+| `poeditor_list_projects` | read | List projects |
+| `poeditor_get_project` | read | Get project |
+| `poeditor_list_languages` | read | List project languages |
+| `poeditor_list_available_languages` | read | List available languages |
+| `poeditor_list_terms` | read | List terms |
+| `poeditor_export_project` | read | Export translations |
+| `poeditor_list_contributors` | read | List contributors |
+| `poeditor_create_project` | **write** | Create project |
+| `poeditor_update_project` | **write** | Update project |
+| `poeditor_add_language` | **write** | Add language |
+| `poeditor_add_terms` | **write** | Add terms |
+| `poeditor_update_terms` | **write** | Update terms |
+| `poeditor_add_term_comments` | **write** | Add term comments |
+| `poeditor_add_translations` | **write** | Add translations |
+| `poeditor_update_translations` | **write** | Update translations |
+| `poeditor_usage_status` | meta | Usage status (free-tier meter) |
+| `poeditor_request_feature` | meta | Request a missing feature |
+| `poeditor_upgrade` | meta | Upgrade to Pro or Pro+ |
+| `poeditor_cancel_subscription` | meta | Cancel the Pro subscription |
+
+`read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
+
+## Pricing
+
+| Plan | Price | Limit |
+|------|-------|-------|
+| **Free** | $0 | 50 tool calls / month |
+| **Pro** (per user) | **$9/mo** or **$90/yr** (2 months free) | 10,000 tool calls / month |
+| **Pro+** (per user) | **$39/mo** or **$390/yr** (2 months free) | 100,000 tool calls / month |
+
+Each paid plan covers this server only. Ask your AI to run `poeditor_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `poeditor_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `poeditor_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
+
+## License
+
+MIT — see [LICENSE](../LICENSE). Documentation only; the server is hosted.

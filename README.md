@@ -1536,6 +1536,20 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [MongoDB Atlas](servers/mongodb/) | data | 12 | API token | [servers/mongodb/](servers/mongodb/) |
 | [MyGymDesk](servers/mygymdesk/) | membership | 12 | API token | [servers/mygymdesk/](servers/mygymdesk/) |
 | [NetHunt CRM](servers/nethunt-crm/) | crm | 17 | API token | [servers/nethunt-crm/](servers/nethunt-crm/) |
+| [Ordergroove](servers/ordergroove/) | ecommerce | 16 | API token | [servers/ordergroove/](servers/ordergroove/) |
+| [POEditor](servers/poeditor/) | localization | 19 | API token | [servers/poeditor/](servers/poeditor/) |
+| [Qdrant](servers/qdrant/) | ai-infra | 15 | API token | [servers/qdrant/](servers/qdrant/) |
+| [Qminder](servers/qminder/) | scheduling | 23 | API token | [servers/qminder/](servers/qminder/) |
+| [Rentvine](servers/rentvine/) | property-management | 23 | API token | [servers/rentvine/](servers/rentvine/) |
+| [respond.io](servers/respond-io/) | messaging | 26 | API token | [servers/respond-io/](servers/respond-io/) |
+| [Skio](servers/skio/) | commerce | 17 | API token | [servers/skio/](servers/skio/) |
+| [Snowflake](servers/snowflake/) | data | 11 | API token | [servers/snowflake/](servers/snowflake/) |
+| [StatusGator](servers/statusgator/) | monitoring | 22 | API token | [servers/statusgator/](servers/statusgator/) |
+| [Storeganise](servers/storeganise/) | rental | 12 | API token | [servers/storeganise/](servers/storeganise/) |
+| [Streak](servers/streak/) | crm | 23 | API token | [servers/streak/](servers/streak/) |
+| [Stripe](servers/stripe/) | payments | 23 | API token | [servers/stripe/](servers/stripe/) |
+| [Tally](servers/tally-so/) | forms-surveys | 19 | API token | [servers/tally-so/](servers/tally-so/) |
+| [TMetric](servers/tmetric/) | time-tracking | 24 | API token | [servers/tmetric/](servers/tmetric/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
