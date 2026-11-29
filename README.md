@@ -1556,6 +1556,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [CleverReach](servers/cleverreach/) | email-marketing | 22 | OAuth | [servers/cleverreach/](servers/cleverreach/) |
 | [Zoho Desk](servers/zoho-desk/) | support | 18 | OAuth | [servers/zoho-desk/](servers/zoho-desk/) |
 | [Zoho Bookings](servers/zoho-bookings/) | scheduling | 12 | OAuth | [servers/zoho-bookings/](servers/zoho-bookings/) |
+| [Bigin](servers/bigin/) | crm | 10 | OAuth | [servers/bigin/](servers/bigin/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
