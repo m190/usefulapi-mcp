@@ -161,7 +161,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Bookeo](servers/bookeo/) | calendar | 25 | API token | [servers/bookeo/](servers/bookeo/) |
 | [Bloomerang](servers/bloomerang/) | fundraising | 24 | API token | [servers/bloomerang/](servers/bloomerang/) |
 | [Together AI](servers/together-ai/) | ai-infra | 27 | API token | [servers/together-ai/](servers/together-ai/) |
-| [Eventbrite](servers/eventbrite/) | ecommerce | 30 | API token | [servers/eventbrite/](servers/eventbrite/) |
+| [Eventbrite](servers/eventbrite/) | ecommerce | 32 | API token | [servers/eventbrite/](servers/eventbrite/) |
 | [Less Annoying CRM](servers/less-annoying-crm/) | crm | 27 | API token | [servers/less-annoying-crm/](servers/less-annoying-crm/) |
 | [Workiz](servers/workiz/) | productivity | 23 | API token | [servers/workiz/](servers/workiz/) |
 | [Depot](servers/depot/) | devops | 28 | API token | [servers/depot/](servers/depot/) |

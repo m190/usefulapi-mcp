@@ -40,6 +40,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `eventbrite_list_events` | read | List an organization's events |
 | `eventbrite_get_event` | read | Get an event |
 | `eventbrite_get_event_description` | read | Get an event's full description |
+| `eventbrite_get_structured_content` | read | Get the long description modules |
 | `eventbrite_list_ticket_classes` | read | List an event's ticket classes |
 | `eventbrite_list_venues` | read | List an organization's venues |
 | `eventbrite_list_attendees` | read | List attendees |
@@ -53,6 +54,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `eventbrite_get_attendee_report` | read | Get an attendee report |
 | `eventbrite_create_event` | **write** | Create a draft event |
 | `eventbrite_update_event` | **write** | Update an event |
+| `eventbrite_set_event_description` | **write** | Set the long event description |
 | `eventbrite_copy_event` | **write** | Copy an event |
 | `eventbrite_publish_event` | **write** | Publish an event |
 | `eventbrite_unpublish_event` | **write** | Unpublish an event |

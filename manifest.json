@@ -25191,6 +25191,12 @@
           "description": "Fetch the fully rendered HTML description of an event (summary plus the page modules). Eventbrite: GET /events/{event_id}/description/."
         },
         {
+          "name": "eventbrite_get_structured_content",
+          "type": "read",
+          "title": "Get the long description modules",
+          "description": "Read an event's long description as modules (text HTML, image ids, video links) in the exact form eventbrite_set_event_description accepts, plus its version (pass it as based_on_version). Use it before changing the long description, because a write replaces all modules. Eventbrite: GET /events/{event_id}/structured_content/edit/?purpose=listing (latest working version)."
+        },
+        {
           "name": "eventbrite_list_ticket_classes",
           "type": "read",
           "title": "List an event's ticket classes",
@@ -25260,13 +25266,19 @@
           "name": "eventbrite_create_event",
           "type": "write",
           "title": "Create a draft event",
-          "description": "Create a new event as a DRAFT (not visible or on sale until eventbrite_publish_event). Add tickets with eventbrite_create_ticket_class before publishing. Eventbrite: POST /organizations/{organization_id}/events/."
+          "description": "Create a new event as a DRAFT (not visible or on sale until eventbrite_publish_event). Add tickets with eventbrite_create_ticket_class before publishing. summary is the 140-character summary; set the long description afterwards with eventbrite_set_event_description. Eventbrite: POST /organizations/{organization_id}/events/."
         },
         {
           "name": "eventbrite_update_event",
           "type": "write",
           "title": "Update an event",
-          "description": "Change fields of an existing event; only the fields you pass are sent. Changing start/end needs timezone too. Eventbrite: POST /events/{event_id}/."
+          "description": "Change fields of an existing event; only the fields you pass are sent. Changing start/end needs timezone too. The long description is set with eventbrite_set_event_description. Eventbrite: POST /events/{event_id}/."
+        },
+        {
+          "name": "eventbrite_set_event_description",
+          "type": "write",
+          "title": "Set the long event description",
+          "description": "Set an event's long description (the page content below the 140-character summary): text with simple HTML, images and YouTube/Vimeo videos. It REPLACES the whole long description with the modules you pass and publishes it at once (also on a live event), so first read the current modules with eventbrite_get_structured_content and pass back the ones to keep. The short summary stays eventbrite_update_event's summary. Eventbrite: POST /events/{event_id}/structured_content/{next version}/ (publish=true, purpose=listing)."
         },
         {
           "name": "eventbrite_copy_event",
@@ -25341,7 +25353,7 @@
           "description": "Cancel the caller's Eventbrite Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run eventbrite_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.41.1",
+      "version": "1.42.0",
       "login": {
         "kind": "upstream",
         "fields": [],
