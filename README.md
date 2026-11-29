@@ -1520,6 +1520,22 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [CallTrackingMetrics](servers/calltrackingmetrics/) | communications | 28 | API token | [servers/calltrackingmetrics/](servers/calltrackingmetrics/) |
 | [Certifier](servers/certifier/) | education | 17 | API token | [servers/certifier/](servers/certifier/) |
 | [Chainlink WMS](servers/chainlink-wms/) | logistics | 26 | API token | [servers/chainlink-wms/](servers/chainlink-wms/) |
+| [Clerk](servers/clerk/) | security | 22 | API token | [servers/clerk/](servers/clerk/) |
+| [Clever Cloud](servers/clever-cloud/) | paas | 17 | API token | [servers/clever-cloud/](servers/clever-cloud/) |
+| [Cloud 66](servers/cloud-66/) | devops | 23 | API token | [servers/cloud-66/](servers/cloud-66/) |
+| [CloudCart](servers/cloudcart/) | ecommerce | 16 | API token | [servers/cloudcart/](servers/cloudcart/) |
+| [Donately](servers/donately/) | fundraising | 20 | API token | [servers/donately/](servers/donately/) |
+| [Elastic Email](servers/elastic-email/) | email | 25 | API token | [servers/elastic-email/](servers/elastic-email/) |
+| [Exotel](servers/exotel/) | communications | 11 | API token | [servers/exotel/](servers/exotel/) |
+| [Helicone](servers/helicone/) | observability | 13 | API token | [servers/helicone/](servers/helicone/) |
+| [Langfuse](servers/langfuse/) | ai-infra | 18 | API token | [servers/langfuse/](servers/langfuse/) |
+| [Lodgix](servers/lodgix/) | property-management | 22 | API token | [servers/lodgix/](servers/lodgix/) |
+| [LoyaltyLion](servers/loyaltylion/) | marketing | 17 | API token | [servers/loyaltylion/](servers/loyaltylion/) |
+| [Mailcoach](servers/mailcoach/) | email-marketing | 24 | API token | [servers/mailcoach/](servers/mailcoach/) |
+| [Mailgun](servers/mailgun/) | email | 20 | API token | [servers/mailgun/](servers/mailgun/) |
+| [MongoDB Atlas](servers/mongodb/) | data | 12 | API token | [servers/mongodb/](servers/mongodb/) |
+| [MyGymDesk](servers/mygymdesk/) | membership | 12 | API token | [servers/mygymdesk/](servers/mygymdesk/) |
+| [NetHunt CRM](servers/nethunt-crm/) | crm | 17 | API token | [servers/nethunt-crm/](servers/nethunt-crm/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
