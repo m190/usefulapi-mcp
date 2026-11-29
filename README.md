@@ -1515,6 +1515,11 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Joy Loyalty](servers/joy-loyalty/) | marketing | 24 | API token | [servers/joy-loyalty/](servers/joy-loyalty/) |
 | [Kolleno](servers/kolleno/) | payment-operations | 24 | API token | [servers/kolleno/](servers/kolleno/) |
 | [Paidnice](servers/paidnice/) | accounting | 20 | API token | [servers/paidnice/](servers/paidnice/) |
+| [BaseLinker](servers/baselinker/) | ecommerce | 19 | API token | [servers/baselinker/](servers/baselinker/) |
+| [Buddy.Works](servers/buddy-works/) | devops | 22 | API token | [servers/buddy-works/](servers/buddy-works/) |
+| [CallTrackingMetrics](servers/calltrackingmetrics/) | communications | 28 | API token | [servers/calltrackingmetrics/](servers/calltrackingmetrics/) |
+| [Certifier](servers/certifier/) | education | 17 | API token | [servers/certifier/](servers/certifier/) |
+| [Chainlink WMS](servers/chainlink-wms/) | logistics | 26 | API token | [servers/chainlink-wms/](servers/chainlink-wms/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
