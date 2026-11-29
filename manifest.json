@@ -258749,6 +258749,763 @@
         "Create a task to call back the Acme account next Monday.",
         "Move the Globex deal to the Closed Won stage."
       ]
+    },
+    {
+      "slug": "synder",
+      "name": "Synder",
+      "category": "accounting",
+      "description": "Preview CSV imports, read import results and save column mappings in Synder.",
+      "endpoint": "https://synder.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Synder Importer API token"
+          }
+        ],
+        "hint": "Find it in Synder Importer → **Account → API Keys**. Tokens last 365 days. Your token is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "synder_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Show the Synder account behind the token: user id, email, status, number of connected companies, lifetime successful imports and the subscription plan. Use it to check the token works. Importer API: GET /account."
+        },
+        {
+          "name": "synder_list_companies",
+          "type": "read",
+          "title": "List companies",
+          "description": "List the accounting companies connected to Synder (QuickBooks Online or Xero), with their provider, status and date format. Their ids are the companyId for the other tools. Importer API: GET /companies."
+        },
+        {
+          "name": "synder_get_company_settings",
+          "type": "read",
+          "title": "Get company settings",
+          "description": "Get the import settings of one connected company (provider-specific, for example the date format and document number rules). Importer API: GET /companies/{companyId}/settings."
+        },
+        {
+          "name": "synder_list_entities",
+          "type": "read",
+          "title": "List importable entities",
+          "description": "List the entities that one company can import into (for example Invoice, Bill, Customer), for its accounting provider. Importer API: GET /companies/{companyId}/entities."
+        },
+        {
+          "name": "synder_list_entity_fields",
+          "type": "read",
+          "title": "List entity fields",
+          "description": "List the fields of one entity: id, title, type, required and grouping flags, alternative column titles and predefined values. Use each field id as target_field_id when you create a mapping. Importer API: GET /companies/{companyId}/entities/{entityName}/fields."
+        },
+        {
+          "name": "synder_list_mappings",
+          "type": "read",
+          "title": "List mappings",
+          "description": "List the saved column mappings of one company (a mapping ties CSV column titles to entity fields). Filter by entity name or active state. Importer API: GET /companies/{companyId}/mappings."
+        },
+        {
+          "name": "synder_get_mapping",
+          "type": "read",
+          "title": "Get a mapping",
+          "description": "Get one saved mapping with its field list (source column title or fixed value, and target field id). Importer API: GET /companies/{companyId}/mappings/{mappingId}."
+        },
+        {
+          "name": "synder_create_mapping",
+          "type": "write",
+          "title": "Create a mapping",
+          "description": "Create a saved mapping for one entity. Each field maps a CSV column (source_field_title) or a constant (fixed_value) to a target field id from synder_list_entity_fields. Writes only the Synder mapping config; it imports nothing. Importer API: POST /companies/{companyId}/mappings."
+        },
+        {
+          "name": "synder_list_imports",
+          "type": "read",
+          "title": "List imports",
+          "description": "List recent import runs of one company, with status, entity, mapping and dates. Filter by status. Importer API: GET /companies/{companyId}/imports."
+        },
+        {
+          "name": "synder_get_import",
+          "type": "read",
+          "title": "Get an import",
+          "description": "Get one import run: its status (SCHEDULED, IN_PROGRESS, FINISHED, FINISHED_WITH_WARNINGS, FAILED, CANCELED, REVERTING, REVERTED) and row counts (total, succeeded, failed, warnings). Poll this to follow a running import. Importer API: GET /companies/{companyId}/imports/{importId}."
+        },
+        {
+          "name": "synder_get_import_results",
+          "type": "read",
+          "title": "Get import results",
+          "description": "List the per-row results of one import: row number, severity (INFO, WARNING, ERROR), message, the id of the created or updated object, whether the row updated an existing record, and whether it was reverted. Use type=ERROR to see only failed rows. Importer API: GET /companies/{companyId}/imports/{importId}/results."
+        },
+        {
+          "name": "synder_preview_import",
+          "type": "write",
+          "title": "Preview an import (dry run)",
+          "description": "Upload CSV text and return the detected column headers and the proposed field mapping (with confidence and any missing required fields). This is a dry run: it writes nothing to QuickBooks or Xero. Use it before a real import. Only CSV text is accepted, not XLSX. Importer API: POST /companies/{companyId}/imports/auto with dryRun=true."
+        },
+        {
+          "name": "synder_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "synder_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Synder tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "synder_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Synder (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "synder_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Synder Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run synder_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of my connected QuickBooks or Xero companies can I import into?",
+        "Preview this bills CSV as a Synder import and tell me which columns are not mapped.",
+        "Show me the last 10 imports and list the rows that failed in the most recent one.",
+        "Create a mapping called 'Stripe payouts' for Bill that maps Date to TxnDate."
+      ]
+    },
+    {
+      "slug": "obuma",
+      "name": "OBUMA",
+      "category": "business-operations",
+      "description": "Read customers, stock, sales and purchase orders, and create customers in OBUMA.",
+      "endpoint": "https://obuma.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "OBUMA APIKEY"
+          }
+        ],
+        "hint": "In OBUMA open **Licencias > API - Webhooks** and click **APIKEY**. The API service must be on your plan (Licencias > Mis servicios). A **flex** key must allow the monedas.list.json endpoint, or the check fails. The key is used only to call the API for your company; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "obuma_list_clientes",
+          "type": "read",
+          "title": "List customers",
+          "description": "List the company's customers (clientes). Filter by id, RUT, business name, email or status (activo/inactivo). OBUMA API: GET /clientes.list.json."
+        },
+        {
+          "name": "obuma_get_cliente_by_id",
+          "type": "read",
+          "title": "Get a customer by id",
+          "description": "Return one customer by its OBUMA id. OBUMA API: GET /clientes.findById.json/{id}."
+        },
+        {
+          "name": "obuma_get_cliente_by_rut",
+          "type": "read",
+          "title": "Get a customer by RUT",
+          "description": "Return one customer by its RUT. OBUMA API: GET /clientes.findByRut.json/{rut}."
+        },
+        {
+          "name": "obuma_create_cliente",
+          "type": "write",
+          "title": "Create a customer",
+          "description": "Create one customer with its RUT and business name, and an optional email. Writes to live ERP data. The customer password is not set here. OBUMA API: POST /clientes.create.json."
+        },
+        {
+          "name": "obuma_list_proveedores",
+          "type": "read",
+          "title": "List suppliers",
+          "description": "List the company's suppliers (proveedores), sorted by business name. OBUMA API: GET /proveedores.list.json."
+        },
+        {
+          "name": "obuma_get_proveedor_by_rut",
+          "type": "read",
+          "title": "Get a supplier by RUT",
+          "description": "Return one supplier by its RUT. OBUMA API: GET /proveedores.findByRut.json/{rut}."
+        },
+        {
+          "name": "obuma_list_productos",
+          "type": "read",
+          "title": "List products",
+          "description": "List the company's products. Filter by id, type, category, subcategory, manufacturer or status. OBUMA API: GET /productos.list.json."
+        },
+        {
+          "name": "obuma_list_stock",
+          "type": "read",
+          "title": "List stock",
+          "description": "List product stock across the company's warehouses. Filter by warehouse or category. OBUMA API: GET /productosStock.list.json."
+        },
+        {
+          "name": "obuma_get_stock_by_sku",
+          "type": "read",
+          "title": "Get stock by SKU",
+          "description": "Return the stock of one product by its SKU. OBUMA API: GET /productosStock.findByCodigoSku.json/{sku}."
+        },
+        {
+          "name": "obuma_list_precios",
+          "type": "read",
+          "title": "List product prices",
+          "description": "List product prices, optionally for one price list. OBUMA API: GET /productosConsultaPrecios.list.json."
+        },
+        {
+          "name": "obuma_list_categorias",
+          "type": "read",
+          "title": "List product categories",
+          "description": "List the company's product categories. OBUMA API: GET /productosCategorias.list.json."
+        },
+        {
+          "name": "obuma_list_ventas",
+          "type": "read",
+          "title": "List sales documents",
+          "description": "List sales documents (ventas). Filter by month, year, issue date, total, customer, branch, warehouse, user or seller. OBUMA API: GET /ventas.list.json."
+        },
+        {
+          "name": "obuma_get_venta",
+          "type": "read",
+          "title": "Get a sales document",
+          "description": "Return one sales document with its detail, by its OBUMA id. OBUMA API: GET /ventas.findById.json/{id}."
+        },
+        {
+          "name": "obuma_list_ventas_by_cliente_rut",
+          "type": "read",
+          "title": "List sales by customer RUT",
+          "description": "List the sales documents OBUMA returns for one customer RUT. PDF and XML links are included when OBUMA provides them. Search by all, a month and year (periodo), or a folio. OBUMA API: POST /ventas.listByCustomerRut.json (read only)."
+        },
+        {
+          "name": "obuma_check_boleta",
+          "type": "read",
+          "title": "Check an electronic receipt",
+          "description": "Check whether an electronic receipt (boleta) already exists in OBUMA, by type, folio, issue date and total. Read only. OBUMA API: POST /ventasConsultaBoleta.list.json."
+        },
+        {
+          "name": "obuma_list_cobros",
+          "type": "read",
+          "title": "List payments received",
+          "description": "List payments received (cobros) for the company. Filter by month, year or origin. OBUMA API: GET /ventasCobros.list.json."
+        },
+        {
+          "name": "obuma_list_cotizaciones",
+          "type": "read",
+          "title": "List quotations",
+          "description": "List sales quotations (cotizaciones). Filter by month, year, date, total, customer, branch or user. OBUMA API: GET /ventasCotizaciones.list.json."
+        },
+        {
+          "name": "obuma_list_compras_dte",
+          "type": "read",
+          "title": "List received e-invoices",
+          "description": "List electronic tax documents (DTE) the company received from suppliers. Filter by total or supplier id. OBUMA API: GET /comprasDte.list.json."
+        },
+        {
+          "name": "obuma_list_compras_oc",
+          "type": "read",
+          "title": "List purchase orders",
+          "description": "List purchase orders (ordenes de compra). Filter by month, year, date, total, supplier, branch, warehouse, status or currency. OBUMA API: GET /comprasOc.list.json."
+        },
+        {
+          "name": "obuma_list_empleados_activos",
+          "type": "read",
+          "title": "List active employees",
+          "description": "List the company's active employees. OBUMA API: GET /empleados.listActivos.json."
+        },
+        {
+          "name": "obuma_list_diario",
+          "type": "read",
+          "title": "List the general journal",
+          "description": "List journal entries (libro diario) for a date range. OBUMA API: GET /contabilidad.listDiario.json."
+        },
+        {
+          "name": "obuma_list_monedas",
+          "type": "read",
+          "title": "List currencies",
+          "description": "List the currencies the company uses. OBUMA API: GET /monedas.list.json."
+        },
+        {
+          "name": "obuma_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "obuma_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the OBUMA tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "obuma_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for OBUMA (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "obuma_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's OBUMA Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run obuma_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Find the customer named Comercial Andes and show its details.",
+        "Show the stock left in the central warehouse for product SKU ABC-123.",
+        "List the sales documents for customer RUT 76.123.456-7 this year.",
+        "Which purchase orders from last month are still open?"
+      ]
+    },
+    {
+      "slug": "nectar-crm",
+      "name": "Nectar CRM",
+      "category": "crm",
+      "description": "Search contacts and opportunities, and update or create contacts in Nectar CRM.",
+      "endpoint": "https://nectar-crm.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Nectar CRM Public Token"
+          }
+        ],
+        "hint": "Find it in Nectar CRM: **Configurações > Integrações**, then copy the Public Token. It is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "nectarcrm_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List CRM contacts (customers, prospects, suspects, leads). Filter by name, status (constante), creation or update dates, origin, segment, lists or owners. Nectar API: GET /contatos/."
+        },
+        {
+          "name": "nectarcrm_find_contact",
+          "type": "read",
+          "title": "Find a contact",
+          "description": "Find one contact by email, phone, CNPJ or CPF. Nectar API: GET /contatos/email/{email}, /contatos/telefone/{telefone}, /contatos/cnpj/{cnpj}, /contatos/cpf/{cpf}."
+        },
+        {
+          "name": "nectarcrm_get_contact_statistics",
+          "type": "read",
+          "title": "Get contact statistics",
+          "description": "Get activity statistics for one contact by its id. Nectar API: GET /contatos/statistics/{id}."
+        },
+        {
+          "name": "nectarcrm_list_opportunities",
+          "type": "read",
+          "title": "List opportunities",
+          "description": "List sales opportunities (deals) with their stage, value, owner and dates. Filter by name, status, dates or owner. Nectar API: GET /oportunidades/."
+        },
+        {
+          "name": "nectarcrm_get_opportunity_statistics",
+          "type": "read",
+          "title": "Get opportunity statistics",
+          "description": "Get statistics for one opportunity by its id. Nectar API: GET /oportunidades/statistics/{oportunidadeId}."
+        },
+        {
+          "name": "nectarcrm_get_pipeline_totals",
+          "type": "read",
+          "title": "Get pipeline totals",
+          "description": "Get total values and counts for one sales pipeline (funnel). Nectar API: GET /oportunidades/statistics/total/{pipelineId}."
+        },
+        {
+          "name": "nectarcrm_list_pipelines",
+          "type": "read",
+          "title": "List pipelines",
+          "description": "List sales pipelines (funnels) and their stages. Nectar API: GET /pipeline/."
+        },
+        {
+          "name": "nectarcrm_list_qualifications",
+          "type": "read",
+          "title": "List qualifications",
+          "description": "List lead qualifications (pre-sales qualification records). Nectar API: GET /qualificacoes/."
+        },
+        {
+          "name": "nectarcrm_list_appointments",
+          "type": "read",
+          "title": "List appointments",
+          "description": "List calendar appointments (compromissos) with their dates, subject and linked client. Nectar API: GET /compromissos/."
+        },
+        {
+          "name": "nectarcrm_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "List tasks (tarefas) with due and completion dates, title, linked client or opportunity, and owner. Nectar API: GET /tarefas/."
+        },
+        {
+          "name": "nectarcrm_list_feed_posts",
+          "type": "read",
+          "title": "List feed posts",
+          "description": "List posts (feedbacks) from the team activity feed. Nectar API: GET /publicacao/."
+        },
+        {
+          "name": "nectarcrm_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products and services in the product catalogue, with code, category and stock. Nectar API: GET /produto/."
+        },
+        {
+          "name": "nectarcrm_list_price_tables",
+          "type": "read",
+          "title": "List price tables",
+          "description": "List price tables (tabelas de preço) with their name and active flag. Nectar API: GET /tabelaPreco/."
+        },
+        {
+          "name": "nectarcrm_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List the users (sellers and admins) of the Nectar account, with their status and team. Nectar API: GET /usuarios/."
+        },
+        {
+          "name": "nectarcrm_list_lookups",
+          "type": "read",
+          "title": "List lookup values",
+          "description": "List reference values used in filters: origins, segments, teams, lists, custom_fields, forms, product_categories or categories. Nectar API: GET /origem/, /segmento/, /equipe/, /lista/, /campoPersonalizado/, /formulario/, /produtoCategoria/, /categoria/."
+        },
+        {
+          "name": "nectarcrm_update_contact",
+          "type": "write",
+          "title": "Update a contact",
+          "description": "Change fields of one existing contact. Only the fields you pass change. Setting a field to null, \"\", {} or [] clears it. This writes to live CRM data. Nectar API: PUT /contatos/{id}."
+        },
+        {
+          "name": "nectarcrm_upsert_contact",
+          "type": "write",
+          "title": "Create or update a contact",
+          "description": "Update the contact that matches the email, phone, CNPJ or CPF, or create it when none matches. Email has priority over phone, then CNPJ, then CPF. This writes to live CRM data. Nectar API: POST /contatos/upsert/."
+        },
+        {
+          "name": "nectarcrm_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "nectarcrm_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Nectar CRM tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "nectarcrm_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Nectar CRM (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "nectarcrm_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Nectar CRM Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run nectarcrm_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which opportunities did we update this week, and who owns each one?",
+        "Find the contact with the email ana@example.com and show her open tasks.",
+        "Show the totals for our main sales pipeline.",
+        "List our products that have stock tracking turned on."
+      ]
+    },
+    {
+      "slug": "sparklayer",
+      "name": "SparkLayer",
+      "category": "ecommerce",
+      "description": "Read customers, prices, stock and orders, and update customers and stock in SparkLayer.",
+      "endpoint": "https://sparklayer.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Site ID"
+          },
+          {
+            "label": "Client ID"
+          },
+          {
+            "label": "Client secret"
+          },
+          {
+            "label": "Environment"
+          }
+        ],
+        "hint": "Create the key in SparkLayer Dashboard → **Settings → API** (API access needs the Pro or Enterprise plan). Choose **Test** only for a key made in test mode. The client secret is shown once. Your credentials are used only to call the SparkLayer API on your behalf and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "sparklayer_list_customer_roles",
+          "type": "read",
+          "title": "List customer roles",
+          "description": "List the customer roles of the site. Good first call before creating or updating customers. SparkLayer API: GET /api/v2/customer-roles."
+        },
+        {
+          "name": "sparklayer_get_customer",
+          "type": "read",
+          "title": "Get a customer",
+          "description": "Get one customer by SparkLayer id, platform id or email: group, role, price lists, status and default addresses. SparkLayer API: GET /api/v2/customers/{lookupBy}/{identifier}."
+        },
+        {
+          "name": "sparklayer_upsert_customer",
+          "type": "write",
+          "title": "Create or update a customer",
+          "description": "WRITE: create a customer, or replace an existing one. The body must hold the identifier from the URL (external_id for platform, email for email, id for a SparkLayer UUID) and the required fields external_id, email, first_name, last_name, status, group and role. Replacing a customer can change its prices and access. SparkLayer API: PUT /api/v2/customers/{lookupBy}/{identifier}."
+        },
+        {
+          "name": "sparklayer_list_customer_addresses",
+          "type": "read",
+          "title": "List a customer's addresses",
+          "description": "List the delivery and billing addresses of one customer. SparkLayer API: GET /api/v2/customers/{lookupBy}/{identifier}/addresses."
+        },
+        {
+          "name": "sparklayer_list_shopping_lists",
+          "type": "read",
+          "title": "List shopping lists",
+          "description": "List the shopping lists of one customer, optionally for one section. SparkLayer API: GET /api/v2/customers/{lookupBy}/{identifier}/shopping-lists."
+        },
+        {
+          "name": "sparklayer_list_companies",
+          "type": "read",
+          "title": "List companies",
+          "description": "List the B2B companies of the site, with search and a sales-agent filter. Paged: use page and page_size. SparkLayer API: GET /api/v2/companies."
+        },
+        {
+          "name": "sparklayer_get_company",
+          "type": "read",
+          "title": "Get a company",
+          "description": "Get one company by SparkLayer id, platform id or integration id, with its settings. SparkLayer API: GET /api/v2/companies/{lookupBy}/{identifier}."
+        },
+        {
+          "name": "sparklayer_list_company_sections",
+          "type": "read",
+          "title": "List a company's sections",
+          "description": "List the sections (sub-accounts, buying departments) of one company. SparkLayer API: GET /api/v2/companies/{lookupBy}/{identifier}/sections."
+        },
+        {
+          "name": "sparklayer_list_customer_groups",
+          "type": "read",
+          "title": "List customer groups",
+          "description": "List every customer group of the site, with its parent group. SparkLayer API: GET /api/v1/customer-groups."
+        },
+        {
+          "name": "sparklayer_list_discounts",
+          "type": "read",
+          "title": "List discounts",
+          "description": "List the discounts of the site that are not deleted: rules, priorities and the customer groups they apply to. SparkLayer API: GET /api/v1/discounts."
+        },
+        {
+          "name": "sparklayer_get_discount",
+          "type": "read",
+          "title": "Get a discount",
+          "description": "Get one discount by its UUID, with its rules and customer groups. SparkLayer API: GET /api/v1/discounts/{id}."
+        },
+        {
+          "name": "sparklayer_list_global_settings",
+          "type": "read",
+          "title": "List global settings",
+          "description": "List the global settings of the site as key and value pairs (for example minimum order rules). SparkLayer API: GET /api/v1/settings."
+        },
+        {
+          "name": "sparklayer_get_cart",
+          "type": "read",
+          "title": "Get a cart",
+          "description": "Get one cart by its UUID: line items, addresses, totals and status. SparkLayer API: GET /api/v1/carts/{id}."
+        },
+        {
+          "name": "sparklayer_list_shipping_methods",
+          "type": "read",
+          "title": "List shipping methods",
+          "description": "List the shipping methods of the site, with their locations, groups and price bands. SparkLayer API: GET /api/v2/shipping-methods."
+        },
+        {
+          "name": "sparklayer_list_price_lists",
+          "type": "read",
+          "title": "List price lists",
+          "description": "List the price lists of the site (custom, platform or integration), with currency and adjustment rules. Paged: use page and page_size. SparkLayer API: GET /api/v2/price-lists."
+        },
+        {
+          "name": "sparklayer_get_price_list",
+          "type": "read",
+          "title": "Get a price list",
+          "description": "Get one price list by its slug: currency, source and adjustment rules. SparkLayer API: GET /api/v1/price-lists/{slug}."
+        },
+        {
+          "name": "sparklayer_list_price_list_prices",
+          "type": "read",
+          "title": "List prices in a price list",
+          "description": "List the prices stored on one price list (one entry per SKU and quantity break), in pages. Prices that the list's rules derive are not included. Returns total and the rows at offset; use offset to page through a long list. SparkLayer API: GET /api/v1/price-lists/{slug}/pricing."
+        },
+        {
+          "name": "sparklayer_get_sku_prices",
+          "type": "read",
+          "title": "Get prices for a SKU",
+          "description": "Get the prices of one product SKU in every price list that holds it. SparkLayer API: GET /api/v1/pricing/{sku}."
+        },
+        {
+          "name": "sparklayer_list_purchases",
+          "type": "read",
+          "title": "List purchases",
+          "description": "List orders, quotes and carts of the site, with filters for status, customer and last-updated dates. Paged by limit and offset: stop when a page has fewer results than limit. SparkLayer API: GET /api/v1/purchases."
+        },
+        {
+          "name": "sparklayer_get_purchase",
+          "type": "read",
+          "title": "Get a purchase",
+          "description": "Get one purchase (order, quote or cart) by one of its identifiers: lines, addresses, totals and status. SparkLayer API: GET /api/v1/purchases/{lookupBy}/{identifier}."
+        },
+        {
+          "name": "sparklayer_get_store_currency",
+          "type": "read",
+          "title": "Get the store currency",
+          "description": "Get the currency code of the store. SparkLayer API: GET /api/v1/store-currency."
+        },
+        {
+          "name": "sparklayer_get_stock_levels",
+          "type": "read",
+          "title": "Get stock levels for SKUs",
+          "description": "Read the stock levels of up to many SKUs, in all stock locations or in the given ones. Uses POST only to send the SKU list; it changes nothing. SparkLayer API: POST /api/v1/batch-fetch-stock."
+        },
+        {
+          "name": "sparklayer_list_stock_locations",
+          "type": "read",
+          "title": "List stock locations",
+          "description": "List the stock locations (warehouses, shops) of the site. SparkLayer API: GET /api/v1/stock-locations."
+        },
+        {
+          "name": "sparklayer_update_stock_levels",
+          "type": "write",
+          "title": "Update stock levels",
+          "description": "WRITE: set the stock level of SKUs in stock locations. Each level replaces the current value, so a repeat call with the same values changes nothing more. SparkLayer API: POST /api/v1/batch-update-stock."
+        },
+        {
+          "name": "sparklayer_get_sync_status",
+          "type": "read",
+          "title": "Get a sync status",
+          "description": "Get the last full and partial sync times, success flag and error count of one integration and data type. SparkLayer API: GET /api/v1/sync-log/{integration}/{data_type}."
+        },
+        {
+          "name": "sparklayer_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "sparklayer_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the SparkLayer tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "sparklayer_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for SparkLayer (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "sparklayer_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's SparkLayer Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run sparklayer_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which wholesale customers placed an order this week, and what did they buy?",
+        "Show the price list and the B2B price for SKU ABC-123 in each price list.",
+        "Which SKUs are low on stock in the Main warehouse?",
+        "What discounts apply to the 'Trade' customer group right now?"
+      ]
     }
   ]
 }

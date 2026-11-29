@@ -1557,6 +1557,10 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Zoho Desk](servers/zoho-desk/) | support | 18 | OAuth | [servers/zoho-desk/](servers/zoho-desk/) |
 | [Zoho Bookings](servers/zoho-bookings/) | scheduling | 12 | OAuth | [servers/zoho-bookings/](servers/zoho-bookings/) |
 | [Bigin](servers/bigin/) | crm | 10 | OAuth | [servers/bigin/](servers/bigin/) |
+| [Synder](servers/synder/) | accounting | 16 | API token | [servers/synder/](servers/synder/) |
+| [OBUMA](servers/obuma/) | business-operations | 26 | API token | [servers/obuma/](servers/obuma/) |
+| [Nectar CRM](servers/nectar-crm/) | crm | 21 | API token | [servers/nectar-crm/](servers/nectar-crm/) |
+| [SparkLayer](servers/sparklayer/) | ecommerce | 29 | API token | [servers/sparklayer/](servers/sparklayer/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
