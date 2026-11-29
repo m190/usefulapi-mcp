@@ -187,7 +187,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Hostfully](servers/hostfully/) | productivity | 24 | API token | [servers/hostfully/](servers/hostfully/) |
 | [Humanitix](servers/humanitix/) | ecommerce | 19 | API token | [servers/humanitix/](servers/humanitix/) |
 | [IntakeQ](servers/intakeq/) | healthcare | 23 | API token | [servers/intakeq/](servers/intakeq/) |
-| [JobNimbus](servers/jobnimbus/) | crm | 24 | API token | [servers/jobnimbus/](servers/jobnimbus/) |
+| [JobNimbus](servers/jobnimbus/) | crm | 27 | API token | [servers/jobnimbus/](servers/jobnimbus/) |
 | [Kayako](servers/kayako/) | support | 25 | API token | [servers/kayako/](servers/kayako/) |
 | [Kickserv](servers/kickserv/) | productivity | 24 | API token | [servers/kickserv/](servers/kickserv/) |
 | [LearnWorlds](servers/learnworlds/) | membership | 24 | API token | [servers/learnworlds/](servers/learnworlds/) |

@@ -48,6 +48,9 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `jobnimbus_list_estimates` | read | List estimates |
 | `jobnimbus_list_invoices` | read | List invoices |
 | `jobnimbus_get_invoice` | read | Get one invoice |
+| `jobnimbus_get_estimate` | read | Get one estimate |
+| `jobnimbus_create_draft_estimate` | **write** | Create a draft estimate |
+| `jobnimbus_update_draft_estimate` | **write** | Update a draft estimate |
 | `jobnimbus_create_contact` | **write** | Create a contact |
 | `jobnimbus_update_contact` | **write** | Update a contact |
 | `jobnimbus_create_job` | **write** | Create a job |
