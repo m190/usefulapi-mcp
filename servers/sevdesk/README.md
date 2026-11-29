@@ -59,6 +59,10 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `sevdesk_get_invoice_pdf` | read | Get an invoice PDF |
 | `sevdesk_list_document_layouts` | read | List document templates and letterpapers |
 | `sevdesk_update_draft_invoice` | **write** | Edit a draft invoice |
+| `sevdesk_get_invoice_xml` | read | Get the e-invoice XML |
+| `sevdesk_render_invoice` | read | Render an invoice and show its layout values |
+| `sevdesk_send_invoice_email` | **write** | Send a draft invoice by e-mail |
+| `sevdesk_mark_invoice_sent` | **write** | Mark a draft invoice as sent |
 | `sevdesk_usage_status` | meta | Usage status (free-tier meter) |
 | `sevdesk_request_feature` | meta | Request a missing feature |
 | `sevdesk_upgrade` | meta | Upgrade to Pro or Pro+ |

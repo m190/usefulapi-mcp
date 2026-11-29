@@ -33684,6 +33684,30 @@
           "description": "Change an existing DRAFT invoice (status 100) in place instead of creating a new draft: header fields and texts, dates, payment term, address, line items (change, add, remove) and its template, letterpaper or language. Only the fields you pass change; the tool reads the invoice first and keeps every other value. It refuses an invoice that is not a draft. It never sends, books or finalises the invoice. After saving, it reads the invoice again and reports the result, including any requested change that sevdesk did not apply. Check the result with sevdesk_get_invoice_pdf. Page breaks and margins cannot be set through the API (they belong to the template). sevdesk: POST /Invoice/Factory/saveInvoice (with the invoice id) and PUT /Invoice/{invoiceId}/changeParameter."
         },
         {
+          "name": "sevdesk_get_invoice_xml",
+          "type": "read",
+          "title": "Get the e-invoice XML",
+          "description": "Return the XML (XRechnung) of an e-invoice: metadata as text, then the XML as an embedded file. It is the same XML that is embedded in the ZUGFeRD PDF. Reading it changes nothing. sevdesk: GET /Invoice/{invoiceId}/getXml."
+        },
+        {
+          "name": "sevdesk_render_invoice",
+          "type": "read",
+          "title": "Render an invoice and show its layout values",
+          "description": "Render the invoice PDF (without forcing a re-render) and return its document id and current layout parameters (template, letterpaper, language, ...) with the allowed values. It never re-renders an invoice that was already sent. Get the PDF itself with sevdesk_get_invoice_pdf. sevdesk: POST /Invoice/{invoiceId}/render (forceReload false)."
+        },
+        {
+          "name": "sevdesk_send_invoice_email",
+          "type": "write",
+          "title": "Send a draft invoice by e-mail",
+          "description": "E-mail a DRAFT invoice to the customer through sevdesk (PDF, or with send_xml the e-invoice XML). Sending finalises it: sevdesk marks it as sent and it cannot be changed afterwards. Without confirm_token it only returns a preview (invoice, totals, recipient, copy, attachment, and whether the address is one of the contact's e-mails) with a confirm_token, and sends nothing. Show the preview to the user; after they agree, call again with the same arguments and that confirm_token. Send once (not in parallel). An invoice that was already sent is refused. sevdesk: POST /Invoice/{invoiceId}/sendViaEmail."
+        },
+        {
+          "name": "sevdesk_mark_invoice_sent",
+          "type": "write",
+          "title": "Mark a draft invoice as sent",
+          "description": "Record that a DRAFT invoice was sent outside sevdesk's e-mail (print, post, e-mail from elsewhere, downloaded PDF). This finalises it: the status changes from draft and sevdesk creates its report bookings. Nothing is delivered to anyone. Without confirm_token it only returns a preview with a confirm_token; call again with it after the user agrees. An invoice already sent is refused. sevdesk: PUT /Invoice/{invoiceId}/sendBy (sendDraft false)."
+        },
+        {
           "name": "sevdesk_usage_status",
           "type": "meta",
           "title": "Usage status (free-tier meter)",
@@ -33708,7 +33732,7 @@
           "description": "Cancel the caller's sevdesk Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run sevdesk_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.43.0",
+      "version": "1.44.0",
       "login": {
         "kind": "key",
         "fields": [
