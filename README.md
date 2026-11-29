@@ -1550,6 +1550,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Stripe](servers/stripe/) | payments | 23 | API token | [servers/stripe/](servers/stripe/) |
 | [Tally](servers/tally-so/) | forms-surveys | 19 | API token | [servers/tally-so/](servers/tally-so/) |
 | [TMetric](servers/tmetric/) | time-tracking | 24 | API token | [servers/tmetric/](servers/tmetric/) |
+| [Speechify](servers/speechify/) | speech-to-text | 9 | API token | [servers/speechify/](servers/speechify/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
