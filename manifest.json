@@ -257897,6 +257897,749 @@
         "Read this paragraph aloud as an MP3 with a female English voice.",
         "How many characters and requests per minute does our Speechify plan allow?"
       ]
+    },
+    {
+      "slug": "calendly",
+      "name": "Calendly",
+      "category": "scheduling",
+      "description": "List meetings, invitees and open times; cancel meetings and create scheduling links in Calendly.",
+      "endpoint": "https://calendly.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "upstream",
+        "fields": [],
+        "hint": "This server reads your event types, availability, scheduled meetings and invitees, and can cancel a meeting or create a single-use scheduling link when you ask it to. You can revoke access any time in your Calendly account settings."
+      },
+      "tools": [
+        {
+          "name": "calendly_get_current_user",
+          "type": "read",
+          "title": "Get the current user",
+          "description": "Return the signed-in Calendly user: name, email, timezone, scheduling URL and current organization URI. Call this first to get the user URI that other tools need. Calendly API: GET /users/me."
+        },
+        {
+          "name": "calendly_list_organization_memberships",
+          "type": "read",
+          "title": "List organization memberships",
+          "description": "List the members of an organization, with their roles. Filter by organization, user or email. Calendly API: GET /organization_memberships. Needs the organizations:read scope."
+        },
+        {
+          "name": "calendly_list_event_types",
+          "type": "read",
+          "title": "List event types",
+          "description": "List the event types (meeting templates such as '30 min call') of a user or organization, with their durations, URLs and active state. Calendly API: GET /event_types. Needs the event_types:read scope."
+        },
+        {
+          "name": "calendly_get_event_type",
+          "type": "read",
+          "title": "Get an event type",
+          "description": "Return one event type: name, duration, kind, scheduling URL and location settings. Calendly API: GET /event_types/{uuid}. Needs the event_types:read scope."
+        },
+        {
+          "name": "calendly_list_event_type_available_times",
+          "type": "read",
+          "title": "List available times for an event type",
+          "description": "List the bookable start times of an event type between two timestamps. The range can be at most 31 days. Calendly API: GET /event_type_available_times. Needs the event_types:read scope."
+        },
+        {
+          "name": "calendly_list_user_availability_schedules",
+          "type": "read",
+          "title": "List availability schedules",
+          "description": "List the weekly availability schedules of a user (working hours and time zone). Calendly API: GET /user_availability_schedules. Needs the availability:read scope."
+        },
+        {
+          "name": "calendly_list_user_busy_times",
+          "type": "read",
+          "title": "List busy times for a user",
+          "description": "List the calendar events that block a user between two timestamps. The range can be at most 7 days. Calendly API: GET /user_busy_times. Needs the availability:read scope."
+        },
+        {
+          "name": "calendly_list_scheduled_events",
+          "type": "read",
+          "title": "List scheduled events",
+          "description": "List meetings booked for a user or organization, filtered by status and time range. Calendly API: GET /scheduled_events. Needs the scheduled_events:read scope."
+        },
+        {
+          "name": "calendly_get_scheduled_event",
+          "type": "read",
+          "title": "Get a scheduled event",
+          "description": "Return one booked meeting: start and end time, event type, location, status and cancellation details. Calendly API: GET /scheduled_events/{uuid}. Needs the scheduled_events:read scope."
+        },
+        {
+          "name": "calendly_list_event_invitees",
+          "type": "read",
+          "title": "List invitees of a scheduled event",
+          "description": "List the people invited to one booked meeting: name, email, status and answers to booking questions. Calendly API: GET /scheduled_events/{uuid}/invitees. Needs the scheduled_events:read scope."
+        },
+        {
+          "name": "calendly_cancel_scheduled_event",
+          "type": "write",
+          "title": "Cancel a scheduled event",
+          "description": "Cancel a booked meeting. Calendly notifies the invitees. This cannot be undone from this tool. Call it only when the user asks to cancel that meeting. Calendly API: POST /scheduled_events/{uuid}/cancellation. Needs the scheduled_events:write scope."
+        },
+        {
+          "name": "calendly_create_scheduling_link",
+          "type": "write",
+          "title": "Create a single-use scheduling link",
+          "description": "Create a single-use booking link for one event type. Anyone who opens the link can book one meeting. Calendly API: POST /scheduling_links. Needs the scheduling_links:write scope."
+        },
+        {
+          "name": "calendly_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "calendly_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Calendly tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "calendly_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Calendly (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "calendly_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Calendly Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run calendly_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "What meetings do I have booked for next week?",
+        "Who is invited to my 3pm call today, and have they answered the booking questions?",
+        "Which times are free for my 30 minute discovery call on Tuesday?",
+        "Create a single-use scheduling link for my 30 minute call."
+      ]
+    },
+    {
+      "slug": "dropbox",
+      "name": "Dropbox",
+      "category": "cloud",
+      "description": "Search and read files, list folders, and create, copy or move items in Dropbox.",
+      "endpoint": "https://dropbox.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "upstream",
+        "fields": [],
+        "hint": "This server reads your files, folders, sharing links and account details, and can create folders and copy or move items when you ask it to. It never deletes files. You can revoke access any time in Dropbox → Settings → Connected apps."
+      },
+      "tools": [
+        {
+          "name": "dropbox_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Show the signed-in Dropbox account: name, email, account type and team membership. Dropbox API: POST /2/users/get_current_account."
+        },
+        {
+          "name": "dropbox_get_space_usage",
+          "type": "read",
+          "title": "Get space usage",
+          "description": "Show how many bytes the account uses and its storage allocation. Dropbox API: POST /2/users/get_space_usage."
+        },
+        {
+          "name": "dropbox_list_folder",
+          "type": "read",
+          "title": "List folder",
+          "description": "List the files and subfolders in one folder. Returns a cursor and has_more; pass the cursor to dropbox_list_folder_continue for the next page. Dropbox API: POST /2/files/list_folder."
+        },
+        {
+          "name": "dropbox_list_folder_continue",
+          "type": "read",
+          "title": "Continue listing folder",
+          "description": "Fetch the next page of a folder listing, using the cursor from dropbox_list_folder. Dropbox API: POST /2/files/list_folder/continue."
+        },
+        {
+          "name": "dropbox_get_metadata",
+          "type": "read",
+          "title": "Get file or folder metadata",
+          "description": "Show one file's or folder's metadata: size, modified time, revision and sharing flags. Dropbox API: POST /2/files/get_metadata."
+        },
+        {
+          "name": "dropbox_search",
+          "type": "read",
+          "title": "Search files",
+          "description": "Search file and folder names, and file contents, under an optional folder. Returns up to max_results matches. Dropbox API: POST /2/files/search_v2."
+        },
+        {
+          "name": "dropbox_list_revisions",
+          "type": "read",
+          "title": "List file revisions",
+          "description": "List the saved versions of one file, newest first. Dropbox API: POST /2/files/list_revisions."
+        },
+        {
+          "name": "dropbox_get_temporary_link",
+          "type": "read",
+          "title": "Get temporary download link",
+          "description": "Create a short-lived direct download link (about 4 hours) for one file. Anyone with the link can read the file until it expires. Dropbox API: POST /2/files/get_temporary_link."
+        },
+        {
+          "name": "dropbox_download_text",
+          "type": "read",
+          "title": "Read text file",
+          "description": "Read the contents of one UTF-8 text file (up to 256 KB). Binary or larger files are refused. Dropbox API: POST content.dropboxapi.com/2/files/download."
+        },
+        {
+          "name": "dropbox_list_shared_links",
+          "type": "read",
+          "title": "List shared links",
+          "description": "List the share links the account created, optionally for one file or folder. Dropbox API: POST /2/sharing/list_shared_links."
+        },
+        {
+          "name": "dropbox_create_folder",
+          "type": "write",
+          "title": "Create folder",
+          "description": "Create one folder. Fails when the path already exists (it never overwrites). Dropbox API: POST /2/files/create_folder_v2."
+        },
+        {
+          "name": "dropbox_copy_item",
+          "type": "write",
+          "title": "Copy file or folder",
+          "description": "Copy one file or folder to a new path. Fails on a conflict (it never overwrites). Dropbox API: POST /2/files/copy_v2."
+        },
+        {
+          "name": "dropbox_move_item",
+          "type": "write",
+          "title": "Move or rename file or folder",
+          "description": "Move or rename one file or folder. Fails on a conflict (it never overwrites or deletes). Dropbox API: POST /2/files/move_v2."
+        },
+        {
+          "name": "dropbox_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "dropbox_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Dropbox tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "dropbox_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Dropbox (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "dropbox_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Dropbox Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run dropbox_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which files did I change in the Client Projects folder this week?",
+        "Find the latest version of the Q3 board deck and give me its details.",
+        "How much of my Dropbox space am I using, and which folders are largest?",
+        "Create a folder called 2027 Invoices under Finance and move last year's invoices into it."
+      ]
+    },
+    {
+      "slug": "cleverreach",
+      "name": "CleverReach",
+      "category": "email-marketing",
+      "description": "Read groups, receivers, mailings and reports; create groups and blacklist addresses in CleverReach.",
+      "endpoint": "https://cleverreach.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.1",
+      "login": {
+        "kind": "upstream",
+        "fields": [],
+        "hint": "This server reads your recipient groups, receivers (email addresses and attributes), segments, tags, forms, mailings and reports. It can create a recipient group and add an address to your blacklist when you ask it to. It cannot send mailings and cannot add or change recipients. You can disconnect this server from CleverReach at any time."
+      },
+      "tools": [
+        {
+          "name": "cleverreach_list_groups",
+          "type": "read",
+          "title": "List recipient groups",
+          "description": "List the account's recipient groups (lists) with their names and receiver counts. Good first call to find a group id. CleverReach: GET /v3/groups."
+        },
+        {
+          "name": "cleverreach_get_group",
+          "type": "read",
+          "title": "Get recipient group",
+          "description": "Get one recipient group by id: name, notes and settings. CleverReach: GET /v3/groups/{id}."
+        },
+        {
+          "name": "cleverreach_get_group_stats",
+          "type": "read",
+          "title": "Get group statistics",
+          "description": "Get the subscriber statistics of one recipient group (counts of active, inactive, bounced and similar receivers). CleverReach: GET /v3/groups/{id}/stats."
+        },
+        {
+          "name": "cleverreach_create_group",
+          "type": "write",
+          "title": "Create recipient group",
+          "description": "Create a new recipient group (list) with a name and optional notes. Creates data in the account; it does not add any recipients. CleverReach: POST /v3/groups."
+        },
+        {
+          "name": "cleverreach_list_receivers",
+          "type": "read",
+          "title": "List receivers in a group",
+          "description": "List the recipients (receivers) of one group, with their email, active state and attributes when detail is 1. Returns email addresses, which are the account owner's own subscriber data. CleverReach: GET /v3/groups/{group_id}/receivers."
+        },
+        {
+          "name": "cleverreach_get_receiver",
+          "type": "read",
+          "title": "Get receiver",
+          "description": "Get one receiver of a group by its pool id: email, active state, source and attribute values. CleverReach: GET /v3/groups/{group_id}/receivers/{pool_id}."
+        },
+        {
+          "name": "cleverreach_list_blacklist",
+          "type": "read",
+          "title": "List blacklisted emails",
+          "description": "List the account-wide blacklist: addresses that never receive mail from this account. Optional search by part of an address. CleverReach: GET /v3/blacklist."
+        },
+        {
+          "name": "cleverreach_add_blacklist_entry",
+          "type": "write",
+          "title": "Add blacklist entry",
+          "description": "Add an email address to the account-wide blacklist, so no mail is sent to it. This blocks mail and never removes data. CleverReach: POST /v3/blacklist."
+        },
+        {
+          "name": "cleverreach_list_attributes",
+          "type": "read",
+          "title": "List attributes",
+          "description": "List the account-wide receiver attributes (custom data fields such as first name or city). CleverReach: GET /v3/attributes."
+        },
+        {
+          "name": "cleverreach_list_group_attributes",
+          "type": "read",
+          "title": "List group attributes",
+          "description": "List the attributes that belong to one recipient group. CleverReach: GET /v3/groups/{group_id}/attributes."
+        },
+        {
+          "name": "cleverreach_list_filters",
+          "type": "read",
+          "title": "List segments (filters)",
+          "description": "List the saved segments (filters) of one recipient group. CleverReach: GET /v3/groups/{group_id}/filters."
+        },
+        {
+          "name": "cleverreach_count_segment_receivers",
+          "type": "read",
+          "title": "Count receivers in a segment",
+          "description": "Count the receivers that match one saved segment (filter) of a group. CleverReach: GET /v3/groups/{group_id}/filters/{filter_id}/count."
+        },
+        {
+          "name": "cleverreach_list_tags",
+          "type": "read",
+          "title": "List tags",
+          "description": "List the receiver tags of the account, optionally for one group. CleverReach: GET /v3/tags."
+        },
+        {
+          "name": "cleverreach_list_forms",
+          "type": "read",
+          "title": "List sign-up forms",
+          "description": "List the account's sign-up forms and their status. CleverReach: GET /v3/forms."
+        },
+        {
+          "name": "cleverreach_list_mailings",
+          "type": "read",
+          "title": "List mailings",
+          "description": "List the account's mailings (campaigns) with their names, subjects and states. Optionally filter by state. CleverReach: GET /v3/mailings."
+        },
+        {
+          "name": "cleverreach_get_mailing",
+          "type": "read",
+          "title": "Get mailing",
+          "description": "Get one mailing by id: name, subject, sender, state and target groups. CleverReach: GET /v3/mailings/{id}."
+        },
+        {
+          "name": "cleverreach_list_reports",
+          "type": "read",
+          "title": "List reports",
+          "description": "List the campaign reports (statistics per sent mailing), optionally for one group or date range. CleverReach: GET /v3/reports."
+        },
+        {
+          "name": "cleverreach_get_report",
+          "type": "read",
+          "title": "Get report",
+          "description": "Get one campaign report by id: sent, delivered, opened, clicked and bounced figures. CleverReach: GET /v3/reports/{id}."
+        },
+        {
+          "name": "cleverreach_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "cleverreach_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the CleverReach tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "cleverreach_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for CleverReach (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "cleverreach_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's CleverReach Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run cleverreach_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of my recipient groups have the most active receivers?",
+        "Show the statistics of my newsletter group.",
+        "Which recent mailings had the highest click rate?",
+        "Add this address to the blacklist because it asked not to be contacted."
+      ]
+    },
+    {
+      "slug": "zoho-desk",
+      "name": "Zoho Desk",
+      "category": "support",
+      "description": "Search tickets, read contacts and accounts; create and update tickets and add comments in Zoho Desk.",
+      "endpoint": "https://zoho-desk.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "upstream",
+        "fields": [
+          {
+            "label": "Zoho data center"
+          }
+        ],
+        "hint": "This server reads your Zoho Desk tickets, contacts, accounts, departments and agents, and creates tickets, updates them and adds comments when you ask it to. You can revoke access any time from your Zoho account."
+      },
+      "tools": [
+        {
+          "name": "zohodesk_get_organization",
+          "type": "read",
+          "title": "Get organization",
+          "description": "Get the Zoho Desk organization this login is bound to: company name, country, time zone and edition. Zoho Desk API: GET /organizations/{organizationId}."
+        },
+        {
+          "name": "zohodesk_list_departments",
+          "type": "read",
+          "title": "List departments",
+          "description": "List the departments (support queues) of the organization. Zoho Desk API: GET /departments."
+        },
+        {
+          "name": "zohodesk_list_agents",
+          "type": "read",
+          "title": "List agents",
+          "description": "List the agents (staff users) of the organization. Zoho Desk API: GET /agents."
+        },
+        {
+          "name": "zohodesk_list_tickets",
+          "type": "read",
+          "title": "List tickets",
+          "description": "List tickets, optionally by department, status or sort order. Zoho Desk API: GET /tickets."
+        },
+        {
+          "name": "zohodesk_get_ticket",
+          "type": "read",
+          "title": "Get a ticket",
+          "description": "Get one ticket by id: subject, status, priority, department, contact and assignee. Zoho Desk API: GET /tickets/{ticketId}."
+        },
+        {
+          "name": "zohodesk_search_tickets",
+          "type": "read",
+          "title": "Search tickets",
+          "description": "Search tickets by email, contact, account, ticket number, subject, status or free text. Give at least one criterion. Zoho Desk API: GET /tickets/search."
+        },
+        {
+          "name": "zohodesk_list_ticket_comments",
+          "type": "read",
+          "title": "List ticket comments",
+          "description": "List the comments (replies and private notes) of one ticket. Zoho Desk API: GET /tickets/{ticketId}/comments."
+        },
+        {
+          "name": "zohodesk_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List the contacts (customers) of the organization. Zoho Desk API: GET /contacts."
+        },
+        {
+          "name": "zohodesk_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Get one contact by id: name, email, phone and account. Zoho Desk API: GET /contacts/{contactId}."
+        },
+        {
+          "name": "zohodesk_list_accounts",
+          "type": "read",
+          "title": "List accounts",
+          "description": "List the accounts (companies) of the organization. Zoho Desk API: GET /accounts."
+        },
+        {
+          "name": "zohodesk_get_account",
+          "type": "read",
+          "title": "Get an account",
+          "description": "Get one account (company) by id. Zoho Desk API: GET /accounts/{accountId}."
+        },
+        {
+          "name": "zohodesk_create_ticket",
+          "type": "write",
+          "title": "Create a ticket",
+          "description": "Create a ticket in a department for an existing contact. Creates new data in the customer's Zoho Desk. Zoho Desk API: POST /tickets."
+        },
+        {
+          "name": "zohodesk_update_ticket",
+          "type": "write",
+          "title": "Update a ticket",
+          "description": "Change fields of one existing ticket, for example its status, priority or assignee. Send only the fields to change. Overwrites those values in the customer's Zoho Desk. Zoho Desk API: PATCH /tickets/{ticketId}."
+        },
+        {
+          "name": "zohodesk_add_ticket_comment",
+          "type": "write",
+          "title": "Add a ticket comment",
+          "description": "Add a comment to one ticket. A public comment shows to the customer on the help-center portal; a private note stays inside the team. This tool sends no email. Creates new data in the customer's Zoho Desk. Zoho Desk API: POST /tickets/{ticketId}/comments."
+        },
+        {
+          "name": "zohodesk_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "zohodesk_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Zoho Desk tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "zohodesk_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Zoho Desk (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "zohodesk_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Zoho Desk Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run zohodesk_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which open tickets are waiting for a reply in the Support department?",
+        "Find the tickets raised by jane@example.com and summarise their status.",
+        "Show the last comments on ticket 1234.",
+        "Create a ticket for the Acme contact about a failed invoice, then assign it to the billing agent."
+      ]
+    },
+    {
+      "slug": "zoho-bookings",
+      "name": "Zoho Bookings",
+      "category": "scheduling",
+      "description": "Read services, staff and open slots; book, reschedule or cancel appointments in Zoho Bookings.",
+      "endpoint": "https://zoho-bookings.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "upstream",
+        "fields": [
+          {
+            "label": "Zoho data centre"
+          }
+        ],
+        "hint": "Pick the region where your Zoho account is hosted: the United States, the European Union, India, Australia, Japan, Canada or Saudi Arabia. This server reads your workspaces, services, staff and bookings, and can book, reschedule and cancel appointments when you ask it to. It can do only what your Zoho user may do in Bookings. You can revoke access any time in Zoho → Settings → Connected apps."
+      },
+      "tools": [
+        {
+          "name": "zohobookings_list_workspaces",
+          "type": "read",
+          "title": "List workspaces",
+          "description": "List the Bookings workspaces this sign-in can see, or one workspace by id. Start here to get the workspace_id that the services and staff calls need. Bookings API: GET /bookings/v1/json/workspaces."
+        },
+        {
+          "name": "zohobookings_list_services",
+          "type": "read",
+          "title": "List services",
+          "description": "List the bookable services in a workspace (name, duration, price, currency, service type, assigned staff, embed URL). Use a service id for the availability and booking calls. Bookings API: GET /bookings/v1/json/services."
+        },
+        {
+          "name": "zohobookings_list_staff",
+          "type": "read",
+          "title": "List staff",
+          "description": "List the staff members of a workspace (name, email, phone, assigned services). Staff ids feed the availability and booking calls. Bookings API: GET /bookings/v1/json/staffs."
+        },
+        {
+          "name": "zohobookings_get_availability",
+          "type": "read",
+          "title": "Get available slots",
+          "description": "List the free start times (24-hour, in the workspace time zone) for one service on one day, for one staff member, group or resource. Pass exactly one of staff_id, group_id or resource_id. Bookings API: GET /bookings/v1/json/availableslots."
+        },
+        {
+          "name": "zohobookings_get_appointment",
+          "type": "read",
+          "title": "Get an appointment",
+          "description": "Get one booking: service, staff, start time, time zone, customer name and contact, cost paid, status (upcoming, completed, cancelled, no-show) and the summary URL. Bookings API: GET /bookings/v1/json/getappointment."
+        },
+        {
+          "name": "zohobookings_book_appointment",
+          "type": "write",
+          "title": "Book an appointment",
+          "description": "Create a booking for a customer. It saves the booking in Zoho Bookings and can send the customer and staff their usual notifications. Check the free slots first. Pass staff_id, group_id or resource_id. Bookings API: POST /bookings/v1/json/appointment."
+        },
+        {
+          "name": "zohobookings_reschedule_appointment",
+          "type": "write",
+          "title": "Reschedule an appointment",
+          "description": "Move an existing booking to a new start time, or to another staff member or staff group at that time. Changes the booking the customer sees. Bookings API: POST /bookings/v1/json/rescheduleappointment."
+        },
+        {
+          "name": "zohobookings_update_appointment_status",
+          "type": "write",
+          "title": "Cancel or change booking status",
+          "description": "Set a booking's status: cancel it, mark it completed, or mark the customer a no-show. Cancelling is final in Zoho Bookings. Bookings API: POST /bookings/v1/json/updateappointment."
+        },
+        {
+          "name": "zohobookings_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "zohobookings_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Zoho Bookings tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "zohobookings_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Zoho Bookings (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "zohobookings_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Zoho Bookings Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run zohobookings_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which services can I book in our workspace?",
+        "What free slots does the consultation service have on 30-Apr-2026?",
+        "Book a 30-minute call for Anna Novak on 2 December at 10:00 with our advisor.",
+        "Cancel booking #AN-00014 and tell me the customer's name."
+      ]
     }
   ]
 }

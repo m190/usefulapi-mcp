@@ -1551,6 +1551,11 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Tally](servers/tally-so/) | forms-surveys | 19 | API token | [servers/tally-so/](servers/tally-so/) |
 | [TMetric](servers/tmetric/) | time-tracking | 24 | API token | [servers/tmetric/](servers/tmetric/) |
 | [Speechify](servers/speechify/) | speech-to-text | 9 | API token | [servers/speechify/](servers/speechify/) |
+| [Calendly](servers/calendly/) | scheduling | 16 | OAuth | [servers/calendly/](servers/calendly/) |
+| [Dropbox](servers/dropbox/) | cloud | 17 | OAuth | [servers/dropbox/](servers/dropbox/) |
+| [CleverReach](servers/cleverreach/) | email-marketing | 22 | OAuth | [servers/cleverreach/](servers/cleverreach/) |
+| [Zoho Desk](servers/zoho-desk/) | support | 18 | OAuth | [servers/zoho-desk/](servers/zoho-desk/) |
+| [Zoho Bookings](servers/zoho-bookings/) | scheduling | 12 | OAuth | [servers/zoho-bookings/](servers/zoho-bookings/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
