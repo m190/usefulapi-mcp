@@ -4484,7 +4484,7 @@
       "transport": "streamable-http",
       "auth": "token",
       "status": "live",
-      "version": "1.42.0",
+      "version": "1.42.1",
       "pricing": [
         {
           "plan": "Free",
@@ -4599,7 +4599,7 @@
           "name": "codemagic_update_variable",
           "type": "write",
           "title": "Update variable",
-          "description": "WRITE: change one build variable's name, value and/or secure flag. Ask the user before changing a value: every build that uses the variable changes too. Returns the variable before and after the change. Codemagic REST: PATCH /api/v3/variable-groups/{variable_group_id}/variables/{variable_id}."
+          "description": "WRITE: change one build variable's name, value and/or secure flag. Ask the user before changing a value: every build that uses the variable changes too. Returns the variable before and after the change; a secure variable's value is replaced by valueRedacted: true. Codemagic REST: PATCH /api/v3/variable-groups/{variable_group_id}/variables/{variable_id}."
         },
         {
           "name": "codemagic_usage_status",
@@ -4651,7 +4651,7 @@
       "transport": "streamable-http",
       "auth": "token",
       "status": "live",
-      "version": "1.41.5",
+      "version": "1.42.0",
       "pricing": [
         {
           "plan": "Free",
@@ -4701,6 +4701,18 @@
           "type": "read",
           "title": "Get attached file metadata",
           "description": "Read metadata for a file attached to a specific Copper record. The public contract provides no download or Drive-link resolver; this tool does not claim to read the file's contents. GET /{entity_type}/{entity_id}/files/{file_id}."
+        },
+        {
+          "name": "copper_create_project",
+          "type": "write",
+          "title": "Create project",
+          "description": "WRITE: Create a Copper project. name is required. Ask the user before calling this tool. POST /projects."
+        },
+        {
+          "name": "copper_update_project",
+          "type": "write",
+          "title": "Update project",
+          "description": "WRITE: Update fields on a Copper project. Only the fields you pass change. Send any optional field as null to clear it (name cannot be cleared). Ask the user before calling this tool. PUT /projects/{id}."
         },
         {
           "name": "copper_get_account",
@@ -13504,7 +13516,7 @@
           "name": "mailchimp_list_landing_pages",
           "type": "read",
           "title": "List landing pages",
-          "description": "List the landing pages of the account, published or not. Returns the first count pages (default 10, max 1000); Mailchimp has no offset for this list. REST: GET /landing-pages."
+          "description": "List the landing pages of the account, published or not, as summaries (id, name, title, status, audience, store, url, dates). Returns the first count pages (default 10, max 1000), as many as fit in one reply: total_items is the account total and returned the number shown. Mailchimp has no offset for this list: pass sort_field and sort_dir to see other pages. REST: GET /landing-pages."
         },
         {
           "name": "mailchimp_get_landing_page",
@@ -13600,7 +13612,7 @@
           "name": "mailchimp_publish_landing_page",
           "type": "write",
           "title": "Publish landing page",
-          "description": "WRITE: Make a landing page public at its Mailchimp url. Call with confirm=false first: it returns the page and a preview_hash and changes nothing. After the user approves, repeat with confirm=true and that preview_hash. Ask the user before publishing. The check before publishing is best effort: Mailchimp has no revision check on publish. REST: GET /landing-pages/{page_id}, then POST /landing-pages/{page_id}/actions/publish."
+          "description": "WRITE: Make a landing page public at its Mailchimp url. Call with confirm=false first: it returns the page, the text of its content (from the html, or the json when there is no html) and a preview_hash, and changes nothing. After the user approves, repeat with confirm=true and that preview_hash. Ask the user before publishing. The check before publishing is best effort: Mailchimp has no revision check on publish. REST: GET /landing-pages/{page_id}, then POST /landing-pages/{page_id}/actions/publish."
         },
         {
           "name": "mailchimp_usage_status",
@@ -13627,7 +13639,7 @@
           "description": "Cancel the caller's Mailchimp Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run mailchimp_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.44.0",
+      "version": "1.44.1",
       "login": {
         "kind": "key",
         "fields": [
@@ -18544,6 +18556,18 @@
           "description": "Read the persistent state and known resource IDs for an operation on this connection in a shop authorized by the current token. Does not create, submit, update or delete anything. Reconcile an uncertain attempt before doing further writes or rotating the token; operation history is scoped to the original connection identity."
         },
         {
+          "name": "printify_create_personalization",
+          "type": "write",
+          "title": "Preview or create personalization configuration",
+          "description": "WRITE: preview, then confirm with preview_hash, a buyer personalization configuration for one product variant. Items use field_ids from printify_get_personalization_options (textbox text, or https image_url). Stores it at Printify; creates no order and never sends buyer approval, so the merchant reviews any order that uses it. Read warnings in the reply: an item that could not be applied is listed by field_id. Reuse operation_id on a retry. Printify: POST /v1/shops/{shop_id}/products/{product_id}/personalization.json."
+        },
+        {
+          "name": "printify_request_personalization_preview",
+          "type": "write",
+          "title": "Preview or request personalization mockups",
+          "description": "WRITE: preview, then confirm with preview_hash, a queued mockup render of the personalized product for selected variants. Changes no order, price or product. Poll printify_get_personalization_preview with the returned task_id. Identical input returns the same task. Printify: POST /v1/shops/{shop_id}/products/{product_id}/personalization_previews.json."
+        },
+        {
           "name": "printify_copy_products",
           "type": "write",
           "title": "Copy products between shops",
@@ -18634,6 +18658,24 @@
           "description": "List the webhooks configured for a shop. Printify REST: GET /v1/shops/{shop_id}/webhooks.json."
         },
         {
+          "name": "printify_list_support_requests",
+          "type": "read",
+          "title": "List order support requests",
+          "description": "Read the support requests (reprint, refund, address change, issues) raised against an order. Pass support_request_id to read one. Read-only: opens no request. Printify REST: GET /v1/shops/{shop_id}/orders/{order_id}/support-requests[/{support_request_id}]."
+        },
+        {
+          "name": "printify_get_personalization_options",
+          "type": "read",
+          "title": "Get personalization options",
+          "description": "List the buyer personalization fields of a product: field_id, label, type (textbox or image) and text character_limit. Read-only. Printify REST: GET /v1/shops/{shop_id}/products/{product_id}/personalization_options.json."
+        },
+        {
+          "name": "printify_get_personalization_preview",
+          "type": "read",
+          "title": "Get personalization preview",
+          "description": "Read a personalization preview task: status (pending, processing, completed, failed, corrupt) and, once completed, its mockups with image src URLs. Read-only. Tasks expire 7 days after creation. Printify REST: GET /v1/shops/{shop_id}/products/{product_id}/personalization_previews/tasks/{task_id}.json."
+        },
+        {
           "name": "printify_list_uploads",
           "type": "read",
           "title": "List uploads",
@@ -18670,7 +18712,7 @@
           "description": "Cancel the caller's Printify Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run printify_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.44.0",
+      "version": "1.45.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -27469,6 +27511,12 @@
           "description": "Guest reviews from Airbnb for one room: overall and category ratings, public review, private feedback and the host response. At most 100 per call. Beds24 marks this endpoint Beta. Beds24: GET /channels/airbnb/reviews."
         },
         {
+          "name": "beds24_get_channel_settings",
+          "type": "read",
+          "title": "Get channel settings",
+          "description": "Read the channel settings of one property: Airbnb, Vrbo and iCal import/export options, such as price multipliers. Filter by room or channel. Requires the channels scope. Beds24 marks this endpoint Alpha. Beds24: GET /channels/settings."
+        },
+        {
           "name": "beds24_create_booking",
           "type": "write",
           "title": "Create a booking",
@@ -27523,7 +27571,7 @@
           "description": "Cancel the caller's Beds24 Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run beds24_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.40.4",
+      "version": "1.41.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -87873,7 +87921,7 @@
         "Submit these 20 addresses for bulk POWER verification after confirmation.",
         "Show the results of Reoon task 40676."
       ],
-      "version": "1.11.7",
+      "version": "1.11.8",
       "login": {
         "kind": "key",
         "fields": [

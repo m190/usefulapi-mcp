@@ -43,6 +43,8 @@ keys in config files.
 | `printify_upload_image` | **write** | Preview or upload an image |
 | `printify_create_product` | **write** | Preview or create a draft product |
 | `printify_write_operation_status` | read | Check write operation |
+| `printify_create_personalization` | **write** | Preview or create personalization configuration |
+| `printify_request_personalization_preview` | **write** | Preview or request personalization mockups |
 | `printify_copy_products` | **write** | Copy products between shops |
 | `printify_copy_status` | read | Check product copy progress |
 | `printify_resolve_copy` | **write** | Resolve an uncertain product copy |
@@ -58,6 +60,9 @@ keys in config files.
 | `printify_get_variants` | read | Get variants |
 | `printify_list_print_providers` | read | List print providers |
 | `printify_list_webhooks` | read | List webhooks |
+| `printify_list_support_requests` | read | List order support requests |
+| `printify_get_personalization_options` | read | Get personalization options |
+| `printify_get_personalization_preview` | read | Get personalization preview |
 | `printify_list_uploads` | read | List uploads |
 | `printify_publish_product` | **write** | Publish product |
 | `printify_usage_status` | meta | Usage status (free-tier meter) |

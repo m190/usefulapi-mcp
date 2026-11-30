@@ -48,6 +48,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `beds24_list_fixed_prices` | read | List fixed prices |
 | `beds24_list_booking_com_reviews` | read | List Booking.com reviews |
 | `beds24_list_airbnb_reviews` | read | List Airbnb reviews |
+| `beds24_get_channel_settings` | read | Get channel settings |
 | `beds24_create_booking` | **write** | Create a booking |
 | `beds24_update_booking` | **write** | Update a booking |
 | `beds24_send_booking_message` | **write** | Send a booking message |

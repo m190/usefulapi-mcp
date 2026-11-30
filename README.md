@@ -37,7 +37,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Codat](servers/codat/) | financial-data | 32 | API token | [servers/codat/](servers/codat/) |
 | [Codecov](servers/codecov/) | devops | 28 | API token | [servers/codecov/](servers/codecov/) |
 | [Codemagic](servers/codemagic/) | devops | 20 | API token | [servers/codemagic/](servers/codemagic/) |
-| [Copper](servers/copper/) | crm | 31 | API token | [servers/copper/](servers/copper/) |
+| [Copper](servers/copper/) | crm | 33 | API token | [servers/copper/](servers/copper/) |
 | [Cronitor](servers/cronitor/) | observability | 10 | API token | [servers/cronitor/](servers/cronitor/) |
 | [Cronofy](servers/cronofy/) | calendar | 12 | API token | [servers/cronofy/](servers/cronofy/) |
 | [Crowdin](servers/crowdin/) | localization | 16 | API token | [servers/crowdin/](servers/crowdin/) |
@@ -122,7 +122,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Plausible](servers/plausible-analytics/) | analytics | 12 | API token | [servers/plausible-analytics/](servers/plausible-analytics/) |
 | [Polar](servers/polar-sh/) | billing | 30 | API token | [servers/polar-sh/](servers/polar-sh/) |
 | [Portkey](servers/portkey/) | ai-infra | 20 | API token | [servers/portkey/](servers/portkey/) |
-| [Printify](servers/printify/) | ecommerce | 29 | API token | [servers/printify/](servers/printify/) |
+| [Printify](servers/printify/) | ecommerce | 34 | API token | [servers/printify/](servers/printify/) |
 | [Quaderno](servers/quaderno/) | tax | 27 | API token | [servers/quaderno/](servers/quaderno/) |
 | [Raisely](servers/raisely/) | fundraising | 27 | API token | [servers/raisely/](servers/raisely/) |
 | [Re:amaze](servers/re-amaze/) | support | 21 | API token | [servers/re-amaze/](servers/re-amaze/) |
@@ -171,7 +171,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Hostaway](servers/hostaway/) | calendar | 28 | API token | [servers/hostaway/](servers/hostaway/) |
 | [Invoice Ninja](servers/invoice-ninja/) | billing | 28 | API token | [servers/invoice-ninja/](servers/invoice-ninja/) |
 | [Atera](servers/atera/) | support | 24 | API token | [servers/atera/](servers/atera/) |
-| [Beds24](servers/beds24/) | productivity | 22 | API token | [servers/beds24/](servers/beds24/) |
+| [Beds24](servers/beds24/) | productivity | 23 | API token | [servers/beds24/](servers/beds24/) |
 | [Booqable](servers/booqable/) | ecommerce | 28 | API token | [servers/booqable/](servers/booqable/) |
 | [Boulevard](servers/boulevard/) | productivity | 25 | API token | [servers/boulevard/](servers/boulevard/) |
 | [bunny.net](servers/bunny-net/) | dev-infra | 26 | API token | [servers/bunny-net/](servers/bunny-net/) |
