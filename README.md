@@ -1665,6 +1665,16 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Solve360](servers/solve-crm/) | crm | 12 | API token | [servers/solve-crm/](servers/solve-crm/) |
 | [Sumtracker](servers/sumtracker/) | inventory | 17 | API token | [servers/sumtracker/](servers/sumtracker/) |
 | [ApprovalMax](servers/approvalmax/) | accounting | 12 | OAuth | [servers/approvalmax/](servers/approvalmax/) |
+| [Acumbamail](servers/acumbamail/) | email-marketing | 27 | API token | [servers/acumbamail/](servers/acumbamail/) |
+| [Axonaut](servers/axonaut/) | crm | 31 | API token | [servers/axonaut/](servers/axonaut/) |
+| [Raken](servers/raken/) | project-management | 28 | OAuth | [servers/raken/](servers/raken/) |
+| [KennelBooker](servers/kennel-booker/) | scheduling | 15 | API token | [servers/kennel-booker/](servers/kennel-booker/) |
+| [Splynx](servers/splynx/) | billing | 20 | API token | [servers/splynx/](servers/splynx/) |
+| [Base.vn](servers/base-vn/) | project-management | 22 | API token | [servers/base-vn/](servers/base-vn/) |
+| [Simplesat](servers/simplesat/) | forms-surveys | 14 | API token | [servers/simplesat/](servers/simplesat/) |
+| [Content Snare](servers/content-snare/) | documents | 29 | API token | [servers/content-snare/](servers/content-snare/) |
+| [DaySchedule](servers/dayschedule/) | scheduling | 26 | API token | [servers/dayschedule/](servers/dayschedule/) |
+| [Deftship](servers/deftship/) | shipping | 15 | API token | [servers/deftship/](servers/deftship/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

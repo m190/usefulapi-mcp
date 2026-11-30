@@ -1,0 +1,66 @@
+# Deftship MCP by usefulapi
+
+Use your [Deftship](https://deftship.com) account from Claude, Cursor, or any MCP client. Quote parcel rates, track parcels, check your balance and validate addresses, and create orders or buy labels. Hosted, no local install: connect with your own credentials.
+
+**Live endpoint:** `https://deftship.usefulapi.io/mcp` · **Homepage:** https://usefulapi.io
+
+## Connect
+
+- **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://deftship.usefulapi.io/mcp`.
+- **Claude Code:** `claude mcp add --transport http deftship https://deftship.usefulapi.io/mcp`, then run `/mcp` to log in.
+- **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=deftship&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fdeftship.usefulapi.io%2Fmcp%22%7D).
+- **Cursor and other clients:** add the URL as a remote MCP server:
+
+```json
+{
+  "mcpServers": {
+    "deftship": {
+      "url": "https://deftship.usefulapi.io/mcp"
+    }
+  }
+}
+```
+
+Add only the URL. Do not add an `Authorization` header or an API key to the client config: the server signs you in with OAuth, and the login page asks for your Deftship credentials.
+
+Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.io/deftship/
+
+<!-- connect:end (generated above, edit below) -->
+
+On first connect you provide your **Deftship API token**, generated under Organisation → API, and the **environment** (Sandbox or Production) it belongs to. The server validates it and stores it per user. No keys go in config files.
+
+## Tools
+
+| Tool | Type | What it does |
+|------|------|--------------|
+| `deftship_check_balance` | read | Check account balance |
+| `deftship_get_address_book` | read | Get saved addresses |
+| `deftship_validate_address` | read | Validate an address |
+| `deftship_get_service_names` | read | List carrier services |
+| `deftship_get_carrier_status` | read | Get carrier status |
+| `deftship_get_parcel_rates` | read | Get parcel rates |
+| `deftship_get_parcel` | read | Get or track a parcel |
+| `deftship_list_ecommerce_parcels` | read | List e-commerce draft parcels |
+| `deftship_create_parcel_order` | **write** | Create a draft parcel order |
+| `deftship_ship_parcel` | **write** | Buy a parcel label |
+| `deftship_void_parcel` | **write** | Void a parcel shipment |
+| `deftship_usage_status` | meta | Usage status (free-tier meter) |
+| `deftship_request_feature` | meta | Request a missing feature |
+| `deftship_upgrade` | meta | Upgrade to Pro or Pro+ |
+| `deftship_cancel_subscription` | meta | Cancel the Pro subscription |
+
+`read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
+
+## Pricing
+
+| Plan | Price | Limit |
+|------|-------|-------|
+| **Free** | $0 | 50 tool calls / month |
+| **Pro** (per user) | **$9/mo** or **$90/yr** (2 months free) | 10,000 tool calls / month |
+| **Pro+** (per user) | **$39/mo** or **$390/yr** (2 months free) | 100,000 tool calls / month |
+
+Each paid plan covers this server only. Ask your AI to run `deftship_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `deftship_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `deftship_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
+
+## License
+
+MIT — see [LICENSE](../LICENSE). Documentation only; the server is hosted.
