@@ -1580,6 +1580,17 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Upsales](servers/upsales/) | crm | 23 | API token | [servers/upsales/](servers/upsales/) |
 | [ZORT](servers/zort/) | inventory | 15 | API token | [servers/zort/](servers/zort/) |
 | [Afosto](servers/afosto/) | ecommerce | 18 | API token | [servers/afosto/](servers/afosto/) |
+| [Badger Maps](servers/badger-maps/) | maps | 12 | API token | [servers/badger-maps/](servers/badger-maps/) |
+| [Clientary](servers/clientary/) | billing | 24 | API token | [servers/clientary/](servers/clientary/) |
+| [Clientify](servers/clientify/) | crm | 23 | API token | [servers/clientify/](servers/clientify/) |
+| [Convenia](servers/convenia/) | hr | 24 | API token | [servers/convenia/](servers/convenia/) |
+| [D4Sign](servers/d4sign/) | esignature | 18 | API token | [servers/d4sign/](servers/d4sign/) |
+| [Edusign](servers/edusign/) | education | 28 | API token | [servers/edusign/](servers/edusign/) |
+| [Envoy](servers/envoy/) | business-operations | 16 | API token | [servers/envoy/](servers/envoy/) |
+| [KnoCommerce](servers/knocommerce/) | forms-surveys | 12 | API token | [servers/knocommerce/](servers/knocommerce/) |
+| [Mailbox Power](servers/mailbox-power/) | direct-mail | 17 | API token | [servers/mailbox-power/](servers/mailbox-power/) |
+| [Memberspot](servers/memberspot/) | membership | 21 | API token | [servers/memberspot/](servers/memberspot/) |
+| [Mojo Helpdesk](servers/mojo-helpdesk/) | support | 33 | API token | [servers/mojo-helpdesk/](servers/mojo-helpdesk/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

@@ -262399,6 +262399,1926 @@
         "Find the customer with this email and list their latest orders.",
         "Which parcels of delivery 4711 have a track-and-trace link?"
       ]
+    },
+    {
+      "slug": "badger-maps",
+      "name": "Badger Maps",
+      "category": "maps",
+      "description": "Read accounts, routes and check-ins, and add check-ins to accounts in Badger Maps.",
+      "endpoint": "https://badger-maps.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Badger Maps username or email"
+          },
+          {
+            "label": "Badger Maps password"
+          }
+        ],
+        "hint": "Your password is sent once to Badger Maps to get an API token. It is not stored. The token is used only to call the Badger Maps API on your behalf."
+      },
+      "tools": [
+        {
+          "name": "badgermaps_get_profile",
+          "type": "read",
+          "title": "Get my profile",
+          "description": "Get the logged-in Badger Maps user's profile. Includes 'datafields': each entry's 'label' is the name shown in Badger and 'name' is the API field name (for example ct2 maps to custom_text2 on accounts). Good first call. GET /profiles/."
+        },
+        {
+          "name": "badgermaps_search_users",
+          "type": "read",
+          "title": "Find a Badger user",
+          "description": "Find a Badger user in your company by email address or internal user ID. Returns username, first name, id and email. Use it to get the user id needed for managed accounts. GET /search/users/?q=."
+        },
+        {
+          "name": "badgermaps_list_accounts",
+          "type": "read",
+          "title": "List accounts",
+          "description": "List all accounts (customers) of the logged-in user, with id, first_name, last_name and original_address. Pass managed_user_id to list the accounts of a user you manage. GET /customers/ (optional rn)."
+        },
+        {
+          "name": "badgermaps_get_account",
+          "type": "read",
+          "title": "Get account details",
+          "description": "Get one account by id: name, phone, email, address fields and custom fields (custom_text, custom_numeric and their numbered variants). GET /customers/{account_id}/."
+        },
+        {
+          "name": "badgermaps_list_routes",
+          "type": "read",
+          "title": "List routes",
+          "description": "List all routes of the logged-in user with id, name and route_date (basic information only). Use badgermaps_get_route for the stops. GET /routes/."
+        },
+        {
+          "name": "badgermaps_get_route",
+          "type": "read",
+          "title": "Get route details",
+          "description": "Get one route by id, including its waypoints (stops: name, address, lat, long, appt_time, customer_id, layover_minutes, position), start and destination addresses, start_time and route_date. GET /routes/{route_id}/."
+        },
+        {
+          "name": "badgermaps_list_checkins",
+          "type": "read",
+          "title": "List check-ins for an account",
+          "description": "List the check-ins (activity log entries) of one account: id, log_datetime, type, comments, created_by. GET /appointments/?customer_id=."
+        },
+        {
+          "name": "badgermaps_create_checkin",
+          "type": "write",
+          "title": "Create a check-in",
+          "description": "Create a check-in (activity log entry) for an account. Writes a new record in Badger; it is not undone by this tool. POST /appointments/."
+        },
+        {
+          "name": "badgermaps_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "badgermaps_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Badger Maps tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "badgermaps_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Badger Maps (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "badgermaps_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Badger Maps Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run badgermaps_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which accounts are on my route for Thursday, and in what order?",
+        "Show me the check-ins logged for the Acme account in the last month.",
+        "Add a check-in to the Acme account: met the buyer, follow up next week.",
+        "Which custom fields does my Badger profile use?"
+      ]
+    },
+    {
+      "slug": "clientary",
+      "name": "Clientary",
+      "category": "billing",
+      "description": "Read clients, invoices, payments, estimates, contracts, projects and reports in Clientary.",
+      "endpoint": "https://clientary.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Clientary account subdomain"
+          },
+          {
+            "label": "Clientary API token"
+          }
+        ],
+        "hint": "The subdomain is the part before `.clientary.com` in your address (for example `**yourcompany**.clientary.com`). Create the token in Clientary: open your **user profile** (upper right corner), then click **Generate API Token**. Each user has their own token. This server only reads data: it does not create, change or send invoices, estimates or contracts. Requested data passes to your chosen AI client and its provider. Your token is used only to call the Clientary API on your behalf; it is never shown to anyone. Billing follows the account subdomain, so a regenerated token keeps your plan. To stop access, regenerate or delete the token in Clientary."
+      },
+      "tools": [
+        {
+          "name": "clientary_list_clients",
+          "type": "read",
+          "title": "List clients",
+          "description": "List clients (the companies or people you bill), sorted by name by default. Use q to search by name. Filter archived to see archived clients. Clientary API: GET /api/v2/clients."
+        },
+        {
+          "name": "clientary_get_client",
+          "type": "read",
+          "title": "Get a client",
+          "description": "Get one client by id, with its address and details. Clientary API: GET /api/v2/clients/:id."
+        },
+        {
+          "name": "clientary_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List contacts (the people at your clients, with their email and phone). Use q to search. Clientary API: GET /api/v2/contacts."
+        },
+        {
+          "name": "clientary_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List invoices with their status, totals, balance and payments. Use status for draft, open (sent or viewed), overdue, paid, pending or cancelled. Clientary API: GET /api/v2/invoices."
+        },
+        {
+          "name": "clientary_get_invoice",
+          "type": "read",
+          "title": "Get an invoice",
+          "description": "Get one invoice by id, with its line items, taxes, payments and currency. Clientary API: GET /api/v2/invoices/:id."
+        },
+        {
+          "name": "clientary_list_payments",
+          "type": "read",
+          "title": "List payments",
+          "description": "List payments received, newest first by the day received. Filter by date range. Clientary API: GET /api/v2/payments."
+        },
+        {
+          "name": "clientary_get_reports_summary",
+          "type": "read",
+          "title": "Get the summary report",
+          "description": "Totals for a date range: invoiced, paid, current, overdue (by currency, with counts), estimates, and hours (total and billable). Defaults to the current month. Clientary API: GET /api/v2/reports/summary."
+        },
+        {
+          "name": "clientary_list_estimates",
+          "type": "read",
+          "title": "List estimates",
+          "description": "List estimates (price quotes) with their status and totals. Use filter for draft, open, accepted, declined, archived or expired. Clientary API: GET /api/v2/estimates."
+        },
+        {
+          "name": "clientary_list_proposals",
+          "type": "read",
+          "title": "List proposals",
+          "description": "List proposals (documents that pitch work with fee packages) with their status. Filter by status, project or date range. Clientary API: GET /api/v2/proposals."
+        },
+        {
+          "name": "clientary_get_proposal",
+          "type": "read",
+          "title": "Get a proposal",
+          "description": "Get one proposal by id: its sections (text and fee packages), status and links. Clientary API: GET /api/v2/proposals/:id."
+        },
+        {
+          "name": "clientary_list_contracts",
+          "type": "read",
+          "title": "List contracts",
+          "description": "List contracts (documents a client reads and signs) with their status. Filter by status, project or date range. Clientary API: GET /api/v2/contracts."
+        },
+        {
+          "name": "clientary_get_contract",
+          "type": "read",
+          "title": "Get a contract",
+          "description": "Get one contract by id: its sections (text and fee packages), status and links. Clientary API: GET /api/v2/contracts/:id."
+        },
+        {
+          "name": "clientary_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List projects (hubs of work for a client). By default only active, billable projects are returned; use filter to include closed or overbudget ones. Clientary API: GET /api/v2/projects."
+        },
+        {
+          "name": "clientary_get_project",
+          "type": "read",
+          "title": "Get a project",
+          "description": "Get one project by id, with its client and status. Clientary API: GET /api/v2/projects/:id."
+        },
+        {
+          "name": "clientary_list_project_hours",
+          "type": "read",
+          "title": "List project hours",
+          "description": "List the logged hours of one project, optionally only billed or only unbilled. Billed and unbilled views need a user who may see them. Clientary API: GET /api/v2/projects/:project_id/hours."
+        },
+        {
+          "name": "clientary_list_expenses",
+          "type": "read",
+          "title": "List expenses",
+          "description": "List expenses (costs of the account, a client or a project). Defaults to the current fiscal year; set the date range to change it, or search with q. Clientary API: GET /api/v2/expenses."
+        },
+        {
+          "name": "clientary_list_leads",
+          "type": "read",
+          "title": "List leads",
+          "description": "List leads (prospective clients) with their contacts and estimates. Filter closed (won), lost or all; default is open leads. Clientary API: GET /api/v2/leads."
+        },
+        {
+          "name": "clientary_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "List tasks, optionally for one staff user, or only open tasks. Clientary API: GET /api/v2/tasks."
+        },
+        {
+          "name": "clientary_list_staff",
+          "type": "read",
+          "title": "List staff",
+          "description": "List the staff users of the account (name, title, email and phone). Clientary API: GET /api/v2/staff."
+        },
+        {
+          "name": "clientary_get_staff",
+          "type": "read",
+          "title": "Get a staff user",
+          "description": "Get one staff user by id. Clientary API: GET /api/v2/staff/:id."
+        },
+        {
+          "name": "clientary_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "clientary_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Clientary tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "clientary_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Clientary (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "clientary_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Clientary Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run clientary_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which invoices are overdue, and for which clients?",
+        "Show me the summary for last month: invoiced, paid and outstanding.",
+        "Which open estimates have not been accepted yet, and when do they expire?",
+        "List the open tasks assigned to our staff this week."
+      ]
+    },
+    {
+      "slug": "clientify",
+      "name": "Clientify",
+      "category": "crm",
+      "description": "Read contacts, companies, deals and tasks; create contacts, notes, deals and tasks in Clientify.",
+      "endpoint": "https://clientify.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Clientify API key"
+          }
+        ],
+        "hint": "Find it in Clientify → **Settings → API**. You need an admin account with the API add-on. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "clientify_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List CRM contacts with search and paging. Clientify API: GET /v2/contacts/."
+        },
+        {
+          "name": "clientify_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Get one contact with its fields. Clientify API: GET /v2/contacts/{id}/."
+        },
+        {
+          "name": "clientify_list_contact_tags",
+          "type": "read",
+          "title": "List contact tags",
+          "description": "List the tags used on contacts. Clientify API: GET /v2/contacts/tags/."
+        },
+        {
+          "name": "clientify_list_companies",
+          "type": "read",
+          "title": "List companies",
+          "description": "List CRM companies with search and paging. Clientify API: GET /v2/companies/."
+        },
+        {
+          "name": "clientify_get_company",
+          "type": "read",
+          "title": "Get a company",
+          "description": "Get one company with its fields. Clientify API: GET /v2/companies/{id}/."
+        },
+        {
+          "name": "clientify_list_deals",
+          "type": "read",
+          "title": "List deals",
+          "description": "List sales deals (opportunities), optionally in one pipeline stage. Clientify API: GET /v2/deals/."
+        },
+        {
+          "name": "clientify_get_deal",
+          "type": "read",
+          "title": "Get a deal",
+          "description": "Get one deal with its amount, stage and linked contacts. Clientify API: GET /v2/deals/{id}/."
+        },
+        {
+          "name": "clientify_list_pipelines",
+          "type": "read",
+          "title": "List deal pipelines",
+          "description": "List the deal pipelines and their stages. Use the ids with clientify_create_deal. Clientify API: GET /v2/deals/pipelines/."
+        },
+        {
+          "name": "clientify_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "List CRM tasks (to-dos, calls, meetings). Clientify API: GET /v2/tasks/."
+        },
+        {
+          "name": "clientify_get_task",
+          "type": "read",
+          "title": "Get a task",
+          "description": "Get one task with its due date, owner and status. Clientify API: GET /v2/tasks/{id}/."
+        },
+        {
+          "name": "clientify_list_task_types",
+          "type": "read",
+          "title": "List task types",
+          "description": "List the task types. Use the id as 'type' with clientify_create_task. Clientify API: GET /v2/tasks/types/."
+        },
+        {
+          "name": "clientify_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List the users of the account (owners and assignees). Clientify API: GET /v2/users/."
+        },
+        {
+          "name": "clientify_get_current_user",
+          "type": "read",
+          "title": "Get the current user",
+          "description": "Get the user that owns the API key (id and email). Clientify API: GET /v2/me/."
+        },
+        {
+          "name": "clientify_list_custom_fields",
+          "type": "read",
+          "title": "List custom fields",
+          "description": "List the custom field definitions, optionally for one object type. Clientify API: GET /v2/custom-fields/."
+        },
+        {
+          "name": "clientify_create_contact",
+          "type": "write",
+          "title": "Create a contact",
+          "description": "Create a CRM contact. Check clientify_list_contacts first to avoid duplicates. Clientify API: POST /v2/contacts/."
+        },
+        {
+          "name": "clientify_add_contact_note",
+          "type": "write",
+          "title": "Add a note to a contact",
+          "description": "Add a note to a contact's timeline. Clientify API: POST /v2/contacts/{id}/note/."
+        },
+        {
+          "name": "clientify_create_deal",
+          "type": "write",
+          "title": "Create a deal",
+          "description": "Create a sales deal in a pipeline stage. Get pipeline and stage ids from clientify_list_pipelines. Clientify API: POST /v2/deals/."
+        },
+        {
+          "name": "clientify_create_task",
+          "type": "write",
+          "title": "Create a task",
+          "description": "Create a task (to-do, call or meeting). Give type (id from clientify_list_task_types) or task_type (text). Get user ids from clientify_list_users. Clientify API: POST /v2/tasks/."
+        },
+        {
+          "name": "clientify_complete_task",
+          "type": "write",
+          "title": "Complete a task",
+          "description": "Mark a task as complete. Changes the task status. Clientify API: POST /v2/tasks/{id}/complete/."
+        },
+        {
+          "name": "clientify_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "clientify_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Clientify tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "clientify_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Clientify (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "clientify_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Clientify Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run clientify_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which deals are in the negotiation stage, and what is their total value?",
+        "Find the contact Maria Lopez and add a note that she asked for a demo next week.",
+        "Create a follow-up task for tomorrow for each deal closing this month.",
+        "Which of my open tasks are overdue?"
+      ]
+    },
+    {
+      "slug": "convenia",
+      "name": "Convenia",
+      "category": "hr",
+      "description": "Read employees, absences, vacations, departments, cost centers and payroll runs in Convenia.",
+      "endpoint": "https://convenia.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Convenia integration token"
+          }
+        ],
+        "hint": "Create it in Convenia under **Configurações → API → Adicionar novo token**. Select only the data this server should read: salary, document and bank data need their own permission. Your token is used only to call the API on your behalf and to derive a private account id."
+      },
+      "tools": [
+        {
+          "name": "convenia_get_token_permissions",
+          "type": "read",
+          "title": "Show token permissions",
+          "description": "Show the name of this integration token and the endpoints and fields it may read. Call this first to see what data is available. Convenia API: GET /api/v3/tokens/permissions."
+        },
+        {
+          "name": "convenia_list_employees",
+          "type": "read",
+          "title": "List employees",
+          "description": "List active employees with contract, department and job data, filtered with match or different. Good first call to find an employee id. Only the fields the integration token may read are returned: salary, document and bank data need their own permission on the token. Convenia API: GET /api/v3/employees."
+        },
+        {
+          "name": "convenia_list_dismissed_employees",
+          "type": "read",
+          "title": "List dismissed employees",
+          "description": "List employees whose contract ended, with dismissal date, type and step. Filter by from_date and to_date (yyyy-mm-dd). Only the fields the integration token may read are returned: salary, document and bank data need their own permission on the token. Convenia API: GET /api/v3/employees/dismissed."
+        },
+        {
+          "name": "convenia_get_employee",
+          "type": "read",
+          "title": "Get employee",
+          "description": "Get one employee by id, with contract and personal data the token may read. Only the fields the integration token may read are returned: salary, document and bank data need their own permission on the token. Convenia API: GET /api/v3/employees/{ColaboradorID}."
+        },
+        {
+          "name": "convenia_list_employee_absences",
+          "type": "read",
+          "title": "List employee absences",
+          "description": "List absences and leaves (faltas e afastamentos) of one employee. Use convenia_list_absence_motives for the reason codes. Convenia API: GET /api/v3/employees/{ColaboradorID}/absences."
+        },
+        {
+          "name": "convenia_list_employee_dependents",
+          "type": "read",
+          "title": "List employee dependents",
+          "description": "List the dependents recorded for one employee. Only the fields the integration token may read are returned: salary, document and bank data need their own permission on the token. Convenia API: GET /api/v3/employees/{ColaboradorID}/dependents."
+        },
+        {
+          "name": "convenia_list_employee_salary_history",
+          "type": "read",
+          "title": "List employee salary history",
+          "description": "List the salary history of one employee, with each change and its date. Salary data needs its own permission on the token. Convenia API: GET /api/v3/employees/{ColaboradorID}/salaries-historic."
+        },
+        {
+          "name": "convenia_list_employee_vacation_periods",
+          "type": "read",
+          "title": "List vacation periods",
+          "description": "List the vacation accrual periods (períodos aquisitivos) of one employee. Convenia API: GET /api/v3/employees/{ColaboradorID}/vacations/periods."
+        },
+        {
+          "name": "convenia_list_employee_vacation_requests",
+          "type": "read",
+          "title": "List vacation requests",
+          "description": "List the vacation requests (solicitações de férias) of one employee. Convenia API: GET /api/v3/employees/{ColaboradorID}/vacations/solicitations."
+        },
+        {
+          "name": "convenia_list_employee_changes",
+          "type": "read",
+          "title": "List employee profile changes",
+          "description": "List the profile changes recorded for one employee (who changed what, and when). Convenia API: GET /api/v3/employees/{ColaboradorID}/change-histories."
+        },
+        {
+          "name": "convenia_list_absence_motives",
+          "type": "read",
+          "title": "List absence motives",
+          "description": "List the reason codes used for absences and leaves. This list is public in Convenia. Convenia API: GET /api/v3/employees/absences/motives."
+        },
+        {
+          "name": "convenia_list_departments",
+          "type": "read",
+          "title": "List departments",
+          "description": "List the departments of the company, with their ids. Convenia API: GET /api/v3/companies/departments."
+        },
+        {
+          "name": "convenia_list_jobs",
+          "type": "read",
+          "title": "List jobs",
+          "description": "List the job positions (cargos) of the company, with their ids. Convenia API: GET /api/v3/companies/jobs."
+        },
+        {
+          "name": "convenia_list_cost_centers",
+          "type": "read",
+          "title": "List cost centers",
+          "description": "List the cost centers (centros de custo) of the company, with their ids. Convenia API: GET /api/v3/companies/cost-centers."
+        },
+        {
+          "name": "convenia_list_payrolls",
+          "type": "read",
+          "title": "List payrolls",
+          "description": "List the payroll runs (folhas) of the company, filtered with match or different. Payroll data needs its own permission on the token. Convenia API: GET /api/v3/payrolls."
+        },
+        {
+          "name": "convenia_get_payroll",
+          "type": "read",
+          "title": "Get payroll",
+          "description": "Get one payroll run by id. Payroll data needs its own permission on the token. Convenia API: GET /api/v3/payrolls/{FolhaID}."
+        },
+        {
+          "name": "convenia_list_payroll_entries",
+          "type": "read",
+          "title": "List payroll entries",
+          "description": "List the entries (lançamentos) of one payroll run, filtered with match or different. Payroll data needs its own permission on the token. Convenia API: GET /api/v3/payrolls/{FolhaID}/entries."
+        },
+        {
+          "name": "convenia_list_payroll_events",
+          "type": "read",
+          "title": "List payroll events",
+          "description": "List the payroll events (eventos de folha) of one payroll run. Payroll data needs its own permission on the token. Convenia API: GET /api/v3/payrolls/{FolhaID}/events."
+        },
+        {
+          "name": "convenia_list_states",
+          "type": "read",
+          "title": "List states",
+          "description": "List the Brazilian states (UF) with their ids. Convenia API: GET /api/v3/states."
+        },
+        {
+          "name": "convenia_list_cities",
+          "type": "read",
+          "title": "List cities",
+          "description": "List the cities of one state. Give state_id (from convenia_list_states) or the state abbreviation (for example SP). Convenia API: GET /api/v3/cities."
+        },
+        {
+          "name": "convenia_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "convenia_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Convenia tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "convenia_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Convenia (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "convenia_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Convenia Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run convenia_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which employees joined our company this year, and in which department?",
+        "List the absences recorded for one employee in the last three months.",
+        "Who left the company in October, and what was their dismissal type?",
+        "Show the cost centers and job positions we use in Convenia."
+      ]
+    },
+    {
+      "slug": "d4sign",
+      "name": "D4Sign",
+      "category": "esignature",
+      "description": "Read vaults, documents and signing status; send documents to signers or cancel them in D4Sign.",
+      "endpoint": "https://d4sign.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "D4Sign tokenAPI"
+          },
+          {
+            "label": "cryptKey (only if enabled on your account)",
+            "optional": true
+          }
+        ],
+        "hint": "Find it in D4Sign → **Dev API**. Add the **cryptKey** only if your account has it enabled. Your keys are used only to call the API on your behalf and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "d4sign_list_safes",
+          "type": "read",
+          "title": "List vaults (safes)",
+          "description": "List all vaults (safes) in the D4Sign account, personal and shared. Each safe has a uuid_safe that the vault and folder tools need. Vault API: GET /safes."
+        },
+        {
+          "name": "d4sign_get_account_balance",
+          "type": "read",
+          "title": "Get account balance",
+          "description": "Get the D4Sign account balance (remaining signature credits). Vault API: GET /account/balance."
+        },
+        {
+          "name": "d4sign_list_folders",
+          "type": "read",
+          "title": "List folders in a vault",
+          "description": "List all folders in one vault (safe). Vault API: GET /folders/{uuid_safe}/find."
+        },
+        {
+          "name": "d4sign_list_documents",
+          "type": "read",
+          "title": "List documents",
+          "description": "List documents across all vaults, 500 per page. The first block of the response shows the total page count. Document API: GET /documents."
+        },
+        {
+          "name": "d4sign_list_safe_documents",
+          "type": "read",
+          "title": "List documents in a vault",
+          "description": "List the documents in one vault (safe), optionally only one folder inside it, 500 per page. Document API: GET /documents/{uuid_safe}/safe and /documents/{uuid_safe}/safe/{uuid_folder}."
+        },
+        {
+          "name": "d4sign_list_documents_by_phase",
+          "type": "read",
+          "title": "List documents by phase",
+          "description": "List the documents in one lifecycle phase (for example 3 = Waiting for signatures, 4 = Completed), 500 per page. Document API: GET /documents/{phase}/status."
+        },
+        {
+          "name": "d4sign_get_document",
+          "type": "read",
+          "title": "Get a document",
+          "description": "Get one document by UUID: its metadata, phase and status. Document API: GET /documents/{uuid}."
+        },
+        {
+          "name": "d4sign_get_document_dimensions",
+          "type": "read",
+          "title": "Get page dimensions",
+          "description": "Get the width and height of each page of a document. Document API: GET /documents/{uuid}/dimensions."
+        },
+        {
+          "name": "d4sign_list_attachments",
+          "type": "read",
+          "title": "List attachments",
+          "description": "List the attachment (slave) documents linked to a main document. Document API: GET /documents/{uuid}/listslaves."
+        },
+        {
+          "name": "d4sign_list_powerform_responses",
+          "type": "read",
+          "title": "List PowerForm responses",
+          "description": "List the PowerForm responses that belong to a document. Document API: GET /documents/{uuid}/powerformresponses."
+        },
+        {
+          "name": "d4sign_get_download_url",
+          "type": "read",
+          "title": "Get a download link",
+          "description": "Get a download link for a document: a ZIP package (the full package) or the PDF only. Document API: POST /documents/{uuid}/download."
+        },
+        {
+          "name": "d4sign_get_view_urls",
+          "type": "read",
+          "title": "Get view links",
+          "description": "Get temporary on-screen view links for a document, and for its attachments when with_attachments is true. The links expire after 5 minutes. Document API: POST /documents/{uuid}/generate-document-view."
+        },
+        {
+          "name": "d4sign_send_to_signers",
+          "type": "write",
+          "title": "Send document to signers",
+          "description": "Send a document to its registered signers. The document moves to 'Waiting for signatures'. skip_email = 0 e-mails each signer; skip_email = 1 sends no e-mail (use it for embedded or in-person signing). Signers must already be on the document. Document API: POST /documents/{uuid}/sendtosigner."
+        },
+        {
+          "name": "d4sign_cancel_document",
+          "type": "write",
+          "title": "Cancel a document",
+          "description": "Cancel a document, with an optional comment. Document API: POST /documents/{uuid}/cancel."
+        },
+        {
+          "name": "d4sign_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "d4sign_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the D4Sign tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "d4sign_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for D4Sign (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "d4sign_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's D4Sign Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run d4sign_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which documents are still waiting for signatures?",
+        "Download the signed PDF of the supplier contract we finished last week.",
+        "Show me the vaults in our account and how many documents each one holds.",
+        "Send the NDA we uploaded yesterday to the two signers, in signing order."
+      ]
+    },
+    {
+      "slug": "edusign",
+      "name": "Edusign",
+      "category": "education",
+      "description": "Read courses, attendance, students, groups and documents; mark attendance in Edusign.",
+      "endpoint": "https://edusign.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Edusign school API key"
+          }
+        ],
+        "hint": "Create it in Edusign → **Settings → API & MCP → Generate an API Key**. The account owner, or an administrator or user with API access, can create one. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "edusign_get_school",
+          "type": "read",
+          "title": "Get school",
+          "description": "Get the school that owns the API key: name and settings. Good first call to confirm the connection. GET /v1/school."
+        },
+        {
+          "name": "edusign_list_courses",
+          "type": "read",
+          "title": "List courses",
+          "description": "List courses (classes, sessions) in a date range, optionally for one group or student. GET /v1/course."
+        },
+        {
+          "name": "edusign_get_course",
+          "type": "read",
+          "title": "Get course",
+          "description": "Get one course by id: name, time, room, professors, groups and attendance state. GET /v1/course/{courseId}."
+        },
+        {
+          "name": "edusign_get_course_by_api_id",
+          "type": "read",
+          "title": "Get course by external id",
+          "description": "Get one course by the external id your system stored for it. GET /v1/course/get-id/{apiId}."
+        },
+        {
+          "name": "edusign_get_group_attendance_sheet",
+          "type": "read",
+          "title": "Get group attendance sheet",
+          "description": "Get the attendance sheet PDF link for one group over a date range. GET /v1/course/getGroupAttendanceSheet/{groupId}."
+        },
+        {
+          "name": "edusign_list_students",
+          "type": "read",
+          "title": "List students",
+          "description": "List students of the school, one page at a time. Large responses are slow; page through them. GET /v1/student/."
+        },
+        {
+          "name": "edusign_get_student",
+          "type": "read",
+          "title": "Get student",
+          "description": "Get one student by id: name, contact fields, groups and custom variables. GET /v1/student/{studentId}."
+        },
+        {
+          "name": "edusign_get_student_by_email",
+          "type": "read",
+          "title": "Get student by email",
+          "description": "Get one student by email address. GET /v1/student/by-email/{email}."
+        },
+        {
+          "name": "edusign_get_student_hours_of_presence",
+          "type": "read",
+          "title": "Get student hours of presence",
+          "description": "Get hours of presence, justified absence and unjustified absence for one student between two dates. Uses POST, but only reads data. POST /v1/student/hours-of-presence/{studentId}."
+        },
+        {
+          "name": "edusign_list_groups",
+          "type": "read",
+          "title": "List groups",
+          "description": "List groups (classes of students), one page at a time. GET /v1/group."
+        },
+        {
+          "name": "edusign_get_group",
+          "type": "read",
+          "title": "Get group",
+          "description": "Get one group by id, with its students. GET /v1/group/{groupId}."
+        },
+        {
+          "name": "edusign_get_group_by_name",
+          "type": "read",
+          "title": "Get group by name",
+          "description": "Get one group by its exact name. GET /v1/group/get-by-name/{name}."
+        },
+        {
+          "name": "edusign_list_professors",
+          "type": "read",
+          "title": "List professors",
+          "description": "List professors (teachers) of the school, one page at a time. GET /v1/professor."
+        },
+        {
+          "name": "edusign_get_professor",
+          "type": "read",
+          "title": "Get professor",
+          "description": "Get one professor by id. GET /v1/professor/{professorId}."
+        },
+        {
+          "name": "edusign_list_surveys",
+          "type": "read",
+          "title": "List surveys",
+          "description": "List the surveys (questionnaires) of the school. GET /v1/surveys."
+        },
+        {
+          "name": "edusign_get_survey",
+          "type": "read",
+          "title": "Get survey",
+          "description": "Get one survey by id, with its questions. GET /v1/surveys/{surveyId}."
+        },
+        {
+          "name": "edusign_list_classrooms",
+          "type": "read",
+          "title": "List classrooms",
+          "description": "List the classrooms (rooms) of the school. GET /v1/classrooms."
+        },
+        {
+          "name": "edusign_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List the users (staff accounts) of the school and their permissions. Passwords and tokens are removed. GET /v1/users."
+        },
+        {
+          "name": "edusign_list_documents",
+          "type": "read",
+          "title": "List documents",
+          "description": "List the documents of the school. The default state is pending; set state to see completed, refused or expired ones. Page with offset and limit (max 500). GET /v2/documents."
+        },
+        {
+          "name": "edusign_get_document",
+          "type": "read",
+          "title": "Get document",
+          "description": "Get one document by id: its status and signers. GET /v2/documents/{documentId}."
+        },
+        {
+          "name": "edusign_list_document_templates",
+          "type": "read",
+          "title": "List document templates",
+          "description": "List the document templates of the school. GET /v2/documents/templates."
+        },
+        {
+          "name": "edusign_mark_student_present",
+          "type": "write",
+          "title": "Mark student present",
+          "description": "Set one student to present in one course. Changes attendance data. Repeating the call gives the same result. PATCH /v1/presential-states/set-present/{courseId}/{studentId}."
+        },
+        {
+          "name": "edusign_mark_student_absent",
+          "type": "write",
+          "title": "Mark student absent",
+          "description": "Set one student to absent in one course, with an optional comment. Changes attendance data. Repeating the call gives the same result. PATCH /v1/presential-states/set-absent/{courseId}/{studentId}."
+        },
+        {
+          "name": "edusign_set_student_attendance_comment",
+          "type": "write",
+          "title": "Set student attendance comment",
+          "description": "Set the comment on one student's attendance in one course. Changes attendance data. Repeating the call gives the same result. PATCH /v1/presential-states/set-comment/{courseId}/{studentId}."
+        },
+        {
+          "name": "edusign_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "edusign_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Edusign tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "edusign_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Edusign (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "edusign_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Edusign Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run edusign_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which courses does group 2B have next week?",
+        "Mark student 4821 absent for this morning's course and add a comment.",
+        "Show me the attendance sheet PDF for group 2B for last month.",
+        "How many hours of presence did this student have between September and now?"
+      ]
+    },
+    {
+      "slug": "envoy",
+      "name": "Envoy",
+      "category": "business-operations",
+      "description": "Read desks, rooms, reservations and work schedules; book or cancel reservations in Envoy.",
+      "endpoint": "https://envoy.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Envoy Client API Key"
+          }
+        ],
+        "hint": "Create it in the Envoy **Dev Dashboard** (a Global Admin creates the integration and its key). **locations.read** is required to connect; the other scopes (employees, spaces, reservations, work schedules) depend on the tools you use. The key is used only to call the Envoy API on your behalf."
+      },
+      "tools": [
+        {
+          "name": "envoy_list_locations",
+          "type": "read",
+          "title": "List locations",
+          "description": "List the company's Envoy locations (offices), with address and enabled state. Good first call to get location ids for other tools. Envoy API: GET /v1/locations."
+        },
+        {
+          "name": "envoy_get_location",
+          "type": "read",
+          "title": "Get a location",
+          "description": "Get one Envoy location by id, with its address, locale and company id. Envoy API: GET /v1/locations/{id}."
+        },
+        {
+          "name": "envoy_list_employees",
+          "type": "read",
+          "title": "List employees",
+          "description": "Find employees in the Envoy employee directory by id, name or email (partial match). Needs the employees.read scope. Envoy API: GET /v1/employees."
+        },
+        {
+          "name": "envoy_get_employee",
+          "type": "read",
+          "title": "Get an employee",
+          "description": "Get one employee by id from the Envoy directory. Envoy API: GET /v1/employees/{id}."
+        },
+        {
+          "name": "envoy_list_spaces",
+          "type": "read",
+          "title": "List spaces",
+          "description": "List bookable spaces (desks and rooms) with floor, neighborhood and assignment. Filter by location, floor, neighborhood, type or name. Envoy API: GET /v1/spaces."
+        },
+        {
+          "name": "envoy_list_desks",
+          "type": "read",
+          "title": "List desks",
+          "description": "List desks at the company's locations, filterable by location, floor, neighborhood or name. Envoy API: GET /v1/desks."
+        },
+        {
+          "name": "envoy_list_reservations",
+          "type": "read",
+          "title": "List reservations",
+          "description": "List desk and room reservations. Without start_time and end_time, Envoy searches 14 days before and after now. Maximum window is 30 days. Envoy API: GET /v1/reservations."
+        },
+        {
+          "name": "envoy_get_reservation",
+          "type": "read",
+          "title": "Get a reservation",
+          "description": "Get one reservation by id, with its space, status and who reserved it. Envoy API: GET /v1/reservations/{id}."
+        },
+        {
+          "name": "envoy_create_reservation",
+          "type": "write",
+          "title": "Book a desk or room",
+          "description": "WRITE: reserve a desk or room for an employee at a location from a start time. Books real space for that employee. Envoy API: POST /v1/reservations."
+        },
+        {
+          "name": "envoy_cancel_reservation",
+          "type": "write",
+          "title": "Cancel a reservation",
+          "description": "WRITE: cancel a pending reservation on behalf of its employee. The space becomes free for others to book. Needs the reservations.write scope. Envoy API: POST /v1/reservations/{id}/cancel."
+        },
+        {
+          "name": "envoy_list_work_schedules",
+          "type": "read",
+          "title": "List work schedules",
+          "description": "List work schedules (planned office days with expected arrival and departure, and approval status). Filter by location, employee email or time window. Envoy API: GET /v1/work-schedules."
+        },
+        {
+          "name": "envoy_get_work_schedule",
+          "type": "read",
+          "title": "Get a work schedule",
+          "description": "Get one work schedule by id, with its arrival, departure and approval status. Envoy API: GET /v1/work-schedules/{id}."
+        },
+        {
+          "name": "envoy_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "envoy_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Envoy tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "envoy_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Envoy (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "envoy_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Envoy Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run envoy_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which desks are free at our Berlin office tomorrow afternoon?",
+        "List the reservations for the 3rd floor this week.",
+        "Book a desk for alex@example.com at the London office on Monday at 9:00 UTC.",
+        "Who is on a scheduled work day in our Austin location next Tuesday?"
+      ]
+    },
+    {
+      "slug": "knocommerce",
+      "name": "KnoCommerce",
+      "category": "forms-surveys",
+      "description": "Read surveys, responses and attribution; create or delete response webhooks in KnoCommerce.",
+      "endpoint": "https://knocommerce.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "KnoCommerce client ID"
+          },
+          {
+            "label": "KnoCommerce client secret"
+          }
+        ],
+        "hint": "Create them in KnoCommerce → **Settings → API Access**. API access depends on your KnoCommerce plan. Your secret is used only to call the KnoCommerce API for you."
+      },
+      "tools": [
+        {
+          "name": "knocommerce_list_surveys",
+          "type": "read",
+          "title": "List surveys",
+          "description": "List surveys with their status and title. Filter by live or draft, by title search, or by creation date. GET /api/rest/surveys."
+        },
+        {
+          "name": "knocommerce_list_responses",
+          "type": "read",
+          "title": "List survey responses",
+          "description": "List survey responses with cursor paging. Email and phone are redacted unless sanitize is false. Pass nextPageToken as page_token for older results, or prevPageToken as prev_page_token for newer ones. Send only one token. GET /api/rest/responses."
+        },
+        {
+          "name": "knocommerce_count_responses",
+          "type": "read",
+          "title": "Count survey responses",
+          "description": "Count the responses that match a survey, status, question or completed date range. Use it before a long list to size the work. GET /api/rest/responses/count."
+        },
+        {
+          "name": "knocommerce_get_attribution",
+          "type": "read",
+          "title": "Get attribution analytics",
+          "description": "Get customer attribution analytics (how customers found the store) for a first date range, with an optional second range to compare. It sends a POST body but changes no data. POST /api/rest/attribution."
+        },
+        {
+          "name": "knocommerce_list_benchmark_questions",
+          "type": "read",
+          "title": "List benchmark questions",
+          "description": "List the benchmark questions that KnoCommerce offers. GET /api/rest/questions/benchmarks."
+        },
+        {
+          "name": "knocommerce_list_webhooks",
+          "type": "read",
+          "title": "List webhooks",
+          "description": "List the webhook subscriptions of this API client (id, topic, URL, creation time). GET /api/rest/webhooks."
+        },
+        {
+          "name": "knocommerce_create_webhook",
+          "type": "write",
+          "title": "Create a webhook",
+          "description": "Subscribe an HTTPS URL to response/create events, so KnoCommerce posts each new response to it. The reply carries the signing secret, and the vendor returns it only on creation. POST /api/rest/webhooks."
+        },
+        {
+          "name": "knocommerce_delete_webhook",
+          "type": "write",
+          "title": "Delete a webhook",
+          "description": "Delete a webhook subscription by id (from knocommerce_list_webhooks). DELETE /api/rest/webhooks/{id}."
+        },
+        {
+          "name": "knocommerce_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "knocommerce_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the KnoCommerce tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "knocommerce_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for KnoCommerce (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "knocommerce_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's KnoCommerce Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run knocommerce_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of our post-purchase surveys are live right now?",
+        "Show the completed responses from the last 7 days for our spring sale survey.",
+        "How did customers find us last month compared with the month before?",
+        "Subscribe https://example.com/hooks/kno to new survey responses."
+      ]
+    },
+    {
+      "slug": "mailbox-power",
+      "name": "Mailbox Power",
+      "category": "direct-mail",
+      "description": "Read contacts, groups and automations; manage contacts and groups in Mailbox Power.",
+      "endpoint": "https://mailbox-power.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Mailbox Power API key"
+          }
+        ],
+        "hint": "Find it in the Mailbox Power app: **Integrations → API Key**. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "mailboxpower_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List the contacts in the account with name, address, birthday and group ids. The vendor returns every contact in one response; this tool returns at most `limit` of them and reports the total. Mailbox Power API: GET /api/v3/contacts."
+        },
+        {
+          "name": "mailboxpower_list_groups",
+          "type": "read",
+          "title": "List contact groups",
+          "description": "List the contact groups with their id, name, contact count and the public sign-up link. Good first call to get group ids. Mailbox Power API: GET /api/v3/groups."
+        },
+        {
+          "name": "mailboxpower_list_group_contacts",
+          "type": "read",
+          "title": "List contacts in a group",
+          "description": "List the contacts in one contact group. The vendor documents groupId in a request body on a GET; this tool sends it as a query parameter, which is not verified against a live key. Mailbox Power API: GET /api/v3/group/contacts."
+        },
+        {
+          "name": "mailboxpower_list_automations",
+          "type": "read",
+          "title": "List automations",
+          "description": "List the automations built in the account (welcome, thank-you, birthday, drip, and others) with id, type, status and name. Use the id with mailboxpower_enroll_contact_in_automation. Mailbox Power API: GET /api/v4/automations."
+        },
+        {
+          "name": "mailboxpower_create_contact",
+          "type": "write",
+          "title": "Create contact",
+          "description": "Create a contact in the account, optionally in a group. Check mailboxpower_list_contacts first to avoid duplicates; set forcenew to create the contact even when a match exists. Mailbox Power API: POST /api/v3/contacts."
+        },
+        {
+          "name": "mailboxpower_update_contact",
+          "type": "write",
+          "title": "Update contact",
+          "description": "Update a contact by id. Send every field you want to keep: the vendor may clear fields you omit (not verified against a live key). Mailbox Power API: PUT /api/v3/contacts."
+        },
+        {
+          "name": "mailboxpower_delete_contact",
+          "type": "write",
+          "title": "Delete contact",
+          "description": "Delete a contact by id. The contact is removed from the account. Mailbox Power API: DELETE /api/v3/contacts."
+        },
+        {
+          "name": "mailboxpower_create_group",
+          "type": "write",
+          "title": "Create contact group",
+          "description": "Create a contact group with a name and an optional message for its public sign-up page. Mailbox Power API: POST /api/v3/groups (JSON)."
+        },
+        {
+          "name": "mailboxpower_rename_group",
+          "type": "write",
+          "title": "Rename contact group",
+          "description": "Rename a contact group, and optionally replace its sign-up page message. Omit linkmessage to leave it unchanged if the vendor allows (not verified). Mailbox Power API: PUT /api/v3/groups."
+        },
+        {
+          "name": "mailboxpower_delete_group",
+          "type": "write",
+          "title": "Delete contact group",
+          "description": "Delete a contact group. The vendor unlinks its contacts but keeps them in the account. Mailbox Power API: DELETE /api/v3/groups."
+        },
+        {
+          "name": "mailboxpower_add_contact_to_group",
+          "type": "write",
+          "title": "Add contact to group",
+          "description": "Add one contact to one contact group. Mailbox Power API: POST /api/v3/group/contacts."
+        },
+        {
+          "name": "mailboxpower_remove_contact_from_group",
+          "type": "write",
+          "title": "Remove contact from group",
+          "description": "Remove one contact from one contact group. The contact stays in the account. Mailbox Power API: DELETE /api/v3/group/contacts."
+        },
+        {
+          "name": "mailboxpower_enroll_contact_in_automation",
+          "type": "write",
+          "title": "Enroll contact in automation",
+          "description": "Enroll one contact in one automation. The automation then sends its mail (physical cards and products) to the contact, and the account pays for it. Confirm with the user before calling. Mailbox Power API: POST /api/v4/automations."
+        },
+        {
+          "name": "mailboxpower_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "mailboxpower_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Mailbox Power tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "mailboxpower_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Mailbox Power (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "mailboxpower_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Mailbox Power Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run mailboxpower_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List my automations and tell me which one sends a thank-you card.",
+        "Add Jane Doe to my new-client group with her birthday in March.",
+        "Who is in my Clients group, and how many contacts are there?",
+        "Enroll contact 12345 in my birthday automation."
+      ]
+    },
+    {
+      "slug": "memberspot",
+      "name": "Memberspot",
+      "category": "membership",
+      "description": "Read members, offers, courses, exams and progress; grant offers and set properties in Memberspot.",
+      "endpoint": "https://memberspot.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Memberspot API key"
+          }
+        ],
+        "hint": "Find or create it in Memberspot → **Settings → Integrations → API Keys**. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "memberspot_get_school",
+          "type": "read",
+          "title": "Get school for API key",
+          "description": "Return the Memberspot school that the API key belongs to. Good first call to confirm the connection. GET /api-auth."
+        },
+        {
+          "name": "memberspot_list_offers",
+          "type": "read",
+          "title": "List offers",
+          "description": "List all offers (products that grant course access) of the school with their ids and linked course ids. GET /v1/offers."
+        },
+        {
+          "name": "memberspot_list_courses",
+          "type": "read",
+          "title": "List courses",
+          "description": "List all courses of the school with id, name, type and description. GET /v1/courses."
+        },
+        {
+          "name": "memberspot_list_exams",
+          "type": "read",
+          "title": "List exams",
+          "description": "List all exams of the school with examId, name, required percentage and question count. GET /v1/exams."
+        },
+        {
+          "name": "memberspot_list_exam_results",
+          "type": "read",
+          "title": "List exam results",
+          "description": "List the results of members who took one exam, one page at a time. GET /v1/exams/{id}/results."
+        },
+        {
+          "name": "memberspot_list_custom_user_properties",
+          "type": "read",
+          "title": "List custom user properties",
+          "description": "List the custom member properties defined for the school, with their type and options. GET /v1/custom-user-properties/list."
+        },
+        {
+          "name": "memberspot_list_users",
+          "type": "read",
+          "title": "List members",
+          "description": "List members of the school, one page at a time. Filter by offer, course or active state. Returns nextPage for the next call. GET /v1/users/list."
+        },
+        {
+          "name": "memberspot_find_member_by_email",
+          "type": "read",
+          "title": "Find member by email",
+          "description": "Return one member by email with progress, custom properties and login data, or null if not found. GET /v1/users/find-by-mail/{email}."
+        },
+        {
+          "name": "memberspot_find_member_by_uid",
+          "type": "read",
+          "title": "Find member by uid",
+          "description": "Return one member by uid with progress, custom properties and login data, or null if not found. GET /v1/users/find-by-uid/{uid}."
+        },
+        {
+          "name": "memberspot_list_member_offers",
+          "type": "read",
+          "title": "List a member's offers",
+          "description": "List the offers of one member with their grant date, expiry date and lock reason. GET /v1/users/offers/{uid}."
+        },
+        {
+          "name": "memberspot_list_course_progress_by_email",
+          "type": "read",
+          "title": "List course progress by email",
+          "description": "List the course progress of all courses for one member, identified by email, one page at a time. GET /v1/users/course-progress/list/{email}."
+        },
+        {
+          "name": "memberspot_list_course_progress_by_uid",
+          "type": "read",
+          "title": "List course progress by uid",
+          "description": "List the course progress of all courses for one member, identified by uid, one page at a time. GET /v1/users/course-progress/list-by-uid/{uid}."
+        },
+        {
+          "name": "memberspot_get_course_progress_by_email",
+          "type": "read",
+          "title": "Get course progress by email",
+          "description": "Return one member's progress in one course, identified by email. GET /v1/users/course-progress/{courseId}/{email}."
+        },
+        {
+          "name": "memberspot_get_course_progress_by_uid",
+          "type": "read",
+          "title": "Get course progress by uid",
+          "description": "Return one member's progress in one course, identified by uid. GET /v1/users/course-progress/{courseId}/by-uid/{uid}."
+        },
+        {
+          "name": "memberspot_grant_offer_by_email",
+          "type": "write",
+          "title": "Grant an offer to a member by email",
+          "description": "WRITE: grant a member access to an offer by email. Gives course access, so confirm with the user first. POST /v1/users/grant-user-offer-by-mail."
+        },
+        {
+          "name": "memberspot_set_offer_state",
+          "type": "write",
+          "title": "Set an offer's state for a member",
+          "description": "WRITE: turn one offer of a member on or off, by email. POST /v1/users/set-offer-state."
+        },
+        {
+          "name": "memberspot_set_custom_property",
+          "type": "write",
+          "title": "Set a custom property for a member",
+          "description": "WRITE: set one custom property of a member by email. An empty or missing value sets it to an empty string. POST /v1/users/set-custom-property."
+        },
+        {
+          "name": "memberspot_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "memberspot_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Memberspot tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "memberspot_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Memberspot (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "memberspot_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Memberspot Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run memberspot_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which members of our school finished the onboarding course this month?",
+        "Show me the offers that member jane@example.com has, and when they expire.",
+        "Grant the Spring Cohort offer to a new member by email.",
+        "Which exam results failed the required percentage in the last 30 days?"
+      ]
+    },
+    {
+      "slug": "mojo-helpdesk",
+      "name": "Mojo Helpdesk",
+      "category": "support",
+      "description": "Read tickets, users and articles; create or update tickets, add comments and tags in Mojo Helpdesk.",
+      "endpoint": "https://mojo-helpdesk.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Mojo Helpdesk API key"
+          }
+        ],
+        "hint": "Create it in Mojo Helpdesk → **My profile → Security → Dev settings → API keys**. Use a read-write key to let assistants create or change tickets; a read-only key only reads. Keys belong to one agent, and the key holder needs API access on."
+      },
+      "tools": [
+        {
+          "name": "mojohelpdesk_list_tickets",
+          "type": "read",
+          "title": "List tickets",
+          "description": "List tickets, sorted by a chosen field. Start here to see recent or open work. Mojo API: GET /tickets."
+        },
+        {
+          "name": "mojohelpdesk_search_tickets",
+          "type": "read",
+          "title": "Search tickets",
+          "description": "Search tickets with an Elasticsearch query in the format of the web advanced search (for example created_on:[2026-11-01T00:00:00Z TO *]). Omit the query to list all tickets. Mojo API: GET /tickets/search."
+        },
+        {
+          "name": "mojohelpdesk_get_ticket",
+          "type": "read",
+          "title": "Get a ticket",
+          "description": "Get one ticket with its status, priority, queue, assignee and description. Mojo API: GET /tickets/{id}."
+        },
+        {
+          "name": "mojohelpdesk_list_ticket_comments",
+          "type": "read",
+          "title": "List ticket comments",
+          "description": "List the comments on a ticket. Comments include user responses and internal notes. Mojo API: GET /tickets/{ticket_id}/comments."
+        },
+        {
+          "name": "mojohelpdesk_list_staff_notes",
+          "type": "read",
+          "title": "List staff notes",
+          "description": "List the internal staff notes on a ticket (not visible to the requester). Mojo API: GET /tickets/{ticket_id}/staff_notes."
+        },
+        {
+          "name": "mojohelpdesk_list_ticket_events",
+          "type": "read",
+          "title": "List a ticket's events",
+          "description": "List the change history of one ticket (status, assignee and queue changes). Needs the Manager role. Mojo API: GET /tickets/{ticket_id}/events."
+        },
+        {
+          "name": "mojohelpdesk_list_event_log",
+          "type": "read",
+          "title": "List event log entries",
+          "description": "List event log entries across the help desk, optionally for one ticket. Needs the Manager role. Mojo API: GET /events."
+        },
+        {
+          "name": "mojohelpdesk_list_ticket_tasks",
+          "type": "read",
+          "title": "List ticket tasks",
+          "description": "List the checklist tasks on a ticket. Mojo API: GET /tickets/{ticket_id}/tasks."
+        },
+        {
+          "name": "mojohelpdesk_list_ticket_attachments",
+          "type": "read",
+          "title": "List ticket attachments",
+          "description": "List the files attached to a ticket. Mojo API: GET /tickets/{ticket_id}/attachments."
+        },
+        {
+          "name": "mojohelpdesk_list_ticket_queues",
+          "type": "read",
+          "title": "List ticket queues",
+          "description": "List the ticket queues (departments that hold tickets). Mojo API: GET /ticket_queues."
+        },
+        {
+          "name": "mojohelpdesk_get_ticket_queue",
+          "type": "read",
+          "title": "Get a ticket queue",
+          "description": "Get one ticket queue with its settings. Mojo API: GET /ticket_queues/{id}."
+        },
+        {
+          "name": "mojohelpdesk_list_ticket_types",
+          "type": "read",
+          "title": "List ticket types",
+          "description": "List the ticket types (categories such as incident or request). Mojo API: GET /ticket_types."
+        },
+        {
+          "name": "mojohelpdesk_list_ticket_forms",
+          "type": "read",
+          "title": "List ticket forms",
+          "description": "List the ticket forms that requesters can submit. Needs the Manager role. Mojo API: GET /ticket_forms."
+        },
+        {
+          "name": "mojohelpdesk_list_teams",
+          "type": "read",
+          "title": "List teams",
+          "description": "List the teams of agents. Mojo API: GET /teams."
+        },
+        {
+          "name": "mojohelpdesk_get_team",
+          "type": "read",
+          "title": "Get a team",
+          "description": "Get one team and its members. Mojo API: GET /teams/{id}."
+        },
+        {
+          "name": "mojohelpdesk_list_groups",
+          "type": "read",
+          "title": "List groups",
+          "description": "List groups (formerly called companies). Mojo API: GET /groups."
+        },
+        {
+          "name": "mojohelpdesk_get_group",
+          "type": "read",
+          "title": "Get a group",
+          "description": "Get one group with its settings. Mojo API: GET /groups/{id}."
+        },
+        {
+          "name": "mojohelpdesk_list_agents",
+          "type": "read",
+          "title": "List agents",
+          "description": "List the agents (staff who work tickets). Mojo API: GET /users/techs."
+        },
+        {
+          "name": "mojohelpdesk_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List users, both agents and requesters. Mojo API: GET /users."
+        },
+        {
+          "name": "mojohelpdesk_get_user",
+          "type": "read",
+          "title": "Get a user",
+          "description": "Get one user by id. Mojo API: GET /users/{id}."
+        },
+        {
+          "name": "mojohelpdesk_find_user_by_email",
+          "type": "read",
+          "title": "Find a user by e-mail",
+          "description": "Find a user by the e-mail address. Use it to link a requester to their tickets. Mojo API: GET /users/get_by_email."
+        },
+        {
+          "name": "mojohelpdesk_list_tags",
+          "type": "read",
+          "title": "List ticket tags",
+          "description": "List the tags that label tickets. Mojo API: GET /tags."
+        },
+        {
+          "name": "mojohelpdesk_search_articles",
+          "type": "read",
+          "title": "Search knowledge base articles",
+          "description": "Search the knowledge base for articles that answer a question. Omit the query to list visible articles. Mojo API: GET /articles/search."
+        },
+        {
+          "name": "mojohelpdesk_get_article",
+          "type": "read",
+          "title": "Get a knowledge base article",
+          "description": "Get one knowledge base article with its body. Needs the Manager role. Mojo API: GET /articles/{id}."
+        },
+        {
+          "name": "mojohelpdesk_create_ticket",
+          "type": "write",
+          "title": "Create a ticket",
+          "description": "Create a new ticket in a queue. Needs a read-write API key. Pass user_id to name the requester. Mojo API: POST /tickets."
+        },
+        {
+          "name": "mojohelpdesk_update_ticket",
+          "type": "write",
+          "title": "Update a ticket",
+          "description": "Change the fields of one ticket, for example its status, priority or assignee. Only the fields you pass change. Needs a read-write API key. Mojo API: PUT /tickets/{id}."
+        },
+        {
+          "name": "mojohelpdesk_add_ticket_comment",
+          "type": "write",
+          "title": "Add a comment to a ticket",
+          "description": "Post a public comment on a ticket, which the requester can see. Needs a read-write API key. Mojo API: POST /tickets/{ticket_id}/comments."
+        },
+        {
+          "name": "mojohelpdesk_add_ticket_tag",
+          "type": "write",
+          "title": "Add a tag to a ticket",
+          "description": "Add a tag to a ticket by tag id, or by label (the tag is created if it does not exist). Pass one of tag_id or tag_label. Needs a read-write API key. Mojo API: POST /tickets/{id}/add_tag."
+        },
+        {
+          "name": "mojohelpdesk_remove_ticket_tag",
+          "type": "write",
+          "title": "Remove a tag from a ticket",
+          "description": "Remove a tag from a ticket by tag id or label. Pass one of tag_id or tag_label. Needs a read-write API key. Mojo API: POST /tickets/{id}/remove_tag."
+        },
+        {
+          "name": "mojohelpdesk_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "mojohelpdesk_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Mojo Helpdesk tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "mojohelpdesk_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Mojo Helpdesk (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "mojohelpdesk_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Mojo Helpdesk Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run mojohelpdesk_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which open tickets are waiting for a reply from us?",
+        "Show me all tickets in the billing queue that are on hold.",
+        "Find the knowledge base article about resetting a password.",
+        "Add the tag 'vip' to ticket 1042."
+      ]
     }
   ]
 }
