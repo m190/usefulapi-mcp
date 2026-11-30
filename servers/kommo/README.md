@@ -45,8 +45,11 @@ On first connect you provide your **account subdomain** (the `yourcompany` part 
 | `kommo_get_company` | read | Get company |
 | `kommo_list_tasks` | read | List tasks |
 | `kommo_list_notes` | read | List notes |
+| `kommo_list_conversations` | read | List conversations |
+| `kommo_get_conversation` | read | Get conversation |
 | `kommo_create_lead` | **write** | Create lead |
 | `kommo_update_lead` | **write** | Update lead |
+| `kommo_close_conversation` | **write** | Close conversation |
 | `kommo_create_custom_field` | **write** | Create custom field |
 | `kommo_update_custom_field` | **write** | Update custom field |
 | `kommo_create_pipeline_stage` | **write** | Create pipeline stage |
