@@ -1612,6 +1612,16 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [APRO POS](servers/apro-pos/) | Food & Beverage | 6 | API token | [servers/apro-pos/](servers/apro-pos/) |
 | [TimeClock 365](servers/timeclock-365/) | time-tracking | 10 | API token | [servers/timeclock-365/](servers/timeclock-365/) |
 | [SendPulse](servers/sendpulse/) | email-marketing | 27 | API token | [servers/sendpulse/](servers/sendpulse/) |
+| [Sensible](servers/sensible/) | document-ai | 8 | API token | [servers/sensible/](servers/sensible/) |
+| [Help Scout](servers/help-scout/) | support | 21 | API token | [servers/help-scout/](servers/help-scout/) |
+| [Tavus](servers/tavus/) | video-hosting | 24 | API token | [servers/tavus/](servers/tavus/) |
+| [FluentCRM](servers/fluentcrm/) | crm | 14 | API token | [servers/fluentcrm/](servers/fluentcrm/) |
+| [Refiner](servers/refiner/) | forms-surveys | 15 | API token | [servers/refiner/](servers/refiner/) |
+| [Zoho Inventory](servers/zoho-inventory/) | inventory | 19 | OAuth | [servers/zoho-inventory/](servers/zoho-inventory/) |
+| [Typefully](servers/typefully/) | marketing | 21 | API token | [servers/typefully/](servers/typefully/) |
+| [Guru](servers/guru/) | knowledge-base | 11 | API token | [servers/guru/](servers/guru/) |
+| [EZ Texting](servers/ez-texting/) | messaging | 18 | API token | [servers/ez-texting/](servers/ez-texting/) |
+| [Mailmodo](servers/mailmodo/) | email-marketing | 15 | API token | [servers/mailmodo/](servers/mailmodo/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
