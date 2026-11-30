@@ -42,6 +42,11 @@ On first connect you provide a **SmartRecruiters API key**, which an Administrat
 | `smartrecruiters_search_offers` | read | Search offers |
 | `smartrecruiters_list_users` | read | List users |
 | `smartrecruiters_add_candidate_tags` | **write** | Add candidate tags |
+| `smartrecruiters_get_job_ads` | read | List job ads |
+| `smartrecruiters_get_job_ad` | read | Get job ad |
+| `smartrecruiters_publish_job_ad` | **write** | Publish job ad |
+| `smartrecruiters_unpublish_job_ad` | **write** | Unpublish job ad |
+| `smartrecruiters_update_job` | **write** | Update job |
 | `smartrecruiters_usage_status` | meta | Usage status (free-tier meter) |
 | `smartrecruiters_request_feature` | meta | Request a missing feature |
 | `smartrecruiters_upgrade` | meta | Upgrade to Pro or Pro+ |

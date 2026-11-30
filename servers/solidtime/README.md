@@ -42,6 +42,7 @@ On first connect you provide a **solidtime API token**, which you create under P
 | `solidtime_list_tags` | read | List tags |
 | `solidtime_list_tasks` | read | List tasks |
 | `solidtime_list_time_entries` | read | List time entries |
+| `solidtime_get_time_report` | read | Get a time report |
 | `solidtime_start_timer` | **write** | Start a timer |
 | `solidtime_stop_timer` | **write** | Stop the running timer |
 | `solidtime_create_time_entry` | **write** | Log a time entry |

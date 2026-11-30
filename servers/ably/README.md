@@ -41,6 +41,7 @@ On first connect you'll paste your Ably API key. It's validated, stored per-user
 | `ably_get_stats` | read | Get app statistics |
 | `ably_get_service_time` | read | Get Ably service time |
 | `ably_publish_message` | **write** | Publish a message to a channel |
+| `ably_revoke_tokens` | **write** | Revoke client tokens |
 | `ably_whoami` | read | Get control token / account info |
 | `ably_list_apps` | read | List Ably apps |
 | `ably_list_keys` | read | List an app's API keys |

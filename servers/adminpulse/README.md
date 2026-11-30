@@ -47,6 +47,7 @@ On first connect you provide an **AdminPulse API key** (in AdminPulse under My p
 | `adminpulse_list_interactions` | read | List interactions |
 | `adminpulse_add_interaction` | **write** | Log an interaction |
 | `adminpulse_list_registrations` | read | List registrations |
+| `adminpulse_create_time_registration` | **write** | Create a time registration |
 | `adminpulse_list_documents` | read | List documents |
 | `adminpulse_usage_status` | meta | Usage status (free-tier meter) |
 | `adminpulse_request_feature` | meta | Request a missing feature |

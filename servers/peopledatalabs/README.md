@@ -35,6 +35,7 @@ On first connect you'll paste your People Data Labs API key. It's validated, sto
 |------|------|--------------|
 | `pdl_person_enrich` | read | Enrich a person |
 | `pdl_person_identify` | read | Identify a person |
+| `pdl_person_bulk_enrich` | read | Enrich many people |
 | `pdl_person_search` | read | Search people |
 | `pdl_company_enrich` | read | Enrich a company |
 | `pdl_company_search` | read | Search companies |

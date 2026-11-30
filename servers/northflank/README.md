@@ -53,6 +53,10 @@ On first connect you'll paste your Northflank API token. It's validated, stored 
 | `northflank_scale_service` | **write** | Scale service (mutates infra) |
 | `northflank_pause_service` | **write** | Pause service (mutates infra) |
 | `northflank_resume_service` | **write** | Resume service (mutates infra) |
+| `northflank_list_addon_types` | read | List addon types |
+| `northflank_run_job` | **write** | Run job (incurs charges) |
+| `northflank_create_job` | **write** | Create job from GitHub (incurs charges) |
+| `northflank_create_addon` | **write** | Create managed addon (incurs charges) |
 | `northflank_usage_status` | meta | Usage status (free-tier meter) |
 | `northflank_request_feature` | meta | Request a missing feature |
 | `northflank_upgrade` | meta | Upgrade to Pro or Pro+ |

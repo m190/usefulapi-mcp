@@ -9,7 +9,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 
 | Server | Category | Tools | Auth | Docs |
 |--------|----------|------:|------|------|
-| [Ably](servers/ably/) | realtime | 19 | API token | [servers/ably/](servers/ably/) |
+| [Ably](servers/ably/) | realtime | 20 | API token | [servers/ably/](servers/ably/) |
 | [Accelo](servers/accelo/) | project-management | 27 | API token | [servers/accelo/](servers/accelo/) |
 | [Acuity Scheduling](servers/acuity-scheduling/) | calendar | 24 | API token | [servers/acuity-scheduling/](servers/acuity-scheduling/) |
 | [Aircall](servers/aircall/) | communications | 29 | API token | [servers/aircall/](servers/aircall/) |
@@ -104,7 +104,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Modern Treasury](servers/modern-treasury/) | payment-operations | 21 | API token | [servers/modern-treasury/](servers/modern-treasury/) |
 | [NexHealth](servers/nexhealth/) | healthcare | 20 | API token | [servers/nexhealth/](servers/nexhealth/) |
 | [Nomic Atlas](servers/nomic-atlas/) | ai-infra | 13 | API token | [servers/nomic-atlas/](servers/nomic-atlas/) |
-| [Northflank](servers/northflank/) | devops | 24 | API token | [servers/northflank/](servers/northflank/) |
+| [Northflank](servers/northflank/) | devops | 28 | API token | [servers/northflank/](servers/northflank/) |
 | [NPPES NPI Registry](servers/nppes-npi-registry/) | health-data | 8 | API token | [servers/nppes-npi-registry/](servers/nppes-npi-registry/) |
 | [Numeral](servers/numeral/) | tax | 15 | API token | [servers/numeral/](servers/numeral/) |
 | [Nylas](servers/nylas/) | email | 25 | API token | [servers/nylas/](servers/nylas/) |
@@ -116,7 +116,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [OwnerRez](servers/ownerrez/) | membership | 29 | API token | [servers/ownerrez/](servers/ownerrez/) |
 | [Parabol](servers/parabol/) | project-management | 27 | API token | [servers/parabol/](servers/parabol/) |
 | [Particle Health](servers/particlehealth/) | health-data | 15 | API token | [servers/particlehealth/](servers/particlehealth/) |
-| [People Data Labs](servers/peopledatalabs/) | data-enrichment | 12 | API token | [servers/peopledatalabs/](servers/peopledatalabs/) |
+| [People Data Labs](servers/peopledatalabs/) | data-enrichment | 13 | API token | [servers/peopledatalabs/](servers/peopledatalabs/) |
 | [Persona](servers/persona/) | fraud-detection | 18 | API token | [servers/persona/](servers/persona/) |
 | [Pipedrive](servers/pipedrive/) | crm | 23 | API token | [servers/pipedrive/](servers/pipedrive/) |
 | [Plausible](servers/plausible-analytics/) | analytics | 12 | API token | [servers/plausible-analytics/](servers/plausible-analytics/) |
@@ -438,7 +438,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Papierkram](servers/papierkram/) | billing | 44 | API token | [servers/papierkram/](servers/papierkram/) |
 | [PaySpace](servers/payspace/) | billing | 25 | API token | [servers/payspace/](servers/payspace/) |
 | [Sapo](servers/sapo/) | ecommerce | 24 | API token | [servers/sapo/](servers/sapo/) |
-| [Sarbacane](servers/sarbacane/) | email | 23 | API token | [servers/sarbacane/](servers/sarbacane/) |
+| [Sarbacane](servers/sarbacane/) | email | 25 | API token | [servers/sarbacane/](servers/sarbacane/) |
 | [Sellsy](servers/sellsy/) | crm | 57 | API token | [servers/sellsy/](servers/sellsy/) |
 | [smallinvoice](servers/smallinvoice/) | billing | 31 | API token | [servers/smallinvoice/](servers/smallinvoice/) |
 | [Smaregi](servers/smaregi/) | ecommerce | 24 | API token | [servers/smaregi/](servers/smaregi/) |
@@ -620,7 +620,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Silvasoft](servers/silvasoft/) | accounting | 13 | API token | [servers/silvasoft/](servers/silvasoft/) |
 | [AFAS Software](servers/afas-software/) | business-operations | 7 | API token | [servers/afas-software/](servers/afas-software/) |
 | [billey](servers/billey/) | accounting | 15 | API token | [servers/billey/](servers/billey/) |
-| [AdminPulse](servers/adminpulse/) | accounting-practice | 19 | API token | [servers/adminpulse/](servers/adminpulse/) |
+| [AdminPulse](servers/adminpulse/) | accounting-practice | 20 | API token | [servers/adminpulse/](servers/adminpulse/) |
 | [Progenda](servers/progenda/) | scheduling | 16 | API token | [servers/progenda/](servers/progenda/) |
 | [Facturalia](servers/facturalia/) | billing | 8 | API token | [servers/facturalia/](servers/facturalia/) |
 | [eyworks](servers/eyworks/) | childcare-administration | 12 | API token | [servers/eyworks/](servers/eyworks/) |
@@ -666,9 +666,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Demio](servers/demio/) | marketing | 10 | API token | [servers/demio/](servers/demio/) |
 | [Cerebras](servers/cerebras/) | ai-infra | 7 | API token | [servers/cerebras/](servers/cerebras/) |
 | [Kantata](servers/kantata/) | project-management | 16 | API token | [servers/kantata/](servers/kantata/) |
-| [solidtime](servers/solidtime/) | time-tracking | 16 | API token | [servers/solidtime/](servers/solidtime/) |
+| [solidtime](servers/solidtime/) | time-tracking | 17 | API token | [servers/solidtime/](servers/solidtime/) |
 | [Plaky](servers/plaky/) | project-management | 24 | API token | [servers/plaky/](servers/plaky/) |
-| [SmartRecruiters](servers/smartrecruiters/) | hr | 13 | API token | [servers/smartrecruiters/](servers/smartrecruiters/) |
+| [SmartRecruiters](servers/smartrecruiters/) | hr | 18 | API token | [servers/smartrecruiters/](servers/smartrecruiters/) |
 | [Academy of Mine](servers/academy-of-mine/) | education | 16 | API token | [servers/academy-of-mine/](servers/academy-of-mine/) |
 | [Sapling HR](servers/sapling-hr/) | hr | 8 | API token | [servers/sapling-hr/](servers/sapling-hr/) |
 | [Snipe-IT](servers/snipe-it/) | inventory | 23 | API token | [servers/snipe-it/](servers/snipe-it/) |
@@ -945,7 +945,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Cegid Jasmin](servers/cegid-jasmin/) | accounting | 29 | OAuth | [servers/cegid-jasmin/](servers/cegid-jasmin/) |
 | [Imker SalesCRM](servers/imker-salescrm/) | ecommerce | 15 | API token | [servers/imker-salescrm/](servers/imker-salescrm/) |
 | [Reviso](servers/reviso/) | accounting | 27 | API token | [servers/reviso/](servers/reviso/) |
-| [Xodo Sign](servers/eversign/) | e-sign | 12 | OAuth | [servers/eversign/](servers/eversign/) |
+| [Xodo Sign](servers/eversign/) | e-sign | 13 | OAuth | [servers/eversign/](servers/eversign/) |
 | [Humanforce](servers/humanforce/) | hr | 18 | API token | [servers/humanforce/](servers/humanforce/) |
 | [ePoslovanje](servers/eposlovanje/) | billing | 18 | API token | [servers/eposlovanje/](servers/eposlovanje/) |
 | [CBO](servers/cloud-business-organiser/) | business-operations | 34 | API token | [servers/cloud-business-organiser/](servers/cloud-business-organiser/) |

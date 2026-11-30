@@ -39,6 +39,7 @@ On first connect you sign in to Xodo Sign and approve access. The server stores 
 | `eversign_list_templates` | read | List templates |
 | `eversign_get_final_pdf_url` | read | Get final PDF link |
 | `eversign_send_reminder` | **write** | Send signing reminder |
+| `eversign_send_from_template` | **write** | Send document from template |
 | `eversign_cancel_document` | **write** | Cancel document |
 | `eversign_trash_document` | **write** | Move document to trash |
 | `eversign_usage_status` | meta | Usage status (free-tier meter) |

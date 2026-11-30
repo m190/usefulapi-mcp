@@ -32,6 +32,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `sarbacane_get_credits` | read | Get remaining credits |
 | `sarbacane_list_users` | read | List account users |
 | `sarbacane_list_lists` | read | List contact lists |
+| `sarbacane_create_list` | **write** | Create a contact list |
 | `sarbacane_list_list_fields` | read | List a list's custom fields |
 | `sarbacane_list_contacts` | read | List contacts in a list |
 | `sarbacane_create_contact` | **write** | Add a contact to a list |
@@ -45,6 +46,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `sarbacane_list_campaign_recipients` | read | List a campaign's recipients |
 | `sarbacane_list_webhooks` | read | List webhooks |
 | `sarbacane_create_email_campaign` | **write** | Create an email campaign (draft) |
+| `sarbacane_create_sms_campaign` | **write** | Create an SMS campaign |
 | `sarbacane_set_campaign_content` | **write** | Set a draft campaign's content |
 | `sarbacane_import_campaign_template` | **write** | Import a template into a draft campaign |
 | `sarbacane_set_campaign_list` | **write** | Attach a contact list to a draft campaign |
