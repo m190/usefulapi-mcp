@@ -1636,6 +1636,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Listen Notes](servers/listen-notes/) | data | 30 | API token | [servers/listen-notes/](servers/listen-notes/) |
 | [MakeLeaps](servers/makeleaps/) | billing | 18 | API token | [servers/makeleaps/](servers/makeleaps/) |
 | [Abby](servers/abby/) | accounting | 23 | API token | [servers/abby/](servers/abby/) |
+| [EchtPost](servers/echtpost/) | direct-mail | 22 | OAuth | [servers/echtpost/](servers/echtpost/) |
+| [Manifestly](servers/manifestly-checklists/) | project-management | 23 | API token | [servers/manifestly-checklists/](servers/manifestly-checklists/) |
+| [Gomag](servers/gomag/) | ecommerce | 21 | API token | [servers/gomag/](servers/gomag/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

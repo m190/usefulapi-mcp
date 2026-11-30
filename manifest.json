@@ -271473,6 +271473,552 @@
         "Show the payments recorded against one of our overdue invoices.",
         "List the supplier expenses over 500 EUR from this quarter."
       ]
+    },
+    {
+      "slug": "echtpost",
+      "name": "EchtPost",
+      "category": "direct-mail",
+      "description": "Read and update contacts, check card text fit, and send or cancel postcards in EchtPost.",
+      "endpoint": "https://echtpost.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "EchtPost API key"
+          }
+        ],
+        "hint": "Create the key in EchtPost → **Mein Konto → API-Schlüssel**. A key starting with **ep_test_** is a sandbox key: its cards are never billed, printed or posted. A key starting with **ep_live_** sends real, billed postcards. This server stores the key to call EchtPost on your behalf and never shows it to anyone; your EchtPost user id is your account here. You can delete the key in EchtPost at any time."
+      },
+      "tools": [
+        {
+          "name": "echtpost_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Get the connected EchtPost account: name, country, mode (live or sandbox), the signed-in user, and the credit balance. Good first call. API: GET /me."
+        },
+        {
+          "name": "echtpost_get_credits",
+          "type": "read",
+          "title": "Get credits and prices",
+          "description": "Get the credit balance and the price per card (domestic and foreign), in EUR. Check this before sending cards. API: GET /credits."
+        },
+        {
+          "name": "echtpost_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List address-book contacts, with filters for name, company, city, postal code, group and your external id. API: GET /contacts."
+        },
+        {
+          "name": "echtpost_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Get one contact by id, including its groups and the cards sent to it. API: GET /contacts/{id}."
+        },
+        {
+          "name": "echtpost_create_contact",
+          "type": "write",
+          "title": "Create a contact",
+          "description": "Create an address-book contact (a postal recipient). Creates data only; no card is sent. street, zip, city and country_code are required. API: POST /contacts."
+        },
+        {
+          "name": "echtpost_update_contact",
+          "type": "write",
+          "title": "Update a contact",
+          "description": "Change fields of one contact. Only the fields you pass change; the rest stay as they are. Changes the address used for future cards. A non-empty custom_salutation also sets greeting_style to custom. API: PATCH /contacts/{id}."
+        },
+        {
+          "name": "echtpost_list_groups",
+          "type": "read",
+          "title": "List groups",
+          "description": "List contact groups with their recipient counts. API: GET /groups."
+        },
+        {
+          "name": "echtpost_get_group",
+          "type": "read",
+          "title": "Get a group",
+          "description": "Get one contact group by id. API: GET /groups/{id}."
+        },
+        {
+          "name": "echtpost_list_templates",
+          "type": "read",
+          "title": "List card templates",
+          "description": "List saved card templates (motive, text and font) that cards can be created from. API: GET /templates."
+        },
+        {
+          "name": "echtpost_get_template",
+          "type": "read",
+          "title": "Get a card template",
+          "description": "Get one card template by id, including its text, font and preview URL. API: GET /templates/{id}."
+        },
+        {
+          "name": "echtpost_list_motives",
+          "type": "read",
+          "title": "List motives",
+          "description": "List the card pictures (motives) the account can use, with search and a temporary filter. API: GET /motives."
+        },
+        {
+          "name": "echtpost_get_motive",
+          "type": "read",
+          "title": "Get a motive",
+          "description": "Get one motive by id, with its format, options and image URLs. API: GET /motives/{id}."
+        },
+        {
+          "name": "echtpost_list_cards",
+          "type": "read",
+          "title": "List cards",
+          "description": "List cards with filters for status (pending, scheduled, sent, canceled), delivery date and motive. API: GET /cards."
+        },
+        {
+          "name": "echtpost_get_card",
+          "type": "read",
+          "title": "Get a card",
+          "description": "Get one card by id: status, text, delivery date, recipient count, whether it can still be canceled, and its web URL. API: GET /cards/{id}."
+        },
+        {
+          "name": "echtpost_preview_card_fit",
+          "type": "read",
+          "title": "Check text fit",
+          "description": "Check whether card text fits the card at a font size, without creating a card. Returns fits, lines used and a suggested font size. API: POST /cards/preview_fit."
+        },
+        {
+          "name": "echtpost_create_card_from_template",
+          "type": "write",
+          "title": "Send a card from a template",
+          "description": "SENDS REAL POSTCARDS: creates a card from a saved template for the given recipients. On a live account each card is billed, printed with a real stamp and posted. Confirm the recipients and the template first. API: POST /cards/from_template."
+        },
+        {
+          "name": "echtpost_create_card",
+          "type": "write",
+          "title": "Send a custom card",
+          "description": "SENDS REAL POSTCARDS: creates a card with your own text on a motive for the given recipients. On a live account each card is billed, printed with a real stamp and posted. Confirm the text and recipients first. API: POST /cards."
+        },
+        {
+          "name": "echtpost_cancel_card",
+          "type": "write",
+          "title": "Cancel a card",
+          "description": "Cancel a card that has not been printed yet. Cancellation runs asynchronously; a card that cannot be canceled returns a conflict. API: DELETE /cards/{id}."
+        },
+        {
+          "name": "echtpost_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "echtpost_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the EchtPost tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "echtpost_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for EchtPost (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "echtpost_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's EchtPost Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run echtpost_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "How many EchtPost credits are left, and what does a card cost?",
+        "Send a Christmas postcard with the 'Thanks for your trust' template to the contacts in my 'Clients' group.",
+        "Check whether this text fits on the card at font size 12 before I send it.",
+        "Cancel the card I sent to Anna Müller this morning, if it has not been printed yet."
+      ]
+    },
+    {
+      "slug": "manifestly-checklists",
+      "name": "Manifestly",
+      "category": "project-management",
+      "description": "Read workflows, runs and tasks, start runs, complete tasks and add comments in Manifestly.",
+      "endpoint": "https://manifestly-checklists.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Manifestly AI agent API key"
+          }
+        ],
+        "hint": "AI Agents is a Manifestly beta that Manifestly support turns on for your account. Then an account admin adds an agent under **Settings → Users → AI agents** (or a department's AI Agents tab) with a name, department, role and webhook URL (Manifestly sends the agent's work notices there; this server does not need them), and Manifestly issues the agent its own API key. Copy it right away: Manifestly shows the full key only once (you can rotate it later). The agent can do only what its role and department allow. Manifestly's API policy requires every AI agent action to be attributed to a specific user, so use an agent key, not an integration key from Settings → Integrations. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "manifestlychecklists_whoami",
+          "type": "read",
+          "title": "Show the connected account",
+          "description": "Show which Manifestly user or key is connected, and the account name and id. Good first call to check the key works. API: GET /verify."
+        },
+        {
+          "name": "manifestlychecklists_list_workflows",
+          "type": "read",
+          "title": "List workflows",
+          "description": "List workflows (reusable checklists or process templates) with step counts, department and tags. API: GET /workflows."
+        },
+        {
+          "name": "manifestlychecklists_get_workflow",
+          "type": "read",
+          "title": "Get a workflow",
+          "description": "Get one workflow with its roles, tags, duration settings and steps. API: GET /workflows/{id}."
+        },
+        {
+          "name": "manifestlychecklists_list_workflow_steps",
+          "type": "read",
+          "title": "List workflow steps",
+          "description": "List the steps (tasks) of one workflow, with their order, kind and data settings. API: GET /workflows/{workflow_id}/steps."
+        },
+        {
+          "name": "manifestlychecklists_list_runs",
+          "type": "read",
+          "title": "List runs",
+          "description": "List runs (live executions of workflows) that the key can see, with state, due date and progress. API: GET /runs."
+        },
+        {
+          "name": "manifestlychecklists_get_run",
+          "type": "read",
+          "title": "Get a run",
+          "description": "Get one run with its state, due date, participants, progress and first steps. API: GET /runs/{id}."
+        },
+        {
+          "name": "manifestlychecklists_get_run_summary",
+          "type": "read",
+          "title": "Get a run summary",
+          "description": "Get a summary of one run: sections, overall progress and kind, in a compact form. API: GET /runs/{id}/summary."
+        },
+        {
+          "name": "manifestlychecklists_list_run_steps",
+          "type": "read",
+          "title": "List run steps",
+          "description": "List the tasks of one run with their outcome (completed, skipped or not completed), assignee and due date. API: GET /runs/{run_id}/run_steps."
+        },
+        {
+          "name": "manifestlychecklists_get_run_step",
+          "type": "read",
+          "title": "Get a run step",
+          "description": "Get one task of a run: title, outcome, assignment, data and the actions the key may take. API: GET /runs/{run_id}/run_steps/{id}."
+        },
+        {
+          "name": "manifestlychecklists_list_run_step_comments",
+          "type": "read",
+          "title": "List run step comments",
+          "description": "List the comments on one task of a run. API: GET /runs/{run_id}/run_steps/{id}/comments."
+        },
+        {
+          "name": "manifestlychecklists_list_assignments",
+          "type": "read",
+          "title": "List assignments",
+          "description": "List the tasks assigned to the connected user, across runs, with due dates and state. API: GET /assignments."
+        },
+        {
+          "name": "manifestlychecklists_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List users visible to the key, with their type (User or AiAgent) and memberships. API: GET /users."
+        },
+        {
+          "name": "manifestlychecklists_list_departments",
+          "type": "read",
+          "title": "List departments",
+          "description": "List departments (teams) visible to the key. API: GET /departments."
+        },
+        {
+          "name": "manifestlychecklists_list_roles",
+          "type": "read",
+          "title": "List roles",
+          "description": "List roles that workflow steps can be assigned to, with their members. API: GET /roles."
+        },
+        {
+          "name": "manifestlychecklists_list_data_tables",
+          "type": "read",
+          "title": "List data tables",
+          "description": "List data tables (shared lookup tables used by workflow steps) with row and column counts. API: GET /data_tables."
+        },
+        {
+          "name": "manifestlychecklists_list_data_table_rows",
+          "type": "read",
+          "title": "List data table rows",
+          "description": "List the rows of one data table. API: GET /data_tables/{data_table_id}/rows."
+        },
+        {
+          "name": "manifestlychecklists_create_run",
+          "type": "write",
+          "title": "Start a new run",
+          "description": "Start a new run of a workflow. This creates a live run that people are assigned to. Pass idempotency_key when you may retry. API: POST /runs."
+        },
+        {
+          "name": "manifestlychecklists_change_run_step_state",
+          "type": "write",
+          "title": "Complete, reopen or start a run step",
+          "description": "Change the state of one task of a run: complete, uncomplete (reopen) or start it. Completing a task that is already complete returns an error. API: POST /runs/{run_id}/run_steps/{id}."
+        },
+        {
+          "name": "manifestlychecklists_add_run_step_comment",
+          "type": "write",
+          "title": "Add a comment to a run step",
+          "description": "Add a comment to one task of a run. Visible to everyone who can see the run. API: POST /runs/{run_id}/run_steps/{id}/comments."
+        },
+        {
+          "name": "manifestlychecklists_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "manifestlychecklists_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Manifestly tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "manifestlychecklists_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Manifestly (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "manifestlychecklists_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Manifestly Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run manifestlychecklists_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which runs of our onboarding workflow are still open, and who is assigned to each open task?",
+        "Show the tasks due this week that are assigned to me.",
+        "Start a new run of the month-end close workflow and set it due on the last day of the month.",
+        "Add a comment to the signature step of run 1234 saying the contract was sent."
+      ]
+    },
+    {
+      "slug": "gomag",
+      "name": "Gomag",
+      "category": "ecommerce",
+      "description": "Read products, orders, customers, AWBs, offers, reviews and loyalty points in Gomag.",
+      "endpoint": "https://gomag.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Gomag API key"
+          },
+          {
+            "label": "Gomag shop name"
+          }
+        ],
+        "hint": "Both values come from your Gomag store admin (API access). Your key is used only to call the Gomag API on your behalf. The shop name is used to derive a private account id; neither value is ever shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "gomag_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products in the shop with SKU, name, price, stock and category data. Filter by id, SKU, category, brand or last update. Gomag API: GET /api/v1/product/read/json."
+        },
+        {
+          "name": "gomag_list_categories",
+          "type": "read",
+          "title": "List categories",
+          "description": "List the product categories of the shop, with depth, position and whether each is active. Gomag API: GET /api/v1/category/read/json."
+        },
+        {
+          "name": "gomag_list_brands",
+          "type": "read",
+          "title": "List brands",
+          "description": "List the brands of the shop. Gomag API: GET /api/v1/brand/read/json."
+        },
+        {
+          "name": "gomag_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List orders with totals, status, payment, delivery, shipping and billing data and their line items. Filter by date range, order number, status ids, customer, AWB number or last update. Gomag API: GET /api/v1/order/read/json."
+        },
+        {
+          "name": "gomag_list_order_statuses",
+          "type": "read",
+          "title": "List order statuses",
+          "description": "List the order statuses of the shop with their ids. Use the ids as statusIds in gomag_list_orders. Gomag API: GET /api/v1/order/status/read/json."
+        },
+        {
+          "name": "gomag_list_awbs",
+          "type": "read",
+          "title": "List AWBs",
+          "description": "List the shipment AWBs (air waybills) of the shop. Gomag API: GET /api/v1/awb/read/json."
+        },
+        {
+          "name": "gomag_list_awb_carriers",
+          "type": "read",
+          "title": "List courier carriers",
+          "description": "List the courier carriers configured in the shop, for shipment AWBs. Gomag API: GET /api/v1/awb/carrier/read/json."
+        },
+        {
+          "name": "gomag_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers with contact, company and address data. Filter by customer id, email, name, company or phone. Gomag API: GET /api/v1/customer/read/json."
+        },
+        {
+          "name": "gomag_list_customer_ordered_products",
+          "type": "read",
+          "title": "List products a customer ordered",
+          "description": "List the products one customer has ordered. Gomag API: GET /api/v1/customer/orderedproducts/json."
+        },
+        {
+          "name": "gomag_list_wishlist",
+          "type": "read",
+          "title": "List a customer's wishlist",
+          "description": "List the favourite (wishlist) products of one customer. Gomag API: GET /api/v1/wishlist/read/json."
+        },
+        {
+          "name": "gomag_list_offers",
+          "type": "read",
+          "title": "List offers",
+          "description": "List the offers (quotes) of the shop, with status and dates. Gomag API: GET /api/v1/offer/read/json."
+        },
+        {
+          "name": "gomag_list_offer_items",
+          "type": "read",
+          "title": "List items of an offer",
+          "description": "List the products in one offer. Gomag API: GET /api/v1/offer/items/read/json."
+        },
+        {
+          "name": "gomag_list_fidelity_points",
+          "type": "read",
+          "title": "List loyalty points",
+          "description": "List the loyalty (fidelity) points of all customers. Gomag API: GET /api/v1/fidelity/all/read/json."
+        },
+        {
+          "name": "gomag_list_expiring_fidelity_points",
+          "type": "read",
+          "title": "List expiring loyalty points",
+          "description": "List the loyalty points that expire within a number of days. Gomag API: GET /api/v1/fidelity/expiring/read/json."
+        },
+        {
+          "name": "gomag_list_reviews",
+          "type": "read",
+          "title": "List product reviews",
+          "description": "List customer reviews of the shop's products. Filter by review id, product SKU or minimum rating. Gomag API: GET /api/v1/review/read/json."
+        },
+        {
+          "name": "gomag_list_payment_methods",
+          "type": "read",
+          "title": "List payment methods",
+          "description": "List the payment methods enabled in the shop. Gomag API: GET /api/v1/payment/read/json."
+        },
+        {
+          "name": "gomag_list_currencies",
+          "type": "read",
+          "title": "List currencies",
+          "description": "List the currencies the shop uses. Gomag API: GET /api/v1/currency/read/json."
+        },
+        {
+          "name": "gomag_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "gomag_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Gomag tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "gomag_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Gomag (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "gomag_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Gomag Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run gomag_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which orders came in today, and what is their status?",
+        "List the products that are out of stock in the Shoes category.",
+        "Show the customers who ordered more than once this month.",
+        "Which AWBs were created this week, and with which carrier?"
+      ]
     }
   ]
 }
