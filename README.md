@@ -1646,6 +1646,10 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Signeasy](servers/signeasy/) | esignature | 14 | OAuth | [servers/signeasy/](servers/signeasy/) |
 | [Moloni](servers/moloni/) | accounting | 13 | OAuth | [servers/moloni/](servers/moloni/) |
 | [yAppointment](servers/yappointment/) | scheduling | 19 | OAuth | [servers/yappointment/](servers/yappointment/) |
+| [MarginEdge](servers/marginedge/) | Food & Beverage | 30 | API token | [servers/marginedge/](servers/marginedge/) |
+| [Livespace](servers/livespace/) | crm | 31 | API token | [servers/livespace/](servers/livespace/) |
+| [Nusii](servers/nusii/) | documents | 29 | API token | [servers/nusii/](servers/nusii/) |
+| [Jortt](servers/jortt/) | accounting | 22 | API token | [servers/jortt/](servers/jortt/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
