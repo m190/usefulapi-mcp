@@ -57,6 +57,8 @@ scoped to you — no keys in config files.
 | `parabol_start_checkin` | **write** | Start a check-in meeting |
 | `parabol_start_team_prompt` | **write** | Start a standup (team prompt) |
 | `parabol_invite_to_team` | **write** | Invite users to a team |
+| `parabol_answer_standup` | **write** | Answer a standup prompt |
+| `parabol_update_reflection_content` | **write** | Update a reflection's text |
 | `parabol_graphql` | **write** | Run a GraphQL operation (query or mutation) |
 | `parabol_usage_status` | meta | Usage status (free-tier meter) |
 | `parabol_request_feature` | meta | Request a missing feature |

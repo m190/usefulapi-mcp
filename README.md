@@ -114,7 +114,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Orb](servers/orb/) | billing | 30 | API token | [servers/orb/](servers/orb/) |
 | [Oura](servers/oura/) | health-data | 14 | API token | [servers/oura/](servers/oura/) |
 | [OwnerRez](servers/ownerrez/) | membership | 29 | API token | [servers/ownerrez/](servers/ownerrez/) |
-| [Parabol](servers/parabol/) | project-management | 25 | API token | [servers/parabol/](servers/parabol/) |
+| [Parabol](servers/parabol/) | project-management | 27 | API token | [servers/parabol/](servers/parabol/) |
 | [Particle Health](servers/particlehealth/) | health-data | 15 | API token | [servers/particlehealth/](servers/particlehealth/) |
 | [People Data Labs](servers/peopledatalabs/) | data-enrichment | 12 | API token | [servers/peopledatalabs/](servers/peopledatalabs/) |
 | [Persona](servers/persona/) | fraud-detection | 18 | API token | [servers/persona/](servers/persona/) |
