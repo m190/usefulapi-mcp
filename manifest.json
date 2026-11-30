@@ -260678,6 +260678,1727 @@
         "List our tax rates so I can pick the right one for a 19% line.",
         "Show the journal lines behind invoice INV-2026-042."
       ]
+    },
+    {
+      "slug": "fireberry",
+      "name": "Fireberry",
+      "category": "crm",
+      "description": "Read CRM object types, fields and records; create and update records in Fireberry.",
+      "endpoint": "https://fireberry.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Fireberry API token (TokenID)"
+          }
+        ],
+        "hint": "Find it in Fireberry → **Profile → Account Security → API Access Token**. The token is used only to call the Fireberry API on your behalf and to derive a private account id; it is never shown to anyone. The MCP sees only the records your Fireberry user can see."
+      },
+      "tools": [
+        {
+          "name": "fireberry_list_object_types",
+          "type": "read",
+          "title": "List object types",
+          "description": "List all Fireberry CRM object types (name, systemName, objectType). Use this first to find the objectType number. Fireberry API: GET /metadata/records."
+        },
+        {
+          "name": "fireberry_list_fields",
+          "type": "read",
+          "title": "List fields of an object type",
+          "description": "List the fields of one object type (name, label, fieldType, and more). Use the field names in queries and writes. Fireberry API: GET /metadata/records/{objectType}/fields."
+        },
+        {
+          "name": "fireberry_list_picklist_values",
+          "type": "read",
+          "title": "List picklist values",
+          "description": "List the options of one picklist field of an object type. Fireberry API: GET /metadata/records/{objectType}/fields/{fieldName}/values."
+        },
+        {
+          "name": "fireberry_query_records",
+          "type": "read",
+          "title": "Query records",
+          "description": "Search records of one object type. Choose the fields to return, a filter, a sort order and a page. Returns `data` (rows, each with `_id`), and `isLastPage` and `pageNumber` at the top level. Fireberry API: POST /api/v3/query."
+        },
+        {
+          "name": "fireberry_aggregate_records",
+          "type": "read",
+          "title": "Aggregate records",
+          "description": "Count, sum, min or max records of one object type, grouped by one or more fields. Rows have no `_id`. Fireberry API: POST /api/v3/query with groupBy."
+        },
+        {
+          "name": "fireberry_create_record",
+          "type": "write",
+          "title": "Create a record",
+          "description": "Create one record of an object type. `fields` maps field names to values; use fireberry_list_fields for the names. Creates data in the CRM. Fireberry API: POST /api/v2/record/{objectType}."
+        },
+        {
+          "name": "fireberry_update_record",
+          "type": "write",
+          "title": "Update a record",
+          "description": "Update the given fields of one record. Fields you leave out keep their value. Changes CRM data. Fireberry API: PUT /api/v2/record/{objectType}/{recordId}."
+        },
+        {
+          "name": "fireberry_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "fireberry_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Fireberry tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "fireberry_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Fireberry (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "fireberry_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Fireberry Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run fireberry_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which deals in our pipeline were created this month, grouped by owner?",
+        "List all contacts whose email starts with 'acme' and show their company.",
+        "Add a new account called Northwind with the industry set to Retail.",
+        "Update the status of record 2c1f… on the Leads object to Qualified."
+      ]
+    },
+    {
+      "slug": "shiprocket",
+      "name": "Shiprocket",
+      "category": "shipping",
+      "description": "Read orders, shipments, couriers and tracking; create orders and book AWBs in Shiprocket.",
+      "endpoint": "https://shiprocket.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Shiprocket API user email"
+          },
+          {
+            "label": "Shiprocket API user password"
+          }
+        ],
+        "hint": "Create the API user in Shiprocket under **Settings → API → Add New API User**. Give it only the modules you need; the password is shown once when the user is created. Your credentials are encrypted in your connection and are used only to sign in to the Shiprocket API. Changing or disabling the API user stops this connection. [API reference](https://apidocs.shiprocket.in/)."
+      },
+      "tools": [
+        {
+          "name": "shiprocket_get_wallet_balance",
+          "type": "read",
+          "title": "Get wallet balance",
+          "description": "Get the prepaid wallet balance of the Shiprocket account. Shipments are charged from this wallet. Use it before booking a shipment."
+        },
+        {
+          "name": "shiprocket_list_pickup_locations",
+          "type": "read",
+          "title": "List pickup locations",
+          "description": "List the pickup addresses saved in the Shiprocket account. A new order must use one of these names as its pickup_location."
+        },
+        {
+          "name": "shiprocket_list_channels",
+          "type": "read",
+          "title": "List sales channels",
+          "description": "List the sales channels (stores and marketplaces) integrated with the Shiprocket account, with their channel ids."
+        },
+        {
+          "name": "shiprocket_list_couriers",
+          "type": "read",
+          "title": "List couriers",
+          "description": "List the courier partners available to the account with their counts (serviceable and pickup pincodes, RTO and ODA counts). Use the courier ids in shiprocket_assign_awb."
+        },
+        {
+          "name": "shiprocket_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List orders in the Shiprocket account, newest first by default. Filter by date range, status, payment method, channel or a search term (AWB or the merchant's channel order id). Use the returned Shiprocket order id with shiprocket_get_order."
+        },
+        {
+          "name": "shiprocket_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Get one order with its products and shipment details, by the Shiprocket order id (not the merchant's order id)."
+        },
+        {
+          "name": "shiprocket_list_shipments",
+          "type": "read",
+          "title": "List shipments",
+          "description": "List shipments in the account with their AWB codes, couriers and statuses. Filter by id or another field."
+        },
+        {
+          "name": "shiprocket_check_serviceability",
+          "type": "read",
+          "title": "Check courier serviceability",
+          "description": "Check which couriers serve a route between two postcodes, with the estimated delivery time and the rate for each. Give an order_id, or give cod and weight."
+        },
+        {
+          "name": "shiprocket_track_awb",
+          "type": "read",
+          "title": "Track a shipment by AWB",
+          "description": "Get the tracking events of a shipment by its AWB code: current status, scans with locations and dates, and the expected delivery date."
+        },
+        {
+          "name": "shiprocket_track_shipment",
+          "type": "read",
+          "title": "Track a shipment by id",
+          "description": "Get the tracking events of a shipment by its Shiprocket shipment id."
+        },
+        {
+          "name": "shiprocket_create_order",
+          "type": "write",
+          "title": "Create a custom order",
+          "description": "Create a custom order in Shiprocket (not stored in a catalogue). It is real account data: a second call with the same order_id fails, so check the id first. Set shipping_is_billing to false to give separate shipping details. Use a pickup_location name from shiprocket_list_pickup_locations."
+        },
+        {
+          "name": "shiprocket_assign_awb",
+          "type": "write",
+          "title": "Assign an AWB to a shipment",
+          "description": "Book a courier for a shipment and get its AWB code. It charges the wallet. Give courier_id from shiprocket_list_couriers, or omit it for the default courier. This tool does not request a courier pickup; request it in the Shiprocket panel."
+        },
+        {
+          "name": "shiprocket_cancel_orders",
+          "type": "write",
+          "title": "Cancel orders",
+          "description": "Cancel created orders by their Shiprocket order ids (the numeric id from shiprocket_list_orders, not your own order_id). A cancelled order's own order_id cannot be reused for a new order."
+        },
+        {
+          "name": "shiprocket_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "shiprocket_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Shiprocket tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "shiprocket_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Shiprocket (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "shiprocket_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Shiprocket Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run shiprocket_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "What is my Shiprocket wallet balance, and which orders are still waiting for a pickup?",
+        "Check whether Shiprocket can deliver from 110030 to 400001 as cash on delivery, 1.5 kg.",
+        "Track the shipment with AWB 14112322108492 and tell me the last scan.",
+        "Create a prepaid order for the two items in order 1044 and assign the cheapest courier."
+      ]
+    },
+    {
+      "slug": "gallabox",
+      "name": "Gallabox",
+      "category": "messaging",
+      "description": "Read contacts, templates and message status; send WhatsApp messages in Gallabox.",
+      "endpoint": "https://gallabox.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Gallabox API key"
+          },
+          {
+            "label": "Gallabox API secret"
+          },
+          {
+            "label": "Gallabox account ID"
+          }
+        ],
+        "hint": "Create the key in Gallabox → **Settings → Developer → API Keys** (two-factor verification is required). The secret is shown once, so copy it then. The account ID is the 24-character id of your account, used in every account route of the API. Pick a key with **Read only** or **Restricted** scope if you only need reads."
+      },
+      "tools": [
+        {
+          "name": "gallabox_list_users",
+          "type": "read",
+          "title": "List users and channels",
+          "description": "List the people on the account with availability and team ids, and the WhatsApp channelIds each one can use. Use it to find a channelId before sending. API: GET /accounts/{accountId}/users."
+        },
+        {
+          "name": "gallabox_list_webhooks",
+          "type": "read",
+          "title": "List webhooks",
+          "description": "List the webhooks of the configured account: event names, target URL, enabled state and failure count. API: GET /webhooks (filtered to the account)."
+        },
+        {
+          "name": "gallabox_search_contacts",
+          "type": "read",
+          "title": "Search contacts",
+          "description": "Search contacts by name, phone or email text. Returns matching contacts with their phones, emails and tags. API: GET /accounts/{accountId}/contacts/search."
+        },
+        {
+          "name": "gallabox_get_contact_by_phone",
+          "type": "read",
+          "title": "Get contact by phone",
+          "description": "Find the contact that has this phone number, with its tags and opt-in state. API: GET /accounts/{accountId}/contacts?phone=."
+        },
+        {
+          "name": "gallabox_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Get one contact by id: name, phones, emails, tags and opt-in state. API: GET /accounts/{accountId}/contacts/{contactId}."
+        },
+        {
+          "name": "gallabox_add_contact",
+          "type": "write",
+          "title": "Add a contact",
+          "description": "Create a contact with a name, phone numbers, emails and tags. Creates a new record on each call. API: POST /accounts/{accountId}/contacts."
+        },
+        {
+          "name": "gallabox_get_message_status",
+          "type": "read",
+          "title": "Get message status",
+          "description": "Check the delivery status of a sent message. Use the message id returned when the message was sent. API: GET /accounts/{accountId}/messages/{messageId}/status."
+        },
+        {
+          "name": "gallabox_list_whatsapp_templates",
+          "type": "read",
+          "title": "List WhatsApp templates",
+          "description": "List the WhatsApp message templates on the account with their approval status, language and category. API: GET /accounts/{accountId}/whatsappTemplates."
+        },
+        {
+          "name": "gallabox_get_whatsapp_template",
+          "type": "read",
+          "title": "Get a WhatsApp template",
+          "description": "Get one WhatsApp template in full, including its components and variables. Read it before sending a template message. API: GET /accounts/{accountId}/whatsappTemplates/{templateId}."
+        },
+        {
+          "name": "gallabox_send_text_message",
+          "type": "write",
+          "title": "Send a WhatsApp text message",
+          "description": "Send a plain text WhatsApp message to a phone number from a channel. Free text works only inside the customer's 24-hour session window; otherwise send a template. Sends to a real person: check the text first. API: POST /messages/whatsapp (type text)."
+        },
+        {
+          "name": "gallabox_send_template_message",
+          "type": "write",
+          "title": "Send a WhatsApp template message",
+          "description": "Send an approved WhatsApp template to a phone number. Works outside the 24-hour window. Read the variable names with gallabox_get_whatsapp_template first. Sends to a real person: check the values first. API: POST /messages/whatsapp (type template)."
+        },
+        {
+          "name": "gallabox_resolve_conversation",
+          "type": "write",
+          "title": "Resolve a conversation",
+          "description": "Mark a conversation as resolved (closed) in the inbox. API: POST /accounts/{accountId}/conversations/{conversationId}/resolve."
+        },
+        {
+          "name": "gallabox_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "gallabox_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Gallabox tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "gallabox_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Gallabox (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "gallabox_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Gallabox Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run gallabox_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Find the contact with phone 917825877730 and show their tags.",
+        "Send our approved shipping-update template to Priya with her order number.",
+        "Which WhatsApp channel can our sales team send from, and who is available?",
+        "Check whether the message I sent to Arjun has been read yet."
+      ]
+    },
+    {
+      "slug": "keka",
+      "name": "Keka",
+      "category": "hr",
+      "description": "Read employees, org structure, leave and attendance records in Keka.",
+      "endpoint": "https://keka.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Company subdomain"
+          },
+          {
+            "label": "Environment"
+          },
+          {
+            "label": "Client ID"
+          },
+          {
+            "label": "Client secret"
+          },
+          {
+            "label": "API key"
+          }
+        ],
+        "hint": "Create the keys in Keka under **Global admin settings → Integrations & Automation → API access**. Only the Global admin can create them. The API key needs the employee read privilege, because the connection checks the company with an employee list. The company is the subdomain of your Keka address, for example `acme` for acme.keka.com. Choose the sandbox only for a kekademo test account."
+      },
+      "tools": [
+        {
+          "name": "keka_list_employees",
+          "type": "read",
+          "title": "List employees",
+          "description": "List employees with their job, manager and status fields. Filter by employment status, probation, notice period, last change, or a search key of at least 3 characters. Paginated: 100 per page, max 200. GET /hris/employees."
+        },
+        {
+          "name": "keka_get_employee",
+          "type": "read",
+          "title": "Get an employee",
+          "description": "Get one employee by id: personal, job, manager and policy details. GET /hris/employees/{employeeId}."
+        },
+        {
+          "name": "keka_list_departments",
+          "type": "read",
+          "title": "List departments",
+          "description": "List the departments of the company. GET /hris/departments."
+        },
+        {
+          "name": "keka_list_locations",
+          "type": "read",
+          "title": "List locations",
+          "description": "List the office and work locations of the company. GET /hris/locations."
+        },
+        {
+          "name": "keka_list_job_titles",
+          "type": "read",
+          "title": "List job titles",
+          "description": "List the job titles of the company. GET /hris/jobtitles."
+        },
+        {
+          "name": "keka_list_groups",
+          "type": "read",
+          "title": "List groups",
+          "description": "List the groups of the company, such as teams and cost centres. GET /hris/groups."
+        },
+        {
+          "name": "keka_list_leave_types",
+          "type": "read",
+          "title": "List leave types",
+          "description": "List the leave types of the company, such as annual or sick leave. GET /time/leavetypes."
+        },
+        {
+          "name": "keka_list_leave_balances",
+          "type": "read",
+          "title": "List leave balances",
+          "description": "List leave balances per employee and leave type: accrued, consumed, available and annual quota. Paginated. GET /time/leavebalance."
+        },
+        {
+          "name": "keka_list_leave_requests",
+          "type": "read",
+          "title": "List leave requests",
+          "description": "List leave requests with their dates, session, status and leave types. Without from and to, the last 30 days are returned; the range may be 90 days at most. Paginated. GET /time/leaverequests."
+        },
+        {
+          "name": "keka_list_attendance_records",
+          "type": "read",
+          "title": "List attendance records",
+          "description": "List daily attendance: shift times, gross and effective hours, overtime and first and last punches. Without from and to, the last 30 days are returned; the range may be 90 days at most. Paginated. GET /time/attendance."
+        },
+        {
+          "name": "keka_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "keka_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Keka tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "keka_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Keka (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "keka_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Keka Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run keka_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which employees are in notice period in our company?",
+        "Show the leave balances of the Sales team for annual leave.",
+        "List the attendance records of Jane Smith for last week.",
+        "Which leave requests are pending for November?"
+      ]
+    },
+    {
+      "slug": "msg91",
+      "name": "MSG91",
+      "category": "messaging",
+      "description": "Read SMS templates, delivery logs and analytics; send SMS and OTP codes, verify OTPs in MSG91.",
+      "endpoint": "https://msg91.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "MSG91 authkey"
+          }
+        ],
+        "hint": "Copy it from your MSG91 account (the API / authkey section). The authkey is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "msg91_list_sms_templates",
+          "type": "read",
+          "title": "List SMS templates",
+          "description": "List the SMS templates (flows) in the account with their flow_id and name. Use the flow_id as template_id in msg91_send_sms. MSG91 API: GET /api/v5/flows."
+        },
+        {
+          "name": "msg91_get_sms_template_versions",
+          "type": "read",
+          "title": "Get SMS template versions",
+          "description": "Get every version of one SMS template, including which version is the default. MSG91 API: POST /api/v5/sms/getTemplateVersions."
+        },
+        {
+          "name": "msg91_get_sms_logs",
+          "type": "read",
+          "title": "Get SMS delivery logs",
+          "description": "Get per-message SMS delivery logs (status, delivery time, recipient) for a window of at most 3 days that starts within the last 3 days. Filter by request_id (from msg91_send_sms) for one send. MSG91 API: POST /api/v5/report/logs/p/sms."
+        },
+        {
+          "name": "msg91_get_sms_analytics",
+          "type": "read",
+          "title": "Get SMS analytics",
+          "description": "Get aggregated SMS statistics for a date range of at most 31 days: totals, delivered, failed, rejected and credits. Dates from 1 Jan 2024 onward. MSG91 API: GET /api/v5/report/analytics/p/sms."
+        },
+        {
+          "name": "msg91_get_otp_logs",
+          "type": "read",
+          "title": "Get OTP logs",
+          "description": "Get per-message OTP delivery logs for a window of at most 3 days that starts within the last 3 days. MSG91 API: GET /api/v5/report/logs/p/otp."
+        },
+        {
+          "name": "msg91_get_otp_analytics",
+          "type": "read",
+          "title": "Get OTP analytics",
+          "description": "Get aggregated OTP statistics for a date range (verified, failed and sent counts). Use it for dashboards and delivery monitoring. MSG91 API: GET /api/v5/report/analytics/p/otp."
+        },
+        {
+          "name": "msg91_send_sms",
+          "type": "write",
+          "title": "Send SMS (paid)",
+          "description": "SEND SMS messages to real phone numbers using an approved SMS template; each message is billed. Confirm the recipients and template first. MSG91 API: POST /api/v5/flow."
+        },
+        {
+          "name": "msg91_send_otp",
+          "type": "write",
+          "title": "Send OTP (paid)",
+          "description": "SEND a one-time code by SMS to a real phone number using an OTP template; billed per message. MSG91 generates and stores the code. MSG91 API: POST /api/v5/otp."
+        },
+        {
+          "name": "msg91_resend_otp",
+          "type": "write",
+          "title": "Resend OTP (paid)",
+          "description": "RESEND the last one-time code to a phone number by SMS or voice call; billed per message. MSG91 API: GET /api/v5/otp/retry."
+        },
+        {
+          "name": "msg91_verify_otp",
+          "type": "write",
+          "title": "Verify OTP",
+          "description": "CHECK a code a user typed against the code MSG91 sent to that number. A used or expired code cannot be checked again. Returns type success or error with the reason. MSG91 API: GET /api/v5/otp/verify."
+        },
+        {
+          "name": "msg91_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "msg91_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the MSG91 tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "msg91_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for MSG91 (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "msg91_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's MSG91 Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run msg91_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which SMS templates do we have, and what is the template ID for order confirmations?",
+        "How many OTP messages did we send last week, and how many were verified?",
+        "Did the SMS to 919876543210 from request 5e1e93cad6fc054d8e759a5b get delivered?",
+        "Send a one-time code to this phone number with our login template."
+      ]
+    },
+    {
+      "slug": "flowaccount",
+      "name": "FlowAccount",
+      "category": "accounting",
+      "description": "Read invoices, receipts, expenses and contacts; create and update contacts in FlowAccount.",
+      "endpoint": "https://flowaccount.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Client ID"
+          },
+          {
+            "label": "Client secret"
+          }
+        ],
+        "hint": "FlowAccount issues the client ID and client secret when your company gets OpenAPI access ([request OpenAPI access](https://form.flowaccount.com/request-openapi)). They are used only to call the FlowAccount API on your behalf and are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "flowaccount_get_company_info",
+          "type": "read",
+          "title": "Get company information",
+          "description": "Read the business profile of the connected FlowAccount company: name, tax id, address and VAT status. Good first call to confirm which company this connection reads. GET /company/info."
+        },
+        {
+          "name": "flowaccount_list_quotations",
+          "type": "read",
+          "title": "List quotations",
+          "description": "List quotation (QT) documents with paging and date filters. Use an id from a result with flowaccount_get_quotation. GET /quotations."
+        },
+        {
+          "name": "flowaccount_list_billing_notes",
+          "type": "read",
+          "title": "List billing notes",
+          "description": "List billing note (BL) documents with paging and date filters. GET /billing-notes."
+        },
+        {
+          "name": "flowaccount_list_tax_invoices",
+          "type": "read",
+          "title": "List tax invoices",
+          "description": "List tax invoice (INV) documents with paging and date filters. Use an id from a result with flowaccount_get_tax_invoice. GET /tax-invoices."
+        },
+        {
+          "name": "flowaccount_list_receipts",
+          "type": "read",
+          "title": "List receipts",
+          "description": "List receipt (RE) documents with paging and date filters. Use an id from a result with flowaccount_get_receipt. GET /receipts."
+        },
+        {
+          "name": "flowaccount_list_cash_invoices",
+          "type": "read",
+          "title": "List cash invoices",
+          "description": "List cash invoice (CA) documents with paging and date filters. GET /cash-invoices."
+        },
+        {
+          "name": "flowaccount_list_purchase_orders",
+          "type": "read",
+          "title": "List purchase orders",
+          "description": "List purchase order (PO) documents with paging and date filters. GET /purchases-orders."
+        },
+        {
+          "name": "flowaccount_list_receiving_inventory",
+          "type": "read",
+          "title": "List receiving inventory",
+          "description": "List receiving inventory (RI) documents with paging and date filters. GET /purchases."
+        },
+        {
+          "name": "flowaccount_list_expenses",
+          "type": "read",
+          "title": "List expenses",
+          "description": "List expense documents with paging and date filters. Use an id from a result with flowaccount_get_expense. GET /expenses."
+        },
+        {
+          "name": "flowaccount_list_withholding_taxes",
+          "type": "read",
+          "title": "List withholding taxes",
+          "description": "List withholding tax documents with paging and date filters. GET /withholding-taxes."
+        },
+        {
+          "name": "flowaccount_get_quotation",
+          "type": "read",
+          "title": "Get a quotation",
+          "description": "Get one quotation document, with its items and totals, by id. GET /quotations/{id}."
+        },
+        {
+          "name": "flowaccount_get_tax_invoice",
+          "type": "read",
+          "title": "Get a tax invoice",
+          "description": "Get one tax invoice document, with its items and totals, by id. GET /tax-invoices/{id}."
+        },
+        {
+          "name": "flowaccount_get_receipt",
+          "type": "read",
+          "title": "Get a receipt",
+          "description": "Get one receipt document, with its items and totals, by id. GET /receipts/{id}."
+        },
+        {
+          "name": "flowaccount_get_expense",
+          "type": "read",
+          "title": "Get an expense",
+          "description": "Get one expense document, with its items and totals, by id. GET /expenses/{id}."
+        },
+        {
+          "name": "flowaccount_list_expense_categories",
+          "type": "read",
+          "title": "List expense categories",
+          "description": "List the expense categories of the company: business categories or accounting categories (choose one). Use them when you create or review expense documents. GET /expenses/categories/{business|accounting}."
+        },
+        {
+          "name": "flowaccount_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List customers, suppliers and other contacts with paging and search. Use the id with flowaccount_get_contact. GET /contacts."
+        },
+        {
+          "name": "flowaccount_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Get one contact (customer or supplier) by id, with its tax id, address and bank details. GET /contacts/{id}."
+        },
+        {
+          "name": "flowaccount_create_contact",
+          "type": "write",
+          "title": "Create a contact",
+          "description": "Create a new contact (customer or supplier) in the connected company. Each call makes a new contact, so do not repeat it. POST /contacts."
+        },
+        {
+          "name": "flowaccount_update_contact",
+          "type": "write",
+          "title": "Update a contact",
+          "description": "Replace the details of one contact by id. The API takes the full contact: send the required fields and every field to keep. PUT /contacts/{id}."
+        },
+        {
+          "name": "flowaccount_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products and services with paging and search. GET /products."
+        },
+        {
+          "name": "flowaccount_list_product_masters",
+          "type": "read",
+          "title": "List product masters",
+          "description": "List the product catalogue entries (service, non-inventory and inventory items) with paging and search. GET /product-masters."
+        },
+        {
+          "name": "flowaccount_list_chart_of_accounts",
+          "type": "read",
+          "title": "List chart of accounts",
+          "description": "List the accounts of the company's chart of accounts. Use them to read ledger structure. GET /chart-of-accounts/accounts."
+        },
+        {
+          "name": "flowaccount_list_bank_accounts",
+          "type": "read",
+          "title": "List bank accounts",
+          "description": "List the bank accounts registered in the company. Read only. GET /bank-channel/bank-accounts."
+        },
+        {
+          "name": "flowaccount_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "flowaccount_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the FlowAccount tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "flowaccount_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for FlowAccount (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "flowaccount_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's FlowAccount Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run flowaccount_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which invoices are still unpaid, and who owes us the most?",
+        "List this month's receipts and their totals.",
+        "Find the contact for Acme Co and show their tax id.",
+        "Create a new supplier contact called Blue Harbor Supplies."
+      ]
+    },
+    {
+      "slug": "teach-n-go",
+      "name": "Teach 'n Go",
+      "category": "education",
+      "description": "Read students, classes, attendance and grades; update students and add notes in Teach 'n Go.",
+      "endpoint": "https://teach-n-go.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Teach 'n Go school API key"
+          }
+        ],
+        "hint": "A school administrator creates it in Teach 'n Go → **School settings → Edit school → Developers** → Generate API key. The key gives full access to all school data and does not expire, and your plan must include API access. Your key is used only to call the API for you and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "teachngo_list_students",
+          "type": "read",
+          "title": "List students",
+          "description": "List the students in the school with their classes, custom fields and contacts. Archived students are never returned. Teach 'n Go API: POST /api/v1/student."
+        },
+        {
+          "name": "teachngo_list_prospects",
+          "type": "read",
+          "title": "List prospects",
+          "description": "List prospective students with their status, source and linked student. Teach 'n Go API: GET /api/v1/prospect."
+        },
+        {
+          "name": "teachngo_list_staff",
+          "type": "read",
+          "title": "List teachers and staff",
+          "description": "List teachers and staff with their custom fields. A record id needs type, because teachers and staff number their ids separately. Teach 'n Go API: GET /api/v1/staff."
+        },
+        {
+          "name": "teachngo_list_courses",
+          "type": "read",
+          "title": "List courses",
+          "description": "List all classes (courses) in the school with their related details. Use the course ids with teachngo_list_lessons. Teach 'n Go API: GET /globalApis/course_list."
+        },
+        {
+          "name": "teachngo_list_lessons",
+          "type": "read",
+          "title": "List lessons of a course",
+          "description": "List the lessons of one class, with schedule and assigned teachers. Teach 'n Go API: GET /globalApis/lesson_list/{course_id}."
+        },
+        {
+          "name": "teachngo_list_teacher_availability",
+          "type": "read",
+          "title": "List teacher availability",
+          "description": "List each active teacher's availability windows and recurring weekly slots. Use modified_since with the previous meta.server_time for an incremental pull. Teach 'n Go API: GET /globalApis/teacher_availability."
+        },
+        {
+          "name": "teachngo_list_attendance",
+          "type": "read",
+          "title": "List attendance records",
+          "description": "List row-level student attendance, the same data as the Student Attendance Excel export. Teach 'n Go API: GET /globalApis/students_attendance_records."
+        },
+        {
+          "name": "teachngo_list_gradebook_grades",
+          "type": "read",
+          "title": "List gradebook grades",
+          "description": "List row-level gradebook grades (one row per graded item, plus overall grades and notes). A date filter drops overall-grade and note rows. Teach 'n Go API: GET /globalApis/gradebook_grades."
+        },
+        {
+          "name": "teachngo_list_student_behaviours",
+          "type": "read",
+          "title": "List student behaviour records",
+          "description": "List the behaviour records of the school's students. Teach 'n Go API: GET /globalApis/student_behaviours."
+        },
+        {
+          "name": "teachngo_list_payments",
+          "type": "read",
+          "title": "List payments",
+          "description": "List payments and their current status. Teach 'n Go API: GET /api/v1/payments."
+        },
+        {
+          "name": "teachngo_list_receipts",
+          "type": "read",
+          "title": "List receipts",
+          "description": "List the school's receipts issued between two dates. Teach 'n Go API: POST /api/v1/receipts with a from_date and to_date body."
+        },
+        {
+          "name": "teachngo_update_student",
+          "type": "write",
+          "title": "Update a student",
+          "description": "Change an existing student's details. Send only the fields to change; the rest stay as they are. An empty string clears date_of_birth, identification_number or email_address. Teach 'n Go API: POST /api/v1/students/{id}/update."
+        },
+        {
+          "name": "teachngo_enroll_student_in_class",
+          "type": "write",
+          "title": "Enroll a student in a class",
+          "description": "Enroll an existing student in a class from a given date, with an optional leaving date. Changes the class roster. Teach 'n Go API: POST /api/enrollclass."
+        },
+        {
+          "name": "teachngo_add_student_note",
+          "type": "write",
+          "title": "Add a student note",
+          "description": "Add a note to a student's profile with visibility public or private. Teach 'n Go API: POST /api/v1/note/add."
+        },
+        {
+          "name": "teachngo_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "teachngo_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Teach 'n Go tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "teachngo_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Teach 'n Go (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "teachngo_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Teach 'n Go Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run teachngo_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which students in our school have missed more than three lessons this month?",
+        "Show me the lessons and assigned teachers for the Spanish class.",
+        "List the prospects who registered this week and are not yet enrolled.",
+        "Add a private note to student 141711 that the parent called about a schedule change."
+      ]
+    },
+    {
+      "slug": "uspacy",
+      "name": "Uspacy",
+      "category": "crm",
+      "description": "Read CRM records, funnels, tasks and users; create and update CRM records and tasks in Uspacy.",
+      "endpoint": "https://uspacy.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Uspacy portal name (the first part of your address, e.g. acme)"
+          },
+          {
+            "label": "OAuth client ID"
+          },
+          {
+            "label": "OAuth client secret"
+          }
+        ],
+        "hint": "In Uspacy, open **Settings → API** and create an OAuth client. Its client ID and secret let this server sign in as that client. Delete the client in Uspacy to end access. Your secret is used only to sign in on your behalf and to derive a private account id."
+      },
+      "tools": [
+        {
+          "name": "uspacy_get_me",
+          "type": "read",
+          "title": "Get my profile",
+          "description": "Get the profile of the user this connection acts for. Uspacy API: GET /company/v1/users/me."
+        },
+        {
+          "name": "uspacy_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List the users of the portal, one page at a time. Uspacy API: GET /company/v1/users/."
+        },
+        {
+          "name": "uspacy_get_user",
+          "type": "read",
+          "title": "Get a user",
+          "description": "Get one portal user by id, with position and custom fields. Uspacy API: GET /company/v1/users/{id}."
+        },
+        {
+          "name": "uspacy_list_crm_entities",
+          "type": "read",
+          "title": "List CRM records",
+          "description": "List CRM contacts, companies, leads or deals, one page at a time. Start here to find ids. Uspacy API: GET /crm/v1/entities/{entityType}/."
+        },
+        {
+          "name": "uspacy_get_crm_entity",
+          "type": "read",
+          "title": "Get a CRM record",
+          "description": "Get one CRM contact, company, lead or deal by id, with its fields and custom fields. Uspacy API: GET /crm/v1/entities/{entityType}/{id}."
+        },
+        {
+          "name": "uspacy_list_crm_fields",
+          "type": "read",
+          "title": "List CRM fields",
+          "description": "List the fields of a CRM entity type, including custom fields and their codes. Use the codes when you create or update records. Uspacy API: GET /crm/v1/entities/{entityType}/fields."
+        },
+        {
+          "name": "uspacy_list_crm_funnels",
+          "type": "read",
+          "title": "List CRM funnels",
+          "description": "List the sales funnels (pipelines) of a CRM entity type, for example deals. Uspacy API: GET /crm/v1/entities/{entityType}/funnel."
+        },
+        {
+          "name": "uspacy_list_crm_stages",
+          "type": "read",
+          "title": "List CRM stages",
+          "description": "List the kanban stages of a CRM funnel, in order. Use them to see where records sit. Uspacy API: GET /crm/v1/entities/{entityType}/kanban/stage/."
+        },
+        {
+          "name": "uspacy_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "List tasks, one page at a time. Uspacy API: GET /tasks/v1/tasks."
+        },
+        {
+          "name": "uspacy_get_task",
+          "type": "read",
+          "title": "Get a task",
+          "description": "Get one task by id, with its checklists and custom fields. Uspacy API: GET /tasks/v1/tasks/{id}/."
+        },
+        {
+          "name": "uspacy_create_task",
+          "type": "write",
+          "title": "Create a task",
+          "description": "Create a task in the portal. This writes new data and notifies the responsible user. Uspacy API: POST /tasks/v1/tasks."
+        },
+        {
+          "name": "uspacy_update_task",
+          "type": "write",
+          "title": "Update a task",
+          "description": "Change the title or description of a task. Send only the fields to change. Uspacy API: PATCH /tasks/v1/tasks/{id}."
+        },
+        {
+          "name": "uspacy_create_crm_entity",
+          "type": "write",
+          "title": "Create a CRM record",
+          "description": "Create a CRM contact, company, lead or deal with the given field values. This writes new data. Uspacy API: POST /crm/v1/entities/{entityType}/."
+        },
+        {
+          "name": "uspacy_update_crm_entity",
+          "type": "write",
+          "title": "Update a CRM record",
+          "description": "Change the given fields of one CRM record. Send only the fields to change. Uspacy API: PATCH /crm/v1/entities/{entityType}/{id}."
+        },
+        {
+          "name": "uspacy_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "uspacy_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Uspacy tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "uspacy_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Uspacy (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "uspacy_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Uspacy Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run uspacy_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which open deals are in the negotiation stage, and who owns them?",
+        "Which deals sit in each stage of our main sales funnel?",
+        "Create a task for Maria to call the Berlin client on Friday.",
+        "List the custom fields of our leads so I can use the right codes."
+      ]
+    },
+    {
+      "slug": "upsales",
+      "name": "Upsales",
+      "category": "crm",
+      "description": "Read companies, contacts, orders and activities; create companies and activities in Upsales.",
+      "endpoint": "https://upsales.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Upsales API key"
+          }
+        ],
+        "hint": "Create it in Upsales settings (an admin user creates API keys). Your key is used only to call the Upsales API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "upsales_get_self",
+          "type": "read",
+          "title": "Get the connected user",
+          "description": "Return the Upsales user and company that the connected API key belongs to. Call this first to confirm which account is connected. Upsales API: GET /api/v2/self."
+        },
+        {
+          "name": "upsales_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List the Upsales users (sales reps and admins) of the account, with their roles. Use the ids in other tools' filters or in create calls. Upsales API: GET /api/v2/users."
+        },
+        {
+          "name": "upsales_list_accounts",
+          "type": "read",
+          "title": "List accounts",
+          "description": "List companies (accounts) in Upsales. Use filters such as {\"name\": \"Acme\"} or {\"regDate\": \"gte:2026-01-01\"}. Upsales API: GET /api/v2/accounts/."
+        },
+        {
+          "name": "upsales_get_account",
+          "type": "read",
+          "title": "Get an account",
+          "description": "Return one company (account) by its Upsales id, with users, addresses and custom fields. Upsales API: GET /api/v2/accounts/{id}."
+        },
+        {
+          "name": "upsales_create_account",
+          "type": "write",
+          "title": "Create an account",
+          "description": "Create a company (account) in Upsales. Writes data: check the name first. Upsales API: POST /api/v2/accounts/."
+        },
+        {
+          "name": "upsales_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List contacts (people) in Upsales. Example filters: {\"email\": \"jane@acme.com\"} for an exact match, or {\"regDate\": \"gte:2026-01-01\"}. Upsales API: GET /api/v2/contacts/."
+        },
+        {
+          "name": "upsales_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Return one contact (person) by its Upsales id. Upsales API: GET /api/v2/contacts/{id}."
+        },
+        {
+          "name": "upsales_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List sales orders (opportunities) in Upsales. Example filters: {\"value\": \"gt:100000\"} or {\"date\": \"gte:2026-01-01\"}. Upsales API: GET /api/v2/orders."
+        },
+        {
+          "name": "upsales_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Return one sales order by its Upsales id, with its rows and stage. Upsales API: GET /api/v2/orders/{id}."
+        },
+        {
+          "name": "upsales_list_order_stages",
+          "type": "read",
+          "title": "List order stages",
+          "description": "List the order stages (sales pipeline steps) with their ids, so order filters can use them. Upsales API: GET /api/v2/orderstages."
+        },
+        {
+          "name": "upsales_list_agreements",
+          "type": "read",
+          "title": "List agreements",
+          "description": "List agreements (recurring contracts) in Upsales. Upsales API: GET /api/v2/agreements/."
+        },
+        {
+          "name": "upsales_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List projects in Upsales. Upsales API: GET /api/v2/projects."
+        },
+        {
+          "name": "upsales_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products in the Upsales product catalogue with their prices. Upsales API: GET /api/v2/products."
+        },
+        {
+          "name": "upsales_list_activities",
+          "type": "read",
+          "title": "List activities",
+          "description": "List activities (to-dos, calls, meetings) in Upsales. Example filters: {\"date\": \"gte:2026-11-01\"} or {\"client.id\": \"1234\"} for one company. Upsales API: GET /api/v2/activities/."
+        },
+        {
+          "name": "upsales_get_activity",
+          "type": "read",
+          "title": "Get an activity",
+          "description": "Return one activity by its Upsales id. Upsales API: GET /api/v2/activities/{id}."
+        },
+        {
+          "name": "upsales_create_activity",
+          "type": "write",
+          "title": "Create an activity",
+          "description": "Create an activity (to-do or meeting) in Upsales, optionally linked to a company, contacts and users. Writes data. Upsales API: POST /api/v2/activities/."
+        },
+        {
+          "name": "upsales_list_appointments",
+          "type": "read",
+          "title": "List appointments",
+          "description": "List appointments (booked meetings) in Upsales. Upsales API: GET /api/v2/appointments."
+        },
+        {
+          "name": "upsales_list_tickets",
+          "type": "read",
+          "title": "List support tickets",
+          "description": "List support tickets in Upsales. Upsales API: GET /api/v2/tickets/."
+        },
+        {
+          "name": "upsales_list_custom_fields",
+          "type": "read",
+          "title": "List custom fields",
+          "description": "List the custom field definitions for one entity type, with their ids. Use the ids in filters such as custom=eq:<fieldId>:<value> on the matching list tools. Upsales API: GET /api/v2/customfields/{entity}."
+        },
+        {
+          "name": "upsales_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "upsales_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Upsales tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "upsales_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Upsales (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "upsales_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Upsales Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run upsales_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which companies did we add this month?",
+        "List open orders above 100000 with their stages.",
+        "Show all activities for company 1234 from the last 30 days.",
+        "Create a to-do for user 5 on company 1234 for next Friday."
+      ]
+    },
+    {
+      "slug": "zort",
+      "name": "ZORT",
+      "category": "inventory",
+      "description": "Read products, stock, orders and contacts; increase or decrease stock in ZORT.",
+      "endpoint": "https://zort.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "ZORT store name"
+          },
+          {
+            "label": "ZORT API key"
+          },
+          {
+            "label": "ZORT API secret"
+          }
+        ],
+        "hint": "Create them in ZORT → **Settings → Integration → ZORT Connect → ZORT API** → Generate. Choose the warehouse the key should access. The key gives access to that store's data through the ZORT API. Your credentials are used only to call the API for you and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "zort_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products with SKU, prices, stock and available stock. Set include_inventory to get the stock per warehouse. ZORT API: GET /Product/GetProducts."
+        },
+        {
+          "name": "zort_get_product",
+          "type": "read",
+          "title": "Get product",
+          "description": "Get one product with its variants, stock, properties and images. ZORT API: GET /Product/GetProductDetail."
+        },
+        {
+          "name": "zort_list_warehouses",
+          "type": "read",
+          "title": "List warehouses",
+          "description": "List the warehouses and branches with their codes. Use the code in stock and order tools. ZORT API: GET /Warehouse/GetWarehouses."
+        },
+        {
+          "name": "zort_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List customer and supplier contacts. ZORT API: GET /Contact/GetContacts."
+        },
+        {
+          "name": "zort_get_contact",
+          "type": "read",
+          "title": "Get contact",
+          "description": "Get one contact with its tax id, phone and sub-contacts. ZORT API: GET /Contact/GetContactDetail."
+        },
+        {
+          "name": "zort_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List sales orders with status, payment status and amounts. Filter by dates, status codes or warehouse. ZORT API: GET /Order/GetOrders."
+        },
+        {
+          "name": "zort_get_order",
+          "type": "read",
+          "title": "Get order",
+          "description": "Get one sales order with its lines, payments and customer. Give the ZORT id or the order number. ZORT API: GET /Order/GetOrderDetail."
+        },
+        {
+          "name": "zort_list_purchase_orders",
+          "type": "read",
+          "title": "List purchase orders",
+          "description": "List purchase orders to suppliers with their dates and status. ZORT API: GET /PurchaseOrder/GetPurchaseOrders."
+        },
+        {
+          "name": "zort_list_quotations",
+          "type": "read",
+          "title": "List quotations",
+          "description": "List sales quotations with their dates and status. ZORT API: GET /Quotation/GetQuotations."
+        },
+        {
+          "name": "zort_increase_stock",
+          "type": "write",
+          "title": "Increase stock",
+          "description": "Add stock to products in one warehouse. Each line needs a productid or a sku. Optional cost per unit. Changes live stock in ZORT. ZORT API: POST /Product/IncreaseProductStockList."
+        },
+        {
+          "name": "zort_decrease_stock",
+          "type": "write",
+          "title": "Decrease stock",
+          "description": "Remove stock from products in one warehouse. Each line needs a productid or a sku. Changes live stock in ZORT. ZORT API: POST /Product/DecreaseProductStockList."
+        },
+        {
+          "name": "zort_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "zort_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the ZORT tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "zort_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for ZORT (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "zort_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's ZORT Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run zort_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "What is the stock of SKU P0001 in each warehouse?",
+        "Show me the orders from last week that are still pending payment.",
+        "Find the contact with the tax number 12345678 and list their open quotations.",
+        "Add 20 units of SKU P0001 to warehouse W0001 at a cost of 9.50 each."
+      ]
+    },
+    {
+      "slug": "afosto",
+      "name": "Afosto",
+      "category": "ecommerce",
+      "description": "Read orders, stock, deliveries, parcels and invoices in Afosto.",
+      "endpoint": "https://afosto.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Afosto API key"
+          }
+        ],
+        "hint": "In Afosto, go to **Settings → API** and create an API key. Your key is used only to call the Afosto API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "afosto_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List orders with status, totals, currency, ordered date and customer. Filter by exact order number(s) or customer email. Use pageInfo.endCursor as `after` for the next page."
+        },
+        {
+          "name": "afosto_get_order",
+          "type": "read",
+          "title": "Get order",
+          "description": "Get one order with its items, payments, deliveries, customer and channel. Use the Afosto order id (not the order number)."
+        },
+        {
+          "name": "afosto_list_products",
+          "type": "read",
+          "title": "List products by SKU",
+          "description": "Look up products by their SKUs (up to 50 per call). Returns core catalogue fields."
+        },
+        {
+          "name": "afosto_get_product",
+          "type": "read",
+          "title": "Get product",
+          "description": "Get one product by its SKU, with core catalogue fields."
+        },
+        {
+          "name": "afosto_list_inventory",
+          "type": "read",
+          "title": "List inventory",
+          "description": "List stock lines with on-hand, available, reserved, committed and expected quantities. Filter by SKU and/or warehouse id."
+        },
+        {
+          "name": "afosto_list_warehouses",
+          "type": "read",
+          "title": "List warehouses",
+          "description": "List warehouses with their type and position counts."
+        },
+        {
+          "name": "afosto_list_locations",
+          "type": "read",
+          "title": "List locations",
+          "description": "List shop and warehouse locations with their names and timestamps."
+        },
+        {
+          "name": "afosto_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List customer contacts with name, email and block status. Use pageInfo.endCursor as `after` for the next page."
+        },
+        {
+          "name": "afosto_get_contact",
+          "type": "read",
+          "title": "Get contact",
+          "description": "Get one customer contact by its Afosto id."
+        },
+        {
+          "name": "afosto_get_invoice",
+          "type": "read",
+          "title": "Get invoice",
+          "description": "Get one invoice with its number, totals, currency and PDF link."
+        },
+        {
+          "name": "afosto_list_payment_methods",
+          "type": "read",
+          "title": "List payment methods",
+          "description": "List the payment methods of this account, with enabled and manual flags."
+        },
+        {
+          "name": "afosto_get_delivery",
+          "type": "read",
+          "title": "Get delivery",
+          "description": "Get one delivery with its status, dates and parcels (with track-and-trace numbers)."
+        },
+        {
+          "name": "afosto_list_parcels",
+          "type": "read",
+          "title": "List parcels",
+          "description": "List parcels, filtered by delivery id or track-and-trace number."
+        },
+        {
+          "name": "afosto_get_parcel",
+          "type": "read",
+          "title": "Get parcel",
+          "description": "Get one parcel with its status and track-and-trace link."
+        },
+        {
+          "name": "afosto_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "afosto_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Afosto tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "afosto_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Afosto (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "afosto_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Afosto Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run afosto_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show me the orders from this week that are still open.",
+        "What is the stock of SKU ABC-123 in each warehouse?",
+        "Find the customer with this email and list their latest orders.",
+        "Which parcels of delivery 4711 have a track-and-trace link?"
+      ]
     }
   ]
 }

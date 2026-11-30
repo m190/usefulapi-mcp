@@ -1569,6 +1569,17 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [FGO](servers/fgo/) | accounting | 11 | API token | [servers/fgo/](servers/fgo/) |
 | [theMarketer](servers/themarketer/) | email-marketing | 12 | API token | [servers/themarketer/](servers/themarketer/) |
 | [Wafeq](servers/wafeq/) | accounting | 19 | API token | [servers/wafeq/](servers/wafeq/) |
+| [Fireberry](servers/fireberry/) | crm | 11 | API token | [servers/fireberry/](servers/fireberry/) |
+| [Shiprocket](servers/shiprocket/) | shipping | 17 | API token | [servers/shiprocket/](servers/shiprocket/) |
+| [Gallabox](servers/gallabox/) | messaging | 16 | API token | [servers/gallabox/](servers/gallabox/) |
+| [Keka](servers/keka/) | hr | 14 | API token | [servers/keka/](servers/keka/) |
+| [MSG91](servers/msg91/) | messaging | 14 | API token | [servers/msg91/](servers/msg91/) |
+| [FlowAccount](servers/flowaccount/) | accounting | 27 | API token | [servers/flowaccount/](servers/flowaccount/) |
+| [Teach 'n Go](servers/teach-n-go/) | education | 18 | API token | [servers/teach-n-go/](servers/teach-n-go/) |
+| [Uspacy](servers/uspacy/) | crm | 18 | API token | [servers/uspacy/](servers/uspacy/) |
+| [Upsales](servers/upsales/) | crm | 23 | API token | [servers/upsales/](servers/upsales/) |
+| [ZORT](servers/zort/) | inventory | 15 | API token | [servers/zort/](servers/zort/) |
+| [Afosto](servers/afosto/) | ecommerce | 18 | API token | [servers/afosto/](servers/afosto/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
