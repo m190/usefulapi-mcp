@@ -45,6 +45,8 @@ On first connect you'll paste your DNSimple API token. It's validated, stored pe
 | `dnsimple_create_zone_record` | **write** | Create a zone record |
 | `dnsimple_update_zone_record` | **write** | Update a zone record |
 | `dnsimple_delete_zone_record` | **write** | Delete a zone record |
+| `dnsimple_register_domain` | **write** | Register a domain |
+| `dnsimple_set_domain_nameservers` | **write** | Change domain nameservers |
 | `dnsimple_usage_status` | meta | Usage status (free-tier meter) |
 | `dnsimple_request_feature` | meta | Request a missing feature |
 | `dnsimple_upgrade` | meta | Upgrade to Pro or Pro+ |

@@ -54,6 +54,7 @@ keys in config files.
 | `tailscale_set_device_tags` | **write** | Set device tags |
 | `tailscale_expire_device_key` | **write** | Expire device key |
 | `tailscale_set_device_routes` | **write** | Set device routes |
+| `tailscale_set_policy_file` | **write** | Set policy file |
 | `tailscale_create_auth_key` | **write** | Create auth key |
 | `tailscale_delete_key` | **write** | Delete key |
 | `tailscale_delete_device` | **write** | Delete device |

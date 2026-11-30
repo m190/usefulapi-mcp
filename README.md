@@ -44,7 +44,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Customer.io](servers/customerio/) | marketing | 17 | API token | [servers/customerio/](servers/customerio/) |
 | [DailyMed](servers/dailymed/) | health-data | 16 | API token | [servers/dailymed/](servers/dailymed/) |
 | [DeepInfra](servers/deepinfra/) | ai-infra | 22 | API token | [servers/deepinfra/](servers/deepinfra/) |
-| [DNSimple](servers/dnsimple/) | dns | 16 | API token | [servers/dnsimple/](servers/dnsimple/) |
+| [DNSimple](servers/dnsimple/) | dns | 18 | API token | [servers/dnsimple/](servers/dnsimple/) |
 | [DocRaptor](servers/docraptor/) | documents | 8 | API token | [servers/docraptor/](servers/docraptor/) |
 | [Documenso](servers/documenso/) | esignature | 20 | API token | [servers/documenso/](servers/documenso/) |
 | [DrChrono](servers/drchrono/) | healthcare | 19 | API token | [servers/drchrono/](servers/drchrono/) |
@@ -143,7 +143,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Stream](servers/stream/) | chat | 17 | API token | [servers/stream/](servers/stream/) |
 | [Svix](servers/svix/) | dev-infra | 23 | API token | [servers/svix/](servers/svix/) |
 | [Swell](servers/swell/) | ecommerce | 20 | API token | [servers/swell/](servers/swell/) |
-| [Tailscale](servers/tailscale/) | devops | 26 | API token | [servers/tailscale/](servers/tailscale/) |
+| [Tailscale](servers/tailscale/) | devops | 27 | API token | [servers/tailscale/](servers/tailscale/) |
 | [Text-Em-All](servers/text-em-all/) | communications | 18 | API token | [servers/text-em-all/](servers/text-em-all/) |
 | [Trigger.dev](servers/trigger-dev/) | dev-infra | 26 | API token | [servers/trigger-dev/](servers/trigger-dev/) |
 | [Twenty](servers/twenty/) | crm | 24 | API token | [servers/twenty/](servers/twenty/) |
