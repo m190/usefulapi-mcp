@@ -1662,6 +1662,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [GrowSurf](servers/growsurf/) | marketing | 22 | API token | [servers/growsurf/](servers/growsurf/) |
 | [Ubidots](servers/ubidots/) | data | 12 | API token | [servers/ubidots/](servers/ubidots/) |
 | [Avaza](servers/avaza/) | project-management | 25 | API token | [servers/avaza/](servers/avaza/) |
+| [Solve360](servers/solve-crm/) | crm | 12 | API token | [servers/solve-crm/](servers/solve-crm/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
