@@ -127164,7 +127164,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.8.0",
+      "version": "1.8.2",
       "login": {
         "kind": "key",
         "fields": [
@@ -269112,6 +269112,211 @@
         "Add jane@example.com to my 'Trial users' list with first name Jane.",
         "Unsubscribe bob@example.com from all campaign email.",
         "Show me the contact lists and how many contacts each one has."
+      ]
+    },
+    {
+      "slug": "shippypro",
+      "name": "ShippyPro",
+      "category": "shipping",
+      "description": "Quote carrier rates, buy and void labels, track parcels and read orders in ShippyPro.",
+      "endpoint": "https://shippypro.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.1.1",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "ShippyPro API key"
+          }
+        ],
+        "hint": "Find it in ShippyPro → **Settings → API** ([shippypro.com/panel/apikeys.html](https://www.shippypro.com/panel/apikeys.html)). Your ShippyPro plan must include API access: ShippyPro lists full API access on its Enterprise plan. Your key is used only to call the ShippyPro API on your behalf; it is never shown to anyone. Buying a label costs money: the assistant is told to ask you first, but you stay responsible for what it buys with this key."
+      },
+      "tools": [
+        {
+          "name": "shippypro_ping",
+          "type": "read",
+          "title": "Check connection",
+          "description": "Check that the ShippyPro API answers and accepts the connected API key. POST /v1/Ping."
+        },
+        {
+          "name": "shippypro_list_carriers",
+          "type": "read",
+          "title": "List carriers",
+          "description": "List the carrier connections of the account: carrier name, CarrierID (needed by rates, shipping and pickups), service, label and the list of services. Carrier credentials are never requested. POST /v1/GetCarriers."
+        },
+        {
+          "name": "shippypro_get_carrier_options",
+          "type": "read",
+          "title": "Get carrier options",
+          "description": "The options a carrier connection supports (for example Saturday delivery, signature), with their parameters and prices. Give a recipient address to also get its pick-up/drop-off point options. Pass chosen options as carrier_options to rates and shipping. POST /v1/GetCarrierOptions."
+        },
+        {
+          "name": "shippypro_list_carrier_package_types",
+          "type": "read",
+          "title": "List carrier package types",
+          "description": "The predefined package types per carrier (name, dimensions and the numeric value used as a parcel's package). POST /v1/GetCarrierPackagesTypes."
+        },
+        {
+          "name": "shippypro_list_marketplaces",
+          "type": "read",
+          "title": "List marketplaces",
+          "description": "The sales channels (marketplaces, shops) connected to the account, with their MarketplaceID and label. POST /v1/GetMarketplaces."
+        },
+        {
+          "name": "shippypro_get_rates",
+          "type": "read",
+          "title": "Get shipping rates",
+          "description": "Quote the rates of the connected carriers for one shipment: carrier, CarrierID, service, price, delivery days and per-carrier errors. A quote only: nothing is bought. Use the result's carrier, service and CarrierID with shippypro_ship. Shipping rules of the account apply. POST /v1/GetRates."
+        },
+        {
+          "name": "shippypro_check_address",
+          "type": "read",
+          "title": "Check address",
+          "description": "Validate a delivery address with a carrier (GLS Italy, TNT Italy) or by geocoding, and return messages, suggestions, a corrected address and an accuracy score (95, 75, 60 or 40). Use carrier_name \"Generic\" to skip carrier-side validation. POST /v1/CheckAddress."
+        },
+        {
+          "name": "shippypro_is_residential_address",
+          "type": "read",
+          "title": "Is residential address",
+          "description": "Tell whether an address is a home (residential) address. Use a validated, well-formed address. POST /v1/IsResidentialAddress."
+        },
+        {
+          "name": "shippypro_get_dropoff_points",
+          "type": "read",
+          "title": "Find drop-off points",
+          "description": "Find the nearest pick-up and drop-off (PUDO) points of the connected carriers around a city/zip/country or a latitude/longitude. Give either city, zip and country together, or lat and lng. POST /v1/GetDropOffPoints."
+        },
+        {
+          "name": "shippypro_get_tracking",
+          "type": "read",
+          "title": "Get tracking",
+          "description": "Current tracking status of a shipment by tracking number: carrier, status code (1 info received, 2 in transit, 3 out for delivery, 4 missed delivery, 5 exception, 6 delivered), extended status code, estimated delivery and tracking events. ShippyPro advises webhooks, not this call, for bulk tracking. POST /v1/GetTracking."
+        },
+        {
+          "name": "shippypro_get_order",
+          "type": "read",
+          "title": "Get order",
+          "description": "One order or shipment by its ShippyPro OrderID: your TransactionID, carrier, tracking number and link, status and label URLs. POST /v1/GetOrder."
+        },
+        {
+          "name": "shippypro_get_label_url",
+          "type": "read",
+          "title": "Get label URL",
+          "description": "The label URL(s), tracking number, carrier and status of a shipped order. The base64 label data is not returned, only the URLs. LabelURL is an empty list when the order is in error, a string for one label, a list for several. POST /v1/GetLabelUrl."
+        },
+        {
+          "name": "shippypro_list_pending_orders",
+          "type": "read",
+          "title": "List pending orders",
+          "description": "Orders imported into ShippyPro that are not shipped yet (items, address, marketplace, status). Filter by order date or your TransactionID. The list is cut to `limit` records. POST /v1/GetPendingOrders."
+        },
+        {
+          "name": "shippypro_list_shipped_orders",
+          "type": "read",
+          "title": "List shipped orders",
+          "description": "Orders with a generated label in a date range (addresses, carrier, service, tracking code, status, label URL). Filter by carrier, status, TransactionID or OrderIDs. Use it to check whether a label already exists before shipping again. The list is cut to `limit` records. POST /v1/GetShippedOrders."
+        },
+        {
+          "name": "shippypro_get_shipments_report",
+          "type": "read",
+          "title": "Shipments report",
+          "description": "Shipments and returns generated in a date range, with addresses, parcels, carrier, tracking and costs. Optional items and deleted orders. The list is cut to `limit` records. POST /v1/GetShipmentsReport."
+        },
+        {
+          "name": "shippypro_get_returns_report",
+          "type": "read",
+          "title": "Returns report",
+          "description": "Returns created in a date range: status, reason, date and the original outbound order. The list is cut to `limit` records. POST /v1/GetReturnsReport."
+        },
+        {
+          "name": "shippypro_get_detailed_pricing",
+          "type": "read",
+          "title": "Get detailed pricing",
+          "description": "The estimated price breakdown (zone, weight range, tariff components) of an existing order. Only for carriers without live rates, with zones and prices configured in the account. POST /v1/GetDetailedPricing."
+        },
+        {
+          "name": "shippypro_list_pickups",
+          "type": "read",
+          "title": "List pickups",
+          "description": "Scheduled carrier pickups: carrier, date, time windows, address, ConfirmationID and orders. Without a filter, all scheduled pickups are returned. POST /v1/GetPickups."
+        },
+        {
+          "name": "shippypro_ship",
+          "type": "write",
+          "title": "Buy a shipping label",
+          "description": "WRITE, COSTS MONEY: creates a shipment and buys its shipping label from the chosen carrier; the carrier charge is billed to the user's ShippyPro/carrier account and the order counts toward the ShippyPro plan. Only call it after the user confirmed the carrier, service, price (from shippypro_get_rates), addresses and parcels. It is NOT retried. If the call fails or times out, first check shippypro_list_shipped_orders (by transaction_id) before trying again, or a second label may be bought. A label is reversed only with shippypro_void_shipments, which not every carrier supports and which may not refund. Returns NewOrderID, label URL(s) and tracking. POST /v1/Ship."
+        },
+        {
+          "name": "shippypro_void_shipments",
+          "type": "write",
+          "title": "Void shipments",
+          "description": "WRITE, hard to undo: cancels (voids) previously created shipments in ShippyPro so their labels are no longer valid. Not every carrier supports voiding, and a refund is not guaranteed; for carriers without void support cancel at the carrier's site. A void cannot be undone and the label cannot be reused. Voiding one parcel of a progressive multiparcel group closes the whole group. Confirm the OrderIDs with the user first. POST /v1/VoidShipments."
+        },
+        {
+          "name": "shippypro_delete_pending_order",
+          "type": "write",
+          "title": "Delete pending order",
+          "description": "WRITE, destructive: deletes an order that is not shipped yet from ShippyPro. A shipped order cannot be deleted this way (void it). Confirm with the user first. Needs your TransactionID and, for API orders, the APIOrdersID of the marketplace (see shippypro_list_marketplaces). POST /v1/DeletePendingOrder."
+        },
+        {
+          "name": "shippypro_cancel_pickup",
+          "type": "write",
+          "title": "Cancel pickup",
+          "description": "WRITE, destructive: cancels a scheduled carrier pickup. Get carrier, CarrierID, ConfirmationID and the pickup time from shippypro_list_pickups. Confirm with the user first. POST /v1/CancelPickup."
+        },
+        {
+          "name": "shippypro_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "shippypro_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the ShippyPro tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "shippypro_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for ShippyPro (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "shippypro_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's ShippyPro Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run shippypro_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Where is the parcel with tracking code 1Z999AA10123456784 now?",
+        "Which orders are still pending in ShippyPro and not shipped yet?",
+        "Compare the rates of my carriers for a 2 kg parcel from Milan to Paris.",
+        "Show the shipments report for last week and the returns in the same period."
       ]
     }
   ]
