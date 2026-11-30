@@ -1643,6 +1643,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [SendFox](servers/sendfox/) | email-marketing | 38 | API token | [servers/sendfox/](servers/sendfox/) |
 | [Mailrelay](servers/mailrelay/) | email-marketing | 27 | API token | [servers/mailrelay/](servers/mailrelay/) |
 | [Coassemble](servers/coassemble/) | education | 21 | API token | [servers/coassemble/](servers/coassemble/) |
+| [Signeasy](servers/signeasy/) | esignature | 14 | OAuth | [servers/signeasy/](servers/signeasy/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
