@@ -1561,6 +1561,14 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [OBUMA](servers/obuma/) | business-operations | 26 | API token | [servers/obuma/](servers/obuma/) |
 | [Nectar CRM](servers/nectar-crm/) | crm | 21 | API token | [servers/nectar-crm/](servers/nectar-crm/) |
 | [SparkLayer](servers/sparklayer/) | ecommerce | 29 | API token | [servers/sparklayer/](servers/sparklayer/) |
+| [PlanRadar](servers/planradar/) | project-management | 13 | API token | [servers/planradar/](servers/planradar/) |
+| [GetAccept](servers/getaccept/) | esignature | 31 | API token | [servers/getaccept/](servers/getaccept/) |
+| [Thanks.io](servers/thanks-io/) | direct-mail | 22 | API token | [servers/thanks-io/](servers/thanks-io/) |
+| [Cloud CMA](servers/cloud-cma/) | real-estate | 7 | API token | [servers/cloud-cma/](servers/cloud-cma/) |
+| [MiniCRM](servers/minicrm/) | crm | 12 | API token | [servers/minicrm/](servers/minicrm/) |
+| [FGO](servers/fgo/) | accounting | 11 | API token | [servers/fgo/](servers/fgo/) |
+| [theMarketer](servers/themarketer/) | email-marketing | 12 | API token | [servers/themarketer/](servers/themarketer/) |
+| [Wafeq](servers/wafeq/) | accounting | 19 | API token | [servers/wafeq/](servers/wafeq/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

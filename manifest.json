@@ -259506,6 +259506,1178 @@
         "Which SKUs are low on stock in the Main warehouse?",
         "What discounts apply to the 'Trade' customer group right now?"
       ]
+    },
+    {
+      "slug": "planradar",
+      "name": "PlanRadar",
+      "category": "project-management",
+      "description": "Read projects, tickets, lists, documents and approval requests in PlanRadar.",
+      "endpoint": "https://planradar.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "PlanRadar API key (personal access token)"
+          },
+          {
+            "label": "PlanRadar account id (customer_id)"
+          }
+        ],
+        "hint": "Create the token in PlanRadar → **Settings → Profile → Personal access tokens**. The token must belong to an in-house user with the **API Access** permission, and the account needs a Pro or Enterprise plan. The account id is the `customer_id` in your PlanRadar API URLs (`/api/v1/<customer_id>/…`). Both are used only to call the API on your behalf; neither is shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "planradar_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List the projects in the PlanRadar account, with their ids, names, countries and dates. Start here to find a project_id for the other tools. Open API: GET /api/v1/{customer_id}/projects."
+        },
+        {
+          "name": "planradar_list_lists",
+          "type": "read",
+          "title": "List lists",
+          "description": "List the lists (checklists and forms that link to tickets) in the account. Pass last_sync_date to get only lists changed since that Unix time in seconds. Open API: GET /api/v1/{customer_id}/lists/."
+        },
+        {
+          "name": "planradar_list_tickets",
+          "type": "read",
+          "title": "List tickets",
+          "description": "List the tickets of one project, with their status, type and typed-values. Custom fields appear as ids under typed-values: map them to names with planradar_get_ticket_type. Open API: GET /api/v1/{customer_id}/projects/{project_id}/tickets/."
+        },
+        {
+          "name": "planradar_get_ticket",
+          "type": "read",
+          "title": "Get ticket",
+          "description": "Get one ticket of a project by its uuid, with all predefined fields and typed-values. Open API: GET /api/v1/{customer_id}/projects/{project_id}/tickets/{uuid}."
+        },
+        {
+          "name": "planradar_list_ticket_types",
+          "type": "read",
+          "title": "List ticket types",
+          "description": "List the ticket types (forms) of the account. Each type defines its custom fields. Open API: GET /api/v1/{customer_id}/ticket_types."
+        },
+        {
+          "name": "planradar_get_ticket_type",
+          "type": "read",
+          "title": "Get ticket type",
+          "description": "Get one ticket type, including the mapping from custom field ids to readable field names. Open API: GET /api/v1/{customer_id}/ticket_types/{ticket_type_id}."
+        },
+        {
+          "name": "planradar_list_filters",
+          "type": "read",
+          "title": "List filters",
+          "description": "List the saved ticket filters of one project. Open API: GET /api/v2/{customer_id}/projects/{project_id}/filters."
+        },
+        {
+          "name": "planradar_list_documents",
+          "type": "read",
+          "title": "List documents",
+          "description": "List the files and folders of one project's document management. Pass parent_id (a folder uuid) to list one folder only. Open API: GET /api/v2/{customer_id}/projects/{project_id}/dms/nodes."
+        },
+        {
+          "name": "planradar_list_approval_requests",
+          "type": "read",
+          "title": "List approval requests",
+          "description": "List the approval requests of one project (documents sent for approval). Open API: GET /api/v2/{customer_id}/projects/{project_id}/approval_requests."
+        },
+        {
+          "name": "planradar_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "planradar_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the PlanRadar tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "planradar_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for PlanRadar (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "planradar_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's PlanRadar Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run planradar_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which projects in PlanRadar have open tickets, and how many?",
+        "Show me the tickets in the Riverside project that are still open.",
+        "What custom fields does our inspection ticket type have?",
+        "List the documents in the Contracts folder of project Harbour Tower."
+      ]
+    },
+    {
+      "slug": "getaccept",
+      "name": "GetAccept",
+      "category": "esignature",
+      "description": "Read documents, signing status, templates and contacts; create drafts and comments in GetAccept.",
+      "endpoint": "https://getaccept.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "GetAccept e-mail"
+          },
+          {
+            "label": "GetAccept password"
+          },
+          {
+            "label": "GetAccept entity id (optional)",
+            "optional": true
+          }
+        ],
+        "hint": "Your password is used once to get an access token from GetAccept and is not stored. The token lasts 60 days; reconnect after it expires. API access is a paid add-on that GetAccept sets up for your account. Leave the entity id empty unless your user belongs to several GetAccept accounts."
+      },
+      "tools": [
+        {
+          "name": "getaccept_whoami",
+          "type": "read",
+          "title": "Check the connection",
+          "description": "Check the connected GetAccept login. Returns the user and the entity (account) ids and names. Call it first to confirm the connection works. GetAccept API: GET /v1/test."
+        },
+        {
+          "name": "getaccept_get_current_user",
+          "type": "read",
+          "title": "Get the signed-in user",
+          "description": "Get the signed-in user and the entities (accounts) this user can access. GetAccept API: GET /v1/users/me."
+        },
+        {
+          "name": "getaccept_get_my_statistics",
+          "type": "read",
+          "title": "Get my statistics",
+          "description": "Get document statistics for the signed-in user. The figures cover your own documents; set showall to include every user's documents in the entity. The performers list ranks the top users of the whole entity. GetAccept API: GET /v1/users/me/statistics."
+        },
+        {
+          "name": "getaccept_list_documents",
+          "type": "read",
+          "title": "List documents",
+          "description": "List the documents the user can see (proposals, quotes, contracts). Filter by your own external id, sort, and page with offset and limit. GetAccept API: GET /v1/documents."
+        },
+        {
+          "name": "getaccept_get_document",
+          "type": "read",
+          "title": "Get a document",
+          "description": "Get one document with its details. Set with_attachments or with_stats to add those parts. GetAccept API: GET /v1/documents/{id}."
+        },
+        {
+          "name": "getaccept_get_document_status",
+          "type": "read",
+          "title": "Get document status",
+          "description": "Get the status of one document and the rejection reason, if any. GetAccept API: GET /v1/documents/{id}/status."
+        },
+        {
+          "name": "getaccept_list_document_recipients",
+          "type": "read",
+          "title": "List document recipients",
+          "description": "List the recipients of one document, with their roles and signing state. GetAccept API: GET /v1/documents/{id}/recipients."
+        },
+        {
+          "name": "getaccept_list_document_events",
+          "type": "read",
+          "title": "List document events",
+          "description": "List the events of one document, such as views and signatures. GetAccept API: GET /v1/documents/{documentId}/events."
+        },
+        {
+          "name": "getaccept_get_document_log",
+          "type": "read",
+          "title": "Get document log",
+          "description": "Get the audit log of one document. GetAccept API: GET /v1/documents/{documentId}/log."
+        },
+        {
+          "name": "getaccept_list_document_comments",
+          "type": "read",
+          "title": "List document comments",
+          "description": "List the comments on one document. GetAccept API: GET /v1/documents/{documentId}/comments."
+        },
+        {
+          "name": "getaccept_list_latest_comments",
+          "type": "read",
+          "title": "List latest comments",
+          "description": "List the newest comment on each document. By default only your own documents are included; set showall to widen the list to the whole entity. GetAccept API: GET /v1/comments/latest."
+        },
+        {
+          "name": "getaccept_get_document_reminder_data",
+          "type": "read",
+          "title": "Get manual SMS reminder data",
+          "description": "Get the data needed to send a manual SMS reminder for one document. It does not list reminders already sent, and it sends nothing. GetAccept API: GET /v1/documents/{documentId}/reminders."
+        },
+        {
+          "name": "getaccept_get_document_field_values",
+          "type": "read",
+          "title": "Get document field values",
+          "description": "Get the filled-in field values of one document. GetAccept API: GET /v1/documents/{documentId}/field_values."
+        },
+        {
+          "name": "getaccept_list_templates",
+          "type": "read",
+          "title": "List templates",
+          "description": "List the document templates. Filter by folder or status. GetAccept API: GET /v1/templates."
+        },
+        {
+          "name": "getaccept_get_template",
+          "type": "read",
+          "title": "Get a template",
+          "description": "Get one template with its details. GetAccept API: GET /v1/templates/{templateId}."
+        },
+        {
+          "name": "getaccept_list_template_roles",
+          "type": "read",
+          "title": "List template roles",
+          "description": "List the recipient roles of one template, for example Customer or Signer. GetAccept API: GET /v1/templates/{templateId}/roles."
+        },
+        {
+          "name": "getaccept_list_template_fields",
+          "type": "read",
+          "title": "List template fields",
+          "description": "List the fields of one template. GetAccept API: GET /v1/templates/{templateId}/fields."
+        },
+        {
+          "name": "getaccept_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List the contacts of the account. Search by text, sort, and page with offset and limit. GetAccept API: GET /v1/contacts."
+        },
+        {
+          "name": "getaccept_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List the users of the account. GetAccept API: GET /v1/users."
+        },
+        {
+          "name": "getaccept_list_teams",
+          "type": "read",
+          "title": "List teams",
+          "description": "List the teams you can see. Teams with no members are not listed, so an empty result can mean an empty reply (HTTP 204). GetAccept API: GET /v1/teams."
+        },
+        {
+          "name": "getaccept_list_folders",
+          "type": "read",
+          "title": "List folders",
+          "description": "List the top-level template and archive folders only (not their subfolders). GetAccept API: GET /v1/folders."
+        },
+        {
+          "name": "getaccept_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List the products in the account's price list. Search by name or SKU, sort, and page with offset and limit (default and maximum 100). GetAccept API: GET /v1/products."
+        },
+        {
+          "name": "getaccept_list_document_types",
+          "type": "read",
+          "title": "List document types",
+          "description": "List the document types of the account, for example proposal or contract. GetAccept API: GET /v1/document-types."
+        },
+        {
+          "name": "getaccept_list_tags",
+          "type": "read",
+          "title": "List tags",
+          "description": "List the document tags of the account. GetAccept API: GET /v1/tags."
+        },
+        {
+          "name": "getaccept_create_contact",
+          "type": "write",
+          "title": "Create a contact",
+          "description": "Create a contact in the account. Give an email or a mobile number. GetAccept API: POST /v1/contacts."
+        },
+        {
+          "name": "getaccept_create_document_from_template",
+          "type": "write",
+          "title": "Create a draft document from a template",
+          "description": "Create a DRAFT document from a template. It is not sent: nobody receives it until someone sends it in GetAccept. Give the recipients by role. GetAccept API: POST /v1/documents."
+        },
+        {
+          "name": "getaccept_add_document_comment",
+          "type": "write",
+          "title": "Add a document comment",
+          "description": "Add a comment to one document. GetAccept API: POST /v1/documents/{id}/comments."
+        },
+        {
+          "name": "getaccept_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "getaccept_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the GetAccept tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "getaccept_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for GetAccept (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "getaccept_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's GetAccept Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run getaccept_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which proposals were opened this week, and by whom?",
+        "Show the status of the ACME service agreement and who has not signed yet.",
+        "Create a draft contract from the 'Service agreement' template for Jane Doe at Acme.",
+        "List the contacts whose names contain 'Smith' in our GetAccept account."
+      ]
+    },
+    {
+      "slug": "thanks-io",
+      "name": "Thanks.io",
+      "category": "direct-mail",
+      "description": "Read mailing lists and orders, estimate costs; send postcards and cancel orders in Thanks.io.",
+      "endpoint": "https://thanks-io.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Thanks.io API key"
+          }
+        ],
+        "hint": "Create the key in the Thanks.io dashboard under **Settings → API Access**, in the **API Keys** section. The key is shown only once. Orders placed through this server are charged to your Thanks.io account; turn on **Test Mode** in the same settings page to try it safely. The key is used only to call the API on your behalf."
+      },
+      "tools": [
+        {
+          "name": "thanksio_list_sub_accounts",
+          "type": "read",
+          "title": "List sub-accounts",
+          "description": "List the sub-accounts of the account (separate senders or clients). Their ids work as sub_account in the order tools. Open API: GET /sub-accounts/."
+        },
+        {
+          "name": "thanksio_get_sub_account",
+          "type": "read",
+          "title": "Get sub-account",
+          "description": "Get one sub-account by id, with its return address settings. Open API: GET /sub-accounts/{subAccountId}."
+        },
+        {
+          "name": "thanksio_list_mailing_lists",
+          "type": "read",
+          "title": "List mailing lists",
+          "description": "List the mailing lists in the account. Their ids work as mailing_list_ids in the order tools. Open API: GET /mailing-lists/."
+        },
+        {
+          "name": "thanksio_get_mailing_list",
+          "type": "read",
+          "title": "Get mailing list",
+          "description": "Get one mailing list by id: its description, sub-account and recipient count. Open API: GET /mailing-lists/{mailingListId}."
+        },
+        {
+          "name": "thanksio_list_mailing_list_recipients",
+          "type": "read",
+          "title": "List mailing list recipients",
+          "description": "List the recipients of one mailing list. Pass updated_since to get only recent changes. Open API: GET /mailing-lists-utils/recipients/{mailingListId}."
+        },
+        {
+          "name": "thanksio_get_recipient",
+          "type": "read",
+          "title": "Get recipient",
+          "description": "Get one recipient by id: name, address and custom fields. Open API: GET /recipients/{recipientId}."
+        },
+        {
+          "name": "thanksio_list_creatives",
+          "type": "read",
+          "title": "List creatives",
+          "description": "List saved creatives (an image template paired with a message template). Pass a creative id as creative_id to send it. Open API: GET /creatives/."
+        },
+        {
+          "name": "thanksio_get_creative",
+          "type": "read",
+          "title": "Get creative",
+          "description": "Get one creative by id. Open API: GET /creatives/{creativeId}."
+        },
+        {
+          "name": "thanksio_list_message_templates",
+          "type": "read",
+          "title": "List message templates",
+          "description": "List message templates (the text and handwriting used on the back of a mailer). Open API: GET /message-templates/."
+        },
+        {
+          "name": "thanksio_get_message_template",
+          "type": "read",
+          "title": "Get message template",
+          "description": "Get one message template by id. Open API: GET /message-templates/{messageTemplateId}."
+        },
+        {
+          "name": "thanksio_list_handwriting_styles",
+          "type": "read",
+          "title": "List handwriting styles",
+          "description": "List the handwriting styles you can pass as handwriting_style_id. Open API: GET /handwriting-styles."
+        },
+        {
+          "name": "thanksio_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List recent orders, newest first. Amounts are integer cents. Each order shows its estimated cost and final cost. Open API: GET /orders/list."
+        },
+        {
+          "name": "thanksio_track_order",
+          "type": "read",
+          "title": "Track order",
+          "description": "Get the printing and delivery status of one order. Open API: GET /orders/{orderId}/track."
+        },
+        {
+          "name": "thanksio_list_order_items",
+          "type": "read",
+          "title": "List order items",
+          "description": "List the mail pieces (items) inside one order, with their status. Open API: GET /orders/{orderId}/items."
+        },
+        {
+          "name": "thanksio_estimate_postcard",
+          "type": "read",
+          "title": "Estimate postcard cost",
+          "description": "Estimate the cost of a postcard order to the given recipients or mailing lists. Nothing is sent and nothing is charged. The estimate does not run address lookups, so an email-only recipient is priced as if its address were found. Open API: POST /estimate/postcard."
+        },
+        {
+          "name": "thanksio_create_recipient",
+          "type": "write",
+          "title": "Create recipient",
+          "description": "Add one recipient to a mailing list. Give a street address, or an email only if you accept that a send may charge an address lookup for it. Creates a record only; it sends no mail. Open API: POST /recipients."
+        },
+        {
+          "name": "thanksio_send_postcard",
+          "type": "write",
+          "title": "Send postcard (paid, physical mail)",
+          "description": "PAYS AND MAILS a physical postcard to the given recipients or mailing lists. Charged to the account credit or card. A mailed order cannot be recalled once printing starts. Email-only recipients are skipped unless email_lookup is true, because each address found is charged. Pass preview: true to get a preview instead of an order. Open API: POST /send/postcard."
+        },
+        {
+          "name": "thanksio_cancel_order",
+          "type": "write",
+          "title": "Cancel order",
+          "description": "Cancel an order that is still in review. The credits go back to the account. Orders that have started printing cannot be cancelled. Open API: PUT /orders/{orderId}/cancel."
+        },
+        {
+          "name": "thanksio_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "thanksio_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Thanks.io tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "thanksio_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Thanks.io (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "thanksio_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Thanks.io Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run thanksio_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which mailing lists do we have in Thanks.io, and how many recipients are in each?",
+        "Estimate the cost of a 6x9 postcard to the recipients of my spring list.",
+        "Track the status of my most recent Thanks.io order.",
+        "Cancel the order I placed this morning, if it is still in review."
+      ]
+    },
+    {
+      "slug": "cloud-cma",
+      "name": "Cloud CMA",
+      "category": "real-estate",
+      "description": "Read Homebeat leads and settings, and build CMA and property report links in Cloud CMA.",
+      "endpoint": "https://cloud-cma.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Cloud CMA API key"
+          }
+        ],
+        "hint": "Find it in Cloud CMA → **Settings → API** (or Account Settings → Integrations). Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "cloudcma_homebeat_metadata",
+          "type": "read",
+          "title": "Homebeat settings",
+          "description": "Show the account's Homebeat settings: the account id, the MLS and its property types, the allowed update frequencies, and whether the Homebeat add-on is enabled. Good first call; it also confirms the API key works. Cloud CMA API: GET /homebeats/widget."
+        },
+        {
+          "name": "cloudcma_list_homebeat_reports",
+          "type": "read",
+          "title": "List Homebeat leads",
+          "description": "List the Homebeat market-update subscriptions of the account: lead name, lead email, subject address, frequency, created date and view count. Lead contact details are personal data: use them only for the account owner's own follow-up. Cloud CMA API: GET /homebeats/report (JSON)."
+        },
+        {
+          "name": "cloudcma_report_link",
+          "type": "read",
+          "title": "Report link",
+          "description": "Build the Cloud CMA link that opens a new CMA, buyer tour, property report or flyer. The user opens the link in a browser while signed in to Cloud CMA. This tool makes no API call and creates nothing. Buyer tours need MLS numbers; a property report takes one MLS number; CMA-only fields apply to CMAs."
+        },
+        {
+          "name": "cloudcma_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "cloudcma_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Cloud CMA tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "cloudcma_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Cloud CMA (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "cloudcma_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Cloud CMA Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run cloudcma_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which Homebeat leads have the highest view counts?",
+        "What Homebeat frequencies can I offer for my MLS?",
+        "Build a Cloud CMA link for these three MLS numbers."
+      ]
+    },
+    {
+      "slug": "minicrm",
+      "name": "MiniCRM",
+      "category": "crm",
+      "description": "Search contacts, read contacts and tasks; create and update contacts and tasks in MiniCRM.",
+      "endpoint": "https://minicrm.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "MiniCRM System ID"
+          },
+          {
+            "label": "MiniCRM API key"
+          }
+        ],
+        "hint": "In MiniCRM, open the API settings to create the key. The System ID is the number or code in your MiniCRM address. The key is used only to call the MiniCRM API on your behalf; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "minicrm_search_contacts",
+          "type": "read",
+          "title": "Search contacts",
+          "description": "Search MiniCRM contacts (companies and persons) by field values, for example Email or Phone. Returns Count and Results keyed by contact id. MiniCRM API: GET Contact?<Field>=<value>."
+        },
+        {
+          "name": "minicrm_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Get all data of one MiniCRM contact (a company or a person): name, email, phone, business link and type-specific fields. MiniCRM API: GET Contact/{id}."
+        },
+        {
+          "name": "minicrm_list_tasks",
+          "type": "read",
+          "title": "List tasks of a project",
+          "description": "List the tasks of one MiniCRM project, filtered by status (Open, Closed or all). Returns Count and Results with comment, deadline, assignee and status. MiniCRM API: GET ToDoList/{projectId}?Status=."
+        },
+        {
+          "name": "minicrm_get_task",
+          "type": "read",
+          "title": "Get a task",
+          "description": "Get one MiniCRM task: project, status, deadline, comment, assignee and attachment link. MiniCRM API: GET ToDo/{id}."
+        },
+        {
+          "name": "minicrm_create_contact",
+          "type": "write",
+          "title": "Create a contact",
+          "description": "Create a MiniCRM contact. Type is required: Business uses name; Person uses first_name and last_name, and business_id links it to a company. Creates a record. MiniCRM API: PUT Contact (no id)."
+        },
+        {
+          "name": "minicrm_update_contact",
+          "type": "write",
+          "title": "Update a contact",
+          "description": "Change selected fields of an existing MiniCRM contact. Send only the fields to change; the contact type cannot change. Overwrites those fields. MiniCRM API: PUT Contact/{id}."
+        },
+        {
+          "name": "minicrm_create_task",
+          "type": "write",
+          "title": "Create a task",
+          "description": "Create a task in a MiniCRM project. project_id is required. Creates a record. MiniCRM API: PUT ToDo (no id)."
+        },
+        {
+          "name": "minicrm_update_task",
+          "type": "write",
+          "title": "Update a task",
+          "description": "Change selected fields of an existing MiniCRM task, for example mark it Closed or move the deadline. The project cannot change. Send only the fields to change. MiniCRM API: PUT ToDo/{id}."
+        },
+        {
+          "name": "minicrm_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "minicrm_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the MiniCRM tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "minicrm_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for MiniCRM (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "minicrm_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's MiniCRM Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run minicrm_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Find the MiniCRM contact with the email address jane@example.com.",
+        "List the open tasks of project 1234 with their deadlines.",
+        "Create a task in project 1234 to call the client back next Monday at 09:00.",
+        "Close task 1111 in MiniCRM."
+      ]
+    },
+    {
+      "slug": "fgo",
+      "name": "FGO",
+      "category": "accounting",
+      "description": "Read invoice status, articles and warehouses; issue invoices and add courier tracking in FGO.",
+      "endpoint": "https://fgo.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Company fiscal code (CUI)"
+          },
+          {
+            "label": "API user Private Key"
+          }
+        ],
+        "hint": "Create the key in FGO → **Settings → Users**: generate an API user. Production API access needs a PRO or PREMIUM subscription. The key is used only to call the FGO API on your behalf."
+      },
+      "tools": [
+        {
+          "name": "fgo_list_nomenclature",
+          "type": "read",
+          "title": "List FGO reference values",
+          "description": "List valid values for FGO fields: tara (countries), judet (counties), tva (VAT rates), banca (banks), tipincasare (payment types), tipfactura (invoice types), tipclient, valuta (currencies). Use localitati with a county code to list localities. Public GET /nomenclator/{type}; no company credentials are sent."
+        },
+        {
+          "name": "fgo_get_article",
+          "type": "read",
+          "title": "Get an article",
+          "description": "Get one article (product or service) by its article code. Returns the name, unit price, VAT, account code and stock. Rate limit: 1 request per 5 seconds per API user (FGO also documents 1 per 30 seconds). Docs: POST /articol/get."
+        },
+        {
+          "name": "fgo_list_warehouses",
+          "type": "read",
+          "title": "List warehouses",
+          "description": "List the warehouses (gestiuni) set up in the FGO account, with their codes and names. Use a code as warehouse_code in invoice lines. Rate limit: 1 request per 5 seconds per API user. Docs: POST /articol/gestiune."
+        },
+        {
+          "name": "fgo_get_invoice_status",
+          "type": "read",
+          "title": "Get invoice status",
+          "description": "Get the status of one invoice: total value and the amount already paid (collected). Docs: POST /factura/getstatus."
+        },
+        {
+          "name": "fgo_print_invoice",
+          "type": "read",
+          "title": "Get invoice PDF link",
+          "description": "Generate the PDF of an existing invoice and return its download link (Link) and payment link (when FGO returns one). Docs: POST /factura/print."
+        },
+        {
+          "name": "fgo_create_invoice",
+          "type": "write",
+          "title": "Create and issue an invoice",
+          "description": "Issue a new fiscal invoice in FGO. This consumes the next number of the series and creates a legal document. After an unclear failure, check the invoice in FGO first; use fgo_get_invoice_status when you know its number. Take the series from FGO Settings → Serii Documente. Currency, invoice_type and VAT rates come from fgo_list_nomenclature. Rate limit: 1 request per second per API user. Docs: POST /factura/emitere."
+        },
+        {
+          "name": "fgo_add_awb",
+          "type": "write",
+          "title": "Add courier tracking number",
+          "description": "Attach a courier tracking number (AWB) to an existing invoice. Attaching a number again may replace the stored one. Docs: POST /factura/awb."
+        },
+        {
+          "name": "fgo_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "fgo_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the FGO tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "fgo_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for FGO (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "fgo_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's FGO Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run fgo_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show me the status of invoice 123 in series BV: is it paid?",
+        "List the warehouses in our FGO account and the stock of article ABC-01.",
+        "Create an invoice in series BV for Ionescu Popescu: 2 hours of consulting at 100 RON plus 21% VAT.",
+        "Add the courier tracking number for invoice 124 in series BV."
+      ]
+    },
+    {
+      "slug": "themarketer",
+      "name": "theMarketer",
+      "category": "email-marketing",
+      "description": "Check subscriber status and read reports; add or remove subscribers and tags in theMarketer.",
+      "endpoint": "https://themarketer.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "theMarketer Customer ID"
+          },
+          {
+            "label": "theMarketer REST API key"
+          }
+        ],
+        "hint": "Find both in theMarketer under **Settings → Technical integration**. The key is used only to call the theMarketer API on your behalf; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "themarketer_subscriber_status",
+          "type": "read",
+          "title": "Subscriber status",
+          "description": "Check the subscription status of one email address in theMarketer. Read-only. GET /api/v1/status_subscriber."
+        },
+        {
+          "name": "themarketer_list_unsubscribed_emails",
+          "type": "read",
+          "title": "List unsubscribed emails",
+          "description": "List the email addresses that unsubscribed from theMarketer in a date range, so other systems can unsubscribe them too. Read-only. GET /api/v1/unsubscribed_emails."
+        },
+        {
+          "name": "themarketer_get_audience_report",
+          "type": "read",
+          "title": "Audience report",
+          "description": "Get audience metrics for a date range, such as total-subscribed-emails, subscribed-sms or total-unsubscribed-emails. Optional previous period for comparison. Read-only. GET /api/v1/reports/get-audience."
+        },
+        {
+          "name": "themarketer_get_email_campaign_report",
+          "type": "read",
+          "title": "Email campaign report",
+          "description": "Get email campaign metrics for a date range, such as sent, open-rate, click-rate, revenue or unsubscribed. Optional previous period for comparison. Read-only. GET /api/v1/reports/get-email-campaigns."
+        },
+        {
+          "name": "themarketer_get_product_reviews",
+          "type": "read",
+          "title": "Product reviews",
+          "description": "List product reviews collected by the theMarketer Feedback module. Pass a Unix timestamp to start from a date; omit page for all reviews in the period. Read-only. GET /api/v1/product_reviews."
+        },
+        {
+          "name": "themarketer_add_subscriber",
+          "type": "write",
+          "title": "Add subscriber",
+          "description": "Add an email address as a newsletter subscriber. theMarketer sends a double opt-in email, so the person must confirm. Only add people who asked to subscribe. POST /api/v1/add_subscriber."
+        },
+        {
+          "name": "themarketer_remove_subscriber",
+          "type": "write",
+          "title": "Remove subscriber",
+          "description": "Unsubscribe an email address in theMarketer, for example after it unsubscribed in your own shop. This stops marketing messages to that address. POST /api/v1/remove_subscriber."
+        },
+        {
+          "name": "themarketer_update_tags",
+          "type": "write",
+          "title": "Update contact tags",
+          "description": "Add or remove tags on one contact. add_tags is required: the vendor rejects a call without it. Set overwrite_existing to replace the contact's current tags. POST /api/v1/update-tags."
+        },
+        {
+          "name": "themarketer_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "themarketer_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the theMarketer tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "themarketer_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for theMarketer (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "themarketer_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's theMarketer Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run themarketer_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "How many subscribers do we have, and how many unsubscribed this month?",
+        "Show the open rate and click rate of our email campaigns from the last 30 days.",
+        "Is jane@example.com subscribed to our newsletter?",
+        "Add this customer to our newsletter. They asked to subscribe, so send the confirmation."
+      ]
+    },
+    {
+      "slug": "wafeq",
+      "name": "Wafeq",
+      "category": "accounting",
+      "description": "Read invoices, bills, contacts and ledger lines; create draft invoices and contacts in Wafeq.",
+      "endpoint": "https://wafeq.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Wafeq API key"
+          }
+        ],
+        "hint": "Create the key in Wafeq → **Settings → API Keys**. A key connects one Wafeq organization. It is used only to call the Wafeq API on your behalf."
+      },
+      "tools": [
+        {
+          "name": "wafeq_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List sales invoices with status, dates, contact and totals. Filter by status, contact, invoice date or modification time. Wafeq API: GET /v1/invoices/."
+        },
+        {
+          "name": "wafeq_get_invoice",
+          "type": "read",
+          "title": "Get an invoice",
+          "description": "Get one sales invoice by id, with its status, totals, contact and payment state. Use expand=line_items to include the lines. Wafeq API: GET /v1/invoices/{id}/."
+        },
+        {
+          "name": "wafeq_list_invoice_line_items",
+          "type": "read",
+          "title": "List invoice line items",
+          "description": "List the lines of one sales invoice: description, quantity, unit amount, tax rate and account. Wafeq API: GET /v1/invoices/{id}/line-items/."
+        },
+        {
+          "name": "wafeq_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List customers and suppliers (contacts) of the organization, with their roles, tax numbers and addresses. Wafeq API: GET /v1/contacts/."
+        },
+        {
+          "name": "wafeq_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Get one contact by id, with its roles, tax numbers and addresses. Wafeq API: GET /v1/contacts/{id}/."
+        },
+        {
+          "name": "wafeq_list_bills",
+          "type": "read",
+          "title": "List bills",
+          "description": "List purchase bills (supplier invoices) with status, dates and totals. Wafeq API: GET /v1/bills/."
+        },
+        {
+          "name": "wafeq_get_bill",
+          "type": "read",
+          "title": "Get a bill",
+          "description": "Get one purchase bill by id, with its status, totals and supplier. Wafeq API: GET /v1/bills/{id}/."
+        },
+        {
+          "name": "wafeq_list_payments",
+          "type": "read",
+          "title": "List payments",
+          "description": "List payments received and made, with their dates, amounts and the documents they settle. Wafeq API: GET /v1/payments/."
+        },
+        {
+          "name": "wafeq_list_items",
+          "type": "read",
+          "title": "List items",
+          "description": "List the products and services of the organization, with prices and default accounts and tax rates. Wafeq API: GET /v1/items/."
+        },
+        {
+          "name": "wafeq_list_accounts",
+          "type": "read",
+          "title": "List accounts",
+          "description": "List the chart of accounts: codes, names, types and classifications. Wafeq API: GET /v1/accounts/."
+        },
+        {
+          "name": "wafeq_list_tax_rates",
+          "type": "read",
+          "title": "List tax rates",
+          "description": "List the tax rates of the organization with their ids, percentages and types. Use an id from here as tax_rate on a line. Wafeq API: GET /v1/tax-rates/."
+        },
+        {
+          "name": "wafeq_get_organization_profile",
+          "type": "read",
+          "title": "Get the organization profile",
+          "description": "Get the profile of the connected Wafeq organization: legal name, currency, country, address and tax registration. Wafeq API: GET /v1/organization/profile/."
+        },
+        {
+          "name": "wafeq_list_journal_line_items",
+          "type": "read",
+          "title": "List journal lines",
+          "description": "List the double-entry lines (debit and credit) of one journal, the ledger entries behind a document. Wafeq API: GET /v1/journal-line-items/?journal={id}."
+        },
+        {
+          "name": "wafeq_create_contact",
+          "type": "write",
+          "title": "Create a contact",
+          "description": "Create a customer or supplier (contact) in the Wafeq organization. Writes a new record. Wafeq API: POST /v1/contacts/."
+        },
+        {
+          "name": "wafeq_create_invoice",
+          "type": "write",
+          "title": "Create a draft invoice",
+          "description": "Create a sales invoice as a DRAFT with its lines. The draft is not sent to the customer and is not finalized. Wafeq API: POST /v1/invoices/ (status is always DRAFT)."
+        },
+        {
+          "name": "wafeq_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "wafeq_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Wafeq tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "wafeq_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Wafeq (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "wafeq_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Wafeq Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run wafeq_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which sales invoices are still unpaid, and which customers do they belong to?",
+        "Create a draft invoice for contact 12 with two consulting lines, due in 30 days.",
+        "List our tax rates so I can pick the right one for a 19% line.",
+        "Show the journal lines behind invoice INV-2026-042."
+      ]
     }
   ]
 }
