@@ -57,6 +57,10 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `bunny_set_edge_rule_enabled` | **write** | Enable or disable an edge rule |
 | `bunny_add_blocked_ip` | **write** | Block an IP on a pull zone |
 | `bunny_remove_blocked_ip` | **write** | Unblock an IP on a pull zone |
+| `bunny_create_pull_zone` | **write** | Create a pull zone |
+| `bunny_create_stream_video` | **write** | Create a Stream video |
+| `bunny_set_stream_thumbnail` | **write** | Set a Stream video thumbnail |
+| `bunny_create_stream_collection` | **write** | Create a Stream collection |
 | `bunny_usage_status` | meta | Usage status (free-tier meter) |
 | `bunny_request_feature` | meta | Request a missing feature |
 | `bunny_upgrade` | meta | Upgrade to Pro or Pro+ |

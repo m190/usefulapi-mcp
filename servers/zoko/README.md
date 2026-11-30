@@ -37,6 +37,7 @@ On first connect you provide your **Zoko API key** (the apikey in the Zoko Dashb
 | `zoko_get_customer` | read | Get customer |
 | `zoko_list_customer_tags` | read | List customer tags |
 | `zoko_list_customer_properties` | read | List customer properties |
+| `zoko_create_customer_property` | **write** | Create customer property |
 | `zoko_list_agents` | read | List agents |
 | `zoko_list_teams` | read | List teams |
 | `zoko_list_message_templates` | read | List message templates |

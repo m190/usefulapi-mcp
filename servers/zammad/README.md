@@ -38,6 +38,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `zammad_get_ticket` | read | Get ticket |
 | `zammad_list_ticket_articles` | read | List ticket articles |
 | `zammad_get_ticket_article` | read | Get ticket article |
+| `zammad_read_attachment_text` | read | Read attachment text |
 | `zammad_list_ticket_tags` | read | List ticket tags |
 | `zammad_list_ticket_states` | read | List ticket states |
 | `zammad_list_ticket_priorities` | read | List ticket priorities |

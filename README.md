@@ -174,7 +174,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Beds24](servers/beds24/) | productivity | 23 | API token | [servers/beds24/](servers/beds24/) |
 | [Booqable](servers/booqable/) | ecommerce | 28 | API token | [servers/booqable/](servers/booqable/) |
 | [Boulevard](servers/boulevard/) | productivity | 25 | API token | [servers/boulevard/](servers/boulevard/) |
-| [bunny.net](servers/bunny-net/) | dev-infra | 26 | API token | [servers/bunny-net/](servers/bunny-net/) |
+| [bunny.net](servers/bunny-net/) | dev-infra | 30 | API token | [servers/bunny-net/](servers/bunny-net/) |
 | [Civo](servers/civo/) | cloud | 26 | API token | [servers/civo/](servers/civo/) |
 | [Current RMS](servers/current-rms/) | productivity | 24 | API token | [servers/current-rms/](servers/current-rms/) |
 | [Deputy](servers/deputy/) | productivity | 25 | API token | [servers/deputy/](servers/deputy/) |
@@ -320,7 +320,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Kinsta](servers/kinsta/) | devops | 27 | API token | [servers/kinsta/](servers/kinsta/) |
 | [rapidmail](servers/rapidmail/) | email | 20 | API token | [servers/rapidmail/](servers/rapidmail/) |
 | [smsmode](servers/smsmode/) | communications | 17 | API token | [servers/smsmode/](servers/smsmode/) |
-| [Zammad](servers/zammad/) | support | 23 | API token | [servers/zammad/](servers/zammad/) |
+| [Zammad](servers/zammad/) | support | 24 | API token | [servers/zammad/](servers/zammad/) |
 | [TinyPNG](servers/tinypng/) | image-cdn | 8 | API token | [servers/tinypng/](servers/tinypng/) |
 | [WakaTime](servers/wakatime/) | devtools | 27 | API token | [servers/wakatime/](servers/wakatime/) |
 | [e-Boekhouden](servers/e-boekhouden/) | billing | 29 | API token | [servers/e-boekhouden/](servers/e-boekhouden/) |
@@ -1037,7 +1037,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [ShopWired](servers/shopwired/) | ecommerce | 18 | API token | [servers/shopwired/](servers/shopwired/) |
 | [DoubleTick](servers/doubletick/) | messaging | 16 | API token | [servers/doubletick/](servers/doubletick/) |
 | [Feed API](servers/feed-api/) | commerce | 16 | API token | [servers/feed-api/](servers/feed-api/) |
-| [Zoko](servers/zoko/) | messaging | 14 | API token | [servers/zoko/](servers/zoko/) |
+| [Zoko](servers/zoko/) | messaging | 15 | API token | [servers/zoko/](servers/zoko/) |
 | [Conta](servers/conta/) | accounting | 20 | API token | [servers/conta/](servers/conta/) |
 | [BrightHR](servers/brighthr/) | hr | 8 | API token | [servers/brighthr/](servers/brighthr/) |
 | [Simple Inventory](servers/simple-inventory/) | inventory | 15 | API token | [servers/simple-inventory/](servers/simple-inventory/) |
