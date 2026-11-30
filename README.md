@@ -151,7 +151,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Uploadcare](servers/uploadcare/) | image-cdn | 15 | API token | [servers/uploadcare/](servers/uploadcare/) |
 | [Vital](servers/vital/) | health-data | 25 | API token | [servers/vital/](servers/vital/) |
 | [WHOOP](servers/whoop/) | health-data | 14 | API token | [servers/whoop/](servers/whoop/) |
-| [YouCanBook.me](servers/youcanbookme/) | calendar | 22 | API token | [servers/youcanbookme/](servers/youcanbookme/) |
+| [YouCanBook.me](servers/youcanbookme/) | calendar | 23 | API token | [servers/youcanbookme/](servers/youcanbookme/) |
 | [Zendesk](servers/zendesk/) | support | 23 | API token | [servers/zendesk/](servers/zendesk/) |
 | [Fillout](servers/fillout/) | productivity | 13 | API token | [servers/fillout/](servers/fillout/) |
 | [Checkfront](servers/checkfront/) | calendar | 24 | API token | [servers/checkfront/](servers/checkfront/) |
@@ -507,7 +507,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Bokio](servers/bokio/) | billing | 27 | OAuth | [servers/bokio/](servers/bokio/) |
 | [SOS Inventory](servers/sos-inventory/) | ecommerce | 23 | OAuth | [servers/sos-inventory/](servers/sos-inventory/) |
 | [Arthur Online](servers/arthur-online/) | real-estate | 24 | OAuth | [servers/arthur-online/](servers/arthur-online/) |
-| [pretix](servers/pretix/) | ecommerce | 22 | OAuth | [servers/pretix/](servers/pretix/) |
+| [pretix](servers/pretix/) | ecommerce | 23 | OAuth | [servers/pretix/](servers/pretix/) |
 | [EasyStore](servers/easystore/) | ecommerce | 33 | OAuth | [servers/easystore/](servers/easystore/) |
 | [bol.com](servers/bol-com/) | ecommerce | 22 | OAuth | [servers/bol-com/](servers/bol-com/) |
 | [Pin Payments](servers/pin-payments/) | payments | 39 | OAuth | [servers/pin-payments/](servers/pin-payments/) |
@@ -1088,7 +1088,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [SugarCRM](servers/sugarcrm/) | crm | 11 | API token | [servers/sugarcrm/](servers/sugarcrm/) |
 | [MoveitPro+](servers/moveitpro-plus/) | logistics | 31 | API token | [servers/moveitpro-plus/](servers/moveitpro-plus/) |
 | [Billetweb](servers/billetweb/) | commerce | 22 | API token | [servers/billetweb/](servers/billetweb/) |
-| [e-conomic](servers/visma-e-conomic/) | accounting | 32 | API token | [servers/visma-e-conomic/](servers/visma-e-conomic/) |
+| [e-conomic](servers/visma-e-conomic/) | accounting | 33 | API token | [servers/visma-e-conomic/](servers/visma-e-conomic/) |
 | [BoxHero](servers/boxhero/) | inventory | 27 | API token | [servers/boxhero/](servers/boxhero/) |
 | [OCR.space](servers/ocr-space/) | document-ai | 8 | API token | [servers/ocr-space/](servers/ocr-space/) |
 | [Return Prime](servers/return-prime/) | ecommerce | 5 | API token | [servers/return-prime/](servers/return-prime/) |

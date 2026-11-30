@@ -52,6 +52,7 @@ Attendee data passes to your chosen AI client. Revoke access under pretix user s
 | `pretix_get_checkin_list_status` | read | Get check-in status |
 | `pretix_list_checkin_list_positions` | read | List attendees of a check-in list |
 | `pretix_list_waiting_list` | read | List waiting list |
+| `pretix_add_waiting_list_entry` | **write** | Add waiting list entry |
 | `pretix_checkin_position` | **write** | Check in a ticket |
 | `pretix_usage_status` | meta | Usage status (free-tier meter) |
 | `pretix_request_feature` | meta | Request a missing feature |

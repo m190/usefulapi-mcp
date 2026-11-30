@@ -44,6 +44,7 @@ On first connect you provide an **agreement grant token** (e-conomic → All set
 | `economic_list_draft_invoices` | read | List draft invoices |
 | `economic_get_draft_invoice` | read | Get draft invoice |
 | `economic_create_draft_invoice` | **write** | Create draft invoice |
+| `economic_create_draft_order` | **write** | Create draft order |
 | `economic_list_products` | read | List products |
 | `economic_get_product` | read | Get product |
 | `economic_create_product` | **write** | Create product |

@@ -23496,7 +23496,7 @@
       "transport": "streamable-http",
       "auth": "token",
       "status": "live",
-      "version": "1.42.5",
+      "version": "1.43.0",
       "pricing": [
         {
           "plan": "Free",
@@ -23624,6 +23624,12 @@
           "type": "write",
           "title": "Add a location",
           "description": "MUTATES YouCanBookMe data: adds a location to a profile. YCBM API: POST /v1/profiles/{profileId}/locations (JSON). Required: kind (location type) and strategy (how it is assigned). Use the `fields` passthrough for value, notes, and other documented fields. The path profileId is never sent in the body."
+        },
+        {
+          "name": "youcanbookme_create_one_time_link",
+          "type": "write",
+          "title": "Create a one-time booking link",
+          "description": "WRITE: creates a one-time booking link (OTBL) for a profile (booking page). YCBM API: POST /v1/profiles/{profileId}/intents. Each call creates a NEW link, valid for up to 180 days. The reply holds the intent id; the customer link is https://book.youcanbook.me?i=<intent id>. Ask the user before calling."
         },
         {
           "name": "youcanbookme_usage_status",
@@ -38316,7 +38322,7 @@
           "name": "connecteam_clock_out",
           "type": "write",
           "title": "Clock out",
-          "description": "WRITE: clock one user out of their open shift on a time clock, now or at a past timestamp (after the clock-in). Ask the user before clocking anyone out. POST /time-clock/v1/time-clocks/{timeClockId}/clock-out."
+          "description": "WRITE: clock one user out of their open shift on a time clock, now or at a past timestamp (after the clock-in). Values already entered on the shift are kept. Send shift_attachments for any attachment with no value yet (required or optional), or to replace a value. Connecteam rejects the clock-out while a required attachment has no value. Ask the user before clocking anyone out. POST /time-clock/v1/time-clocks/{timeClockId}/clock-out."
         },
         {
           "name": "connecteam_create_job",
@@ -38367,7 +38373,7 @@
           "description": "Cancel the caller's Connecteam Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run connecteam_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.32.0",
+      "version": "1.32.1",
       "login": {
         "kind": "key",
         "fields": [
@@ -61231,7 +61237,7 @@
         "Find the order with eBay reference 12-34567-89012 and show its tracking number.",
         "Add an internal note to order 150234: customer asked for a gift receipt."
       ],
-      "version": "1.24.4",
+      "version": "1.24.5",
       "login": {
         "kind": "key",
         "fields": [
@@ -92436,11 +92442,11 @@
           "scope": "per pretix user"
         }
       ],
-      "version": "1.12.5",
+      "version": "1.13.0",
       "login": {
         "kind": "upstream",
         "fields": [],
-        "hint": "Only accounts on the hosted pretix service are supported. Allow read, write and profile access; the profile identifies your account, and write access enables attendee check-in when you explicitly request it. This server does not create orders, take payments or publish events. Attendee information passes to the AI client you choose. You can revoke access in pretix user settings → Authorized applications. Changing your pretix login email changes this server's billing identity."
+        "hint": "Only accounts on the hosted pretix service are supported. Allow read, write and profile access; the profile identifies your account, and write access enables attendee check-in and adding waiting-list entries when you explicitly request it. This server does not create orders, take payments or publish events. Attendee information passes to the AI client you choose. You can revoke access in pretix user settings → Authorized applications. Changing your pretix login email changes this server's billing identity."
       },
       "tools": [
         {
@@ -92544,6 +92550,12 @@
           "type": "read",
           "title": "List waiting list",
           "description": "List the waiting list entries of an event: who waits for which product, since when, and whether a voucher was already sent. Contains personal data (name, email, phone). Read-only: no voucher is sent. GET /organizers/{organizer}/events/{event}/waitinglistentries/."
+        },
+        {
+          "name": "pretix_add_waiting_list_entry",
+          "type": "write",
+          "title": "Add waiting list entry",
+          "description": "WRITE: add one e-mail address to the waiting list of a product, for one variation and one event series date if given. Ask the user before adding anyone. If that address already waits for the same product, variation and date, nothing is added and the existing entry is returned. Pass the same nonce and the same access token when you retry the same call. pretix's own rules decide later whether a voucher is sent. POST /organizers/{organizer}/events/{event}/waitinglistentries/."
         },
         {
           "name": "pretix_checkin_position",
@@ -183548,7 +183560,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.1.0",
+      "version": "1.2.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -183556,7 +183568,7 @@
             "label": "Agreement grant token"
           }
         ],
-        "hint": "You can also find the grant token later in e-conomic under All settings, Extensions, Apps. The token is used only to call the e-conomic API on your behalf and to derive a private account id; it is never shown to anyone. The tools read the books and can create customers, products and draft invoices. They never book or send an invoice."
+        "hint": "You can also find the grant token later in e-conomic under All settings, Extensions, Apps. The token is used only to call the e-conomic API on your behalf and to derive a private account id; it is never shown to anyone. The tools read the books and can create customers, products, draft invoices and draft orders. They never book or send an invoice."
       },
       "tools": [
         {
@@ -183623,7 +183635,13 @@
           "name": "economic_create_draft_invoice",
           "type": "write",
           "title": "Create draft invoice",
-          "description": "Create a DRAFT invoice for a customer with its lines. It is not booked and not sent: a person books it in e-conomic. The recipient, currency, payment terms and layout come from the customer unless given. Every line needs a product number and a description; e-conomic accepts a price only on a line with a product. GET /customers/{n} then POST /invoices/drafts."
+          "description": "Create a DRAFT invoice for a customer with its lines. It is not booked and not sent: a person books it in e-conomic. The recipient comes from the customer. Currency, payment terms and layout come from the customer unless given. Every line needs a product number and a description; e-conomic accepts a price only on a line with a product. GET /customers/{n} then POST /invoices/drafts."
+        },
+        {
+          "name": "economic_create_draft_order",
+          "type": "write",
+          "title": "Create draft order",
+          "description": "WRITE: create a DRAFT order for a customer with its lines. It is not an invoice and it is not sent. Ask the user before creating it. The recipient comes from the customer. Currency, payment terms and layout come from the customer unless given. Each line needs a product number. Not available when the agreement has the inventory module. GET /customers/{n} then POST /orders/drafts."
         },
         {
           "name": "economic_list_products",
