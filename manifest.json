@@ -276887,6 +276887,274 @@
         "Create a company record for Acme Ltd, owned by the Sales group, in the category Prospect.",
         "Add a note to contact 31507: called back, wants a quote on Friday."
       ]
+    },
+    {
+      "slug": "sumtracker",
+      "name": "Sumtracker",
+      "category": "inventory",
+      "description": "Read products, stock levels, bundles, purchase orders, suppliers and warehouses in Sumtracker.",
+      "endpoint": "https://sumtracker.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Sumtracker API key"
+          }
+        ],
+        "hint": "Create an API key in your Sumtracker account, then paste it here. Your key is used only to call the Sumtracker API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "sumtracker_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products (SKUs) with name, variant, barcode, categories, bundle type and average landed cost. Good first call to find a SKU. GET /products/."
+        },
+        {
+          "name": "sumtracker_list_bundle_components",
+          "type": "read",
+          "title": "List bundle components",
+          "description": "List bundle lines: which component products make up each bundle product, and in what quantity. GET /products/bundles/lines/."
+        },
+        {
+          "name": "sumtracker_list_stock_levels",
+          "type": "read",
+          "title": "List stock levels",
+          "description": "List stock per product and warehouse: in_stock, incoming, available, booked and close_at_quantity. Use is_below_threshold=true to find low stock. GET /stock/levels/."
+        },
+        {
+          "name": "sumtracker_list_bundle_stock_levels",
+          "type": "read",
+          "title": "List bundle stock levels",
+          "description": "List the stock of bundle products per warehouse. GET /stock/levels/bundles/."
+        },
+        {
+          "name": "sumtracker_list_stock_adjustments",
+          "type": "read",
+          "title": "List stock adjustments",
+          "description": "List stock adjustment documents: number, warehouse, reason, adjustment type (SET, ADD or SUB), completion state and quantity. GET /stock/adjustment/documents/."
+        },
+        {
+          "name": "sumtracker_list_stock_adjustment_lines",
+          "type": "read",
+          "title": "List stock adjustment lines",
+          "description": "List the product lines of one stock adjustment document. GET /stock/adjustment/documents/{document_id}/lines/."
+        },
+        {
+          "name": "sumtracker_list_purchase_orders",
+          "type": "read",
+          "title": "List purchase orders",
+          "description": "List purchase orders (document_type orders) or stock transfers (document_type stock-transfers): number, supplier, warehouse, status, dates and totals. GET /purchases/{document_type}/."
+        },
+        {
+          "name": "sumtracker_get_purchase_order",
+          "type": "read",
+          "title": "Get purchase order",
+          "description": "Get one purchase order or stock transfer by id. GET /purchases/{document_type}/{id}/."
+        },
+        {
+          "name": "sumtracker_list_purchase_order_lines",
+          "type": "read",
+          "title": "List purchase order lines",
+          "description": "List the product lines of one purchase order or stock transfer: quantity, cost, supplier SKU and due state. GET /purchases/{document_type}/{po_id}/lines/."
+        },
+        {
+          "name": "sumtracker_list_suppliers",
+          "type": "read",
+          "title": "List suppliers",
+          "description": "List suppliers (contacts) with code, company, address, payment terms and currency. GET /purchases/contacts/."
+        },
+        {
+          "name": "sumtracker_get_supplier",
+          "type": "read",
+          "title": "Get supplier",
+          "description": "Get one supplier (contact) by id. GET /purchases/contacts/{id}/."
+        },
+        {
+          "name": "sumtracker_list_warehouses",
+          "type": "read",
+          "title": "List warehouses",
+          "description": "List warehouses with id, name, code and priority. Use the id in other filters. GET /settings/warehouses/."
+        },
+        {
+          "name": "sumtracker_list_taxes",
+          "type": "read",
+          "title": "List taxes",
+          "description": "List the tax rates configured in the account. GET /settings/taxes/."
+        },
+        {
+          "name": "sumtracker_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "sumtracker_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Sumtracker tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "sumtracker_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Sumtracker (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "sumtracker_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Sumtracker Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run sumtracker_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which products are below their close-at-quantity at the Main warehouse?",
+        "What stock do we have of TSHIRT-RED-M across all warehouses?",
+        "Show the open purchase orders that are due to arrive this month.",
+        "Which purchase orders are due to arrive this month, and from which suppliers?"
+      ]
+    },
+    {
+      "slug": "approvalmax",
+      "name": "ApprovalMax",
+      "category": "accounting",
+      "description": "Read approval requests, users and Xero reference data; submit requests for approval in ApprovalMax.",
+      "endpoint": "https://approvalmax.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "upstream",
+        "fields": [],
+        "hint": "This server reads your requests, users and Xero reference data, and submits draft requests for approval when you ask it to. Only an Account Owner, Account Manager or Organisation Administrator can grant access. A Premium, trial or All Features subscription is needed for API access."
+      },
+      "tools": [
+        {
+          "name": "approvalmax_list_companies",
+          "type": "read",
+          "title": "List organisations",
+          "description": "List the ApprovalMax organisations this login can access, with companyId, name, isDeleted and licenseIsActive. Call this first: every other tool needs a companyId. GET /api/v1/companies."
+        },
+        {
+          "name": "approvalmax_list_requests",
+          "type": "read",
+          "title": "List requests",
+          "description": "List requests of one type in an organisation (bills, purchase orders, sales invoices, quotes, expenses, standalone documents and so on), with status, amounts and dates. Use continuationToken for the next page. The vendor allows 100 reads per minute per app and organisation. GET /api/v1/companies/{companyId}/<type path>."
+        },
+        {
+          "name": "approvalmax_get_request",
+          "type": "read",
+          "title": "Get request",
+          "description": "Get one request: status, dates, totals, attachments and events. Line items and balances appear only for the types that have them. GET /api/v1/companies/{companyId}/<type path>/{requestId}."
+        },
+        {
+          "name": "approvalmax_list_standalone_workflows",
+          "type": "read",
+          "title": "List standalone workflows",
+          "description": "List the standalone approval workflows of an organisation (the workflows a standalone document can use). GET /api/v1/companies/{companyId}/standalone/workflows."
+        },
+        {
+          "name": "approvalmax_list_user_profiles",
+          "type": "read",
+          "title": "List user profiles",
+          "description": "List the users of an organisation: userId, name, email and whether each user is offboarded. Use the userId with approvalmax_get_user_profile. GET /api/v1/companies/{companyId}/userProfiles."
+        },
+        {
+          "name": "approvalmax_get_user_profile",
+          "type": "read",
+          "title": "Get user profile",
+          "description": "Get one user of an organisation: name, email and offboarding state. GET /api/v1/companies/{companyId}/userProfiles/{userId}."
+        },
+        {
+          "name": "approvalmax_list_xero_reference",
+          "type": "read",
+          "title": "List Xero reference data",
+          "description": "List the Xero reference data an organisation uses for bills and invoices: contacts, items, tracking-categories, accounts, taxes, branding-themes or currencies. Only contacts and items take filter, continuationToken and limit. GET /api/v1/companies/{companyId}/xero/<kind>."
+        },
+        {
+          "name": "approvalmax_submit_request",
+          "type": "write",
+          "title": "Submit request for approval",
+          "description": "Submit a draft Xero bill, purchase order, sales invoice, quote or standalone document into its approval workflow. This starts the approval process in ApprovalMax. Read it with approvalmax_get_request first. POST /api/v1/companies/{companyId}/<type path>/{requestId}/submit."
+        },
+        {
+          "name": "approvalmax_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "approvalmax_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the ApprovalMax tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "approvalmax_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for ApprovalMax (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "approvalmax_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's ApprovalMax Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run approvalmax_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which bills are waiting for approval in our Xero organisation?",
+        "Show me the purchase orders approved this month and their totals.",
+        "Who has not been offboarded yet in our ApprovalMax users list?",
+        "Submit the draft sales invoice INV-1042 for approval after you check it."
+      ]
     }
   ]
 }

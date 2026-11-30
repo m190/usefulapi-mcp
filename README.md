@@ -1663,6 +1663,8 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Ubidots](servers/ubidots/) | data | 12 | API token | [servers/ubidots/](servers/ubidots/) |
 | [Avaza](servers/avaza/) | project-management | 25 | API token | [servers/avaza/](servers/avaza/) |
 | [Solve360](servers/solve-crm/) | crm | 12 | API token | [servers/solve-crm/](servers/solve-crm/) |
+| [Sumtracker](servers/sumtracker/) | inventory | 17 | API token | [servers/sumtracker/](servers/sumtracker/) |
+| [ApprovalMax](servers/approvalmax/) | accounting | 12 | OAuth | [servers/approvalmax/](servers/approvalmax/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
