@@ -266641,6 +266641,977 @@
         "Show the top 5 partners by revenue this quarter.",
         "Approve the pending commission comm_ for partner part_ after checking the transaction."
       ]
+    },
+    {
+      "slug": "easyweek",
+      "name": "EasyWeek",
+      "category": "scheduling",
+      "description": "Read bookings, slots, staff and customers; add customers, book and change bookings in EasyWeek.",
+      "endpoint": "https://easyweek.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "EasyWeek API key"
+          },
+          {
+            "label": "Workspace slug"
+          }
+        ],
+        "hint": "Create the key in EasyWeek → **Settings → Developers → API keys**; the full secret is shown only once. The workspace slug is the workspace part of your EasyWeek address. Your key is used only to call the API on your behalf and to derive a private account id."
+      },
+      "tools": [
+        {
+          "name": "easyweek_get_workspace",
+          "type": "read",
+          "title": "Get workspace",
+          "description": "Get the workspace name, slug, currency, time format, languages and contact details. GET /workspace."
+        },
+        {
+          "name": "easyweek_list_locations",
+          "type": "read",
+          "title": "List locations",
+          "description": "List the locations (branches) of the workspace. Use the location UUIDs in other tools. GET /locations."
+        },
+        {
+          "name": "easyweek_list_staffers",
+          "type": "read",
+          "title": "List staff",
+          "description": "List the active staff members (staffers) of a location with their roles. GET /locations/{location_uuid}/staffers."
+        },
+        {
+          "name": "easyweek_list_staffer_categories",
+          "type": "read",
+          "title": "List staff categories",
+          "description": "List the staff categories (roles) of a location. GET /locations/{location_uuid}/staffer-categories."
+        },
+        {
+          "name": "easyweek_list_services",
+          "type": "read",
+          "title": "List services",
+          "description": "List the bookable services of a location with prices, durations and assigned staff. Optional filters by category or staff member. GET /locations/{location_uuid}/services."
+        },
+        {
+          "name": "easyweek_list_service_categories",
+          "type": "read",
+          "title": "List service categories",
+          "description": "List the service categories of a location. GET /locations/{location_uuid}/service-categories."
+        },
+        {
+          "name": "easyweek_get_service",
+          "type": "read",
+          "title": "Get service",
+          "description": "Get one service with its price, duration and settings. GET /services/{service_uuid}."
+        },
+        {
+          "name": "easyweek_get_available_slots",
+          "type": "read",
+          "title": "Get available time slots",
+          "description": "Get the free time slots for a service at a location within a date range, optionally for one staff member. GET /locations/{location_uuid}/time-slots."
+        },
+        {
+          "name": "easyweek_get_next_available_slots",
+          "type": "read",
+          "title": "Get next available slots",
+          "description": "Find the next open time slots for a service at a location, optionally for one staff member. GET /locations/{location_uuid}/time-slots/next."
+        },
+        {
+          "name": "easyweek_list_bookings",
+          "type": "read",
+          "title": "List bookings",
+          "description": "List bookings with optional filters by customer, location, staff member, state, status and date ranges. GET /bookings."
+        },
+        {
+          "name": "easyweek_get_booking",
+          "type": "read",
+          "title": "Get booking",
+          "description": "Get one booking with its customer, service, staff member, status and notes. GET /bookings/{booking_uuid}."
+        },
+        {
+          "name": "easyweek_list_booking_statuses",
+          "type": "read",
+          "title": "List booking statuses",
+          "description": "List the booking statuses of the workspace (their UUIDs are needed to change a booking's status). GET /bookings/statuses."
+        },
+        {
+          "name": "easyweek_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers, optionally filtered by phone or email. GET /customers."
+        },
+        {
+          "name": "easyweek_get_customer",
+          "type": "read",
+          "title": "Get customer",
+          "description": "Get one customer's contact details and notes. GET /customers/{customer_uuid}."
+        },
+        {
+          "name": "easyweek_create_booking",
+          "type": "write",
+          "title": "Create booking",
+          "description": "Create a booking for a customer at a location and service. Creates a real appointment and may notify the customer. POST /bookings."
+        },
+        {
+          "name": "easyweek_create_customer",
+          "type": "write",
+          "title": "Create customer",
+          "description": "Create a customer record with contact details. POST /customers."
+        },
+        {
+          "name": "easyweek_update_booking_status",
+          "type": "write",
+          "title": "Update booking status",
+          "description": "Set a new status on a booking. Get status UUIDs from easyweek_list_booking_statuses. PUT /bookings/{booking_uuid}/status."
+        },
+        {
+          "name": "easyweek_reschedule_booking",
+          "type": "write",
+          "title": "Reschedule booking",
+          "description": "Move a booking to a new start time. May notify the customer. PUT /bookings/{booking_uuid}/reschedule."
+        },
+        {
+          "name": "easyweek_cancel_booking",
+          "type": "write",
+          "title": "Cancel booking",
+          "description": "Cancel a booking, with an optional predefined reason and internal note. PUT /bookings/{booking_uuid}/status/cancel."
+        },
+        {
+          "name": "easyweek_update_booking_notes",
+          "type": "write",
+          "title": "Update booking public note",
+          "description": "Replace the public note of a booking (the note the customer can see). POST /bookings/{booking_uuid}/public_notes."
+        },
+        {
+          "name": "easyweek_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "easyweek_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the EasyWeek tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "easyweek_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for EasyWeek (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "easyweek_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's EasyWeek Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run easyweek_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show today's bookings for our main location.",
+        "Find the next free slot for a haircut with Anna this week.",
+        "Move Maria's appointment on Friday to 14:00.",
+        "Which customers have had more than three no-shows this month?"
+      ]
+    },
+    {
+      "slug": "smstools",
+      "name": "Smstools",
+      "category": "messaging",
+      "description": "Read SMS balance, sender IDs, sent messages and inbox replies; send SMS in Smstools.",
+      "endpoint": "https://smstools.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Smstools API client ID"
+          },
+          {
+            "label": "Smstools API client secret"
+          }
+        ],
+        "hint": "Create them in Smstools → **Developer → API & Webhooks → API credentials**. The secret starts with `cs_` and is shown only once. Both are used only to call the API on your behalf and to derive a private account id."
+      },
+      "tools": [
+        {
+          "name": "smstools_get_balance",
+          "type": "read",
+          "title": "Get SMS credit balance",
+          "description": "Get the remaining SMS credits on the account. Good first call before sending. Smstools API: GET /v1/balance."
+        },
+        {
+          "name": "smstools_get_account",
+          "type": "read",
+          "title": "Get account details",
+          "description": "Get the account profile: username, company, credits, language and the contact details the account owner entered. Smstools API: GET /v1/account."
+        },
+        {
+          "name": "smstools_list_sender_ids",
+          "type": "read",
+          "title": "List sender IDs",
+          "description": "List the sender IDs (names or numbers) the account may use as the sender of an SMS. Smstools API: GET /v1/senderids."
+        },
+        {
+          "name": "smstools_get_message",
+          "type": "read",
+          "title": "Get a message by ID",
+          "description": "Get the status and details of one sent message by its messageid (as returned by smstools_send_sms). Smstools API: GET /v1/message/{messageid}."
+        },
+        {
+          "name": "smstools_list_sent_messages",
+          "type": "read",
+          "title": "List sent messages",
+          "description": "List sent messages with status (for example DELIVERED), recipient, sender, date and any reply. Paged. Smstools API: GET /v1/message/logging."
+        },
+        {
+          "name": "smstools_list_inbox_messages",
+          "type": "read",
+          "title": "List inbox messages",
+          "description": "List incoming messages (SMS, WhatsApp or calls) received on the account's numbers. Paged. Smstools API: GET /v1/message/inbox."
+        },
+        {
+          "name": "smstools_send_sms",
+          "type": "write",
+          "title": "Send an SMS",
+          "description": "Send an SMS to one or more phone numbers in international format (for example 31600000000), from a sender ID, using account credits. Sends real messages to real phones: confirm the recipients and text first. Set test=true to validate the request without sending or spending credits. A send is not retried automatically. Smstools API: POST /v1/message/send."
+        },
+        {
+          "name": "smstools_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "smstools_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Smstools tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "smstools_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Smstools (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "smstools_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Smstools Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run smstools_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "How many SMS credits are left on our account?",
+        "Show the messages we sent yesterday and which ones were not delivered.",
+        "Send a test SMS to 31600000000 from our sender ID, with test mode on, to check the request.",
+        "List the replies we received on our inbox today."
+      ]
+    },
+    {
+      "slug": "basimob",
+      "name": "Basimob",
+      "category": "real-estate",
+      "description": "Read leads, properties, sales and rentals; add leads, notes, tasks and appointments in Basimob.",
+      "endpoint": "https://basimob.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Basimob API key"
+          }
+        ],
+        "hint": "Create the key in the Basimob CRM. The API is part of the Pro plan and up. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "basimob_get_account",
+          "type": "read",
+          "title": "Get the account behind this key",
+          "description": "Show which real-estate agency this API key belongs to, the key's name and its permissions. Works with any valid key. GET /v1/conta."
+        },
+        {
+          "name": "basimob_list_leads",
+          "type": "read",
+          "title": "List leads",
+          "description": "List leads (contacts in the sales funnel), newest first. Filter by funnel stage key, phone digits, email, name, or archived state. GET /v1/leads."
+        },
+        {
+          "name": "basimob_get_lead",
+          "type": "read",
+          "title": "Get a lead",
+          "description": "Get one lead by id, with stage, owner, team, interest properties and developments. GET /v1/leads/{id}."
+        },
+        {
+          "name": "basimob_list_activities",
+          "type": "read",
+          "title": "List activities",
+          "description": "List the agency timeline: notes, stage changes, visits and other CRM events. Filter by leadId for one lead's timeline. GET /v1/atividades."
+        },
+        {
+          "name": "basimob_list_properties",
+          "type": "read",
+          "title": "List properties",
+          "description": "List the agency's property catalogue with prices, features and address. Includes hidden and unavailable properties. GET /v1/imoveis."
+        },
+        {
+          "name": "basimob_get_property",
+          "type": "read",
+          "title": "Get a property",
+          "description": "Get one property by id, in the same format as the list. GET /v1/imoveis/{id}."
+        },
+        {
+          "name": "basimob_list_developments",
+          "type": "read",
+          "title": "List developments",
+          "description": "List real-estate developments (empreendimentos) with builder, stage and delivery date. GET /v1/empreendimentos."
+        },
+        {
+          "name": "basimob_get_development",
+          "type": "read",
+          "title": "Get a development",
+          "description": "Get one development by id. GET /v1/empreendimentos/{id}."
+        },
+        {
+          "name": "basimob_list_owners",
+          "type": "read",
+          "title": "List property owners",
+          "description": "List property owners with contact details and how many properties each one has. GET /v1/proprietarios."
+        },
+        {
+          "name": "basimob_list_sales",
+          "type": "read",
+          "title": "List sales",
+          "description": "List sales and sale proposals with status, stage, value and the responsible broker. GET /v1/vendas."
+        },
+        {
+          "name": "basimob_get_sale",
+          "type": "read",
+          "title": "Get a sale",
+          "description": "Get one sale or sale proposal by id. GET /v1/vendas/{id}."
+        },
+        {
+          "name": "basimob_list_financing_proposals",
+          "type": "read",
+          "title": "List financing proposals",
+          "description": "List mortgage (financing) proposals and their bank stage. GET /v1/financiamentos."
+        },
+        {
+          "name": "basimob_get_financing_proposal",
+          "type": "read",
+          "title": "Get a financing proposal",
+          "description": "Get one financing proposal by id. GET /v1/financiamentos/{id}."
+        },
+        {
+          "name": "basimob_list_simulations",
+          "type": "read",
+          "title": "List financing simulations",
+          "description": "List mortgage simulations made in the CRM or on the agency website: property value, down payment and term. GET /v1/simulacoes."
+        },
+        {
+          "name": "basimob_list_agenda",
+          "type": "read",
+          "title": "List appointments",
+          "description": "List visits and meetings in a time window. GET /v1/agenda."
+        },
+        {
+          "name": "basimob_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "List CRM tasks with status, priority and owner. GET /v1/tarefas."
+        },
+        {
+          "name": "basimob_list_rental_contracts",
+          "type": "read",
+          "title": "List rental contracts",
+          "description": "List rental contracts (contratos de aluguel). Needs the rental area in the agency's plan. GET /v1/contratos."
+        },
+        {
+          "name": "basimob_get_rental_contract",
+          "type": "read",
+          "title": "Get a rental contract",
+          "description": "Get one rental contract by id. GET /v1/contratos/{id}."
+        },
+        {
+          "name": "basimob_list_rent_payments",
+          "type": "read",
+          "title": "List rent installments",
+          "description": "List rent installments (parcelas) with due date, status and contract. GET /v1/pagamentos."
+        },
+        {
+          "name": "basimob_list_inspections",
+          "type": "read",
+          "title": "List inspections",
+          "description": "List move-in and move-out inspection reports (vistorias). GET /v1/vistorias."
+        },
+        {
+          "name": "basimob_list_occurrences",
+          "type": "read",
+          "title": "List rental occurrences",
+          "description": "List rental occurrences (maintenance, complaints, claims) with status and cost. GET /v1/ocorrencias."
+        },
+        {
+          "name": "basimob_list_financial_entries",
+          "type": "read",
+          "title": "List financial entries",
+          "description": "List income and expense entries (lançamentos financeiros). Needs the finance permission on the key. GET /v1/financeiro."
+        },
+        {
+          "name": "basimob_list_team",
+          "type": "read",
+          "title": "List team members",
+          "description": "List team members (brokers and staff) and teams of the agency. GET /v1/equipe."
+        },
+        {
+          "name": "basimob_list_goals",
+          "type": "read",
+          "title": "List goals",
+          "description": "List sales goals for the agency, a team or a person, for one month. GET /v1/metas."
+        },
+        {
+          "name": "basimob_list_webhooks",
+          "type": "read",
+          "title": "List webhook subscriptions",
+          "description": "List the event subscriptions created by this key (URLs and event names). GET /v1/webhooks."
+        },
+        {
+          "name": "basimob_create_lead",
+          "type": "write",
+          "title": "Create a lead",
+          "description": "Create a lead in the agency funnel, as a website lead would be created: duplicate check, broker assignment, notification and outgoing webhooks. POST /v1/leads."
+        },
+        {
+          "name": "basimob_add_lead_note",
+          "type": "write",
+          "title": "Add a note to a lead",
+          "description": "Append a note to the timeline of an existing lead. POST /v1/leads/{id}/atividades."
+        },
+        {
+          "name": "basimob_move_lead_stage",
+          "type": "write",
+          "title": "Move a lead to another stage",
+          "description": "Move a lead to another funnel column. Use basimob_list_leads to see the current stage. POST /v1/leads/{id}/status."
+        },
+        {
+          "name": "basimob_create_task",
+          "type": "write",
+          "title": "Create a task",
+          "description": "Create a CRM task. It notifies the responsible person, or the team when no person is set. POST /v1/tarefas."
+        },
+        {
+          "name": "basimob_schedule_appointment",
+          "type": "write",
+          "title": "Schedule an appointment",
+          "description": "Create a visit, meeting or call in the agenda, as the CRM screen would. It notifies the person in charge. POST /v1/agenda."
+        },
+        {
+          "name": "basimob_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "basimob_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Basimob tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "basimob_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Basimob (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "basimob_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Basimob Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run basimob_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which leads came in this week and which stage are they in?",
+        "Create a task for the broker on lead 1234 to call back tomorrow at 10:00.",
+        "List the properties that are available for rent in São Paulo.",
+        "Show the open rental occurrences and their estimated costs."
+      ]
+    },
+    {
+      "slug": "apro-pos",
+      "name": "APRO POS",
+      "category": "Food & Beverage",
+      "description": "Read APRO locations and fiscal receipts with payments, tax, staff and tables in APRO POS.",
+      "endpoint": "https://apro-pos.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "APRO API key"
+          }
+        ],
+        "hint": "APRO issues the key: ask your APRO account manager or apro.at/support. A key is scoped to one location. It is used only to call the APRO API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "apro_list_locations",
+          "type": "read",
+          "title": "List locations",
+          "description": "List the APRO locations this API key may run reports for, each with its locationID and name. Call it first when the key serves several locations, to get the locationId for apro_list_receipts. APRO API: GET /api/v1/reports/locations."
+        },
+        {
+          "name": "apro_list_receipts",
+          "type": "read",
+          "title": "List receipts",
+          "description": "List APRO fiscal transactions (receipts) between two timestamps. Each receipt includes its positions, payments, tax breakdown, staff and table. Pages with limit and afterTransactionID: when next_after_transaction_id is set, call again with it to read the next page. APRO API: POST /api/v1/reports/receipts, or POST /api/v1/locations/{location}/reports/receipts when locationId is given."
+        },
+        {
+          "name": "apro_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "apro_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the APRO POS tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "apro_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for APRO POS (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "apro_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's APRO POS Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run apro_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which receipts did we take yesterday, and what was the total of each?",
+        "Show the revenue, tax and tips for last week, grouped by receipt.",
+        "List our APRO locations and their IDs."
+      ]
+    },
+    {
+      "slug": "timeclock-365",
+      "name": "TimeClock 365",
+      "category": "time-tracking",
+      "description": "Read clock-ins, lunch breaks and timesheets; create employee groups and users in TimeClock 365.",
+      "endpoint": "https://timeclock-365.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "TimeClock 365 API token"
+          }
+        ],
+        "hint": "Create it in your TimeClock 365 dashboard under **Integrations**. API access must be enabled for your account first (ask TimeClock 365 support). Your token is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "timeclock365_list_sessions",
+          "type": "read",
+          "title": "List clock-in sessions",
+          "description": "List clock-in and clock-out sessions per employee for a date range, with timezone, location type and the source of each punch (web, phone, terminal). JSON-RPC method: sessions."
+        },
+        {
+          "name": "timeclock365_list_extended_sessions",
+          "type": "read",
+          "title": "List extended attendance",
+          "description": "Detailed attendance per employee for a date range: profile fields, groups, worked and leave totals, expected hours per day, and per-session absences, notes and approvals. JSON-RPC method: extended-sessions."
+        },
+        {
+          "name": "timeclock365_list_lunches",
+          "type": "read",
+          "title": "List lunch breaks",
+          "description": "List lunch break start and end times per employee for a date range. JSON-RPC method: lunches."
+        },
+        {
+          "name": "timeclock365_get_timesheets",
+          "type": "read",
+          "title": "Get timesheets",
+          "description": "Full timesheets per employee for a date range: work sessions with nested lunch breaks and task work logs in one response. JSON-RPC method: timesheet."
+        },
+        {
+          "name": "timeclock365_create_groups",
+          "type": "write",
+          "title": "Create groups",
+          "description": "Create employee groups in bulk. Each group needs a name; externalId maps it to your own system's id, and users reference it through externalGroupIds. JSON-RPC method: groups-create. Creates data: it is not idempotent."
+        },
+        {
+          "name": "timeclock365_create_users",
+          "type": "write",
+          "title": "Create users",
+          "description": "Create employees in bulk. Email and startWorkDate are the fields the API needs in practice; the rest are optional. externalGroupIds assigns groups by their externalId. JSON-RPC method: users-create. Creates data: it is not idempotent."
+        },
+        {
+          "name": "timeclock365_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "timeclock365_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the TimeClock 365 tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "timeclock365_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for TimeClock 365 (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "timeclock365_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's TimeClock 365 Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run timeclock365_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Who clocked in late this week, and by how many minutes?",
+        "Give me the timesheet for the Berlin group for last month.",
+        "Which employees took lunch breaks longer than 45 minutes yesterday?",
+        "Create a group called Night Shift with externalId ns-01."
+      ]
+    },
+    {
+      "slug": "sendpulse",
+      "name": "SendPulse",
+      "category": "email-marketing",
+      "description": "Read lists, campaigns and blacklist; create mailing lists and blacklist entries in SendPulse.",
+      "endpoint": "https://sendpulse.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "SendPulse API key"
+          }
+        ],
+        "hint": "Find it in SendPulse → **Settings → API → API keys** → Generate. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "sendpulse_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Get the account id and name of this API key. Only these two fields are returned. GET /user/info."
+        },
+        {
+          "name": "sendpulse_get_balance",
+          "type": "read",
+          "title": "Get balance",
+          "description": "Get the account balance. GET /balance."
+        },
+        {
+          "name": "sendpulse_get_balance_by_currency",
+          "type": "read",
+          "title": "Get balance by currency",
+          "description": "Get the account balance in one currency, for example USD or EUR. GET /balance/{currency}."
+        },
+        {
+          "name": "sendpulse_list_mailing_lists",
+          "type": "read",
+          "title": "List mailing lists",
+          "description": "List mailing lists (addressbooks) with contact counts and status. Good first call. GET /addressbooks."
+        },
+        {
+          "name": "sendpulse_get_mailing_list",
+          "type": "read",
+          "title": "Get mailing list",
+          "description": "Get one mailing list by id, with its name, counts and status. GET /addressbooks/{id}."
+        },
+        {
+          "name": "sendpulse_get_mailing_list_variables",
+          "type": "read",
+          "title": "Get mailing list variables",
+          "description": "List the custom variables (contact fields) defined on a mailing list. GET /addressbooks/{id}/variables."
+        },
+        {
+          "name": "sendpulse_count_mailing_list_contacts",
+          "type": "read",
+          "title": "Count mailing list contacts",
+          "description": "Count the contacts in a mailing list, all or only active ones. GET /addressbooks/{id}/emails/total."
+        },
+        {
+          "name": "sendpulse_list_mailing_list_contacts",
+          "type": "read",
+          "title": "List mailing list contacts",
+          "description": "List contacts (email, status, variables) in a mailing list. Contact data is personal: read only what the task needs. GET /addressbooks/{id}/emails."
+        },
+        {
+          "name": "sendpulse_list_mailing_list_campaigns",
+          "type": "read",
+          "title": "List campaigns for a mailing list",
+          "description": "List the campaigns created for one mailing list, with each campaign's status. GET /addressbooks/{id}/campaigns."
+        },
+        {
+          "name": "sendpulse_list_campaigns",
+          "type": "read",
+          "title": "List campaigns",
+          "description": "List email campaigns with status and send dates. Filter by status codes or include scheduled campaigns. GET /campaigns."
+        },
+        {
+          "name": "sendpulse_get_campaign",
+          "type": "read",
+          "title": "Get campaign",
+          "description": "Get one campaign by id: subject, status, recipients and send settings. GET /campaigns/{id}."
+        },
+        {
+          "name": "sendpulse_get_campaign_countries",
+          "type": "read",
+          "title": "Get campaign opens by country",
+          "description": "Get the number of emails opened per country for a campaign (country code to count). GET /campaigns/{id}/countries."
+        },
+        {
+          "name": "sendpulse_get_campaign_referrals",
+          "type": "read",
+          "title": "Get campaign link clicks",
+          "description": "Get the click count of each link in a campaign email (link and count). GET /campaigns/{id}/referrals."
+        },
+        {
+          "name": "sendpulse_list_templates",
+          "type": "read",
+          "title": "List templates",
+          "description": "List email templates: your own (owner=me, shown as owner you) or SendPulse system templates (default). GET /templates."
+        },
+        {
+          "name": "sendpulse_get_template",
+          "type": "read",
+          "title": "Get template",
+          "description": "Get one template's details (name, language, dates) and its preview URL. GET /template/{template_id}."
+        },
+        {
+          "name": "sendpulse_list_senders",
+          "type": "read",
+          "title": "List senders",
+          "description": "List sender addresses and whether each is activated. GET /senders."
+        },
+        {
+          "name": "sendpulse_get_email_info",
+          "type": "read",
+          "title": "Get email info",
+          "description": "Get the general record of one email address across all lists (status, lists, variables). GET /emails/{email}."
+        },
+        {
+          "name": "sendpulse_get_email_stats",
+          "type": "read",
+          "title": "Get email campaign stats",
+          "description": "Get the campaign statistics (sent, opened, clicked) for one email address. GET /emails/{email}/campaigns."
+        },
+        {
+          "name": "sendpulse_get_email_details",
+          "type": "read",
+          "title": "Get email details",
+          "description": "Get the lists one email address belongs to, with each entry's list id, name, date added and source. GET /emails/{email}/details."
+        },
+        {
+          "name": "sendpulse_list_blacklist",
+          "type": "read",
+          "title": "List blacklist",
+          "description": "List the addresses on the Bulk Email blacklist of this account. No bulk campaign is sent to them. GET /blacklist."
+        },
+        {
+          "name": "sendpulse_list_tags",
+          "type": "read",
+          "title": "List tags",
+          "description": "List the tags defined on the account. GET /tags."
+        },
+        {
+          "name": "sendpulse_create_mailing_list",
+          "type": "write",
+          "title": "Create mailing list",
+          "description": "Create an empty mailing list with a name. Adds no contacts and sends no email. POST /addressbooks."
+        },
+        {
+          "name": "sendpulse_add_to_blacklist",
+          "type": "write",
+          "title": "Add to blacklist",
+          "description": "Add email addresses to the Bulk Email blacklist of this account: no bulk campaign is sent to them. SMTP unsubscribes are separate. There is no remove tool; remove addresses in SendPulse. POST /blacklist."
+        },
+        {
+          "name": "sendpulse_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "sendpulse_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the SendPulse tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "sendpulse_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for SendPulse (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "sendpulse_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's SendPulse Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run sendpulse_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "What is my SendPulse balance, and which currency is it in?",
+        "List my mailing lists with their active contact counts.",
+        "How did my last five campaigns perform? Show opens and clicks.",
+        "Add this address to my SendPulse blacklist: unsubscribed@example.com."
+      ]
     }
   ]
 }

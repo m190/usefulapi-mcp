@@ -1606,6 +1606,12 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [IP2Location.io](servers/ip2location-io/) | data-enrichment | 5 | API token | [servers/ip2location-io/](servers/ip2location-io/) |
 | [Ranktracker](servers/ranktracker/) | marketing | 16 | API token | [servers/ranktracker/](servers/ranktracker/) |
 | [Tolt](servers/tolt/) | marketing | 25 | API token | [servers/tolt/](servers/tolt/) |
+| [EasyWeek](servers/easyweek/) | scheduling | 24 | API token | [servers/easyweek/](servers/easyweek/) |
+| [Smstools](servers/smstools/) | messaging | 11 | API token | [servers/smstools/](servers/smstools/) |
+| [Basimob](servers/basimob/) | real-estate | 34 | API token | [servers/basimob/](servers/basimob/) |
+| [APRO POS](servers/apro-pos/) | Food & Beverage | 6 | API token | [servers/apro-pos/](servers/apro-pos/) |
+| [TimeClock 365](servers/timeclock-365/) | time-tracking | 10 | API token | [servers/timeclock-365/](servers/timeclock-365/) |
+| [SendPulse](servers/sendpulse/) | email-marketing | 27 | API token | [servers/sendpulse/](servers/sendpulse/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
