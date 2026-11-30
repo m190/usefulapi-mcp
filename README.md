@@ -1645,6 +1645,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Coassemble](servers/coassemble/) | education | 21 | API token | [servers/coassemble/](servers/coassemble/) |
 | [Signeasy](servers/signeasy/) | esignature | 14 | OAuth | [servers/signeasy/](servers/signeasy/) |
 | [Moloni](servers/moloni/) | accounting | 13 | OAuth | [servers/moloni/](servers/moloni/) |
+| [yAppointment](servers/yappointment/) | scheduling | 19 | OAuth | [servers/yappointment/](servers/yappointment/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
