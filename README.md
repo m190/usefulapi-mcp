@@ -1640,6 +1640,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Manifestly](servers/manifestly-checklists/) | project-management | 23 | API token | [servers/manifestly-checklists/](servers/manifestly-checklists/) |
 | [Gomag](servers/gomag/) | ecommerce | 21 | API token | [servers/gomag/](servers/gomag/) |
 | [Atlassian Confluence](servers/confluence/) | knowledge-base | 17 | OAuth | [servers/confluence/](servers/confluence/) |
+| [SendFox](servers/sendfox/) | email-marketing | 38 | API token | [servers/sendfox/](servers/sendfox/) |
+| [Mailrelay](servers/mailrelay/) | email-marketing | 27 | API token | [servers/mailrelay/](servers/mailrelay/) |
+| [Coassemble](servers/coassemble/) | education | 21 | API token | [servers/coassemble/](servers/coassemble/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
