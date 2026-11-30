@@ -1650,6 +1650,18 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Livespace](servers/livespace/) | crm | 31 | API token | [servers/livespace/](servers/livespace/) |
 | [Nusii](servers/nusii/) | documents | 29 | API token | [servers/nusii/](servers/nusii/) |
 | [Jortt](servers/jortt/) | accounting | 22 | API token | [servers/jortt/](servers/jortt/) |
+| [HetrixTools](servers/hetrixtools/) | monitoring | 21 | API token | [servers/hetrixtools/](servers/hetrixtools/) |
+| [Affinda](servers/affinda/) | document-ai | 14 | API token | [servers/affinda/](servers/affinda/) |
+| [Recruit CRM](servers/recruit-crm/) | crm | 35 | API token | [servers/recruit-crm/](servers/recruit-crm/) |
+| [Zuper](servers/zuper/) | business-operations | 40 | API token | [servers/zuper/](servers/zuper/) |
+| [InvoiceXpress](servers/invoicexpress/) | billing | 15 | API token | [servers/invoicexpress/](servers/invoicexpress/) |
+| [Shipmondo](servers/shipmondo/) | shipping | 18 | API token | [servers/shipmondo/](servers/shipmondo/) |
+| [Uscreen](servers/uscreen/) | video-hosting | 24 | API token | [servers/uscreen/](servers/uscreen/) |
+| [HappyScribe](servers/happyscribe/) | speech-to-text | 16 | API token | [servers/happyscribe/](servers/happyscribe/) |
+| [Sleekplan](servers/sleekplan/) | support | 22 | API token | [servers/sleekplan/](servers/sleekplan/) |
+| [GrowSurf](servers/growsurf/) | marketing | 22 | API token | [servers/growsurf/](servers/growsurf/) |
+| [Ubidots](servers/ubidots/) | data | 12 | API token | [servers/ubidots/](servers/ubidots/) |
+| [Avaza](servers/avaza/) | project-management | 25 | API token | [servers/avaza/](servers/avaza/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
