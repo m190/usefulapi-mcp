@@ -50,6 +50,8 @@ On first connect you'll paste your Lob API key. It's validated, stored per-user,
 | `lob_create_address` | **write** | Save an address record |
 | `lob_create_postcard` | **write** | Send a postcard (COSTS MONEY) |
 | `lob_create_letter` | **write** | Send a letter (COSTS MONEY) |
+| `lob_create_check` | **write** | Send a check (COSTS MONEY) |
+| `lob_create_self_mailer` | **write** | Send a self-mailer (COSTS MONEY) |
 | `lob_cancel_postcard` | **write** | Cancel a scheduled postcard |
 | `lob_usage_status` | meta | Usage status (free-tier meter) |
 | `lob_request_feature` | meta | Request a missing feature |

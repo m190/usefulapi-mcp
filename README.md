@@ -87,7 +87,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Laravel Forge](servers/laravel-forge/) | devops | 21 | API token | [servers/laravel-forge/](servers/laravel-forge/) |
 | [Lemon Squeezy](servers/lemonsqueezy/) | payments | 22 | API token | [servers/lemonsqueezy/](servers/lemonsqueezy/) |
 | [Linear](servers/linear/) | project-management | 12 | OAuth | [servers/linear/](servers/linear/) |
-| [Lob](servers/lob/) | direct-mail | 22 | API token | [servers/lob/](servers/lob/) |
+| [Lob](servers/lob/) | direct-mail | 24 | API token | [servers/lob/](servers/lob/) |
 | [Loops](servers/loops/) | email | 14 | API token | [servers/loops/](servers/loops/) |
 | [MagicBell](servers/magicbell/) | notifications | 17 | API token | [servers/magicbell/](servers/magicbell/) |
 | [Mailchimp](servers/mailchimp/) | email | 43 | API token | [servers/mailchimp/](servers/mailchimp/) |
@@ -181,7 +181,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Deskpro](servers/deskpro/) | support | 24 | API token | [servers/deskpro/](servers/deskpro/) |
 | [Elvanto](servers/elvanto/) | membership | 27 | API token | [servers/elvanto/](servers/elvanto/) |
 | [Follow Up Boss](servers/follow-up-boss/) | crm | 64 | API token | [servers/follow-up-boss/](servers/follow-up-boss/) |
-| [Formstack](servers/formstack/) | productivity | 25 | API token | [servers/formstack/](servers/formstack/) |
+| [Formstack](servers/formstack/) | productivity | 26 | API token | [servers/formstack/](servers/formstack/) |
 | [TeamUp](servers/goteamup/) | membership | 24 | API token | [servers/goteamup/](servers/goteamup/) |
 | [HappyFox](servers/happyfox/) | support | 27 | API token | [servers/happyfox/](servers/happyfox/) |
 | [Hostfully](servers/hostfully/) | productivity | 24 | API token | [servers/hostfully/](servers/hostfully/) |

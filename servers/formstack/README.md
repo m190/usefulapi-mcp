@@ -54,6 +54,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `formstack_update_submission` | **write** | Update a submission |
 | `formstack_create_prefill_url` | **write** | Create a prefilled form link |
 | `formstack_update_form` | **write** | Update a form's settings |
+| `formstack_create_form` | **write** | Create a form |
 | `formstack_create_folder` | **write** | Create a folder |
 | `formstack_create_webhook` | **write** | Create a webhook |
 | `formstack_usage_status` | meta | Usage status (free-tier meter) |
