@@ -1623,6 +1623,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [EZ Texting](servers/ez-texting/) | messaging | 18 | API token | [servers/ez-texting/](servers/ez-texting/) |
 | [Mailmodo](servers/mailmodo/) | email-marketing | 15 | API token | [servers/mailmodo/](servers/mailmodo/) |
 | [ShippyPro](servers/shippypro/) | shipping | 26 | API token | [servers/shippypro/](servers/shippypro/) |
+| [E-goi](servers/e-goi/) | email-marketing | 22 | API token | [servers/e-goi/](servers/e-goi/) |
+| [Quentn](servers/quentn/) | marketing | 25 | API token | [servers/quentn/](servers/quentn/) |
+| [Maileroo](servers/maileroo/) | email | 9 | API token | [servers/maileroo/](servers/maileroo/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
