@@ -1601,6 +1601,11 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [WebinarGeek](servers/webinargeek/) | marketing | 14 | API token | [servers/webinargeek/](servers/webinargeek/) |
 | [Zonka Feedback](servers/zonka-feedback/) | forms-surveys | 25 | API token | [servers/zonka-feedback/](servers/zonka-feedback/) |
 | [eSputnik](servers/esputnik/) | email-marketing | 26 | API token | [servers/esputnik/](servers/esputnik/) |
+| [YoPlanning](servers/yoplanning/) | scheduling | 29 | API token | [servers/yoplanning/](servers/yoplanning/) |
+| [SendLayer](servers/sendlayer/) | email | 9 | API token | [servers/sendlayer/](servers/sendlayer/) |
+| [IP2Location.io](servers/ip2location-io/) | data-enrichment | 5 | API token | [servers/ip2location-io/](servers/ip2location-io/) |
+| [Ranktracker](servers/ranktracker/) | marketing | 16 | API token | [servers/ranktracker/](servers/ranktracker/) |
+| [Tolt](servers/tolt/) | marketing | 25 | API token | [servers/tolt/](servers/tolt/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
