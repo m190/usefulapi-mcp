@@ -1639,6 +1639,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [EchtPost](servers/echtpost/) | direct-mail | 22 | OAuth | [servers/echtpost/](servers/echtpost/) |
 | [Manifestly](servers/manifestly-checklists/) | project-management | 23 | API token | [servers/manifestly-checklists/](servers/manifestly-checklists/) |
 | [Gomag](servers/gomag/) | ecommerce | 21 | API token | [servers/gomag/](servers/gomag/) |
+| [Atlassian Confluence](servers/confluence/) | knowledge-base | 17 | OAuth | [servers/confluence/](servers/confluence/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
