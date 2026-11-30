@@ -1591,6 +1591,16 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Mailbox Power](servers/mailbox-power/) | direct-mail | 17 | API token | [servers/mailbox-power/](servers/mailbox-power/) |
 | [Memberspot](servers/memberspot/) | membership | 21 | API token | [servers/memberspot/](servers/memberspot/) |
 | [Mojo Helpdesk](servers/mojo-helpdesk/) | support | 33 | API token | [servers/mojo-helpdesk/](servers/mojo-helpdesk/) |
+| [Recruitis](servers/recruitis/) | hr | 13 | API token | [servers/recruitis/](servers/recruitis/) |
+| [Rydoo](servers/rydoo/) | accounting | 14 | API token | [servers/rydoo/](servers/rydoo/) |
+| [Selzy](servers/selzy/) | email-marketing | 14 | API token | [servers/selzy/](servers/selzy/) |
+| [Simplero](servers/simplero/) | membership | 16 | API token | [servers/simplero/](servers/simplero/) |
+| [Trainual](servers/trainual/) | hr | 25 | API token | [servers/trainual/](servers/trainual/) |
+| [VosFactures](servers/vosfactures/) | billing | 18 | API token | [servers/vosfactures/](servers/vosfactures/) |
+| [Walletap](servers/walletap/) | digital-commerce | 13 | API token | [servers/walletap/](servers/walletap/) |
+| [WebinarGeek](servers/webinargeek/) | marketing | 14 | API token | [servers/webinargeek/](servers/webinargeek/) |
+| [Zonka Feedback](servers/zonka-feedback/) | forms-surveys | 25 | API token | [servers/zonka-feedback/](servers/zonka-feedback/) |
+| [eSputnik](servers/esputnik/) | email-marketing | 26 | API token | [servers/esputnik/](servers/esputnik/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
