@@ -53,6 +53,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `jackrabbit_get_franchise_revenue_summary` | read | Get franchise revenue summary |
 | `jackrabbit_create_student` | **write** | Create student |
 | `jackrabbit_create_waitlist_entry` | **write** | Add student to a class waitlist |
+| `jackrabbit_create_family` | **write** | Create family |
+| `jackrabbit_create_contact` | **write** | Create contact |
 | `jackrabbit_usage_status` | meta | Usage status (free-tier meter) |
 | `jackrabbit_request_feature` | meta | Request a missing feature |
 | `jackrabbit_upgrade` | meta | Upgrade to Pro or Pro+ |

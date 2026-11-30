@@ -55,6 +55,10 @@ Add only the URL. Do not add an `Authorization` header or an API key to the clie
 | `clockify_create_task` | **write** | Create a task |
 | `clockify_create_client` | **write** | Create a client |
 | `clockify_create_tag` | **write** | Create a tag |
+| `clockify_list_time_off_policies` | read | List time-off policies |
+| `clockify_list_time_off_requests` | read | List time-off requests |
+| `clockify_create_time_off_request` | **write** | Request time off |
+| `clockify_set_time_off_request_status` | **write** | Approve or reject a time-off request |
 | `clockify_usage_status` | meta | Usage status (free-tier meter) |
 | `clockify_request_feature` | meta | Request a missing feature |
 | `clockify_upgrade` | meta | Upgrade to Pro or Pro+ |

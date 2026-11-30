@@ -40,9 +40,16 @@ per-user, and scoped to you — no keys in config files.
 | `codemagic_get_build` | read | Get build |
 | `codemagic_list_caches` | read | List caches |
 | `codemagic_get_artifact_download_url` | read | Get artifact download URL |
+| `codemagic_list_teams` | read | List teams |
+| `codemagic_get_team` | read | Get team |
+| `codemagic_list_variable_groups` | read | List variable groups |
+| `codemagic_list_variables` | read | List variables |
+| `codemagic_get_team_analytics_summary` | read | Get team build usage summary |
 | `codemagic_start_build` | **write** | Start build |
 | `codemagic_cancel_build` | **write** | Cancel build |
 | `codemagic_create_artifact_public_url` | **write** | Create artifact public URL |
+| `codemagic_create_tester_group` | **write** | Create tester group |
+| `codemagic_update_variable` | **write** | Update variable |
 | `codemagic_usage_status` | meta | Usage status (free-tier meter) |
 | `codemagic_request_feature` | meta | Request a missing feature |
 | `codemagic_upgrade` | meta | Upgrade to Pro or Pro+ |

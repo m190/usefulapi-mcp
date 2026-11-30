@@ -54,6 +54,11 @@ keys in config files.
 | `mailchimp_get_automation` | read | Get automation |
 | `mailchimp_list_automation_emails` | read | List automation emails |
 | `mailchimp_get_automation_email` | read | Get automation email |
+| `mailchimp_list_stores` | read | List e-commerce stores |
+| `mailchimp_list_store_orders` | read | List store orders |
+| `mailchimp_list_store_carts` | read | List store carts |
+| `mailchimp_list_landing_pages` | read | List landing pages |
+| `mailchimp_get_landing_page` | read | Get landing page |
 | `mailchimp_add_member` | **write** | Add member |
 | `mailchimp_update_member` | **write** | Update member |
 | `mailchimp_add_member_tags` | **write** | Add/remove member tags |
@@ -67,6 +72,8 @@ keys in config files.
 | `mailchimp_update_automation_email` | **write** | Update automation email |
 | `mailchimp_pause_automation_emails` | **write** | Pause automation emails |
 | `mailchimp_start_automation_emails` | **write** | Start automation emails |
+| `mailchimp_create_landing_page` | **write** | Create landing page |
+| `mailchimp_publish_landing_page` | **write** | Publish landing page |
 | `mailchimp_usage_status` | meta | Usage status (free-tier meter) |
 | `mailchimp_request_feature` | meta | Request a missing feature |
 | `mailchimp_upgrade` | meta | Upgrade to Pro or Pro+ |
