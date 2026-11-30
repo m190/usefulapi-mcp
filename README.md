@@ -52,7 +52,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Drupal](servers/drupal/) | documents | 11 | API token | [servers/drupal/](servers/drupal/) |
 | [Dub](servers/dub/) | devtools | 26 | API token | [servers/dub/](servers/dub/) |
 | [EasyPost](servers/easypost/) | shipping | 15 | API token | [servers/easypost/](servers/easypost/) |
-| [Ecwid](servers/ecwid/) | ecommerce | 16 | API token | [servers/ecwid/](servers/ecwid/) |
+| [Ecwid](servers/ecwid/) | ecommerce | 18 | API token | [servers/ecwid/](servers/ecwid/) |
 | [EmailOctopus](servers/emailoctopus/) | email | 17 | API token | [servers/emailoctopus/](servers/emailoctopus/) |
 | [Estuary Flow](servers/estuary-flow/) | devops | 19 | API token | [servers/estuary-flow/](servers/estuary-flow/) |
 | [fal.ai](servers/falai/) | image-generation | 11 | API token | [servers/falai/](servers/falai/) |

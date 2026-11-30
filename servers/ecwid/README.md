@@ -49,6 +49,8 @@ keys in config files.
 | `ecwid_list_discount_coupons` | read | List discount coupons |
 | `ecwid_adjust_product_inventory` | **write** | Adjust product inventory |
 | `ecwid_update_order` | **write** | Update order |
+| `ecwid_update_product` | **write** | Update product |
+| `ecwid_upload_product_image` | **write** | Upload product image |
 | `ecwid_usage_status` | meta | Usage status (free-tier meter) |
 | `ecwid_request_feature` | meta | Request a missing feature |
 | `ecwid_upgrade` | meta | Upgrade to Pro or Pro+ |
