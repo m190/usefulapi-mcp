@@ -291,7 +291,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Helpwise](servers/helpwise/) | support | 25 | API token | [servers/helpwise/](servers/helpwise/) |
 | [Qgiv](servers/qgiv/) | fundraising | 25 | API token | [servers/qgiv/](servers/qgiv/) |
 | [Starshipit](servers/starshipit/) | shipping | 23 | API token | [servers/starshipit/](servers/starshipit/) |
-| [Buttondown](servers/buttondown/) | email | 29 | API token | [servers/buttondown/](servers/buttondown/) |
+| [Buttondown](servers/buttondown/) | email | 33 | API token | [servers/buttondown/](servers/buttondown/) |
 | [SuperFaktura](servers/superfaktura/) | billing | 29 | API token | [servers/superfaktura/](servers/superfaktura/) |
 | [Accredible](servers/accredible/) | productivity | 23 | API token | [servers/accredible/](servers/accredible/) |
 | [Wincher](servers/wincher/) | marketing | 26 | API token | [servers/wincher/](servers/wincher/) |

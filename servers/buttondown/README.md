@@ -52,7 +52,11 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `buttondown_get_automation_analytics` | read | Get automation analytics |
 | `buttondown_list_surveys` | read | List surveys |
 | `buttondown_list_survey_responses` | read | List survey responses |
+| `buttondown_create_survey` | **write** | Create a survey |
+| `buttondown_update_survey` | **write** | Edit a survey |
 | `buttondown_list_segments` | read | List segments |
+| `buttondown_create_segment` | **write** | Create a segment |
+| `buttondown_update_segment` | **write** | Edit a segment |
 | `buttondown_list_forms` | read | List forms |
 | `buttondown_list_snippets` | read | List snippets |
 | `buttondown_list_webhooks` | read | List webhooks |
