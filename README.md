@@ -374,7 +374,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Loox](servers/loox/) | ecommerce | 11 | API token | [servers/loox/](servers/loox/) |
 | [Method CRM](servers/method-crm/) | crm | 20 | API token | [servers/method-crm/](servers/method-crm/) |
 | [noCRM.io](servers/nocrm-io/) | crm | 29 | API token | [servers/nocrm-io/](servers/nocrm-io/) |
-| [PHP Point of Sale](servers/php-point-of-sale/) | ecommerce | 31 | API token | [servers/php-point-of-sale/](servers/php-point-of-sale/) |
+| [PHP Point of Sale](servers/php-point-of-sale/) | ecommerce | 32 | API token | [servers/php-point-of-sale/](servers/php-point-of-sale/) |
 | [Tamigo](servers/tamigo/) | productivity | 12 | API token | [servers/tamigo/](servers/tamigo/) |
 | [Precoro](servers/precoro/) | productivity | 28 | API token | [servers/precoro/](servers/precoro/) |
 | [AgencyBloc](servers/agencybloc/) | crm | 26 | API token | [servers/agencybloc/](servers/agencybloc/) |
@@ -719,7 +719,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Hotjar](servers/hotjar/) | analytics | 7 | API token | [servers/hotjar/](servers/hotjar/) |
 | [Beamer](servers/beamer/) | communications | 20 | API token | [servers/beamer/](servers/beamer/) |
 | [Gavel](servers/gavel/) | documents | 8 | API token | [servers/gavel/](servers/gavel/) |
-| [Motion](servers/motion/) | project-management | 11 | API token | [servers/motion/](servers/motion/) |
+| [Motion](servers/motion/) | project-management | 13 | API token | [servers/motion/](servers/motion/) |
 | [Chatwoot](servers/chatwoot/) | support | 24 | API token | [servers/chatwoot/](servers/chatwoot/) |
 | [AcademyOcean](servers/academyocean/) | education | 21 | API token | [servers/academyocean/](servers/academyocean/) |
 | [Searchanise](servers/searchanise/) | ecommerce | 10 | API token | [servers/searchanise/](servers/searchanise/) |
@@ -754,7 +754,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [LiveWebinar](servers/livewebinar/) | video-hosting | 15 | OAuth | [servers/livewebinar/](servers/livewebinar/) |
 | [Patreon](servers/patreon/) | membership | 11 | OAuth | [servers/patreon/](servers/patreon/) |
 | [Spreaker](servers/spreaker/) | analytics | 17 | OAuth | [servers/spreaker/](servers/spreaker/) |
-| [ProofHub](servers/proofhub/) | project-management | 19 | API token | [servers/proofhub/](servers/proofhub/) |
+| [ProofHub](servers/proofhub/) | project-management | 20 | API token | [servers/proofhub/](servers/proofhub/) |
 | [Ascora](servers/ascora/) | business-operations | 32 | API token | [servers/ascora/](servers/ascora/) |
 | [Daftra](servers/daftra/) | accounting | 34 | API token | [servers/daftra/](servers/daftra/) |
 | [eCellar](servers/ecellar/) | winery-production | 23 | API token | [servers/ecellar/](servers/ecellar/) |

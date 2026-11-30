@@ -47,6 +47,7 @@ On first connect you provide your **ProofHub company** (the part before .proofhu
 | `proofhub_list_time_entries` | read | List time entries |
 | `proofhub_create_task` | **write** | Create task |
 | `proofhub_set_task_completed` | **write** | Mark task complete or open |
+| `proofhub_update_task` | **write** | Update task |
 | `proofhub_add_task_comment` | **write** | Add task comment |
 | `proofhub_usage_status` | meta | Usage status (free-tier meter) |
 | `proofhub_request_feature` | meta | Request a missing feature |

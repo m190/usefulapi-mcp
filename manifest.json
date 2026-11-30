@@ -44510,7 +44510,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.31.0",
+      "version": "1.31.1",
       "login": {
         "kind": "key",
         "fields": [
@@ -44555,7 +44555,7 @@
           "name": "edesk_list_templates",
           "type": "read",
           "title": "List reply templates",
-          "description": "List saved reply templates (id, name, subject, body text, channels, usage). Default 10 per page; follow next_page for more. If a page is too big for one result, long texts are cut first so that every template stays (a cut text ends with …[cut]; read one whole with edesk_get_template). GET /templates."
+          "description": "List saved reply templates (id, name, subject, body text, channels, usage). Default 10 per page; follow next_page for more. If a page is too big for one result, long texts are cut first to keep every template (a cut text ends with …[cut]; read one whole with edesk_get_template). GET /templates."
         },
         {
           "name": "edesk_get_template",
@@ -44567,7 +44567,7 @@
           "name": "edesk_list_tickets",
           "type": "read",
           "title": "List tickets",
-          "description": "List support tickets from all channels with subject, type, status, channel, owner, contact, linked sales order id, tag ids, message ids, reply count and AI classification. Filter by status, type, channel, contact, owner, sales order, seller (marketplace) order id, tags, ticket ids, created time, last-updated time and reply deadline (eDesk's Time left). Time filters take a date or an exact date-time. For an hourly sync, use order_by last_updated_at and order_direction asc, and set updated_after to the smaller of the last run's largest last_updated_at and that run's start time (a ticket can carry a future last update), minus a few minutes, with Z. Default 10 tickets per page. Follow next_cursor (pass it as cursor with the same filters) to reach every ticket; page reaches only the first 10,000. eDesk keeps no status history: it has no time when a ticket entered Pending; reply_by is the reply deadline. Read the messages of a ticket with edesk_list_ticket_messages. GET /tickets."
+          "description": "List support tickets from all channels with subject, type, status, channel, owner, contact, linked sales order id, tag ids, message ids, reply count and AI classification. Filter by status, type, channel, contact, owner, sales order, seller (marketplace) order id, tags, ticket ids, created time, last-updated time and reply deadline (eDesk's Time left). Time filters take a date or an exact date-time. For an hourly sync, use order_by last_updated_at and order_direction asc, and set updated_after to the smaller of the last run's largest last_updated_at and that run's start time (a ticket can carry a future last update), minus a few minutes, with Z. Default 10 tickets per page. Follow next_cursor (pass it as cursor with the same filters) to reach every ticket; page reaches only the first 10,000. If a page is too big for one result, long texts are cut first to keep every ticket (a cut text ends with …[cut]; read one whole with edesk_get_ticket); if a result still says it was shortened, do not follow its next_cursor: repeat the request with a smaller items_per_page from the same cursor (or from page 1, not a later page) and continue with the next_cursor of that reply. eDesk keeps no status history: it has no time when a ticket entered Pending; reply_by is the reply deadline. Read the messages of a ticket with edesk_list_ticket_messages. GET /tickets."
         },
         {
           "name": "edesk_get_ticket",
@@ -44579,7 +44579,7 @@
           "name": "edesk_list_ticket_messages",
           "type": "read",
           "title": "List ticket messages",
-          "description": "All messages and internal notes of one ticket in one call, oldest first (ordered by id; created_at can be out of order for a message eDesk imported later): full body, direction, type (Message or Note), author, timestamps and attachments, each as edesk_get_message returns it. If a page is too big for one result, long texts are cut first so that every message stays; a cut text ends with …[cut] (read the message whole with edesk_get_message). Up to 100 per page (default 100, enough for almost every ticket); follow next_page while it is not null. GET /tickets/{id}/messages."
+          "description": "All messages and internal notes of one ticket in one call, oldest first (ordered by id; created_at can be out of order for a message eDesk imported later): full body, direction, type (Message or Note), author, timestamps and attachments, each as edesk_get_message returns it. If a page is too big for one result, long texts are cut first to keep every message; a cut text ends with …[cut] (read the message whole with edesk_get_message); if a result still says it was shortened, take the message ids from edesk_get_ticket and read the missing messages with edesk_get_message. Up to 100 per page (default 100, enough for almost every ticket); follow next_page while it is not null. GET /tickets/{id}/messages."
         },
         {
           "name": "edesk_get_message",
@@ -66587,7 +66587,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.22.0",
+      "version": "1.23.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -66598,7 +66598,7 @@
             "label": "PHP Point of Sale API key"
           }
         ],
-        "hint": "The store name is the part before **.phppointofsale.com** in your store address. Create the key in the POS under **Store Config → API Settings → Add API Key**: choose **Read** for questions only, **Read/Write** to let the AI create or change customers, items and expenses. An employee scope limits the key to what that employee may do. Copy the key when it is shown (it appears only once). Your key is used only to call your store's API on your behalf; it is never shown to anyone."
+        "hint": "The store name is the part before **.phppointofsale.com** in your store address. Create the key in the POS under **Store Config → API Settings → Add API Key**: choose **Read** for questions only, **Read/Write** to let the AI create or change customers, items and expenses, and create appointments. An employee scope limits the key to what that employee may do. Copy the key when it is shown (it appears only once). Your key is used only to call your store's API on your behalf; it is never shown to anyone."
       },
       "tools": [
         {
@@ -66756,6 +66756,12 @@
           "type": "write",
           "title": "Create expense",
           "description": "WRITE: record an expense in the store's books (description, amount and date). It affects expense and profit-and-loss reports. Needs a Read/Write API key. Retrying records it twice (check phppos_list_expenses first). POST /expenses."
+        },
+        {
+          "name": "phppos_create_appointment",
+          "type": "write",
+          "title": "Create appointment",
+          "description": "WRITE: book an appointment for a customer with an employee at a location, from start_time to end_time (store time zone). The vendor's appointment schema requires first_name. Store webhooks, if configured, may fire. Needs a Read/Write API key. Retrying books it twice (check phppos_list_appointments first). POST /appointments."
         },
         {
           "name": "phppos_add_item_images",
@@ -127864,7 +127870,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -127894,6 +127900,12 @@
           "description": "List the projects in one workspace, with status and custom field values. First call motion_list_workspaces and pass its workspace id; listing projects without a workspace is not supported. Motion API: GET /v1/projects."
         },
         {
+          "name": "motion_create_project",
+          "type": "write",
+          "title": "Create a project",
+          "description": "WRITE: Create a project in a workspace. Each call adds a new project, so ask the user before creating one, and call it once per project. Creates a plain project only: templates (projectDefinitionId, stages) are not supported. Motion API: POST /v1/projects."
+        },
+        {
           "name": "motion_list_tasks",
           "type": "read",
           "title": "List tasks",
@@ -127910,6 +127922,12 @@
           "type": "write",
           "title": "Create a task",
           "description": "Create a task in a workspace. Writes to the Motion account: it adds a new task each time it runs, so call it once per task. Motion allows 12 requests per minute on an individual account (120 on a team): create many tasks one after another, not in parallel. Motion API: POST /v1/tasks."
+        },
+        {
+          "name": "motion_update_task",
+          "type": "write",
+          "title": "Update a task",
+          "description": "WRITE: Update one existing task. Ask the user before changing a task. Omitted optional fields are not sent. Motion's docs mark name and workspaceId as required, so always pass both. Motion API: PATCH /v1/tasks/{id}."
         },
         {
           "name": "motion_get_schedules",
@@ -133469,7 +133487,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.6.1",
+      "version": "1.7.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -133566,6 +133584,12 @@
           "type": "write",
           "title": "Mark task complete or open",
           "description": "Mark one task completed (true) or open again (false). Setting the same value twice is harmless. PUT /projects/{project_id}/todolists/{todolist_id}/tasks/{task_id}."
+        },
+        {
+          "name": "proofhub_update_task",
+          "type": "write",
+          "title": "Update task",
+          "description": "WRITE: change the fields you pass on one task. Ask the user before calling. Omitted fields stay as they are; the reply is the updated task. PUT /projects/{project_id}/todolists/{todolist_id}/tasks/{task_id}."
         },
         {
           "name": "proofhub_add_task_comment",

@@ -59,6 +59,7 @@ On first connect you'll enter your PHP Point of Sale **store name** (acme for ac
 | `phppos_create_item` | **write** | Create item |
 | `phppos_update_item` | **write** | Update item |
 | `phppos_create_expense` | **write** | Create expense |
+| `phppos_create_appointment` | **write** | Create appointment |
 | `phppos_add_item_images` | **write** | Add images to an item |
 | `phppos_usage_status` | meta | Usage status (free-tier meter) |
 | `phppos_request_feature` | meta | Request a missing feature |

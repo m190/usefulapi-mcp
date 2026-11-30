@@ -36,9 +36,11 @@ On first connect you provide a **Motion API key** (Motion → Settings → API).
 | `motion_get_my_user` | read | Get my user |
 | `motion_list_workspaces` | read | List workspaces |
 | `motion_list_projects` | read | List projects |
+| `motion_create_project` | **write** | Create a project |
 | `motion_list_tasks` | read | List tasks |
 | `motion_get_task` | read | Get a task |
 | `motion_create_task` | **write** | Create a task |
+| `motion_update_task` | **write** | Update a task |
 | `motion_get_schedules` | read | Get schedules |
 | `motion_usage_status` | meta | Usage status (free-tier meter) |
 | `motion_request_feature` | meta | Request a missing feature |
