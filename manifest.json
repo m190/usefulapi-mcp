@@ -269813,6 +269813,1648 @@
         "How much of my monthly sending limit have I used?",
         "Cancel the scheduled email with reference abc123."
       ]
+    },
+    {
+      "slug": "pdfshift",
+      "name": "PDFShift",
+      "category": "documents",
+      "description": "Convert HTML and URLs to PDF or images, manage HTML templates and read credits in PDFShift.",
+      "endpoint": "https://pdfshift.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "PDFShift secret API key"
+          }
+        ],
+        "hint": "Find it in the PDFShift dashboard under **API Keys**. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "pdfshift_convert_to_pdf",
+          "type": "write",
+          "title": "Convert to PDF",
+          "description": "Convert an HTML document or a public URL to a PDF. Returns a `url` to the PDF (kept 2 days). Uses credits unless sandbox is true. PDFShift API: POST /convert/pdf."
+        },
+        {
+          "name": "pdfshift_convert_to_image",
+          "type": "write",
+          "title": "Convert to image",
+          "description": "Render an HTML document or a public URL as a PNG, JPEG or WEBP image. Returns a `url` to the image (kept 2 days). Uses credits unless sandbox is true. PDFShift API: POST /convert/{png|jpeg|webp}."
+        },
+        {
+          "name": "pdfshift_list_templates",
+          "type": "read",
+          "title": "List templates",
+          "description": "List the HTML templates stored on the PDFShift account. PDFShift API: GET /templates."
+        },
+        {
+          "name": "pdfshift_get_template_html",
+          "type": "read",
+          "title": "Get template HTML",
+          "description": "Return the raw HTML of one stored template. PDFShift API: GET /templates/{slug}.html."
+        },
+        {
+          "name": "pdfshift_create_template",
+          "type": "write",
+          "title": "Create template",
+          "description": "Store a new HTML template on the PDFShift account under a unique slug. PDFShift API: POST /templates."
+        },
+        {
+          "name": "pdfshift_update_template",
+          "type": "write",
+          "title": "Update template",
+          "description": "Replace the HTML content of a stored template, and optionally its name. The slug cannot change. PDFShift API: PUT /templates/{slug}."
+        },
+        {
+          "name": "pdfshift_delete_template",
+          "type": "write",
+          "title": "Delete template",
+          "description": "Delete a stored template by slug. The template cannot be restored. PDFShift API: DELETE /templates/{slug}."
+        },
+        {
+          "name": "pdfshift_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Get the PDFShift account details and the current plan. PDFShift API: GET /account."
+        },
+        {
+          "name": "pdfshift_get_credits_usage",
+          "type": "read",
+          "title": "Get credits usage",
+          "description": "Get the credits used and remaining in the current period. Check this before large batches of billed conversions. PDFShift API: GET /credits/usage."
+        },
+        {
+          "name": "pdfshift_list_plans",
+          "type": "read",
+          "title": "List plans and prices",
+          "description": "List the PDFShift subscription plans and their prices, credits and overage fields. With a key, the list can also show plans set up for this account. PDFShift API: GET /credits/pricing."
+        },
+        {
+          "name": "pdfshift_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List the PDFShift invoices for the account. PDFShift API: GET /invoices."
+        },
+        {
+          "name": "pdfshift_list_logs",
+          "type": "read",
+          "title": "List conversion logs",
+          "description": "List recent conversion logs for the account, newest first, with optional filters. Use it to find a request id for pdfshift_get_log. PDFShift API: GET /logs."
+        },
+        {
+          "name": "pdfshift_get_log",
+          "type": "read",
+          "title": "Get conversion log",
+          "description": "Get the log of one conversion by its request id. PDFShift API: GET /logs/{request_id}."
+        },
+        {
+          "name": "pdfshift_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "pdfshift_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the PDFShift tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "pdfshift_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for PDFShift (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "pdfshift_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's PDFShift Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run pdfshift_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Turn this invoice HTML into an A4 PDF and give me the download link.",
+        "Save a full-page PNG screenshot of https://example.com.",
+        "How many PDFShift credits are left this month?",
+        "List my saved templates and show the HTML of the invoice template."
+      ]
+    },
+    {
+      "slug": "limble",
+      "name": "Limble CMMS",
+      "category": "business-operations",
+      "description": "Read tasks, PM schedules, assets and parts; add tasks, comments and work requests in Limble CMMS.",
+      "endpoint": "https://limble.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Limble Client ID"
+          },
+          {
+            "label": "Limble Client Secret"
+          },
+          {
+            "label": "Account region"
+          }
+        ],
+        "hint": "A Limble **Super Administrator** creates them in Limble → **Settings → Configuration → API Settings** (Generate API Keys). The secret is shown only once. Your credentials are used only to call the API on your behalf and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "limble_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Show the Limble customer name and plan that the API credentials belong to. Good first call to check the connection. Limble API: GET /v2/me."
+        },
+        {
+          "name": "limble_list_locations",
+          "type": "read",
+          "title": "List locations",
+          "description": "List locations (sites) with names, regions and ids. Use the ids as filters in other tools. Limble API: GET /v2/locations."
+        },
+        {
+          "name": "limble_list_assets",
+          "type": "read",
+          "title": "List assets",
+          "description": "List assets (equipment) with names, locations and parent assets. Limble API: GET /v2/assets."
+        },
+        {
+          "name": "limble_list_asset_logs",
+          "type": "read",
+          "title": "List asset logs",
+          "description": "List log entries (notes and history) recorded against one asset. Limble API: GET /v2/assets/{assetID}/logs."
+        },
+        {
+          "name": "limble_list_parts",
+          "type": "read",
+          "title": "List parts",
+          "description": "List parts (inventory items) with names, numbers and locations. Limble API: GET /v2/parts."
+        },
+        {
+          "name": "limble_list_part_usage",
+          "type": "read",
+          "title": "List part usage",
+          "description": "List how parts were used on tasks: quantities and which tasks consumed them. Limble API: GET /v2/parts/usage."
+        },
+        {
+          "name": "limble_list_vendors",
+          "type": "read",
+          "title": "List vendors",
+          "description": "List vendors (suppliers and service companies) with names and locations. Limble API: GET /v2/vendors."
+        },
+        {
+          "name": "limble_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List users (people) with names, roles and teams. Limble API: GET /v2/users."
+        },
+        {
+          "name": "limble_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "List tasks: work orders, preventive maintenance, work requests. Filter by type, status, asset, location, user or date. Limble API: GET /v2/tasks."
+        },
+        {
+          "name": "limble_list_task_comments",
+          "type": "read",
+          "title": "List task comments",
+          "description": "List the comments on one task. Limble API: GET /v2/tasks/{taskID}/comments."
+        },
+        {
+          "name": "limble_list_task_instructions",
+          "type": "read",
+          "title": "List task instructions",
+          "description": "List the step-by-step instructions attached to one task. Limble API: GET /v2/tasks/{taskID}/instructions."
+        },
+        {
+          "name": "limble_list_task_labor",
+          "type": "read",
+          "title": "List task labor",
+          "description": "List labor time booked on tasks: who worked, for how long, and in which category. Limble API: GET /v2/tasks/labor."
+        },
+        {
+          "name": "limble_list_task_parts",
+          "type": "read",
+          "title": "List parts attached to tasks",
+          "description": "List the parts attached to tasks, with quantities. Limble API: GET /v2/tasks/parts."
+        },
+        {
+          "name": "limble_get_pm_template",
+          "type": "read",
+          "title": "Get PM template",
+          "description": "Get one preventive maintenance template by id, with its next due date and the recurrence that produces it. Upcoming occurrences come from limble_list_pm_occurrences. Limble API: GET /v2/pm/{pmID}."
+        },
+        {
+          "name": "limble_list_pm_occurrences",
+          "type": "read",
+          "title": "List upcoming PM occurrences",
+          "description": "List upcoming preventive maintenance occurrences in a date range, by location, asset or PM template. Limble API: GET /v2/pm."
+        },
+        {
+          "name": "limble_list_work_requests",
+          "type": "read",
+          "title": "List work request submissions",
+          "description": "List submitted work requests (from the requester portal) with status and location. Limble API: GET /v2/work-requests/work-request-submissions."
+        },
+        {
+          "name": "limble_create_task",
+          "type": "write",
+          "title": "Create a task",
+          "description": "Create a new empty task (work order, PM or work request) at a location. Sends the required fields and an optional template id only. Limble API: POST /v2/tasks."
+        },
+        {
+          "name": "limble_add_task_comment",
+          "type": "write",
+          "title": "Add a task comment",
+          "description": "Add a comment to an existing task. Set showExternalUsers to true to show it to external users. Limble API: POST /v2/tasks/{taskID}/comments."
+        },
+        {
+          "name": "limble_create_work_request",
+          "type": "write",
+          "title": "Submit a work request",
+          "description": "Submit a new work request at a location. It stays pending until a reviewer approves or declines it in Limble. Limble API: POST /v2/work-requests/work-request-submissions."
+        },
+        {
+          "name": "limble_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "limble_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Limble CMMS tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "limble_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Limble CMMS (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "limble_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Limble CMMS Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run limble_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which work orders are overdue at our plant in Dallas?",
+        "List the preventive maintenance due next week for all assets in Building 2.",
+        "How many parts did we use on work orders last month, and which ones?",
+        "Add a comment to task 4521 that the pump is back in service.",
+        "Submit a work request for a leaking valve on line 3, due within 24 hours."
+      ]
+    },
+    {
+      "slug": "crelate",
+      "name": "Crelate",
+      "category": "hr",
+      "description": "Search contacts, jobs and companies; read notes, tasks and stages; add notes and tasks in Crelate.",
+      "endpoint": "https://crelate.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Crelate API key"
+          }
+        ],
+        "hint": "Find it in Crelate → **Settings → My Settings & Preferences**. Your organization admin must turn on API access for your user (Settings → Advanced Settings → User Roles). Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "crelate_get_current_user",
+          "type": "read",
+          "title": "Get current user",
+          "description": "Return the Crelate user that the API key belongs to, with the user's id, name, email and time zone. Use it to check which account is connected. Crelate: GET /users/self."
+        },
+        {
+          "name": "crelate_get_organization",
+          "type": "read",
+          "title": "Get organization",
+          "description": "Return the Crelate organization (company name, display name, time zone) for this API key. Crelate: GET /organizations/self."
+        },
+        {
+          "name": "crelate_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List the users (recruiters and staff) in the organization, with their ids, names and emails. Use the ids as owner_ids in other tools. Crelate: GET /users."
+        },
+        {
+          "name": "crelate_search_contacts",
+          "type": "read",
+          "title": "Search contacts",
+          "description": "Keyword search across all contacts by name, contact number, or other indexed text. Returns each match with its id, title and status. For the record type, call crelate_get_contact with fields [\"RecordType\"]. Crelate: GET /contacts/search."
+        },
+        {
+          "name": "crelate_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List contacts with filters: ids, emails, tag names, owners, record types (candidate, sales, and others), and modification dates. Returns Data plus Metadata.MoreRecords for paging. Crelate: GET /contacts."
+        },
+        {
+          "name": "crelate_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Return one contact by id: name, email and phone fields, owners, tags, status, and last activity dates. Crelate: GET /contacts/{id}."
+        },
+        {
+          "name": "crelate_search_jobs",
+          "type": "read",
+          "title": "Search jobs",
+          "description": "Keyword search across all jobs (open roles and projects) by job name or number. Crelate: GET /jobs/search."
+        },
+        {
+          "name": "crelate_list_jobs",
+          "type": "read",
+          "title": "List jobs",
+          "description": "List jobs with filters: company ids, owners, open or published state, tags, and modification dates. Returns Data plus Metadata.MoreRecords for paging. Crelate: GET /jobs."
+        },
+        {
+          "name": "crelate_get_job",
+          "type": "read",
+          "title": "Get a job",
+          "description": "Return one job by id: name, company, owners, status, open and published state, and dates. Crelate: GET /jobs/{id}."
+        },
+        {
+          "name": "crelate_get_job_stage_history",
+          "type": "read",
+          "title": "Get job stage history",
+          "description": "Return the stage-change history of candidates on one job: who moved from which stage to which, and when. Optionally limit it to one contact. Crelate: GET /jobs/{jobId}/contacts/history."
+        },
+        {
+          "name": "crelate_list_workflow_statuses",
+          "type": "read",
+          "title": "List pipeline stages",
+          "description": "List the workflow statuses (pipeline stages) that candidates and jobs move through, with their ids and names. Use the ids to read stage history. Crelate: GET /workflowstatuses."
+        },
+        {
+          "name": "crelate_search_companies",
+          "type": "read",
+          "title": "Search companies",
+          "description": "Keyword search across all companies (clients and other organizations) by name. Crelate: GET /companies/search."
+        },
+        {
+          "name": "crelate_list_companies",
+          "type": "read",
+          "title": "List companies",
+          "description": "List companies with filters: ids, names, owners, tags, and modification dates. Returns Data plus Metadata.MoreRecords for paging. Crelate: GET /companies."
+        },
+        {
+          "name": "crelate_get_company",
+          "type": "read",
+          "title": "Get a company",
+          "description": "Return one company by id: name, owners, tags, status and dates. Crelate: GET /companies/{id}."
+        },
+        {
+          "name": "crelate_list_notes",
+          "type": "read",
+          "title": "List notes",
+          "description": "List note activities. Filter by the record they are attached to (parent_id, a contact, company or job id), by author or by modification date. Crelate: GET /notes."
+        },
+        {
+          "name": "crelate_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "List task activities (to-dos with a due date). Filter by the record they are attached to, by owner, or by completion state. Crelate: GET /tasks."
+        },
+        {
+          "name": "crelate_create_note",
+          "type": "write",
+          "title": "Add a note",
+          "description": "Add a note to a contact, company or job (a note activity). Writes a new record every time it runs. Crelate: POST /notes."
+        },
+        {
+          "name": "crelate_create_task",
+          "type": "write",
+          "title": "Create a task",
+          "description": "Create a task (a to-do with a due date) on a contact, company or job. Writes a new record every time it runs. Crelate: POST /tasks."
+        },
+        {
+          "name": "crelate_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "crelate_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Crelate tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "crelate_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Crelate (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "crelate_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Crelate Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run crelate_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Find the candidate named Maria Lopez and show her open jobs.",
+        "Which candidates moved to the interview stage on the Senior Nurse job this week?",
+        "List the tasks due this week for my recruiters.",
+        "Add a note to the Acme Ltd company record: called the hiring manager, follow up Monday."
+      ]
+    },
+    {
+      "slug": "contractbook",
+      "name": "Contractbook",
+      "category": "e-sign",
+      "description": "Read contracts, templates and spaces; create contract drafts from templates in Contractbook.",
+      "endpoint": "https://contractbook.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Contractbook API key"
+          }
+        ],
+        "hint": "Find it in Contractbook → **Settings → API**. The API must be enabled for your plan. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "contractbook_list_documents",
+          "type": "read",
+          "title": "List documents",
+          "description": "List contracts (documents) with state, type, parties, tags and dates. Filter by title, state, type or tag, or by updated date. Cursor-paginated. Contractbook API: GET /documents."
+        },
+        {
+          "name": "contractbook_get_document",
+          "type": "read",
+          "title": "Get document",
+          "description": "Get one document (contract) by id: state, parties, data fields, attachments and comments. Contractbook API: GET /documents/{id}."
+        },
+        {
+          "name": "contractbook_list_templates",
+          "type": "read",
+          "title": "List templates",
+          "description": "List the contract templates the API key can use, with their language and location. Contractbook API: GET /templates."
+        },
+        {
+          "name": "contractbook_get_template",
+          "type": "read",
+          "title": "Get template",
+          "description": "Get one template by id, including its data fields and attachments. Contractbook API: GET /templates/{id}."
+        },
+        {
+          "name": "contractbook_create_document_from_template",
+          "type": "write",
+          "title": "Create draft from template",
+          "description": "Create a DRAFT document from a template, with an optional title, language, tags and data fields. The draft is NOT sent for signature. The reply is the new document from the Contractbook API. Contractbook API: POST /templates/{id}/create_document."
+        },
+        {
+          "name": "contractbook_get_space_tree",
+          "type": "read",
+          "title": "Get space tree",
+          "description": "Get a space (shared folder) and its child spaces as a tree. Contractbook API: GET /spaces/{id}/tree."
+        },
+        {
+          "name": "contractbook_list_automations",
+          "type": "read",
+          "title": "List automations",
+          "description": "List automations that match a trigger type (for example a document event). Contractbook API: GET /automations."
+        },
+        {
+          "name": "contractbook_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "contractbook_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Contractbook tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "contractbook_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Contractbook (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "contractbook_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Contractbook Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run contractbook_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which contracts are waiting for signature, and who has not signed yet?",
+        "List our contracts that were updated this week, by title and state.",
+        "Create a draft of our standard NDA template for a new client named Acme."
+      ]
+    },
+    {
+      "slug": "buzzsprout",
+      "name": "Buzzsprout",
+      "category": "marketing",
+      "description": "Read podcasts, episodes, downloads and team access; create and update episodes in Buzzsprout.",
+      "endpoint": "https://buzzsprout.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Buzzsprout API token"
+          }
+        ],
+        "hint": "Find it in Buzzsprout → **Profile → API**. Your token is used only to call the Buzzsprout API on your behalf and to derive a private account id; it is never shown to anyone. Your Buzzsprout role (owner, admin or editor) limits what the tools can change."
+      },
+      "tools": [
+        {
+          "name": "buzzsprout_list_podcasts",
+          "type": "read",
+          "title": "List podcasts",
+          "description": "List the podcasts this Buzzsprout account can access, with their numeric ids, titles, RSS feed URL and artwork. Call this first to find a podcast_id. Buzzsprout API: GET /api/podcasts."
+        },
+        {
+          "name": "buzzsprout_get_podcast",
+          "type": "read",
+          "title": "Get a podcast",
+          "description": "Get one podcast by id: title, description, author, categories, language, timezone, website, contact email and RSS feed URL. Buzzsprout API: GET /api/podcasts/{id}."
+        },
+        {
+          "name": "buzzsprout_list_episodes",
+          "type": "read",
+          "title": "List episodes",
+          "description": "List a podcast's episodes, newest first. Includes private, scheduled and still-processing episodes; check the private flag and duration (-1 means still processing). Buzzsprout API: GET /api/{podcast_id}/episodes."
+        },
+        {
+          "name": "buzzsprout_get_episode",
+          "type": "read",
+          "title": "Get an episode",
+          "description": "Get one episode: title, description, audio or video URL, published_at, duration, episode and season numbers, visibility and total downloads. Buzzsprout API: GET /api/{podcast_id}/episodes/{id}."
+        },
+        {
+          "name": "buzzsprout_list_podcast_downloads",
+          "type": "read",
+          "title": "Downloads by episode for one day",
+          "description": "List the episodes of one podcast that had downloads on one calendar day, with the download count per episode. Dates are podcast-local, YYYY-MM-DD. Returns an empty list for a quiet day. Buzzsprout API: GET /api/{podcast_id}/downloads?date=."
+        },
+        {
+          "name": "buzzsprout_get_episode_downloads",
+          "type": "read",
+          "title": "Download details for one episode and day",
+          "description": "List the individual download records for one episode on one calendar day: podcast app, device type, country, region and city. Paginated: follow next_page while has_more is true. Raw user agents and listener identities are not returned. Buzzsprout API: GET /api/{podcast_id}/{episode_id}/downloads?date=."
+        },
+        {
+          "name": "buzzsprout_list_team",
+          "type": "read",
+          "title": "List team members",
+          "description": "List the people with Buzzsprout login access to one podcast, with their role (owner, admin or editor). Needs an admin or owner token; editors get HTTP 403. Buzzsprout API: GET /api/{podcast_id}/team."
+        },
+        {
+          "name": "buzzsprout_create_episode",
+          "type": "write",
+          "title": "Create an episode",
+          "description": "Create a new episode on a podcast. The episode is PRIVATE unless private is false; a private episode is not published to listeners. Attach audio or video afterwards in Buzzsprout (the upload API is not part of this tool). Buzzsprout API: POST /api/{podcast_id}/episodes."
+        },
+        {
+          "name": "buzzsprout_update_episode",
+          "type": "write",
+          "title": "Update an episode",
+          "description": "Change fields of an existing episode. Set private to false to PUBLISH it (listeners can then download it); set private to true to UNPUBLISH it. Only the fields you pass change. The current explicit flag is kept unless you pass explicit. Buzzsprout API: PATCH /api/{podcast_id}/episodes/{id}."
+        },
+        {
+          "name": "buzzsprout_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "buzzsprout_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Buzzsprout tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "buzzsprout_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Buzzsprout (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "buzzsprout_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Buzzsprout Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run buzzsprout_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of my podcasts got the most downloads last week?",
+        "List the episodes of my show and tell me which ones are still private.",
+        "How many people downloaded episode 42 yesterday, and from which countries?",
+        "Create a private draft episode called 'Summer Q&A' and set its show notes."
+      ]
+    },
+    {
+      "slug": "transip",
+      "name": "TransIP",
+      "category": "cloud",
+      "description": "Read domains, DNS records, VPS servers, SSH keys, SSL certificates and invoices in TransIP.",
+      "endpoint": "https://transip.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "TransIP login name"
+          },
+          {
+            "label": "TransIP private key"
+          }
+        ],
+        "hint": "Enable API use in your TransIP account and create a private API key in the control panel. The key is used only to sign requests to the TransIP API for you."
+      },
+      "tools": [
+        {
+          "name": "transip_list_domains",
+          "type": "read",
+          "title": "List domains",
+          "description": "List the domains in the TransIP account with their status and renewal date. Nameservers: transip_list_nameservers. TransIP API: GET /v6/domains."
+        },
+        {
+          "name": "transip_get_domain",
+          "type": "read",
+          "title": "Get domain",
+          "description": "Get one domain: status, registration and renewal dates, tags and DNS-edit flags. Nameservers: transip_list_nameservers. DNS records: transip_list_dns_entries. TransIP API: GET /v6/domains/{domainName}."
+        },
+        {
+          "name": "transip_list_dns_entries",
+          "type": "read",
+          "title": "List DNS entries",
+          "description": "List the DNS records of a domain (name, type, content, and expire: the expiration period in seconds). TransIP API: GET /v6/domains/{domainName}/dns."
+        },
+        {
+          "name": "transip_list_nameservers",
+          "type": "read",
+          "title": "List nameservers",
+          "description": "List the nameservers set for a domain. TransIP API: GET /v6/domains/{domainName}/nameservers."
+        },
+        {
+          "name": "transip_list_ssl_certificates",
+          "type": "read",
+          "title": "List SSL certificates",
+          "description": "List the SSL certificates in the account (domain, status, validity). TransIP API: GET /v6/ssl-certificates."
+        },
+        {
+          "name": "transip_list_vps",
+          "type": "read",
+          "title": "List VPS servers",
+          "description": "List the VPS servers in the account with their status, operating system, resources and IP address. TransIP API: GET /v6/vps."
+        },
+        {
+          "name": "transip_get_vps",
+          "type": "read",
+          "title": "Get VPS server",
+          "description": "Get one VPS: status, lock state, resources, bandwidth and IP address. TransIP API: GET /v6/vps/{vpsIdentifier}."
+        },
+        {
+          "name": "transip_list_ssh_keys",
+          "type": "read",
+          "title": "List SSH keys",
+          "description": "List the SSH public keys stored in the account (description, fingerprint and public key). TransIP API: GET /v6/ssh-keys."
+        },
+        {
+          "name": "transip_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List the invoices of the account (number, date, invoiceStatus). totalAmount and totalAmountInclVat are in cents of the invoice currency. TransIP API: GET /v6/invoices."
+        },
+        {
+          "name": "transip_get_invoice",
+          "type": "read",
+          "title": "Get invoice",
+          "description": "Get one invoice (invoiceStatus, dates, and totalAmount and totalAmountInclVat in cents of the invoice currency). TransIP API: GET /v6/invoices/{invoiceNumber}."
+        },
+        {
+          "name": "transip_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "transip_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the TransIP tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "transip_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for TransIP (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "transip_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's TransIP Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run transip_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of our domains renew in the next 60 days?",
+        "Show the DNS records for example.com.",
+        "List our VPS servers and their status.",
+        "Which invoices are still open this year?"
+      ]
+    },
+    {
+      "slug": "podigee",
+      "name": "Podigee",
+      "category": "marketing",
+      "description": "Read podcasts, episodes, analytics and contributors; create and update episodes in Podigee.",
+      "endpoint": "https://podigee.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Podigee API key"
+          }
+        ],
+        "hint": "Find it in Podigee → **My account → API**. The key is only used to call the Podigee API on your behalf and to derive a private account id; it is never shown to anyone. The account must have API access on its plan."
+      },
+      "tools": [
+        {
+          "name": "podigee_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Show the Podigee user behind the API key: id, email, locale, country, plan and impression balance. Good first call to confirm the key works. Podigee API: GET /me."
+        },
+        {
+          "name": "podigee_list_podcasts",
+          "type": "read",
+          "title": "List podcasts",
+          "description": "List the podcasts this key can access: id, title, subtitle, language, feeds, episode count and last publication date. Podigee API: GET /podcasts."
+        },
+        {
+          "name": "podigee_get_podcast",
+          "type": "read",
+          "title": "Get podcast",
+          "description": "Get one podcast: title, description, language, categories, feeds, publication state and analytics package. Podigee API: GET /podcasts/{podcast_id}."
+        },
+        {
+          "name": "podigee_get_podcast_overview",
+          "type": "read",
+          "title": "Get podcast overview",
+          "description": "Unique audience and totals for a podcast over a date interval. Podigee API: GET /podcasts/{podcast_id}/overview."
+        },
+        {
+          "name": "podigee_get_podcast_analytics",
+          "type": "read",
+          "title": "Get podcast analytics",
+          "description": "Downloads and listening analytics for a podcast over time, per bucket. Needs the Analytics API entitlement (HTTP 403 otherwise). Podigee API: GET /podcasts/{podcast_id}/analytics."
+        },
+        {
+          "name": "podigee_list_podcast_episode_analytics",
+          "type": "read",
+          "title": "List episode analytics for a podcast",
+          "description": "Downloads totals per episode for a podcast over a date interval, with paging. Needs the Analytics API entitlement. Podigee API: GET /podcasts/{podcast_id}/analytics/episodes."
+        },
+        {
+          "name": "podigee_list_analytics_sources",
+          "type": "read",
+          "title": "List analytics sources",
+          "description": "List the analytics sources (podigee_audio, podigee_video, spotify, youtube) of a podcast, each with its state (for example available or not_connected). Podigee API: GET /podcasts/{podcast_id}/analytics/sources."
+        },
+        {
+          "name": "podigee_list_episodes",
+          "type": "read",
+          "title": "List episodes",
+          "description": "List episodes, optionally for one podcast, with filters for publication state, type, search text and sort order. Podigee API: GET /episodes."
+        },
+        {
+          "name": "podigee_get_episode",
+          "type": "read",
+          "title": "Get episode",
+          "description": "Get one episode: title, description, show notes, number, season, publication time, duration, chapter marks and cover image. Podigee API: GET /episodes/{episode_id}."
+        },
+        {
+          "name": "podigee_get_episode_analytics",
+          "type": "read",
+          "title": "Get episode analytics",
+          "description": "Downloads and listening analytics for one episode over time. Needs the Analytics API entitlement (HTTP 403 otherwise). Podigee API: GET /episodes/{episode_id}/analytics."
+        },
+        {
+          "name": "podigee_create_episode",
+          "type": "write",
+          "title": "Create episode",
+          "description": "Create an episode record in a podcast with the fields given. This changes the account's data. Podigee API: POST /episodes."
+        },
+        {
+          "name": "podigee_update_episode",
+          "type": "write",
+          "title": "Update episode",
+          "description": "Update the given fields of one episode, including its publication time. Fields left out stay unchanged. This changes public episode data. Podigee API: PUT /episodes/{episode_id}."
+        },
+        {
+          "name": "podigee_list_contributors",
+          "type": "read",
+          "title": "List contributors",
+          "description": "List the contributors (hosts, guests, crew) of a podcast. Use their ids in episode contributor_ids. Podigee API: GET /contributors."
+        },
+        {
+          "name": "podigee_list_text_snippets",
+          "type": "read",
+          "title": "List text snippets",
+          "description": "List the reusable text snippets of a podcast (for example standard show-note blocks). Podigee API: GET /text_snippets."
+        },
+        {
+          "name": "podigee_get_production",
+          "type": "read",
+          "title": "Get production",
+          "description": "Get one production (encoding job): its state, files, audio duration and the episode it belongs to. Podigee API: GET /productions/{production_id}."
+        },
+        {
+          "name": "podigee_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "podigee_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Podigee tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "podigee_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Podigee (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "podigee_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Podigee Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run podigee_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of my podcasts had the most downloads last month?",
+        "List the unpublished episodes of my show and their titles.",
+        "Show the analytics of my latest episode for the last 30 days.",
+        "Who are the contributors of my podcast?"
+      ]
+    },
+    {
+      "slug": "listen-notes",
+      "name": "Listen Notes",
+      "category": "data",
+      "description": "Search podcasts and episodes, read shows and transcripts, and create playlists in Listen Notes.",
+      "endpoint": "https://listen-notes.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Listen Notes API key"
+          }
+        ],
+        "hint": "Find it in the Listen Notes **API dashboard**. Your key is used only to call the Listen Notes API on your behalf and to derive a private account id; it is never shown to anyone. Your plan (FREE or PRO) sets the search depth and the quota."
+      },
+      "tools": [
+        {
+          "name": "listennotes_search",
+          "type": "read",
+          "title": "Search podcasts and episodes",
+          "description": "Full-text search of podcasts, episodes or curated lists. Filter by date, language, region, genre or length. FREE plan shows 30 results per query; use offset to page. Listen Notes API: GET /search."
+        },
+        {
+          "name": "listennotes_typeahead",
+          "type": "read",
+          "title": "Typeahead suggestions",
+          "description": "Short search suggestions for partial text, with optional podcast and genre matches. Listen Notes API: GET /typeahead."
+        },
+        {
+          "name": "listennotes_search_episode_titles",
+          "type": "read",
+          "title": "Search episode titles",
+          "description": "Find episodes by title text, optionally inside one podcast. Use this when you know a title. Listen Notes API: GET /search_episode_titles."
+        },
+        {
+          "name": "listennotes_trending_searches",
+          "type": "read",
+          "title": "Trending searches",
+          "description": "Search terms that are trending now on Listen Notes. Listen Notes API: GET /trending_searches."
+        },
+        {
+          "name": "listennotes_related_searches",
+          "type": "read",
+          "title": "Related searches",
+          "description": "Search terms related to a query. PRO and ENTERPRISE plans only. Listen Notes API: GET /related_searches."
+        },
+        {
+          "name": "listennotes_spellcheck",
+          "type": "read",
+          "title": "Spell check a search",
+          "description": "Suggested spelling for a search term. PRO and ENTERPRISE plans only. Listen Notes API: GET /spellcheck."
+        },
+        {
+          "name": "listennotes_get_podcast",
+          "type": "read",
+          "title": "Get a podcast",
+          "description": "Get one podcast by id: title, publisher, description, RSS, language, episode count and recent episodes. Listen Notes API: GET /podcasts/{id}."
+        },
+        {
+          "name": "listennotes_podcasts_by_domain",
+          "type": "read",
+          "title": "Podcasts by publisher domain",
+          "description": "Podcasts whose publisher uses a website domain, e.g. example.com. Listen Notes API: GET /podcasts/domains/{domain_name}."
+        },
+        {
+          "name": "listennotes_get_podcast_audience",
+          "type": "read",
+          "title": "Podcast audience",
+          "description": "Audience demographics for a podcast (where the API provides them). Listen Notes API: GET /podcasts/{id}/audience."
+        },
+        {
+          "name": "listennotes_get_podcast_recommendations",
+          "type": "read",
+          "title": "Similar podcasts",
+          "description": "Podcasts similar to one podcast. Listen Notes API: GET /podcasts/{id}/recommendations."
+        },
+        {
+          "name": "listennotes_best_podcasts",
+          "type": "read",
+          "title": "Best podcasts by genre",
+          "description": "Ranked list of best podcasts, optionally by genre, region or language. Listen Notes API: GET /best_podcasts."
+        },
+        {
+          "name": "listennotes_just_listen",
+          "type": "read",
+          "title": "Random episode",
+          "description": "One random podcast episode, for discovery. Listen Notes API: GET /just_listen."
+        },
+        {
+          "name": "listennotes_get_episode",
+          "type": "read",
+          "title": "Get an episode",
+          "description": "Get one episode by id: title, description, audio URL, length, publish date, podcast and link. Set show_transcript to 1 to include a transcript when the API has one. Listen Notes API: GET /episodes/{id}."
+        },
+        {
+          "name": "listennotes_get_episode_recommendations",
+          "type": "read",
+          "title": "Similar episodes",
+          "description": "Episodes similar to one episode. Listen Notes API: GET /episodes/{id}/recommendations."
+        },
+        {
+          "name": "listennotes_list_curated_podcasts",
+          "type": "read",
+          "title": "List curated podcast lists",
+          "description": "Curated podcast lists made by Listen Notes and its partners. Listen Notes API: GET /curated_podcasts."
+        },
+        {
+          "name": "listennotes_get_curated_podcast",
+          "type": "read",
+          "title": "Get a curated podcast list",
+          "description": "One curated podcast list with its podcasts. Listen Notes API: GET /curated_podcasts/{id}."
+        },
+        {
+          "name": "listennotes_get_genres",
+          "type": "read",
+          "title": "List genres",
+          "description": "Podcast genres with ids, for use in search and best-podcast filters. Listen Notes API: GET /genres."
+        },
+        {
+          "name": "listennotes_get_regions",
+          "type": "read",
+          "title": "List regions",
+          "description": "Countries and regions supported for best-podcast and search filters. Listen Notes API: GET /regions."
+        },
+        {
+          "name": "listennotes_get_languages",
+          "type": "read",
+          "title": "List languages",
+          "description": "Podcast languages supported by the search and filter parameters. Listen Notes API: GET /languages."
+        },
+        {
+          "name": "listennotes_estimate_transcript",
+          "type": "read",
+          "title": "Estimate a transcript cost",
+          "description": "Estimate what an on-demand transcript of one episode costs on this account, before any transcription starts. This tool does not start a transcription. Listen Notes API: GET /episodes/{id}/transcript/estimate."
+        },
+        {
+          "name": "listennotes_get_transcript",
+          "type": "read",
+          "title": "Get a transcript",
+          "description": "Status and download links of an episode transcript on this account. It reads only; it never starts a transcription. Listen Notes API: GET /episodes/{id}/transcript."
+        },
+        {
+          "name": "listennotes_list_transcripts",
+          "type": "read",
+          "title": "List completed transcripts",
+          "description": "Completed episode transcripts on this account, one page at a time. Listen Notes API: GET /transcripts."
+        },
+        {
+          "name": "listennotes_list_playlists",
+          "type": "read",
+          "title": "List playlists",
+          "description": "Playlists this API account created or joined. Joined playlists may be read-only. Listen Notes API: GET /playlists."
+        },
+        {
+          "name": "listennotes_get_playlist",
+          "type": "read",
+          "title": "Get a playlist",
+          "description": "One playlist with its episodes or podcasts. Listen Notes API: GET /playlists/{id}."
+        },
+        {
+          "name": "listennotes_create_playlist",
+          "type": "write",
+          "title": "Create a playlist",
+          "description": "Create an empty playlist owned by this API account. Name is required. Visibility defaults to public. Listen Notes API: POST /playlists."
+        },
+        {
+          "name": "listennotes_add_playlist_item",
+          "type": "write",
+          "title": "Add an item to a playlist",
+          "description": "Add one episode or one podcast to a playlist owned by this API account. Give exactly one of episode_id or podcast_id. Listen Notes API: POST /playlists/{id}/items."
+        },
+        {
+          "name": "listennotes_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "listennotes_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Listen Notes tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "listennotes_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Listen Notes (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "listennotes_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Listen Notes Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run listennotes_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Find the five most recent podcast episodes that mention 'supply chain' and list their shows.",
+        "Which podcasts are similar to the show with id I passed you, and what are their genres?",
+        "Find the episode titled 'Hiring Your First Engineer' and show its publish date and length.",
+        "How many transcript minutes would episode X cost to transcribe on my account?"
+      ]
+    },
+    {
+      "slug": "makeleaps",
+      "name": "MakeLeaps",
+      "category": "billing",
+      "description": "Read clients, contacts, documents, sending orders and line items in MakeLeaps.",
+      "endpoint": "https://makeleaps.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "MakeLeaps API client ID"
+          },
+          {
+            "label": "MakeLeaps API client secret"
+          }
+        ],
+        "hint": "Create the API key in MakeLeaps under **Integrations → MakeLeaps API**. The key works for one company. Revoke it in MakeLeaps to end access. Client, contact and invoice data pass through UsefulAPI to your selected AI assistant and its provider."
+      },
+      "tools": [
+        {
+          "name": "makeleaps_get_company",
+          "type": "read",
+          "title": "Get company",
+          "description": "Fetch the company linked to this API key: name, address and settings. GET /api/partner/{partner_mid}/."
+        },
+        {
+          "name": "makeleaps_get_current_employee",
+          "type": "read",
+          "title": "Get current employee",
+          "description": "Fetch the employee that owns this API key. GET /api/partner/{partner_mid}/employee/me/."
+        },
+        {
+          "name": "makeleaps_list_employees",
+          "type": "read",
+          "title": "List employees",
+          "description": "List the employees of the company, optionally searched by text. GET /api/partner/{partner_mid}/employee/."
+        },
+        {
+          "name": "makeleaps_list_groups",
+          "type": "read",
+          "title": "List groups",
+          "description": "List the client groups of the company. GET /api/partner/{partner_mid}/group/."
+        },
+        {
+          "name": "makeleaps_list_clients",
+          "type": "read",
+          "title": "List clients",
+          "description": "List client organizations, optionally searched by text or limited to archived clients. GET /api/partner/{partner_mid}/client/."
+        },
+        {
+          "name": "makeleaps_get_client",
+          "type": "read",
+          "title": "Get a client",
+          "description": "Fetch one client organization by MakeLeaps ID. GET /api/partner/{partner_mid}/client/{client_mid}/."
+        },
+        {
+          "name": "makeleaps_list_client_contacts",
+          "type": "read",
+          "title": "List a client's contacts",
+          "description": "List the contacts that belong to one client organization. GET /api/partner/{partner_mid}/client/{client_mid}/contact/."
+        },
+        {
+          "name": "makeleaps_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List contacts (people and organizations), optionally searched by text. GET /api/partner/{partner_mid}/contact/."
+        },
+        {
+          "name": "makeleaps_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Fetch one contact by MakeLeaps ID. GET /api/partner/{partner_mid}/contact/{contact_mid}/."
+        },
+        {
+          "name": "makeleaps_list_documents",
+          "type": "read",
+          "title": "List documents",
+          "description": "List documents (invoices, quotes and other business documents). Filter by number, client, or a date range. GET /api/partner/{partner_mid}/document/."
+        },
+        {
+          "name": "makeleaps_get_document",
+          "type": "read",
+          "title": "Get a document",
+          "description": "Fetch one document by MakeLeaps ID, with its totals, dates and line items. GET /api/partner/{partner_mid}/document/{document_mid}/."
+        },
+        {
+          "name": "makeleaps_list_sending_orders",
+          "type": "read",
+          "title": "List sending orders",
+          "description": "List sending orders (how documents go to clients: secure send, post, client inbox or Peppol). Filter by status. GET /api/partner/{partner_mid}/sending/order/."
+        },
+        {
+          "name": "makeleaps_get_sending_order",
+          "type": "read",
+          "title": "Get a sending order",
+          "description": "Fetch one sending order by MakeLeaps ID. GET /api/partner/{partner_mid}/sending/order/{order_mid}/."
+        },
+        {
+          "name": "makeleaps_list_line_item_catalog",
+          "type": "read",
+          "title": "List line item catalog",
+          "description": "List the saved line items (products and services) the company reuses on documents. GET /api/partner/{partner_mid}/item/."
+        },
+        {
+          "name": "makeleaps_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "makeleaps_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the MakeLeaps tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "makeleaps_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for MakeLeaps (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "makeleaps_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's MakeLeaps Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run makeleaps_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List the clients of our company that have archived status.",
+        "Show the invoices issued in October 2026.",
+        "Which sending orders are still not viewed by the client?",
+        "Find the contact for the client with the name Acme in our address book."
+      ]
+    },
+    {
+      "slug": "abby",
+      "name": "Abby",
+      "category": "accounting",
+      "description": "Read invoices, contacts, suppliers, payments and accounts; create contacts in Abby.",
+      "endpoint": "https://abby.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Abby API key"
+          }
+        ],
+        "hint": "Create it in Abby → **Settings → Integrations** → add a key. Abby shows the key only once; it starts with **suk_**. Your key is used only to call the Abby API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "abby_get_company",
+          "type": "read",
+          "title": "Get company",
+          "description": "Return the Abby company, the user the API key belongs to, and the company preferences (including isInTestMode). Good first call. GET /v2/company/me."
+        },
+        {
+          "name": "abby_list_documents",
+          "type": "read",
+          "title": "List billing documents",
+          "description": "List invoices, estimates, purchase orders, deposits and credit notes, paginated. Filter by customer, organization, search text or late status. GET /v2/billings."
+        },
+        {
+          "name": "abby_get_document",
+          "type": "read",
+          "title": "Get billing document",
+          "description": "Return one billing document by id (invoice, estimate, purchase order, deposit or credit note), with its lines and state. GET /v2/billing/{documentId}."
+        },
+        {
+          "name": "abby_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List contacts (individual customers), paginated. Search by name or email. GET /contacts."
+        },
+        {
+          "name": "abby_get_contact",
+          "type": "read",
+          "title": "Get contact",
+          "description": "Return one contact by id. GET /contact/{id}."
+        },
+        {
+          "name": "abby_list_organizations",
+          "type": "read",
+          "title": "List organizations",
+          "description": "List organizations (business customers) with their details, paginated. GET /organizations."
+        },
+        {
+          "name": "abby_get_organization",
+          "type": "read",
+          "title": "Get organization",
+          "description": "Return one organization by id, with its billing details and contact count. GET /organization/{id}."
+        },
+        {
+          "name": "abby_list_products",
+          "type": "read",
+          "title": "List catalog products",
+          "description": "List the products and services in the catalog, paginated. GET /v2/catalog."
+        },
+        {
+          "name": "abby_get_product",
+          "type": "read",
+          "title": "Get catalog product",
+          "description": "Return one catalog product or service by id (price, unit, VAT code). GET /v2/catalog/product/{productId}."
+        },
+        {
+          "name": "abby_list_opportunities",
+          "type": "read",
+          "title": "List opportunities",
+          "description": "List sales opportunities with the total amount, paginated. Filter by customer or category. GET /v2/opportunities."
+        },
+        {
+          "name": "abby_get_opportunity",
+          "type": "read",
+          "title": "Get opportunity",
+          "description": "Return one sales opportunity by id (name, amount, category, customer). GET /v2/opportunity/{id}."
+        },
+        {
+          "name": "abby_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "List follow-up tasks, with an optional filter by customer, opportunity or done state. The response has totalItems and data. GET /tasks."
+        },
+        {
+          "name": "abby_list_suppliers",
+          "type": "read",
+          "title": "List suppliers",
+          "description": "List suppliers (providers), paginated. Search by name. GET /providers."
+        },
+        {
+          "name": "abby_list_purchases",
+          "type": "read",
+          "title": "List purchase register entries",
+          "description": "List supplier expenses in the purchase register (livre des achats), paginated, with amount and provider filters. GET /v3/purchaseRegister/list."
+        },
+        {
+          "name": "abby_list_received_invoices",
+          "type": "read",
+          "title": "List received supplier invoices",
+          "description": "List supplier invoices received through e-invoicing, paginated, with an optional status filter. GET /v2/e-invoicing/income-flow."
+        },
+        {
+          "name": "abby_list_accounting_accounts",
+          "type": "read",
+          "title": "List accounting accounts",
+          "description": "List the accounting accounts (chart of accounts) of the company. GET /v2/accounting-accounts."
+        },
+        {
+          "name": "abby_get_bank_transaction",
+          "type": "read",
+          "title": "Get bank transaction",
+          "description": "Return one bank transaction by id, with its label, amount, entries and linked invoices. GET /v2/transactions/{id}."
+        },
+        {
+          "name": "abby_list_invoice_payments",
+          "type": "read",
+          "title": "List payments of an invoice",
+          "description": "List the payments recorded against one invoice, deposit or credit note (amount, method, date, transaction). GET /v2/accounting-billing/{invoiceId}/payments."
+        },
+        {
+          "name": "abby_create_contact",
+          "type": "write",
+          "title": "Create contact",
+          "description": "Create one contact (individual customer) in Abby. Creates the record only: no email is sent and no invoice is numbered. POST /contact."
+        },
+        {
+          "name": "abby_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "abby_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Abby tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "abby_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Abby (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "abby_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Abby Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run abby_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which invoices are overdue, and who owes us the most?",
+        "Add a contact for Jane Doe with the email jane@example.com.",
+        "Show the payments recorded against one of our overdue invoices.",
+        "List the supplier expenses over 500 EUR from this quarter."
+      ]
     }
   ]
 }

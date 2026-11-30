@@ -1626,6 +1626,16 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [E-goi](servers/e-goi/) | email-marketing | 22 | API token | [servers/e-goi/](servers/e-goi/) |
 | [Quentn](servers/quentn/) | marketing | 25 | API token | [servers/quentn/](servers/quentn/) |
 | [Maileroo](servers/maileroo/) | email | 9 | API token | [servers/maileroo/](servers/maileroo/) |
+| [PDFShift](servers/pdfshift/) | documents | 17 | API token | [servers/pdfshift/](servers/pdfshift/) |
+| [Limble CMMS](servers/limble/) | business-operations | 23 | API token | [servers/limble/](servers/limble/) |
+| [Crelate](servers/crelate/) | hr | 22 | API token | [servers/crelate/](servers/crelate/) |
+| [Contractbook](servers/contractbook/) | e-sign | 11 | API token | [servers/contractbook/](servers/contractbook/) |
+| [Buzzsprout](servers/buzzsprout/) | marketing | 13 | API token | [servers/buzzsprout/](servers/buzzsprout/) |
+| [TransIP](servers/transip/) | cloud | 14 | API token | [servers/transip/](servers/transip/) |
+| [Podigee](servers/podigee/) | marketing | 19 | API token | [servers/podigee/](servers/podigee/) |
+| [Listen Notes](servers/listen-notes/) | data | 30 | API token | [servers/listen-notes/](servers/listen-notes/) |
+| [MakeLeaps](servers/makeleaps/) | billing | 18 | API token | [servers/makeleaps/](servers/makeleaps/) |
+| [Abby](servers/abby/) | accounting | 23 | API token | [servers/abby/](servers/abby/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
