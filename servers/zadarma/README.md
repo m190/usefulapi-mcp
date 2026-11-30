@@ -48,6 +48,7 @@ On first connect you provide your **Zadarma API key** and **secret key** (my.zad
 | `zadarma_start_call_transcription` | **write** | Start call transcription |
 | `zadarma_list_sms_templates` | read | List SMS templates |
 | `zadarma_send_sms` | **write** | Send SMS |
+| `zadarma_request_callback` | **write** | Start callback call |
 | `zadarma_usage_status` | meta | Usage status (free-tier meter) |
 | `zadarma_request_feature` | meta | Request a missing feature |
 | `zadarma_upgrade` | meta | Upgrade to Pro or Pro+ |

@@ -84,7 +84,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Knack](servers/knack/) | no-code-database | 13 | API token | [servers/knack/](servers/knack/) |
 | [KnowledgeOwl](servers/knowledgeowl/) | knowledge-base | 28 | API token | [servers/knowledgeowl/](servers/knowledgeowl/) |
 | [Lambda Labs](servers/lambda-labs/) | ai-infra | 19 | API token | [servers/lambda-labs/](servers/lambda-labs/) |
-| [Laravel Forge](servers/laravel-forge/) | devops | 21 | API token | [servers/laravel-forge/](servers/laravel-forge/) |
+| [Laravel Forge](servers/laravel-forge/) | devops | 29 | API token | [servers/laravel-forge/](servers/laravel-forge/) |
 | [Lemon Squeezy](servers/lemonsqueezy/) | payments | 22 | API token | [servers/lemonsqueezy/](servers/lemonsqueezy/) |
 | [Linear](servers/linear/) | project-management | 12 | OAuth | [servers/linear/](servers/linear/) |
 | [Lob](servers/lob/) | direct-mail | 24 | API token | [servers/lob/](servers/lob/) |
@@ -107,7 +107,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Northflank](servers/northflank/) | devops | 24 | API token | [servers/northflank/](servers/northflank/) |
 | [NPPES NPI Registry](servers/nppes-npi-registry/) | health-data | 8 | API token | [servers/nppes-npi-registry/](servers/nppes-npi-registry/) |
 | [Numeral](servers/numeral/) | tax | 15 | API token | [servers/numeral/](servers/numeral/) |
-| [Nylas](servers/nylas/) | email | 19 | API token | [servers/nylas/](servers/nylas/) |
+| [Nylas](servers/nylas/) | email | 25 | API token | [servers/nylas/](servers/nylas/) |
 | [Onfido](servers/onfido/) | fraud-detection | 18 | API token | [servers/onfido/](servers/onfido/) |
 | [openFDA](servers/openfda/) | health-data | 18 | API token | [servers/openfda/](servers/openfda/) |
 | [OpenPhone](servers/openphone/) | communications | 20 | API token | [servers/openphone/](servers/openphone/) |
@@ -201,7 +201,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Printful](servers/printful/) | ecommerce | 25 | API token | [servers/printful/](servers/printful/) |
 | [Recruitee](servers/recruitee/) | productivity | 26 | API token | [servers/recruitee/](servers/recruitee/) |
 | [Rewardful](servers/rewardful/) | marketing | 24 | API token | [servers/rewardful/](servers/rewardful/) |
-| [sevdesk](servers/sevdesk/) | billing | 32 | API token | [servers/sevdesk/](servers/sevdesk/) |
+| [sevdesk](servers/sevdesk/) | billing | 33 | API token | [servers/sevdesk/](servers/sevdesk/) |
 | [Shopmonkey](servers/shopmonkey/) | productivity | 50 | API token | [servers/shopmonkey/](servers/shopmonkey/) |
 | [Smile.io](servers/smile-io/) | ecommerce | 18 | API token | [servers/smile-io/](servers/smile-io/) |
 | [Smoobu](servers/smoobu/) | productivity | 25 | API token | [servers/smoobu/](servers/smoobu/) |
@@ -222,7 +222,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Airbrake](servers/airbrake/) | observability | 17 | API token | [servers/airbrake/](servers/airbrake/) |
 | [ChurchSuite](servers/churchsuite/) | crm | 33 | API token | [servers/churchsuite/](servers/churchsuite/) |
 | [Cin7 Core](servers/cin7-core/) | ecommerce | 21 | API token | [servers/cin7-core/](servers/cin7-core/) |
-| [Connecteam](servers/connecteam/) | productivity | 23 | API token | [servers/connecteam/](servers/connecteam/) |
+| [Connecteam](servers/connecteam/) | productivity | 29 | API token | [servers/connecteam/](servers/connecteam/) |
 | [Gingr](servers/gingr/) | productivity | 29 | API token | [servers/gingr/](servers/gingr/) |
 | [Kisi](servers/kisi/) | security | 24 | API token | [servers/kisi/](servers/kisi/) |
 | [Lexware Office](servers/lexware-office/) | billing | 25 | API token | [servers/lexware-office/](servers/lexware-office/) |
@@ -739,7 +739,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Shopper Approved](servers/shopper-approved/) | marketing | 11 | API token | [servers/shopper-approved/](servers/shopper-approved/) |
 | [Tharstern](servers/tharstern/) | business-operations | 23 | API token | [servers/tharstern/](servers/tharstern/) |
 | [Ticimax](servers/ticimax/) | ecommerce | 21 | API token | [servers/ticimax/](servers/ticimax/) |
-| [Zadarma](servers/zadarma/) | communications | 19 | API token | [servers/zadarma/](servers/zadarma/) |
+| [Zadarma](servers/zadarma/) | communications | 20 | API token | [servers/zadarma/](servers/zadarma/) |
 | [SpedirePRO](servers/spedire/) | shipping | 18 | API token | [servers/spedire/](servers/spedire/) |
 | [Slottable](servers/slottable/) | scheduling | 15 | API token | [servers/slottable/](servers/slottable/) |
 | [Scrada](servers/scrada/) | accounting | 24 | API token | [servers/scrada/](servers/scrada/) |

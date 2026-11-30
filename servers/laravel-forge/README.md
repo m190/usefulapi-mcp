@@ -48,8 +48,16 @@ On first connect you'll paste your Laravel Forge API token. It's validated, stor
 | `forge_list_scheduled_jobs` | read | List scheduled jobs |
 | `forge_list_monitors` | read | List monitors |
 | `forge_get_site_env` | read | Get site environment (.env) |
+| `forge_list_firewall_rules` | read | List firewall rules |
+| `forge_list_domains` | read | List site domains |
+| `forge_list_domain_certificates` | read | List domain certificates |
 | `forge_deploy_site` | **write** | Deploy site |
 | `forge_run_site_command` | **write** | Run site command |
+| `forge_create_firewall_rule` | **write** | Create firewall rule |
+| `forge_delete_firewall_rule` | **write** | Delete firewall rule |
+| `forge_create_site` | **write** | Create site |
+| `forge_request_letsencrypt_certificate` | **write** | Request Let's Encrypt certificate |
+| `forge_run_certificate_action` | **write** | Enable or disable certificate |
 | `laravel_forge_usage_status` | meta | Usage status (free-tier meter) |
 | `laravel_forge_request_feature` | meta | Request a missing feature |
 | `laravel_forge_upgrade` | meta | Upgrade to Pro or Pro+ |

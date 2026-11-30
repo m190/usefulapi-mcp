@@ -45,9 +45,15 @@ On first connect you'll paste your Nylas API key. It's validated, stored per-use
 | `nylas_list_contacts` | read | List contacts |
 | `nylas_get_contact` | read | Get a contact |
 | `nylas_list_drafts` | read | List drafts |
+| `nylas_list_notetakers` | read | List notetakers |
+| `nylas_get_notetaker` | read | Get a notetaker |
+| `nylas_get_notetaker_media` | read | Get notetaker media links |
 | `nylas_send_message` | **write** | Send an email |
 | `nylas_create_event` | **write** | Create a calendar event |
 | `nylas_create_draft` | **write** | Create a draft email |
+| `nylas_update_event` | **write** | Update a calendar event |
+| `nylas_delete_event` | **write** | Delete a calendar event |
+| `nylas_invite_notetaker` | **write** | Invite a notetaker to a meeting |
 | `nylas_usage_status` | meta | Usage status (free-tier meter) |
 | `nylas_request_feature` | meta | Request a missing feature |
 | `nylas_upgrade` | meta | Upgrade to Pro or Pro+ |

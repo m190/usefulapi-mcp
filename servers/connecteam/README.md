@@ -52,6 +52,12 @@ Your credentials are validated, stored per-user, and scoped to you — no keys i
 | `connecteam_list_tasks` | read | List tasks |
 | `connecteam_list_task_labels` | read | List task labels |
 | `connecteam_create_task` | **write** | Create task |
+| `connecteam_create_user` | **write** | Create user |
+| `connecteam_create_time_off_request` | **write** | Create time-off request |
+| `connecteam_clock_in` | **write** | Clock in |
+| `connecteam_clock_out` | **write** | Clock out |
+| `connecteam_create_job` | **write** | Create job |
+| `connecteam_update_shift` | **write** | Update shift |
 | `connecteam_list_forms` | read | List forms |
 | `connecteam_list_form_submissions` | read | List form submissions |
 | `connecteam_usage_status` | meta | Usage status (free-tier meter) |
