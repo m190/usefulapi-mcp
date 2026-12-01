@@ -1719,6 +1719,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Fergus](servers/fergus/) | project-management | 30 | API token | [servers/fergus/](servers/fergus/) |
 | [Ecomail](servers/ecomail/) | email-marketing | 28 | API token | [servers/ecomail/](servers/ecomail/) |
 | [Payhawk](servers/payhawk/) | payment-operations | 15 | API token | [servers/payhawk/](servers/payhawk/) |
+| [Tripleseat](servers/tripleseat/) | crm | 20 | OAuth | [servers/tripleseat/](servers/tripleseat/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
