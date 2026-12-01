@@ -1704,6 +1704,13 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Perdoo](servers/perdoo/) | productivity | 17 | API token | [servers/perdoo/](servers/perdoo/) |
 | [Plunk](servers/plunk/) | email-marketing | 17 | API token | [servers/plunk/](servers/plunk/) |
 | [Nimble](servers/nimble-crm/) | crm | 16 | API token | [servers/nimble-crm/](servers/nimble-crm/) |
+| [ScrapingBee](servers/scrapingbee/) | data | 17 | API token | [servers/scrapingbee/](servers/scrapingbee/) |
+| [CMap](servers/cmap/) | project-management | 36 | API token | [servers/cmap/](servers/cmap/) |
+| [KlickTipp](servers/klicktipp/) | email-marketing | 19 | API token | [servers/klicktipp/](servers/klicktipp/) |
+| [Memberstack](servers/memberstack/) | membership | 16 | API token | [servers/memberstack/](servers/memberstack/) |
+| [Shippo](servers/shippo/) | shipping | 29 | API token | [servers/shippo/](servers/shippo/) |
+| [Locize](servers/locize/) | localization | 12 | API token | [servers/locize/](servers/locize/) |
+| [Givebutter](servers/givebutter/) | fundraising | 27 | API token | [servers/givebutter/](servers/givebutter/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
