@@ -203,13 +203,11 @@ test("phones show six category pills and a Show-all button; without JS every pil
   assert.ok(!read("catalog.css").includes("overflow-x:auto;margin:-8px"));
 });
 
-test("product intro is wider than the blog intro", () => {
-  // The last .sub max-width on the page wins the cascade.
-  const subWidth = (path) => [...read(path).matchAll(/\.sub\{[^}]*max-width:(\d+ch)/g)].at(-1)?.[1];
-  const s = manifest.servers.find((x) => x.status === "live");
-  assert.equal(subWidth(`${s.slug}/index.html`), "64ch");
-  for (const path of ["blog/index.html", ...readdirSync(output).filter((d) => existsSync(join(output, d, "blog/index.html"))).map((d) => `${d}/blog/index.html`)]) {
-    assert.equal(subWidth(path), "52ch", path);
+test("intro paragraphs use the full column on every page type", () => {
+  const pages = readdirSync(output, { recursive: true }).filter((p) => p.endsWith(".html") || p.endsWith(".css")).map(String);
+  for (const path of pages) {
+    // Text uses the full .wrap column (user 2026-11-11 and 2026-12-01); no ch/em measure on intro text.
+    assert.doesNotMatch(read(path), /\.(sub|tagline)\s*\{[^}]*max-(width|inline-size)/, path);
   }
 });
 

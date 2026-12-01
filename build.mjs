@@ -212,7 +212,7 @@ a{color:inherit}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .brand .mark{width:38px;height:38px;border-radius:10px;flex:none}
 h1{margin:0}
-.sub{color:var(--muted);font-size:17px;margin:0 0 28px;max-width:52ch}.sub strong{color:var(--fg)}
+.sub{color:var(--muted);font-size:17px;margin:0 0 28px}.sub strong{color:var(--fg)}
 .indep{color:var(--muted);font-size:14px;margin:-18px 0 24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
@@ -264,7 +264,6 @@ table tr:last-child td{border-bottom:0}
 ${SITE_CSS}`;
 // Product page only: the facts bar, the client tabs, the closed tool list.
 const PAGE_CSS = `
-.sub{max-width:64ch}
 .url,pre.code{word-break:normal;overflow-wrap:anywhere}
 .btn{color:var(--on-accent)!important}
 details.inline{display:inline}details.inline>summary{display:inline;cursor:pointer;list-style:none}
@@ -923,7 +922,7 @@ ${usage ? `<li><strong>Usage.</strong> Run the server's usage tool, for example 
 </ul>
 <p>Do you need more than ${calls(plus)} on one server, or a server for your company only? Email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>, or see <a href="${SERVICES_PATH}">custom integrations</a>. The full billing terms are in <a href="/terms/#3-plans-billing-and-cancellation">Terms, section 3</a>.</p>
 <p><a href="/servers/">Find a server for your tool →</a></p>`;
-  const css = `.sub{color:var(--muted);font-size:17px;margin:-8px 0 28px;max-width:60ch}
+  const css = `.sub{color:var(--muted);font-size:17px;margin:-8px 0 28px}
  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:0 0 12px}
  .plan{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
  .plan h2{font-size:18px;margin:0 0 8px}.plan p{margin:0}.plan .price{font-size:22px;font-weight:700;letter-spacing:-.01em}
