@@ -1675,6 +1675,12 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Content Snare](servers/content-snare/) | documents | 29 | API token | [servers/content-snare/](servers/content-snare/) |
 | [DaySchedule](servers/dayschedule/) | scheduling | 26 | API token | [servers/dayschedule/](servers/dayschedule/) |
 | [Deftship](servers/deftship/) | shipping | 15 | API token | [servers/deftship/](servers/deftship/) |
+| [HR Partner](servers/hr-partner/) | hr | 22 | API token | [servers/hr-partner/](servers/hr-partner/) |
+| [Mailazy](servers/mailazy/) | email-marketing | 22 | API token | [servers/mailazy/](servers/mailazy/) |
+| [Lettermint](servers/lettermint/) | email | 7 | API token | [servers/lettermint/](servers/lettermint/) |
+| [ScrapingAnt](servers/scrapingant/) | data | 9 | API token | [servers/scrapingant/](servers/scrapingant/) |
+| [Caflou](servers/caflou/) | project-management | 23 | API token | [servers/caflou/](servers/caflou/) |
+| [mailfloss](servers/mailfloss/) | email-validation | 19 | API token | [servers/mailfloss/](servers/mailfloss/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
