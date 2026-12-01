@@ -34,6 +34,7 @@ On first connect you will paste your **KiotViet Client ID, secret and shop name*
 | `kiotviet_list_products` | read | List products |
 | `kiotviet_get_product` | read | Get product |
 | `kiotviet_get_product_by_code` | read | Get product by code |
+| `kiotviet_create_product` | **write** | Create product |
 | `kiotviet_list_categories` | read | List categories |
 | `kiotviet_get_category` | read | Get category |
 | `kiotviet_list_customers` | read | List customers |

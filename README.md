@@ -455,7 +455,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Halaxy](servers/halaxy/) | healthcare | 39 | API token | [servers/halaxy/](servers/halaxy/) |
 | [Semble](servers/semble/) | healthcare | 23 | API token | [servers/semble/](servers/semble/) |
 | [Yuki](servers/yuki/) | billing | 20 | API token | [servers/yuki/](servers/yuki/) |
-| [KiotViet](servers/kiotviet/) | ecommerce | 33 | API token | [servers/kiotviet/](servers/kiotviet/) |
+| [KiotViet](servers/kiotviet/) | ecommerce | 34 | API token | [servers/kiotviet/](servers/kiotviet/) |
 | [Bukku](servers/bukku/) | billing | 27 | API token | [servers/bukku/](servers/bukku/) |
 | [Laudus](servers/laudus/) | billing | 42 | API token | [servers/laudus/](servers/laudus/) |
 | [NewsMAN](servers/newsman/) | email | 30 | API token | [servers/newsman/](servers/newsman/) |
@@ -727,7 +727,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Mailshake](servers/mailshake/) | email-marketing | 24 | API token | [servers/mailshake/](servers/mailshake/) |
 | [Fiken](servers/fiken/) | accounting | 35 | OAuth | [servers/fiken/](servers/fiken/) |
 | [Apilo](servers/apilo/) | commerce | 21 | API token | [servers/apilo/](servers/apilo/) |
-| [ClickTime](servers/clicktime/) | time-tracking | 30 | API token | [servers/clicktime/](servers/clicktime/) |
+| [ClickTime](servers/clicktime/) | time-tracking | 31 | API token | [servers/clicktime/](servers/clicktime/) |
 | [Coursebox](servers/coursebox/) | education | 16 | API token | [servers/coursebox/](servers/coursebox/) |
 | [Defontana](servers/defontana/) | accounting | 32 | API token | [servers/defontana/](servers/defontana/) |
 | [Engagedly](servers/engagedly/) | hr | 24 | API token | [servers/engagedly/](servers/engagedly/) |
