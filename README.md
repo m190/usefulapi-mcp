@@ -1681,6 +1681,13 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [ScrapingAnt](servers/scrapingant/) | data | 9 | API token | [servers/scrapingant/](servers/scrapingant/) |
 | [Caflou](servers/caflou/) | project-management | 23 | API token | [servers/caflou/](servers/caflou/) |
 | [mailfloss](servers/mailfloss/) | email-validation | 19 | API token | [servers/mailfloss/](servers/mailfloss/) |
+| [Railway](servers/railway/) | paas | 22 | API token | [servers/railway/](servers/railway/) |
+| [Doppler](servers/doppler/) | security | 20 | API token | [servers/doppler/](servers/doppler/) |
+| [Render](servers/render/) | paas | 19 | API token | [servers/render/](servers/render/) |
+| [UptimeRobot](servers/uptimerobot/) | monitoring | 19 | API token | [servers/uptimerobot/](servers/uptimerobot/) |
+| [easybill](servers/easybill/) | accounting | 23 | API token | [servers/easybill/](servers/easybill/) |
+| [Outseta](servers/outseta/) | crm | 29 | API token | [servers/outseta/](servers/outseta/) |
+| [Flodesk](servers/flodesk/) | email-marketing | 27 | API token | [servers/flodesk/](servers/flodesk/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
