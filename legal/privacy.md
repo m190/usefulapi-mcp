@@ -5,9 +5,9 @@
 
 **Effective date:** 16 July 2026 · **Last updated:** 20 November 2026
 **Operator:** Alexandr Maximov, IČO 88788814, Jeseniova 1196, 130 00 Prague, Czech Republic
-("usefulapi", "we", "us"). Contact: **privacy@usefulapi.io**.
+("UsefulAPI", "we", "us"). Contact: **privacy@usefulapi.io**.
 
-usefulapi provides hosted [Model Context Protocol](https://modelcontextprotocol.io) (MCP) servers
+UsefulAPI provides hosted [Model Context Protocol](https://modelcontextprotocol.io) (MCP) servers
 that let AI clients (e.g. Claude, Cursor) access third-party services (such as Linear) **on your
 behalf**. This policy explains what we collect, why, and your choices. It covers `usefulapi.io` and
 the `*.usefulapi.io` MCP endpoints. We are the data controller for the personal data described here,
@@ -58,7 +58,7 @@ third-party API and returns the response to your AI client. This data is process
 complete your request** and is not stored by us beyond what is technically necessary to serve the
 response, except transient logs (see §5) and the resumable-workflow and polling metadata described below. Our servers
 process tool arguments and results in memory to complete each call. We do not log or retain full tool
-payloads, and no person at usefulapi reads them. A
+payloads, and no person at UsefulAPI reads them. A
 server can filter, reformat or shorten a result, or add a usage notice to it, before it reaches your AI
 client.
 For feature requests, we keep and read the text that you send with a

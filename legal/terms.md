@@ -5,28 +5,28 @@
 
 **Effective date:** 16 July 2026 · **Last updated:** 20 November 2026
 **Operator:** Alexandr Maximov, IČO 88788814, Jeseniova 1196, 130 00 Prague, Czech Republic
-("usefulapi", "we", "us").
+("UsefulAPI", "we", "us").
 
-By connecting to or using a usefulapi MCP server or `usefulapi.io` (the "Service"), you agree to
+By connecting to or using a UsefulAPI MCP server or `usefulapi.io` (the "Service"), you agree to
 these Terms. If you use the Service on behalf of an organization, you represent that you are
 authorized to bind it.
 
 ## 1. The Service
 
-usefulapi provides hosted MCP servers that let your AI client access third-party services (e.g.
-Linear) **on your behalf**, using credentials you authorize. usefulapi is an **independent** product
+UsefulAPI provides hosted MCP servers that let your AI client access third-party services (e.g.
+Linear) **on your behalf**, using credentials you authorize. UsefulAPI is an **independent** product
 and is not endorsed by or affiliated with those third-party providers.
 
 ## 2. Your accounts and third-party services
 
 You must have a valid account with, and comply with the terms of, each third-party service you
-connect. Your use of that service through usefulapi remains subject to that provider's own terms and
+connect. Your use of that service through UsefulAPI remains subject to that provider's own terms and
 pricing. You are responsible for activity performed under your authorized credentials, including any
 **write** actions (e.g. creating issues or comments) initiated through the Service.
 
 ### Extensiv API connections
 
-When you connect Extensiv, you appoint usefulapi as your API service provider for the calls you request.
+When you connect Extensiv, you appoint UsefulAPI as your API service provider for the calls you request.
 We accept the confidentiality duties applicable to that role under sections 5.3.1 and 10 of the
 [Extensiv Master Subscription Agreement](https://www.extensiv.com/hubfs/MSAs%2C%20Terms%20of%20Service%2C%20Privacy%20Policy%2C%20etc/Extensiv%20-%20Master%20Subscription%20Agreement%20%28last%20updated%209.19.24%29.pdf).
 These duties govern our handling of Extensiv API credentials and information that agreement protects
@@ -39,7 +39,7 @@ authorization to send your own records to the AI client and provider you choose.
 
 ### currencylayer API connections
 
-When you connect currencylayer, you appoint usefulapi under these written Terms as your outsourcing
+When you connect currencylayer, you appoint UsefulAPI under these written Terms as your outsourcing
 provider solely for your own internal business operations, as permitted by section 2(a) of the
 [APILayer Master SaaS Subscription Agreement](https://www.ideracorp.com/~/media/IderaInc/Files/APILayer/Apilayer%20Master%20Software%20as%20a%20Service%20Subscription%20Agreement%20SaaS%20082523ns%20FORM).
 We agree to abide by that agreement as applicable to this role, including its restrictions on use and
@@ -56,13 +56,13 @@ redistribution right or vendor endorsement is transferred or claimed.
 
 ### ipapi.is API connections
 
-When you connect ipapi.is with your own ipapi.is account and API key, you appoint usefulapi under
+When you connect ipapi.is with your own ipapi.is account and API key, you appoint UsefulAPI under
 these written Terms as your contractor for the lookups you request, as contemplated by sections 2.2
 and 2.3 ("External Access") of the [ipapi.is Terms of Service](https://ipapi.is/terms.html). In that
 role we access ipapi.is data exclusively on your behalf and for your direct benefit, and we comply
 with the ipapi.is Terms that apply to our access to and handling of that data. We do not retain,
 cache, resell, redistribute or reuse ipapi.is data for our own benefit or for anyone else: each
-response passes through to your AI client and is not stored by usefulapi. When your connection ends,
+response passes through to your AI client and is not stored by UsefulAPI. When your connection ends,
 we hold no ipapi.is data to delete.
 
 We keep ipapi.is data and your API key confidential to at least the standard of those terms. We
@@ -129,10 +129,10 @@ other users' data or credentials; (c) probe, overload, or circumvent limits, met
 terms.
 
 **Health data.** Do not send or retrieve protected health information (PHI) under HIPAA through any
-usefulapi server. We do not sign Business Associate Agreements (BAAs). If you process health data
+UsefulAPI server. We do not sign Business Associate Agreements (BAAs). If you process health data
 about other people, you need your own lawful basis under GDPR Articles 6 and 9. Tool results also
 reach your AI client provider. Our servers process tool arguments and results in memory to
-complete each call. We do not log or retain full tool payloads, and no person at usefulapi reads them. A
+complete each call. We do not log or retain full tool payloads, and no person at UsefulAPI reads them. A
 server can filter, reformat or shorten a result, or add a usage notice to it, before it reaches your AI
 client.
 For feature requests, we keep and read the text that you send with a

@@ -5,7 +5,7 @@
 
 **Effective date:** 20 November 2026 · **Last updated:** 20 November 2026
 **Processor:** Alexandr Maximov, IČO 88788814, Jeseniova 1196, 130 00 Prague, Czech Republic
-("usefulapi", "we", "us"). Contact: **privacy@usefulapi.io**.
+("UsefulAPI", "we", "us"). Contact: **privacy@usefulapi.io**.
 
 This Data Processing Agreement ("DPA") forms part of the [Terms of Service](/terms/). It applies when
 you use the Service for a business or other organization ("you", the "Customer") and the records that
@@ -77,7 +77,7 @@ We will:
 
 - Encryption in transit (TLS) for all connections.
 - Stored credentials encrypted at rest; each connection is scoped to one user.
-- No logging of full tool payloads; no person at usefulapi reads them during normal operation.
+- No logging of full tool payloads; no person at UsefulAPI reads them during normal operation.
 - Multi-factor authentication for administrative access to our infrastructure.
 - Regular updates of software and dependencies.
 - Signed login state and signature-verified webhook and payment flows.

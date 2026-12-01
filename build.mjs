@@ -124,7 +124,7 @@ const searchField = (n) => `<label class="sr-only" for="search">Search all integ
   `<input id="search" name="q" type="search" placeholder="Search ${n} integrations" autocomplete="off"><button class="search-submit" type="submit">Search</button></div>`;
 const SHELL = (title, body, current = "") => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} — usefulapi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} — UsefulAPI</title>
 <style>
  a{color:var(--accent)} h1{margin:0 0 24px}
  h2{font-size:20px;margin:36px 0 10px} p{margin:0 0 14px} ul,ol{margin:0 0 14px;padding-left:22px}
@@ -166,7 +166,7 @@ const headMeta = ({ title, desc, url }) => `<meta name="description" content="${
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="usefulapi">
+<meta property="og:site_name" content="UsefulAPI">
 <meta property="og:title" content="${attr(title)}">
 <meta property="og:description" content="${attr(desc)}">
 <meta property="og:url" content="${attr(url)}">
@@ -380,7 +380,7 @@ function setupSection(s) {
   else if (k === "email") lead = `<p>You do not need an account or a key for ${esc(s.name)}. You log in with your email address and a 6-digit code.</p>`;
   else lead = `<p>The login page asks for ${credentialText(s)}.</p>`;
   const optional = opt.length ? `<p>Optional: ${andList(opt.map((l) => `<b>${esc(l)}</b>`))}.</p>` : "";
-  const help = [s.keyHelp, s.login?.hint].filter(Boolean).map((h) => `<p>${hintHtml(h)}</p>`).join("");
+  const help = [s.keyHelp, s.login?.hint, s.login?.notice].filter(Boolean).map((h) => `<p>${hintHtml(h)}</p>`).join("");
   return `<div class="card prose need"><h3>Before you connect</h3>${patientDataNote(s)}${lead}${optional}${help}</div>`;
 }
 // "What you can do": the jobs this server does, each with the tools that do it (content/<slug>.json).
@@ -408,7 +408,7 @@ function faqFor(s) {
   if (c) faq.push({ q: `What can I do with ${n} in Claude or ChatGPT?`, a:
     `${c.useCases.map((u) => esc(u.title.replace(/\.$/, ""))).join(". ")}. See <a href="#uses">what you can do</a> for the details.` });
   faq.push({ q: `Is this an official ${n} product?`, a:
-    `No. usefulapi is an independent service. It is not affiliated with or endorsed by ${n}. ` +
+    `No. UsefulAPI is an independent service. It is not affiliated with or endorsed by ${n}. ` +
     (k === "email" ? `The server calls the public ${n} API for you.` : `The server calls the ${n} API with your own ${n} access, so it sees only the data that your account can see.`) });
   if (PERSONAL_DATA[s.slug]) faq.push({ q: `Does this server handle personal data?`, a: `Yes. ${PERSONAL_DATA[s.slug]} See <a href="/terms/#5-acceptable-use">Terms, Health data</a>.` });
   if (PATIENT_DATA.has(s.slug)) faq.push({ q: `Can I use this server with patient data (PHI)?`, a:
@@ -425,7 +425,7 @@ function faqFor(s) {
   faq.push({ q: k === "key" ? `Do I put my ${n} key or an Authorization header in the client config?` : `Do I add an Authorization header to the client config?`,
     a: `No. ${noHeaderText(s)}` });
   if (k !== "email") faq.push({ q: `How do you keep my ${n} credentials?`, a:
-    `The login stores them encrypted in the authorization grant of your connection. The server uses them to call the ${n} API for you and to derive a private account id for usage metering. usefulapi does not show them on any page or in any reply. ` +
+    `The login stores them encrypted in the authorization grant of your connection. The server uses them to call the ${n} API for you and to derive a private account id for usage metering. UsefulAPI does not show them on any page or in any reply. ` +
     (k === "upstream" ? `You can revoke the access in ${n} at any time.` : `To stop all access, remove the connector and change or delete these credentials in ${n}.`) });
   faq.push({ q: `Can the AI change my ${n} data?`, a: writes
     ? `Yes, if you approve it. ${writes} of the ${reads + writes} ${n} tools can create or change data. The other ${reads} are marked read-only. Most MCP clients ask you to approve a tool call before it runs.`
@@ -504,7 +504,7 @@ ${copyLine(urlShown)}
     { c: "claude-code", label: "Claude Code", html:`<p class="lead">Run this command, then run <code>/mcp</code> in Claude Code to log in:</p>
 ${copyLine(`claude mcp add --transport http ${esc(s.slug)} ${urlShown}`)}
 <details class="inline"><summary>or install it as a plugin</summary>
-<div class="fold"><p>Add the usefulapi plugin marketplace once, then install <b>${name}</b> from it. Run <code>/mcp</code> to log in.</p>
+<div class="fold"><p>Add the UsefulAPI plugin marketplace once, then install <b>${name}</b> from it. Run <code>/mcp</code> to log in.</p>
 ${copyLine(`claude plugin marketplace add ${SITE}/claude/marketplace.json`)}
 ${copyLine(`claude plugin install ${esc(s.slug)}@usefulapi`)}</div></details>` },
     { c: "cursor", label: "Cursor", html: `<p class="lead"><a class="btn" href="${attr(cursorLink)}">Add to Cursor</a> or add this to <code>~/.cursor/mcp.json</code>:</p>
@@ -547,7 +547,7 @@ ${x.html}</div>`).join("\n")}</div>` : `<div class="card"><h2>Launching soon</h2
     const d = plainDesc(t.description);
     return `<li><b>${esc(t.title)}</b><code class="tn">${esc(t.name)}</code>${d && d !== t.title ? `<div class="tdesc">${esc(d)}</div>` : ""}</li>`;
   };
-  const TOOL_GROUPS = [["read", "Read only"], ["write", "Changes data"], ["meta", "Your usefulapi plan"], ["other", "Other tools"]];
+  const TOOL_GROUPS = [["read", "Read only"], ["write", "Changes data"], ["meta", "Your UsefulAPI plan"], ["other", "Other tools"]];
   const groupOfTool = (t) => (TOOL_GROUPS.some(([k]) => k === t.type) ? t.type : "other");
   const toolsSection = (s.tools || []).length
     ? `<h2 class="sec">Tools <span class="n">${s.tools.length}</span></h2>
@@ -586,9 +586,9 @@ ${fairUseNote}${billingNote}`
 <div class="rel">${siblings.map((x) => `<a href="${pagePath(x)}">${esc(x.name)}</a>`).join("")}</div>
 <p class="hint"><a href="${categoryPath(g)}">All ${esc(g)} servers →</a></p>`
     : "";
-  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">usefulapi</a> › <a href="${categoryPath(g)}">${esc(g)}</a></nav>
+  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">UsefulAPI</a> › <a href="${categoryPath(g)}">${esc(g)}</a></nav>
 <div class="brand"><h1>${esc(s.name)} MCP server</h1></div>
-<p class="sub">${esc(s.description)} Hosted by <strong>usefulapi</strong>: connect it to Claude, ChatGPT, Cursor or any MCP client.</p>
+<p class="sub">${esc(s.description)} Hosted by <strong>UsefulAPI</strong>: connect it to Claude, ChatGPT, Cursor or any MCP client.</p>
 <p class="indep">Independent service by UsefulAPI. Not affiliated with or endorsed by ${esc(s.name)}.</p>
 ${facts}
 ${live ? examplesSection(s) : ""}
@@ -606,7 +606,7 @@ ${FOOTER}`;
   const n = toolCount(s);
   // Worded like the question a user asks an AI assistant ("connect Acuity to ChatGPT"): answer engines bring most users.
   // "connector" too: Claude and ChatGPT call these integrations connectors, and Search Console shows "<vendor> connector" queries.
-  const title = `${s.name} MCP server & connector for Claude, ChatGPT | usefulapi`;
+  const title = `${s.name} MCP server & connector for Claude, ChatGPT | UsefulAPI`;
   const desc = `${s.description.replace(/\.?$/, ".")} Hosted remote MCP server (connector) for Claude, ChatGPT, Cursor & any MCP client — ${n} tools${ft ? ", free tier" : ""}.`;
   const offers = (s.pricing || []).map((p) => ({
     "@type": "Offer", name: p.plan, priceCurrency: "USD",
@@ -615,9 +615,9 @@ ${FOOTER}`;
   const ld = [
     {
       "@context": "https://schema.org", "@type": "SoftwareApplication",
-      name: `${s.name} MCP Server by usefulapi`, url, description: s.description,
+      name: `${s.name} MCP Server by UsefulAPI`, url, description: s.description,
       applicationCategory: "DeveloperApplication", operatingSystem: "Any (remote MCP server)",
-      offers, publisher: { "@type": "Organization", name: "usefulapi", url: SITE },
+      offers, publisher: { "@type": "Organization", name: "UsefulAPI", url: SITE },
       ...(CONTENT.has(s.slug) ? {
         audience: { "@type": "Audience", audienceType: CONTENT.get(s.slug).audience },
         featureList: CONTENT.get(s.slug).useCases.map((u) => `${u.title}: ${u.text}`)
@@ -626,7 +626,7 @@ ${FOOTER}`;
     {
       "@context": "https://schema.org", "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "usefulapi", item: `${SITE}/` },
+        { "@type": "ListItem", position: 1, name: "UsefulAPI", item: `${SITE}/` },
         { "@type": "ListItem", position: 2, name: g, item: `${SITE}${categoryPath(g)}` },
         { "@type": "ListItem", position: 3, name: s.name, item: url }
       ]
@@ -666,21 +666,21 @@ function postPage(p) {
   const connect = prods.map((s) => `<div class="card"><h2>${copy.connect} ${esc(s.name)}</h2>` +
     `<p class="lead">${copy.setup} <a href="${pagePath(s)}">${copy.setupLink}</a></p>` +
     `<div class="copywrap line"><span class="url">${esc(s.endpoint)}</span><button class="copy" type="button">${copy.copy}</button></div></div>`).join("");
-  const body = `<nav class="crumbs" aria-label="${copy.breadcrumb}"><a href="/">usefulapi</a> › <a href="${blogIndexPath(p.lang)}">Blog</a></nav>
+  const body = `<nav class="crumbs" aria-label="${copy.breadcrumb}"><a href="/">UsefulAPI</a> › <a href="${blogIndexPath(p.lang)}">Blog</a></nav>
 <article class="post"><h1>${esc(p.title)}</h1>
 <p class="meta"><time datetime="${p.date}">${dateText(p.date, p.lang)}</time> · ${prods.map((s) => `<a href="${pagePath(s)}">${esc(s.name)}</a>`).join(", ")}</p>
 ${p.html}</article>
 <h2 class="sec">${copy.tryIt}</h2>
 <div class="grid">${connect}</div>
 ${siteFooter(p.lang)}`;
-  const title = `${p.title} | usefulapi`;
+  const title = `${p.title} | UsefulAPI`;
   const ld = [
     { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description, url, mainEntityOfPage: url,
-      datePublished: p.date, inLanguage: p.lang, author: { "@type": "Organization", name: "usefulapi", url: `${SITE}/` },
-      publisher: { "@type": "Organization", name: "usefulapi", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/icon-512.png` } },
-      about: prods.map((s) => ({ "@type": "SoftwareApplication", name: `${s.name} MCP Server by usefulapi`, url: `${SITE}${pagePath(s)}` })) },
+      datePublished: p.date, inLanguage: p.lang, author: { "@type": "Organization", name: "UsefulAPI", url: `${SITE}/` },
+      publisher: { "@type": "Organization", name: "UsefulAPI", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/icon-512.png` } },
+      about: prods.map((s) => ({ "@type": "SoftwareApplication", name: `${s.name} MCP Server by UsefulAPI`, url: `${SITE}${pagePath(s)}` })) },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-      { "@type": "ListItem", position: 1, name: "usefulapi", item: `${SITE}/` },
+      { "@type": "ListItem", position: 1, name: "UsefulAPI", item: `${SITE}/` },
       { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}${blogIndexPath(p.lang)}` },
       { "@type": "ListItem", position: 3, name: p.title, item: url }] }
   ];
@@ -699,10 +699,10 @@ const MORE_POSTS_JS = `<script>(function(){var items=[].slice.call(document.quer
 function blogIndexPage(lang = "en") {
   const url = `${SITE}${blogIndexPath(lang)}`, copy = BLOG_LOCALES[lang];
   const posts = POSTS.filter(p => p.lang === lang);
-  const title = `${copy.blogTitle} | usefulapi`, desc = copy.blogDescription;
-  const ld = { "@context": "https://schema.org", "@type": "Blog", name: "usefulapi blog", url, description: desc, inLanguage: lang,
+  const title = `${copy.blogTitle} | UsefulAPI`, desc = copy.blogDescription;
+  const ld = { "@context": "https://schema.org", "@type": "Blog", name: "UsefulAPI blog", url, description: desc, inLanguage: lang,
     blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE}${postPath(p)}`, datePublished: p.date, inLanguage: p.lang })) };
-  const body = `<nav class="crumbs" aria-label="${copy.breadcrumb}"><a href="/">usefulapi</a> › Blog</nav>
+  const body = `<nav class="crumbs" aria-label="${copy.breadcrumb}"><a href="/">UsefulAPI</a> › Blog</nav>
 <div class="brand"><h1>Blog</h1></div>
 <p class="sub">${copy.blogIntro}</p>
 ${postList(posts, "post-list")}
@@ -807,15 +807,15 @@ function catalogPage({ directory = false, page = 1, category = "" } = {}) {
   const path = category ? categoryPath(category) : directory ? staticPagePath(page) : "/";
   const url = `${SITE}${path}`;
   const n = inGroup.length;
-  const title = category ? `${category} MCP servers — ${n} hosted servers | usefulapi`
-    : directory ? `All ${N} MCP integrations${page > 1 ? ` — page ${page}` : ""} | usefulapi` : `usefulapi — ${N} hosted MCP servers for Claude, Cursor & any MCP client`;
+  const title = category ? `${category} MCP servers — ${n} hosted servers | UsefulAPI`
+    : directory ? `All ${N} MCP integrations${page > 1 ? ` — page ${page}` : ""} | UsefulAPI` : `UsefulAPI — ${N} hosted MCP servers for Claude, Cursor & any MCP client`;
   const desc = category ? `${n} hosted ${category} MCP servers: ${inGroup.slice(0, 6).map((s) => s.name).join(", ")}${n > 6 ? " and more" : ""}. Connect from Claude, ChatGPT, Cursor or any MCP client.`
     : directory ? `Browse ${N} hosted MCP integrations. Search by app, tool or category and connect from Claude, ChatGPT, Cursor or any MCP client.` : `${N} hosted MCP servers for the tools you already use. Find your integration by app or category and connect from Claude, ChatGPT, Cursor or any MCP client.`;
   const visible = category ? inGroup : directory ? slice.items : featured;
   const ld = [
     ...(home ? [
-      { "@context": "https://schema.org", "@type": "Organization", name: "usefulapi", url: `${SITE}/`, logo: `${SITE}/icon-512.png`, email: "support@usefulapi.io" },
-      { "@context": "https://schema.org", "@type": "WebSite", name: "usefulapi", url: `${SITE}/`, description: desc }
+      { "@context": "https://schema.org", "@type": "Organization", name: "UsefulAPI", url: `${SITE}/`, logo: `${SITE}/icon-512.png`, email: "support@usefulapi.io" },
+      { "@context": "https://schema.org", "@type": "WebSite", name: "UsefulAPI", url: `${SITE}/`, description: desc }
     ] : []),
     { "@context": "https://schema.org", "@type": home ? "WebPage" : "CollectionPage", name: category ? `${category} MCP servers` : title, url, description: desc,
       mainEntity: { "@type": "ItemList", name: category ? `${category} MCP servers` : directory ? "MCP integrations" : "Featured integrations", numberOfItems: visible.length,
@@ -837,7 +837,7 @@ function catalogPage({ directory = false, page = 1, category = "" } = {}) {
   const markers = {
     "<!-- page-meta -->": headMeta({ title, desc, url }) + "\n" + (home ? `<link rel="alternate" type="text/markdown" href="${SITE}/llms.txt" title="usefulapi.io catalog (Markdown)">\n` : "") + ld.map(jsonLd).join("\n") + (directory ? `${page > 1 ? `<link rel="prev" href="${SITE}${staticPagePath(page - 1)}">` : ""}${page < directoryPageCount ? `<link rel="next" href="${SITE}${staticPagePath(page + 1)}">` : ""}` : ""),
     "<!-- topbar -->": topbar(directory ? "/servers/" : ""),
-    "<!-- breadcrumb -->": home ? "" : `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">usefulapi</a> › ${directory ? "All integrations" : esc(category)}</nav>`,
+    "<!-- breadcrumb -->": home ? "" : `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">UsefulAPI</a> › ${directory ? "All integrations" : esc(category)}</nav>`,
     "<!-- heading -->": category ? `${esc(category)} integrations` : directory ? "All integrations" : "Hosted MCP servers for the tools you already use",
     "<!-- intro -->": category ? `<p class="tagline">${n} hosted MCP servers for ${esc(category)} tools. Add one to Claude, ChatGPT, Cursor or any MCP client, then log in.</p>`
       : directory ? "" : `<p class="tagline">Connect ${N} business tools to Claude, ChatGPT, Cursor or any MCP client.</p>`,
@@ -851,7 +851,7 @@ function catalogPage({ directory = false, page = 1, category = "" } = {}) {
     "<!-- footer -->": SITE_FOOTER,
     "<!-- scripts -->": directory ? `<noscript><p class="wrap">Search and filters need JavaScript. You can still follow the page links or <a href="/#categories">browse categories</a>.</p></noscript><script type="module" src="${JS_URL}"></script>` : ""
   };
-  let html = replaceOnce(catalogTemplate, '<title>usefulapi — hosted MCP servers</title>', `<title>${esc(title)}</title>`);
+  let html = replaceOnce(catalogTemplate, '<title>UsefulAPI — hosted MCP servers</title>', `<title>${esc(title)}</title>`);
   html = replaceOnce(html, '<link rel="stylesheet" href="/catalog.css">', `<link rel="stylesheet" href="${CSS_URL}">`);
   for (const [marker, value] of Object.entries(markers)) html = replaceOnce(html, marker, value);
   return html;
@@ -883,7 +883,7 @@ function servicesPage() {
 <p>Email <a href="${SERVICES_MAIL}">support@usefulapi.io</a> with the subject "Custom work".</p>
 <p>For paid custom work, email us. For a suggestion about one of our hosted servers, ask your AI assistant to use the server's <code>request_feature</code> tool (for example <code>rotacloud_request_feature</code>). We read every suggestion, but a suggestion does not order work and does not guarantee that we build it.</p>`;
   return SHELL(title, body, "/services/")
-    .replace(`<title>${title} — usefulapi</title>`, `<title>${title} — usefulapi</title>\n${headMeta({ title: `${title} — usefulapi`, desc, url: `${SITE}${SERVICES_PATH}` })}`)
+    .replace(`<title>${title} — UsefulAPI</title>`, `<title>${title} — UsefulAPI</title>\n${headMeta({ title: `${title} — UsefulAPI`, desc, url: `${SITE}${SERVICES_PATH}` })}`)
     .replace("<style>", "<style>\n ol{margin:0 0 14px;padding-left:22px}");
 }
 
@@ -899,7 +899,7 @@ function pricingPage() {
   const or = (p) => esc(priceText(p).replace(" · ", " or "));
   const calls = (p) => esc(String(p.limit).replace(/\s*\/\s*month$/i, " a month"));
   const title = "Pricing";
-  const desc = `Every usefulapi MCP server has the same plans: Free (${ft.limit}), Pro (${priceText(pt)}, ${pt.limit}) and Pro+ (${priceText(plus)}, ${plus.limit}). Each plan covers one server.`;
+  const desc = `Every UsefulAPI MCP server has the same plans: Free (${ft.limit}), Pro (${priceText(pt)}, ${pt.limit}) and Pro+ (${priceText(plus)}, ${plus.limit}). Each plan covers one server.`;
   const plan = (name, price, limit, note) => `<div class="plan"><h2>${name}</h2><p class="price">${price}</p><p class="limit">${limit}</p><p class="note">${note}</p></div>`;
   const body = `<h1>${title}</h1>
 <p class="sub">All ${manifest.servers.length} servers have the same three plans. Each plan covers one server: you subscribe only on the servers that you need.</p>
@@ -928,7 +928,7 @@ ${usage ? `<li><strong>Usage.</strong> Run the server's usage tool, for example 
  .plan h2{font-size:18px;margin:0 0 8px}.plan p{margin:0}.plan .price{font-size:22px;font-weight:700;letter-spacing:-.01em}
  .plan .limit{margin-top:6px}.plan .note{color:var(--muted);font-size:14px;margin-top:10px}`;
   return SHELL(title, body)
-    .replace(`<title>${title} — usefulapi</title>`, `<title>${title} — usefulapi</title>\n${headMeta({ title: `${title} — usefulapi`, desc, url: `${SITE}${PRICING_PATH}` })}`)
+    .replace(`<title>${title} — UsefulAPI</title>`, `<title>${title} — UsefulAPI</title>\n${headMeta({ title: `${title} — UsefulAPI`, desc, url: `${SITE}${PRICING_PATH}` })}`)
     .replace("<style>", `<style>\n ${css}`);
 }
 
@@ -1104,7 +1104,7 @@ function serverLlms(s) {
   const pageUrl = `${base}${pagePath(s)}`;
   const plainDesc = (d) => String(d || "").replace(ROUTE_SENTENCE, "$1").replace(ROUTE_PAREN, "$1").trim();
   const what = s.description.replace(/^MCP server for [^—]+— */, "").replace(/^./, (c) => c.toUpperCase());
-  const groups = [["read", "Read only"], ["write", "Changes data"], ["meta", "Your usefulapi plan"]];
+  const groups = [["read", "Read only"], ["write", "Changes data"], ["meta", "Your UsefulAPI plan"]];
   const tools = s.tools || [];
   const toolLines = (list) => list.map((t) => {
     const d = plainDesc(t.description).replace(/\s+/g, " ");
@@ -1128,7 +1128,7 @@ function serverLlms(s) {
     `- Perplexity (Pro, Max, Enterprise): Plugins → Add custom → Add MCP connector → Remote, name ${connectorName(s)}, URL ${s.endpoint}, Advanced: OAuth, Streamable HTTP.\n` +
     `- Cursor, VS Code and other MCP clients: add the URL as a remote MCP server.\n\n` +
     `${mdFromHtml(noHeaderText(s), pageUrl)}\n\n` +
-    ([s.login?.appHint, s.keyHelp, s.login?.hint].some(Boolean) ? `## Before you connect\n\n${[s.login?.appHint, s.keyHelp, s.login?.hint].filter(Boolean).map((h) => mdEscapeProse(decodeHint(h).trim(), /[<>`]/g, true)).join("\n\n")}\n\n` : "") +
+    ([s.login?.appHint, s.keyHelp, s.login?.hint, s.login?.notice].some(Boolean) ? `## Before you connect\n\n${[s.login?.appHint, s.keyHelp, s.login?.hint, s.login?.notice].filter(Boolean).map((h) => mdEscapeProse(decodeHint(h).trim(), /[<>`]/g, true)).join("\n\n")}\n\n` : "") +
     ((s.examples || []).length ? `## Example requests\n\n${s.examples.map((e) => `- ${mdText(e)}`).join("\n")}\n\n` : "") +
     (pricing ? `## Pricing\n\n${pricing}\n\nEach paid plan covers this ${s.name} server only.\n\n` : "") +
     (tools.length ? `## Tools (${tools.length})\n\n` + [...groups.map(([k, label]) => [label, tools.filter((t) => t.type === k)]), ["Other tools", other]]
