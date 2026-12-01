@@ -60,6 +60,10 @@ On first connect you'll enter your **Papierkram account** (the first part of `ht
 | `papierkram_get_user` | read | Get user |
 | `papierkram_create_company` | **write** | Create company |
 | `papierkram_update_company` | **write** | Update company |
+| `papierkram_update_person` | **write** | Update person |
+| `papierkram_update_project` | **write** | Update project |
+| `papierkram_update_task` | **write** | Update task |
+| `papierkram_update_time_entry` | **write** | Update time entry |
 | `papierkram_create_person` | **write** | Create person |
 | `papierkram_create_project` | **write** | Create project |
 | `papierkram_create_task` | **write** | Create task |

@@ -50,6 +50,12 @@ On first connect you provide your **account subdomain** (the `yourcompany` part 
 | `kommo_create_lead` | **write** | Create lead |
 | `kommo_update_lead` | **write** | Update lead |
 | `kommo_close_conversation` | **write** | Close conversation |
+| `kommo_create_contact` | **write** | Create contact |
+| `kommo_update_contact` | **write** | Update contact |
+| `kommo_create_company` | **write** | Create company |
+| `kommo_update_company` | **write** | Update company |
+| `kommo_create_task` | **write** | Create task |
+| `kommo_update_task` | **write** | Update task |
 | `kommo_create_custom_field` | **write** | Create custom field |
 | `kommo_update_custom_field` | **write** | Update custom field |
 | `kommo_create_pipeline_stage` | **write** | Create pipeline stage |

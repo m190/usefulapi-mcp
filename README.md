@@ -435,7 +435,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Feefo](servers/feefo/) | marketing | 9 | API token | [servers/feefo/](servers/feefo/) |
 | [inv.bg](servers/inv-bg/) | billing | 31 | API token | [servers/inv-bg/](servers/inv-bg/) |
 | [KashFlow](servers/kashflow/) | billing | 42 | API token | [servers/kashflow/](servers/kashflow/) |
-| [Papierkram](servers/papierkram/) | billing | 44 | API token | [servers/papierkram/](servers/papierkram/) |
+| [Papierkram](servers/papierkram/) | billing | 48 | API token | [servers/papierkram/](servers/papierkram/) |
 | [PaySpace](servers/payspace/) | billing | 25 | API token | [servers/payspace/](servers/payspace/) |
 | [Sapo](servers/sapo/) | ecommerce | 24 | API token | [servers/sapo/](servers/sapo/) |
 | [Sarbacane](servers/sarbacane/) | email | 25 | API token | [servers/sarbacane/](servers/sarbacane/) |
@@ -750,7 +750,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Getform](servers/getform/) | forms | 6 | API token | [servers/getform/](servers/getform/) |
 | [Zenamu](servers/zenamu/) | scheduling | 12 | API token | [servers/zenamu/](servers/zenamu/) |
 | [Retainful](servers/retainful/) | email-marketing | 11 | API token | [servers/retainful/](servers/retainful/) |
-| [Kommo](servers/kommo/) | crm | 25 | API token | [servers/kommo/](servers/kommo/) |
+| [Kommo](servers/kommo/) | crm | 31 | API token | [servers/kommo/](servers/kommo/) |
 | [LiveWebinar](servers/livewebinar/) | video-hosting | 15 | OAuth | [servers/livewebinar/](servers/livewebinar/) |
 | [Patreon](servers/patreon/) | membership | 11 | OAuth | [servers/patreon/](servers/patreon/) |
 | [Spreaker](servers/spreaker/) | analytics | 17 | OAuth | [servers/spreaker/](servers/spreaker/) |
