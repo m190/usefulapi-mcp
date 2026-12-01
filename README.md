@@ -37,7 +37,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Codat](servers/codat/) | financial-data | 32 | API token | [servers/codat/](servers/codat/) |
 | [Codecov](servers/codecov/) | devops | 28 | API token | [servers/codecov/](servers/codecov/) |
 | [Codemagic](servers/codemagic/) | devops | 20 | API token | [servers/codemagic/](servers/codemagic/) |
-| [Copper](servers/copper/) | crm | 33 | API token | [servers/copper/](servers/copper/) |
+| [Copper](servers/copper/) | crm | 34 | API token | [servers/copper/](servers/copper/) |
 | [Cronitor](servers/cronitor/) | observability | 10 | API token | [servers/cronitor/](servers/cronitor/) |
 | [Cronofy](servers/cronofy/) | calendar | 12 | API token | [servers/cronofy/](servers/cronofy/) |
 | [Crowdin](servers/crowdin/) | localization | 16 | API token | [servers/crowdin/](servers/crowdin/) |
@@ -1726,6 +1726,14 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Hotmart](servers/hotmart/) | digital-commerce | 12 | API token | [servers/hotmart/](servers/hotmart/) |
 | [Openprovider](servers/openprovider/) | dns | 24 | API token | [servers/openprovider/](servers/openprovider/) |
 | [WorkflowMAX](servers/workflowmax/) | project-management | 24 | OAuth | [servers/workflowmax/](servers/workflowmax/) |
+| [PriceLabs](servers/pricelabs/) | rental | 23 | API token | [servers/pricelabs/](servers/pricelabs/) |
+| [Dialpad](servers/dialpad/) | communications | 27 | API token | [servers/dialpad/](servers/dialpad/) |
+| [Microlink](servers/microlink/) | data | 17 | API token | [servers/microlink/](servers/microlink/) |
+| [Nuclino](servers/nuclino/) | knowledge-base | 16 | API token | [servers/nuclino/](servers/nuclino/) |
+| [Senja](servers/senja/) | marketing | 9 | API token | [servers/senja/](servers/senja/) |
+| [Creatomate](servers/creatomate/) | image-generation | 13 | API token | [servers/creatomate/](servers/creatomate/) |
+| [Daktela](servers/daktela/) | support | 32 | API token | [servers/daktela/](servers/daktela/) |
+| [Offorte](servers/offorte/) | crm | 25 | API token | [servers/offorte/](servers/offorte/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

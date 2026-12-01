@@ -4657,7 +4657,7 @@
       "transport": "streamable-http",
       "auth": "token",
       "status": "live",
-      "version": "1.42.0",
+      "version": "1.43.0",
       "pricing": [
         {
           "plan": "Free",
@@ -4719,6 +4719,12 @@
           "type": "write",
           "title": "Update project",
           "description": "WRITE: Update fields on a Copper project. Only the fields you pass change. Send any optional field as null to clear it (name cannot be cleared). Ask the user before calling this tool. PUT /projects/{id}."
+        },
+        {
+          "name": "copper_relate_project",
+          "type": "write",
+          "title": "Relate project",
+          "description": "WRITE: Relate a Copper project to an existing person, company, opportunity or task. Both records must exist; the relation is added, not edited. Ask the user before calling this tool. POST /projects/{project_id}/related."
         },
         {
           "name": "copper_get_account",
@@ -288137,6 +288143,1380 @@
         "Show the timesheet entries logged on job X this week.",
         "Which quotes were sent but not won in the last 30 days?",
         "Add a note to job X saying the client approved the revised scope."
+      ]
+    },
+    {
+      "slug": "pricelabs",
+      "name": "PriceLabs",
+      "category": "rental",
+      "description": "Read listings, prices, metrics and nudges, and set date overrides and sync prices in PriceLabs.",
+      "endpoint": "https://pricelabs.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "PriceLabs Customer API key"
+          }
+        ],
+        "hint": "Turn on the API in PriceLabs → **Account Settings → API Details → Enable** (PriceLabs bills $1 per listing that syncs prices each month). Then copy the key from the same page. It is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "pricelabs_list_listings",
+          "type": "read",
+          "title": "List listings",
+          "description": "List all listings in the account with their settings and sync state. Use pricelabs_search_listings for a lighter catalog. GET /v1/listings."
+        },
+        {
+          "name": "pricelabs_search_listings",
+          "type": "read",
+          "title": "Search listings (minimal)",
+          "description": "Find listings by name, city, group or PMS. Returns a lightweight catalog with listing ids and PMS names, which other tools need. GET /v1/listings_minimal."
+        },
+        {
+          "name": "pricelabs_get_listing",
+          "type": "read",
+          "title": "Get a listing",
+          "description": "Get one listing in the account, with its current settings. GET /v1/listings/{listing_id}."
+        },
+        {
+          "name": "pricelabs_get_listing_metrics",
+          "type": "read",
+          "title": "Get listing performance metrics",
+          "description": "Get performance metrics (occupancy, revenue and similar) for one listing. GET /v1/listing_metrics."
+        },
+        {
+          "name": "pricelabs_list_groups",
+          "type": "read",
+          "title": "List groups",
+          "description": "List all groups in the account. GET /v1/groups."
+        },
+        {
+          "name": "pricelabs_get_group_listings",
+          "type": "read",
+          "title": "Get listings in a group",
+          "description": "List the listings assigned to a group or subgroup, one page at a time. GET /v1/group_listings."
+        },
+        {
+          "name": "pricelabs_get_listing_overrides",
+          "type": "read",
+          "title": "Get listing date overrides",
+          "description": "Get the date specific overrides (fixed prices, percent changes, min stay) set on one listing. Without dates, returns from today on. GET /v1/listings/{listing_id}/overrides."
+        },
+        {
+          "name": "pricelabs_get_group_overrides",
+          "type": "read",
+          "title": "Get group date overrides",
+          "description": "Get the date specific overrides set on a group. GET /v1/group_overrides?id=."
+        },
+        {
+          "name": "pricelabs_get_listing_prices",
+          "type": "read",
+          "title": "Get listing prices",
+          "description": "Get the current PriceLabs prices per night for one or more listings. Prices refresh every 24 hours. Set reason to see the pricing breakdown per date. POST /v1/listing_prices (read only)."
+        },
+        {
+          "name": "pricelabs_get_price_sync_status",
+          "type": "read",
+          "title": "Get price sync status",
+          "description": "Check the status of a price sync started with pricelabs_sync_listing_prices. GET /v1/push_price_status."
+        },
+        {
+          "name": "pricelabs_get_reservations",
+          "type": "read",
+          "title": "Get reservations",
+          "description": "Get reservations received from the PMS, with rental revenue information, for a date range. GET /v1/reservation_data."
+        },
+        {
+          "name": "pricelabs_list_nudges",
+          "type": "read",
+          "title": "List nudges",
+          "description": "List the pricing suggestions (nudges) available for the account or one listing. GET /v1/nudges/available."
+        },
+        {
+          "name": "pricelabs_list_actions",
+          "type": "read",
+          "title": "List actions",
+          "description": "List the Action Center alerts and pricing recommendations for the account or one listing: missing listing information, configuration issues, availability alerts. listing_id and pms go together. GET /v1/actions."
+        },
+        {
+          "name": "pricelabs_get_listing_customizations",
+          "type": "read",
+          "title": "Get listing customizations",
+          "description": "Read the pricing customizations (seasonality, day-of-week, last-minute and similar rules) of one listing. GET /v1/customizations/listing."
+        },
+        {
+          "name": "pricelabs_upsert_listing_overrides",
+          "type": "write",
+          "title": "Add or update date overrides",
+          "description": "Add or update date specific price overrides on one listing. Changes the price the listing shows on those dates in PriceLabs and in the PMS. Set update_children to apply it to child listings too. POST /v1/listings/{listing_id}/overrides."
+        },
+        {
+          "name": "pricelabs_delete_listing_overrides",
+          "type": "write",
+          "title": "Delete date overrides",
+          "description": "Delete date specific price overrides on one listing for the given dates. Prices for those dates return to the PriceLabs recommendation. DELETE /v1/listings/{listing_id}/overrides."
+        },
+        {
+          "name": "pricelabs_update_listing_customizations",
+          "type": "write",
+          "title": "Update listing customizations",
+          "description": "Create or update the pricing customizations of one listing. Changes the rules that set its prices. POST /v1/customizations/listing."
+        },
+        {
+          "name": "pricelabs_sync_listing_prices",
+          "type": "write",
+          "title": "Sync listing prices to the PMS",
+          "description": "Queue a sync of one listing's current PriceLabs prices to its PMS now, instead of waiting for the daily sync. Sync Prices must already be on for the listing; this tool does not turn it on. Limits: 3 syncs per listing per day and 30 per billing period; failed calls count too. Returns a sync id for pricelabs_get_price_sync_status. POST /v1/push_prices."
+        },
+        {
+          "name": "pricelabs_accept_nudge",
+          "type": "write",
+          "title": "Accept a nudge",
+          "description": "Accept a pricing suggestion (nudge), which applies its price change to the listing. Set update_children to apply it to child listings too. POST /v1/nudges/accept."
+        },
+        {
+          "name": "pricelabs_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "pricelabs_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the PriceLabs tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "pricelabs_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for PriceLabs (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "pricelabs_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's PriceLabs Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run pricelabs_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of my listings have no date overrides from next week onward?",
+        "Show the current PriceLabs prices for listing 834874 for the next 14 nights.",
+        "Set a $350 override for July 4th on listing 834874 and tell me what changed.",
+        "List my nudges for this month and accept the ones that raise the price."
+      ]
+    },
+    {
+      "slug": "dialpad",
+      "name": "Dialpad",
+      "category": "communications",
+      "description": "Read calls, transcripts, AI call recaps, contacts, call centers and users in Dialpad.",
+      "endpoint": "https://dialpad.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Dialpad API key"
+          },
+          {
+            "label": "Dialpad environment"
+          }
+        ],
+        "hint": "A **Company Admin** creates the key in Dialpad → Admin Settings → My Company → Authentication → API Keys. Select the scopes **calls:list** (call list) and **ai_recap** (call AI recap) before you save: scopes cannot change later. The key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "dialpad_get_company",
+          "type": "read",
+          "title": "Get company",
+          "description": "Get the Dialpad company that the API key belongs to: name, domain, office count, account type and admin email. Good first call to check the connection. API: GET /api/v2/company."
+        },
+        {
+          "name": "dialpad_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List company users with optional filters (name, email, state, company admin, phone number). Returns one page with a cursor. API: GET /api/v2/users."
+        },
+        {
+          "name": "dialpad_search_users",
+          "type": "read",
+          "title": "Search users",
+          "description": "Search users by a text query (name, email or number). API: GET /api/v2/users/search."
+        },
+        {
+          "name": "dialpad_get_user",
+          "type": "read",
+          "title": "Get a user",
+          "description": "Get one user by id: name, emails, phone numbers, office, state and roles. API: GET /api/v2/users/{id}."
+        },
+        {
+          "name": "dialpad_list_offices",
+          "type": "read",
+          "title": "List offices",
+          "description": "List the company's offices, optionally only active ones or matching a name. API: GET /api/v2/offices."
+        },
+        {
+          "name": "dialpad_get_office",
+          "type": "read",
+          "title": "Get an office",
+          "description": "Get one office by id: name, address, main number and settings. API: GET /api/v2/offices/{id}."
+        },
+        {
+          "name": "dialpad_list_departments",
+          "type": "read",
+          "title": "List departments",
+          "description": "List departments (groups of users), optionally for one office or matching a name. API: GET /api/v2/departments."
+        },
+        {
+          "name": "dialpad_get_department",
+          "type": "read",
+          "title": "Get a department",
+          "description": "Get one department by id, with its name, office and members summary. API: GET /api/v2/departments/{id}."
+        },
+        {
+          "name": "dialpad_list_calls",
+          "type": "read",
+          "title": "List calls",
+          "description": "List concluded calls, newest first, filtered by start time or target. Needs the calls:list scope on the API key. API: GET /api/v2/call."
+        },
+        {
+          "name": "dialpad_get_call",
+          "type": "read",
+          "title": "Get a call",
+          "description": "Get one call by id: start and end time, direction, participants, duration and recording flags. The endpoint allows 10 requests per 60 seconds. API: GET /api/v2/call/{id}."
+        },
+        {
+          "name": "dialpad_get_call_transcript",
+          "type": "read",
+          "title": "Get a call transcript",
+          "description": "Get the transcript lines of one call (speaker name, time, text). Empty when the call has no transcript. API: GET /api/v2/transcripts/{call_id}."
+        },
+        {
+          "name": "dialpad_get_call_ai_recap",
+          "type": "read",
+          "title": "Get a call AI recap",
+          "description": "Get the AI summary of one call in the chosen length. Needs the ai_recap scope on the API key. The endpoint allows 1 request per 5 seconds. API: GET /api/v2/call/{id}/ai_recap."
+        },
+        {
+          "name": "dialpad_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List company contacts, optionally by name or owner. Returns one page with a cursor. API: GET /api/v2/contacts."
+        },
+        {
+          "name": "dialpad_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Get one contact by id: name, phone numbers, emails and company. API: GET /api/v2/contacts/{id}."
+        },
+        {
+          "name": "dialpad_search_contacts",
+          "type": "read",
+          "title": "Search contacts",
+          "description": "Search contacts by phone number, email or name. API: GET /api/v2/contacts/search."
+        },
+        {
+          "name": "dialpad_list_call_centers",
+          "type": "read",
+          "title": "List call centers",
+          "description": "List call centers, optionally for one office or matching a name. API: GET /api/v2/callcenters."
+        },
+        {
+          "name": "dialpad_get_call_center",
+          "type": "read",
+          "title": "Get a call center",
+          "description": "Get one call center by id: name, office, routing and operator settings. API: GET /api/v2/callcenters/{id}."
+        },
+        {
+          "name": "dialpad_get_call_center_status",
+          "type": "read",
+          "title": "Get call center status",
+          "description": "Get the live status of one call center: operators on duty, calls waiting and service level. API: GET /api/v2/callcenters/{id}/status."
+        },
+        {
+          "name": "dialpad_get_call_center_queue",
+          "type": "read",
+          "title": "Get call center queue",
+          "description": "List the calls waiting in one call center queue now. The endpoint has its own limit of 30 requests per 60 seconds. API: GET /api/v2/callcenters/{id}/queue."
+        },
+        {
+          "name": "dialpad_list_call_labels",
+          "type": "read",
+          "title": "List call labels",
+          "description": "List the call labels the company uses to tag calls. API: GET /api/v2/calllabels."
+        },
+        {
+          "name": "dialpad_list_dispositions",
+          "type": "read",
+          "title": "List dispositions",
+          "description": "List call dispositions (call outcomes) for a call center, office or other target. API: GET /api/v2/dispositions."
+        },
+        {
+          "name": "dialpad_list_numbers",
+          "type": "read",
+          "title": "List Dialpad numbers",
+          "description": "List the company's Dialpad phone numbers. Needs a company admin API key. API: GET /api/v2/numbers."
+        },
+        {
+          "name": "dialpad_get_number",
+          "type": "read",
+          "title": "Get a Dialpad number",
+          "description": "Get one Dialpad phone number in E.164 form: owner, type, status and routing target. API: GET /api/v2/numbers/{number}."
+        },
+        {
+          "name": "dialpad_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "dialpad_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Dialpad tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "dialpad_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Dialpad (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "dialpad_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Dialpad Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run dialpad_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which calls did our sales office take last week, and which of them went to voicemail?",
+        "Show the transcript of the call with the longest duration yesterday.",
+        "Who are the company admins, and which offices are still active?",
+        "What is the live status of the support call center right now?"
+      ]
+    },
+    {
+      "slug": "microlink",
+      "name": "Microlink",
+      "category": "data",
+      "description": "Read web page metadata, text, links, screenshots, PDFs and Lighthouse audits in Microlink.",
+      "endpoint": "https://microlink.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Microlink API key"
+          }
+        ],
+        "hint": "Create a free key at **dashboard.microlink.io** (no card needed). The free key allows 25 requests a day; paid plans allow more. Your key is used only to call the Microlink API for you."
+      },
+      "tools": [
+        {
+          "name": "microlink_metadata",
+          "type": "read",
+          "title": "Get page metadata",
+          "description": "Read a page's normalized metadata: title, description, author, publisher, date, language, image, logo and url. Image fields come as asset objects with size and dimensions. Use it first to identify a page."
+        },
+        {
+          "name": "microlink_logo",
+          "type": "read",
+          "title": "Get brand logo",
+          "description": "Find the brand logo of a website. Returns an asset object with url, type and size, or null when no logo is detected."
+        },
+        {
+          "name": "microlink_screenshot",
+          "type": "read",
+          "title": "Take a screenshot",
+          "description": "Capture a website as an image and return a hosted image URL with width, height and size. Uses one request of the key's quota. Some sites need PRO plan options."
+        },
+        {
+          "name": "microlink_pdf",
+          "type": "read",
+          "title": "Generate a PDF",
+          "description": "Print a web page to a PDF and return a hosted PDF URL with size. Uses one request of the key's quota."
+        },
+        {
+          "name": "microlink_markdown",
+          "type": "read",
+          "title": "Read page as Markdown",
+          "description": "Convert a page to clean Markdown for reading. Navigation, scripts and styles are removed. Optional CSS selector limits the output to one element."
+        },
+        {
+          "name": "microlink_text",
+          "type": "read",
+          "title": "Read page as plain text",
+          "description": "Extract the readable plain text of a page. Optional CSS selector limits the output to one element."
+        },
+        {
+          "name": "microlink_html",
+          "type": "read",
+          "title": "Read page HTML",
+          "description": "Return the page HTML after JavaScript has run. Optional CSS selector limits the output to one element."
+        },
+        {
+          "name": "microlink_links",
+          "type": "read",
+          "title": "List page links",
+          "description": "List the links on a page as absolute web URLs, deduplicated. mailto:, javascript: and empty links are dropped."
+        },
+        {
+          "name": "microlink_images",
+          "type": "read",
+          "title": "List page images",
+          "description": "List the image URLs (img src) on a page."
+        },
+        {
+          "name": "microlink_emails",
+          "type": "read",
+          "title": "List page email addresses",
+          "description": "List the email addresses found on a page. Use it on contact or imprint pages."
+        },
+        {
+          "name": "microlink_technologies",
+          "type": "read",
+          "title": "Detect page technologies",
+          "description": "Detect the web technologies a site runs on (frameworks, analytics, CMS, hosting), using Wappalyzer rules."
+        },
+        {
+          "name": "microlink_lighthouse",
+          "type": "read",
+          "title": "Run a Lighthouse audit",
+          "description": "Run a Google Lighthouse audit of a page (performance, accessibility, best practices, SEO). Slow: it can take many seconds."
+        },
+        {
+          "name": "microlink_extract",
+          "type": "read",
+          "title": "Extract custom fields",
+          "description": "Scrape custom fields from a page with CSS selectors. Pass named rules, for example {\"price\": {\"selector\": \".price\", \"type\": \"number\"}}. Returns one value per rule name."
+        },
+        {
+          "name": "microlink_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "microlink_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Microlink tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "microlink_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Microlink (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "microlink_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Microlink Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run microlink_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Take a full-page screenshot of our pricing page and give me the image link.",
+        "What is the title, description and main image of this article?",
+        "Convert this documentation page to Markdown so you can read it.",
+        "Which technologies does this website run on?",
+        "List the email addresses on our contact page."
+      ]
+    },
+    {
+      "slug": "nuclino",
+      "name": "Nuclino",
+      "category": "knowledge-base",
+      "description": "Read teams, workspaces and items, and create, update or trash items in Nuclino.",
+      "endpoint": "https://nuclino.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Nuclino API key"
+          }
+        ],
+        "hint": "Find it in Nuclino → **profile settings → API keys**. The key has the same access as your Nuclino user. It is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "nuclino_list_teams",
+          "type": "read",
+          "title": "List teams",
+          "description": "List the Nuclino teams the API key's user belongs to. Start here to find a team_id. Nuclino API: GET /v0/teams."
+        },
+        {
+          "name": "nuclino_get_team",
+          "type": "read",
+          "title": "Get a team",
+          "description": "Get one Nuclino team by id. Nuclino API: GET /v0/teams/{id}."
+        },
+        {
+          "name": "nuclino_list_workspaces",
+          "type": "read",
+          "title": "List workspaces",
+          "description": "List Nuclino workspaces, optionally only those in one team. Each workspace has its top-level childIds. Nuclino API: GET /v0/workspaces."
+        },
+        {
+          "name": "nuclino_get_workspace",
+          "type": "read",
+          "title": "Get a workspace",
+          "description": "Get one Nuclino workspace by id, including its custom fields and top-level childIds. Nuclino API: GET /v0/workspaces/{id}."
+        },
+        {
+          "name": "nuclino_list_workspace_items",
+          "type": "read",
+          "title": "List items in a workspace",
+          "description": "List the items and collections of one workspace. The list has no content: call nuclino_get_item for the Markdown. Nuclino API: GET /v0/items?workspaceId=."
+        },
+        {
+          "name": "nuclino_list_team_items",
+          "type": "read",
+          "title": "List items in a team",
+          "description": "List the items and collections of one team, across its workspaces. The list has no content: call nuclino_get_item for the Markdown. Nuclino API: GET /v0/items?teamId=."
+        },
+        {
+          "name": "nuclino_get_item",
+          "type": "read",
+          "title": "Get an item",
+          "description": "Get one item or collection by id, including its Markdown content, fields, contentVersion and child ids. Nuclino API: GET /v0/items/{id}."
+        },
+        {
+          "name": "nuclino_list_item_versions",
+          "type": "read",
+          "title": "List item versions",
+          "description": "List the saved versions of an item, newest first. The list has no content; it shows each version's title, number and authors. Nuclino API: GET /v0/items/{id}/versions."
+        },
+        {
+          "name": "nuclino_create_item_in_workspace",
+          "type": "write",
+          "title": "Create an item in a workspace",
+          "description": "Create an item or collection at the top level of a workspace. Content is Markdown (max 100 KB per request). Nuclino API: POST /v0/items with workspaceId."
+        },
+        {
+          "name": "nuclino_create_item_in_collection",
+          "type": "write",
+          "title": "Create an item in a collection",
+          "description": "Create an item or collection inside an existing collection. Content is Markdown (max 100 KB per request). Nuclino API: POST /v0/items with parentId."
+        },
+        {
+          "name": "nuclino_update_item",
+          "type": "write",
+          "title": "Update an item",
+          "description": "Change an item's title, content or fields. Pass at least one of title, content or fields. content REPLACES the whole Markdown: read it first with nuclino_get_item. Nuclino API: PUT /v0/items/{id}."
+        },
+        {
+          "name": "nuclino_delete_item",
+          "type": "write",
+          "title": "Move an item to trash",
+          "description": "Move an item or collection to the workspace trash (recoverable in Nuclino). Collections take their children with them. Nuclino API: DELETE /v0/items/{id}."
+        },
+        {
+          "name": "nuclino_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "nuclino_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Nuclino tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "nuclino_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Nuclino (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "nuclino_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Nuclino Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run nuclino_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List the workspaces in my Nuclino team.",
+        "Find the onboarding collection in our General workspace and show its child pages.",
+        "Read the current content of our deployment runbook item.",
+        "Create a new item called Sprint 12 retro in the Product workspace."
+      ]
+    },
+    {
+      "slug": "senja",
+      "name": "Senja",
+      "category": "marketing",
+      "description": "Read and approve testimonials, add tags, create testimonials and list links in Senja.",
+      "endpoint": "https://senja.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Senja API key"
+          }
+        ],
+        "hint": "Find it in Senja → **Integrations → API**. Your key is used only to call the Senja API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "senja_list_testimonials",
+          "type": "read",
+          "title": "List testimonials",
+          "description": "List testimonials in the Senja project, newest first by default. Filter by approval, rating, type, integration (for example google, g2, trustpilot), tags, language, or full-text query. The response field `total` counts only the returned page: keep paging while `total` equals `limit`."
+        },
+        {
+          "name": "senja_get_testimonial",
+          "type": "read",
+          "title": "Get a testimonial",
+          "description": "Return one testimonial by id, with its text, customer details, tags, approval status and links."
+        },
+        {
+          "name": "senja_list_links",
+          "type": "read",
+          "title": "List links and forms",
+          "description": "Return the project's shareable links grouped by type: forms, widgets, walls of love, case studies, sizzle reels and quick links. Each entry has an id, a name and a public URL."
+        },
+        {
+          "name": "senja_create_testimonial",
+          "type": "write",
+          "title": "Create a testimonial",
+          "description": "Create a testimonial in the Senja project. Use this only for testimonials the customer really received; approved testimonials can appear on public pages."
+        },
+        {
+          "name": "senja_update_testimonial",
+          "type": "write",
+          "title": "Approve or tag a testimonial",
+          "description": "Change a testimonial's approval status (approved true publishes it, false sets it back to pending) and/or add or remove tags. Text, rating and customer details cannot be changed through the API. Pass at least one of approved, add_tags or remove_tags."
+        },
+        {
+          "name": "senja_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "senja_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Senja tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "senja_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Senja (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "senja_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Senja Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run senja_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show me the 5 newest testimonials that are still waiting for approval.",
+        "Which 5-star testimonials came from Google reviews this year?",
+        "Approve the testimonial from Jane Smith and tag it as featured.",
+        "List the forms and walls of love in our project so I can share the right link."
+      ]
+    },
+    {
+      "slug": "creatomate",
+      "name": "Creatomate",
+      "category": "image-generation",
+      "description": "List and edit templates, start renders, check render status and read feeds in Creatomate.",
+      "endpoint": "https://creatomate.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Creatomate project API key"
+          }
+        ],
+        "hint": "Find it in Creatomate → **Project Settings → API**. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone. Renders spend the project's credits."
+      },
+      "tools": [
+        {
+          "name": "creatomate_list_templates",
+          "type": "read",
+          "title": "List templates",
+          "description": "List the project's templates in compact form (no RenderScript source). Use it to find a template id for creatomate_create_render. Creatomate API: GET /v2/templates."
+        },
+        {
+          "name": "creatomate_get_template",
+          "type": "read",
+          "title": "Get a template",
+          "description": "Get one template by id, including its full RenderScript source and tags. Creatomate API: GET /v2/templates/{id}."
+        },
+        {
+          "name": "creatomate_create_template",
+          "type": "write",
+          "title": "Create a template",
+          "description": "Create a new template from a RenderScript JSON object. Creates a stored template in the project; it does not render anything and spends no credits. Creatomate API: POST /v2/templates."
+        },
+        {
+          "name": "creatomate_update_template",
+          "type": "write",
+          "title": "Update a template",
+          "description": "Change a template's name, tags or RenderScript source. Replacing source overwrites the stored design, so fetch the template first when in doubt. Creatomate API: PATCH /v2/templates/{id}."
+        },
+        {
+          "name": "creatomate_create_render",
+          "type": "write",
+          "title": "Create a render",
+          "description": "Start a render of a stored template with per-render modifications. Spends render credits unless dry_run is true. A real call returns 202 with a render object (status planned): poll creatomate_get_render until it is succeeded or failed. A dry_run call returns 200 with valid, errors, warnings and the effective RenderScript; it starts no render and spends nothing. Output files are kept for 30 days. Creatomate API: POST /v2/renders."
+        },
+        {
+          "name": "creatomate_get_render",
+          "type": "read",
+          "title": "Get a render",
+          "description": "Get a render's status and result. Status runs planned, waiting, transcribing, rendering, succeeded or failed. On succeeded, url is the output file (and snapshot_url when set); on failed, error_message says why. Creatomate API: GET /v2/renders/{id}."
+        },
+        {
+          "name": "creatomate_list_feeds",
+          "type": "read",
+          "title": "List feeds",
+          "description": "List the project's feeds (bulk-render spreadsheets). Feeds are read only through the API. Creatomate API: GET /v1/feeds."
+        },
+        {
+          "name": "creatomate_get_feed",
+          "type": "read",
+          "title": "Get a feed",
+          "description": "Get one feed by id, with its metadata and connected templates. Creatomate API: GET /v1/feeds/{id}."
+        },
+        {
+          "name": "creatomate_get_feed_sample",
+          "type": "read",
+          "title": "Get feed sample rows",
+          "description": "Get the last rows of a feed, to see its column names and values before a bulk render. Creatomate API: GET /v1/feeds/{id}/sample."
+        },
+        {
+          "name": "creatomate_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "creatomate_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Creatomate tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "creatomate_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Creatomate (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "creatomate_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Creatomate Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run creatomate_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List my templates tagged 'social' and show the ids.",
+        "Render the 'Product launch' template with the headline 'Spring sale' and tell me when it finishes.",
+        "Check the render with id abc123: is it done, and where is the file?",
+        "Show the last rows of my product feed so I can see its column names."
+      ]
+    },
+    {
+      "slug": "daktela",
+      "name": "Daktela",
+      "category": "support",
+      "description": "Read tickets, calls, transcripts, emails, chats, contacts and agent status in Daktela.",
+      "endpoint": "https://daktela.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Daktela instance name"
+          },
+          {
+            "label": "Daktela access token"
+          }
+        ],
+        "hint": "Instance name: the part before **.daktela.com** (for example `acme`). Access token: in Daktela, open your **user details** and copy the token. The token is used only to call the API on your behalf and to derive a private account id."
+      },
+      "tools": [
+        {
+          "name": "daktela_list_tickets",
+          "type": "read",
+          "title": "List tickets",
+          "description": "List helpdesk tickets. Filter by stage (OPEN = agent working, WAIT = awaiting customer, CLOSE = resolved, ARCHIVE = archived), by agent login, or by category. Daktela API: GET /api/v6/tickets.json."
+        },
+        {
+          "name": "daktela_get_ticket",
+          "type": "read",
+          "title": "Get ticket",
+          "description": "Get one ticket with its fields, stage, priority, owner and contact. Daktela API: GET /api/v6/tickets/<name>.json."
+        },
+        {
+          "name": "daktela_count_tickets",
+          "type": "read",
+          "title": "Count tickets",
+          "description": "Count tickets, optionally by stage or agent login. Daktela API: GET /api/v6/tickets.json (total only)."
+        },
+        {
+          "name": "daktela_list_ticket_categories",
+          "type": "read",
+          "title": "List ticket categories",
+          "description": "List ticket categories used to group tickets. Daktela API: GET /api/v6/ticketsCategories.json."
+        },
+        {
+          "name": "daktela_list_activities",
+          "type": "read",
+          "title": "List activities",
+          "description": "List activities (the timeline of ticket and contact events). Daktela API: GET /api/v6/activities.json."
+        },
+        {
+          "name": "daktela_list_calls",
+          "type": "read",
+          "title": "List calls",
+          "description": "List call activities (inbound and outbound calls with duration, queue and agent). Daktela API: GET /api/v6/activitiesCall.json."
+        },
+        {
+          "name": "daktela_get_call",
+          "type": "read",
+          "title": "Get call",
+          "description": "Get one call activity with its details. Daktela API: GET /api/v6/activitiesCall/<name>.json."
+        },
+        {
+          "name": "daktela_list_call_transcripts",
+          "type": "read",
+          "title": "List call transcripts",
+          "description": "List transcript segments of recorded calls (one speaker segment per row). Filter by activity (the call id) to read one call in order. Daktela API: GET /api/v6/activitiesCallTranscripts.json."
+        },
+        {
+          "name": "daktela_list_emails",
+          "type": "read",
+          "title": "List emails",
+          "description": "List email activities (inbound and outbound emails in tickets). Daktela API: GET /api/v6/activitiesEmail.json."
+        },
+        {
+          "name": "daktela_get_email",
+          "type": "read",
+          "title": "Get email",
+          "description": "Get one email activity including its body. Daktela API: GET /api/v6/activitiesEmail/<name>.json."
+        },
+        {
+          "name": "daktela_list_chats",
+          "type": "read",
+          "title": "List chats",
+          "description": "List chat activities for one messaging channel (webchat, sms, messenger, instagram, whatsapp, viber). Daktela API: GET /api/v6/<channel endpoint>.json (activitiesWeb, activitiesSms, activitiesFbm, activitiesIgdm, activitiesWap or activitiesVbr)."
+        },
+        {
+          "name": "daktela_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List contacts (people who contact the company). Daktela API: GET /api/v6/contacts.json."
+        },
+        {
+          "name": "daktela_get_contact",
+          "type": "read",
+          "title": "Get contact",
+          "description": "Get one contact with its fields. Daktela API: GET /api/v6/contacts/<name>.json."
+        },
+        {
+          "name": "daktela_list_accounts",
+          "type": "read",
+          "title": "List accounts",
+          "description": "List accounts (companies that contacts belong to). Daktela API: GET /api/v6/accounts.json."
+        },
+        {
+          "name": "daktela_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Get one account with its fields. Daktela API: GET /api/v6/accounts/<name>.json."
+        },
+        {
+          "name": "daktela_list_crm_records",
+          "type": "read",
+          "title": "List CRM records",
+          "description": "List CRM records (custom CRM objects linked to contacts and accounts). Daktela API: GET /api/v6/crmRecords.json."
+        },
+        {
+          "name": "daktela_list_campaign_records",
+          "type": "read",
+          "title": "List campaign records",
+          "description": "List outbound campaign records (contacts to call or email in a campaign). Daktela API: GET /api/v6/campaignsRecords.json."
+        },
+        {
+          "name": "daktela_list_campaign_types",
+          "type": "read",
+          "title": "List campaign types",
+          "description": "List campaign types. Daktela API: GET /api/v6/campaignsTypes.json."
+        },
+        {
+          "name": "daktela_list_articles",
+          "type": "read",
+          "title": "List knowledge base articles",
+          "description": "List knowledge base articles. Daktela API: GET /api/v6/articles.json."
+        },
+        {
+          "name": "daktela_list_article_folders",
+          "type": "read",
+          "title": "List article folders",
+          "description": "List knowledge base folders. Daktela API: GET /api/v6/articlesFolders.json."
+        },
+        {
+          "name": "daktela_get_article",
+          "type": "read",
+          "title": "Get article",
+          "description": "Get one knowledge base article with its content. Daktela API: GET /api/v6/articles/<name>.json."
+        },
+        {
+          "name": "daktela_list_realtime_sessions",
+          "type": "read",
+          "title": "List real-time sessions",
+          "description": "List current agent sessions (status, queue and pause state right now). Daktela API: GET /api/v6/realtimeSessions.json."
+        },
+        {
+          "name": "daktela_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List users (agents) with their login names. Use the login name in other filters. Daktela API: GET /api/v6/users.json."
+        },
+        {
+          "name": "daktela_list_queues",
+          "type": "read",
+          "title": "List queues",
+          "description": "List queues that route calls and tickets to agents. Daktela API: GET /api/v6/queues.json."
+        },
+        {
+          "name": "daktela_list_groups",
+          "type": "read",
+          "title": "List groups",
+          "description": "List agent groups. Daktela API: GET /api/v6/groups.json."
+        },
+        {
+          "name": "daktela_list_statuses",
+          "type": "read",
+          "title": "List statuses",
+          "description": "List ticket and activity statuses. Daktela API: GET /api/v6/statuses.json."
+        },
+        {
+          "name": "daktela_list_pauses",
+          "type": "read",
+          "title": "List pauses",
+          "description": "List agent pause reasons (for example break or training). Daktela API: GET /api/v6/pauses.json."
+        },
+        {
+          "name": "daktela_list_templates",
+          "type": "read",
+          "title": "List templates",
+          "description": "List reply templates (canned email and chat texts). Daktela API: GET /api/v6/templates.json."
+        },
+        {
+          "name": "daktela_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "daktela_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Daktela tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "daktela_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Daktela (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "daktela_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Daktela Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run daktela_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which tickets are open right now, and which were edited longest ago?",
+        "How many tickets are waiting for a customer reply?",
+        "Show the latest call transcripts and summarise any complaints in them.",
+        "Which agents are online right now?"
+      ]
+    },
+    {
+      "slug": "offorte",
+      "name": "Offorte",
+      "category": "crm",
+      "description": "Read proposals and catalog, and create or update draft proposals and contacts in Offorte.",
+      "endpoint": "https://offorte.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Offorte account name"
+          },
+          {
+            "label": "Offorte API key (V2, starts with ofk_)"
+          }
+        ],
+        "hint": "Create the key in Offorte → **Settings → Integrations & API → API tab**. Use a V2 key (it starts with `ofk_`). Your key is used only to call the Offorte API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "offorte_get_account_users",
+          "type": "read",
+          "title": "Get account users",
+          "description": "List the users of the Offorte account. Use their ids as account_user_id when you create or update a proposal."
+        },
+        {
+          "name": "offorte_get_automation_sets",
+          "type": "read",
+          "title": "Get automation sets",
+          "description": "List the automation sets. Use an id as automations_set_id when you create a proposal."
+        },
+        {
+          "name": "offorte_get_proposal_templates",
+          "type": "read",
+          "title": "Get proposal templates",
+          "description": "List the favourite proposal templates. Use an id as proposal_template_id when you create a proposal."
+        },
+        {
+          "name": "offorte_get_design_templates",
+          "type": "read",
+          "title": "Get design templates",
+          "description": "List the design templates. Use an id as design_template_id when you create a proposal."
+        },
+        {
+          "name": "offorte_get_text_templates",
+          "type": "read",
+          "title": "Get text templates",
+          "description": "List the language text templates. Use an id as text_template_id when you create a proposal."
+        },
+        {
+          "name": "offorte_get_email_templates",
+          "type": "read",
+          "title": "Get email templates",
+          "description": "List the email templates that Offorte uses when a proposal is sent."
+        },
+        {
+          "name": "offorte_get_tags",
+          "type": "read",
+          "title": "Get tags",
+          "description": "List the existing tags of the account."
+        },
+        {
+          "name": "offorte_get_vat_groups",
+          "type": "read",
+          "title": "Get VAT groups",
+          "description": "List the VAT groups that products use."
+        },
+        {
+          "name": "offorte_list_proposals",
+          "type": "read",
+          "title": "List proposals",
+          "description": "List proposals by status (edit, open, won, lost, closed), 50 per page. Give directory_id to list one directory only. Without it, the list holds every proposal of that status."
+        },
+        {
+          "name": "offorte_search_proposals",
+          "type": "read",
+          "title": "Search proposals",
+          "description": "Search proposals by text, in all statuses. The status is not used for a search."
+        },
+        {
+          "name": "offorte_get_proposal_details",
+          "type": "read",
+          "title": "Get proposal details",
+          "description": "Get all details of one proposal, including its price tables with their rows."
+        },
+        {
+          "name": "offorte_get_proposal_directories",
+          "type": "read",
+          "title": "Get proposal directories",
+          "description": "List the proposal directories, grouped by status. Use their ids as directory_id."
+        },
+        {
+          "name": "offorte_search_contact_organisations",
+          "type": "read",
+          "title": "Search contact organisations",
+          "description": "Search the organisations in the contacts by name."
+        },
+        {
+          "name": "offorte_search_contact_people",
+          "type": "read",
+          "title": "Search contact people",
+          "description": "Search the people in the contacts by name."
+        },
+        {
+          "name": "offorte_get_contact_details",
+          "type": "read",
+          "title": "Get contact details",
+          "description": "Get all details of one contact (an organisation or a person), by id."
+        },
+        {
+          "name": "offorte_get_product_directories",
+          "type": "read",
+          "title": "Get product directories",
+          "description": "List the product directories of the catalog. Use their ids with offorte_get_products."
+        },
+        {
+          "name": "offorte_get_products",
+          "type": "read",
+          "title": "Get products",
+          "description": "List the products of one product directory."
+        },
+        {
+          "name": "offorte_create_contact",
+          "type": "write",
+          "title": "Create contact",
+          "description": "Create a contact: an organisation or a person. Only the fields you send are set. Nothing is sent to the contact."
+        },
+        {
+          "name": "offorte_create_contact_person",
+          "type": "write",
+          "title": "Create contact person",
+          "description": "Add a person to an existing organisation contact. Nothing is sent to the person."
+        },
+        {
+          "name": "offorte_create_proposal",
+          "type": "write",
+          "title": "Create proposal",
+          "description": "Create a new proposal in edit status (a draft). It is not sent. Get the template ids first with the template tools."
+        },
+        {
+          "name": "offorte_update_proposal",
+          "type": "write",
+          "title": "Update proposal",
+          "description": "Change a proposal: name, owner, contact, receivers or templates. Only the fields you send change. A new contact_id resets the receivers unless you also send contact_people. Won and lost proposals cannot be changed. Nothing is sent."
+        },
+        {
+          "name": "offorte_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "offorte_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Offorte tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "offorte_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Offorte (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "offorte_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Offorte Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run offorte_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which proposals are still open, and when were they last changed?",
+        "Find the organisation Northwind in our contacts and list its people.",
+        "Create a draft proposal for the Northwind contact with our standard templates.",
+        "Which products are in our catalog directory, and which VAT group does each use?"
       ]
     }
   ]

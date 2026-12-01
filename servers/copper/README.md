@@ -41,6 +41,7 @@ per-user, and scoped to you — no keys in config files.
 | `copper_get_file_metadata` | read | Get attached file metadata |
 | `copper_create_project` | **write** | Create project |
 | `copper_update_project` | **write** | Update project |
+| `copper_relate_project` | **write** | Relate project |
 | `copper_get_account` | read | Get account |
 | `copper_list_users` | read | List users |
 | `copper_search_people` | read | Search people |
