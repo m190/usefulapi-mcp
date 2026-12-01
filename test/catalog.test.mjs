@@ -239,11 +239,30 @@ test("sign-in hints decode HTML entities once, not as literal text", () => {
   }
 });
 
+test("every live product page and llms.txt name the connector 'X by UsefulAPI' and say it is not affiliated with the vendor", () => {
+  const esc = (v) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const count = (text, part) => text.split(part).length - 1;
+  for (const s of manifest.servers.filter((x) => x.status === "live")) {
+    const page = read(`${s.slug}/index.html`), txt = read(`${s.slug}/llms.txt`);
+    const name = esc(s.name), cname = `${name} by UsefulAPI`;
+    // The notice sits directly under the intro paragraph, not only in the FAQ.
+    assert.match(page, new RegExp(`<p class="sub">[^\\n]*</p>\\n<p class="indep">Independent service by UsefulAPI\\. Not affiliated with or endorsed by ${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.</p>`), `${s.slug}: notice under the intro`);
+    // Claude manual add, ChatGPT and Perplexity names; Claude, ChatGPT and Perplexity turn on / install / select steps; the "What can I ask?" line.
+    assert.equal(count(page, `enter the name <b>${cname}</b>`) + count(page, `Enter the name <b>${cname}</b>`), 3, `${s.slug}: three naming steps`);
+    for (const step of [`turn on <b>${cname}</b>`, `install <b>${cname}</b>`, `Select the <b>${cname}</b> card`, `Turn on the <b>${cname}</b> connector`])
+      assert.equal(count(page, step), 1, `${s.slug}: ${step}`);
+    for (const bare of [`the name <b>${name}</b>`, `turn on <b>${name}</b>`, `Plugins, install <b>${name}</b>`, `Select the <b>${name}</b>`, `Turn on the ${name} connector`])
+      assert.equal(count(page, bare), 0, `${s.slug}: bare vendor name in "${bare}"`);
+    assert.equal(count(txt, `name ${s.name} by UsefulAPI,`), 3, `${s.slug}: llms.txt names the connector for Claude, ChatGPT and Perplexity`);
+    assert.ok(txt.includes(`(not affiliated with or endorsed by ${s.name})`), `${s.slug}: llms.txt notice`);
+  }
+});
+
 test("every live product page and llms.txt links to Claude's prefilled dialog; others do not", () => {
   const params = (u, s) => {
     const url = new URL(u);
     assert.equal(url.origin + url.pathname, "https://claude.ai/customize/connectors", s.slug);
-    assert.deepEqual([...url.searchParams], [["modal", "add-custom-connector"], ["connectorName", s.name], ["connectorUrl", s.endpoint]], s.slug);
+    assert.deepEqual([...url.searchParams], [["modal", "add-custom-connector"], ["connectorName", `${s.name} by UsefulAPI`], ["connectorUrl", s.endpoint]], s.slug);
   };
   let live = 0;
   for (const s of manifest.servers) {

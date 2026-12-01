@@ -213,6 +213,7 @@ a{color:inherit}
 .brand .mark{width:38px;height:38px;border-radius:10px;flex:none}
 h1{margin:0}
 .sub{color:var(--muted);font-size:17px;margin:0 0 28px;max-width:52ch}.sub strong{color:var(--fg)}
+.indep{color:var(--muted);font-size:14px;margin:-18px 0 24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
 .card h2{font-size:16px;margin:0 0 4px}.card b{color:var(--fg)}
@@ -259,7 +260,7 @@ table tr:last-child td{border-bottom:0}
 .post h2{font-size:21px;letter-spacing:-.01em;margin:34px 0 10px}.post h3{font-size:17px;margin:26px 0 8px}.post p{margin:0 0 14px}
 .post ul,.post ol{margin:0 0 14px;padding-left:22px}.post li{margin:5px 0}.post a{color:var(--accent)}.post pre.code{margin:0 0 14px}
 .post blockquote.prompt{margin:0 0 14px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:10px 14px}
-@media (max-width:560px){table td{overflow-wrap:anywhere}.tools td:first-child{white-space:normal;max-width:38vw}.tools code{word-break:break-all}.brand .mark{width:34px;height:34px}h1{font-size:27px}.sub{font-size:15px;margin-bottom:22px}}
+@media (max-width:560px){table td{overflow-wrap:anywhere}.tools td:first-child{white-space:normal;max-width:38vw}.tools code{word-break:break-all}.brand .mark{width:34px;height:34px}h1{font-size:27px}.sub{font-size:15px;margin-bottom:22px}.indep{font-size:13px;margin-top:-14px}}
 ${SITE_CSS}`;
 // Product page only: the facts bar, the client tabs, the closed tool list.
 const PAGE_CSS = `
@@ -392,7 +393,7 @@ function useCasesSection(s) {
 }
 function examplesSection(s) {
   if (!(s.examples || []).length) return "";
-  return `<h2 class="sec">What can I ask?</h2>\n<p class="lead-in">Turn on the ${esc(s.name)} connector, then ask in plain words. The AI picks the tools.</p>\n<ul class="prompts">${s.examples.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>`;
+  return `<h2 class="sec">What can I ask?</h2>\n<p class="lead-in">Turn on the <b>${esc(connectorName(s))}</b> connector, then ask in plain words. The AI picks the tools.</p>\n<ul class="prompts">${s.examples.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>`;
 }
 // Generic FAQ, built only from facts in the manifest (tools, login kind, pricing). Returns [{q, a}] with `a` as HTML.
 function faqFor(s) {
@@ -465,12 +466,14 @@ const OPENAI_MCP_GUIDE = "https://help.openai.com/en/articles/12584461-connectin
 
 // Claude's documented prefill link; the user still confirms the dialog (claude.com/docs/connectors/building/directory-vs-custom).
 // Owners use the admin page with the same parameters to add it for the whole organization.
-const claudeAddLink = (s, page = "customize") => `https://claude.ai/${page}/connectors?modal=add-custom-connector&connectorName=${encodeURIComponent(s.name)}&connectorUrl=${encodeURIComponent(s.endpoint)}`;
+// The name users give the connector in their AI client: vendors asked that it shows who provides it (Laposta, 2026-12-01).
+const connectorName = (s) => `${s.name} by UsefulAPI`;
+const claudeAddLink = (s, page = "customize") => `https://claude.ai/${page}/connectors?modal=add-custom-connector&connectorName=${encodeURIComponent(connectorName(s))}&connectorUrl=${encodeURIComponent(s.endpoint)}`;
 
 function productPage(s) {
   const live = s.status === "live";
   const authStep = authStepFor(s);
-  const name = esc(s.name), urlShown = wrapUrl(s.endpoint);
+  const name = esc(s.name), cname = esc(connectorName(s)), urlShown = wrapUrl(s.endpoint);
   const copyLine = (text) => `<div class="copywrap line"><span class="url">${text}</span><button class="copy" type="button">Copy</button></div>`;
   const copyBlock = (text) => `<div class="copywrap block"><pre class="code">${text}</pre><button class="copy" type="button">Copy</button></div>`;
   // One-click install links. Cursor: base64 of the server config. VS Code: the vscode.dev redirect to vscode:mcp/install.
@@ -480,23 +483,23 @@ function productPage(s) {
   // One panel per client, shown as tabs (TABS_JS).
   const clients = [
     { c: "claude", label: "Claude", for: "claude.ai · Desktop", html: `<div class="lead"><a class="btn" href="${attr(claudeLink)}" target="_blank" rel="nofollow noopener">Add to Claude</a> <details class="inline"><summary>or add it manually</summary>
-<div class="fold"><p>Open <b>Customize → Connectors → + Add → Add custom connector</b>, then enter the name <b>${name}</b> and this URL:</p>
+<div class="fold"><p>Open <b>Customize → Connectors → + Add → Add custom connector</b>, then enter the name <b>${cname}</b> and this URL:</p>
 ${copyLine(urlShown)}
 <p>The Claude Free plan allows one custom connector.</p></div></details></div>
 <ol><li>In the dialog, click <b>Continue</b>, keep the detected options and confirm.</li>
 <li>${authStep}.</li>
-<li>In a chat, click <b>+ → Connectors</b> and turn on <b>${name}</b>.</li></ol>
+<li>In a chat, click <b>+ → Connectors</b> and turn on <b>${cname}</b>.</li></ol>
 <p class="lead small">Team and Enterprise: an Owner <a href="${attr(claudeAddLink(s, "admin-settings"))}" target="_blank" rel="nofollow noopener">adds it for the organization</a> first.</p>` },
     { c: "chatgpt", label: "ChatGPT", for: "chatgpt.com", html: `<ol><li>Open <a href="https://chatgpt.com/plugins" rel="nofollow noopener">Plugins</a>, click <b>+</b>, then <b>Add custom MCP server</b>.</li>
-<li>Enter the name <b>${name}</b> and this URL, choose <b>OAuth</b> as the authentication, confirm the warning and create it:${copyLine(urlShown)}</li>
+<li>Enter the name <b>${cname}</b> and this URL, choose <b>OAuth</b> as the authentication, confirm the warning and create it:${copyLine(urlShown)}</li>
 <li>${authStepFor(s, "ChatGPT")}.</li>
-<li>In Plugins, install <b>${name}</b>, then choose it in a chat.</li></ol>
+<li>In Plugins, install <b>${cname}</b>, then choose it in a chat.</li></ol>
 <p class="lead small">No <b>Add custom MCP server</b> option? It depends on your account or workspace settings: see <a href="${OPENAI_MCP_GUIDE}" rel="nofollow noopener">OpenAI's guide</a>.</p>` },
     // Path from Perplexity's help center (articles 13915507 and 11502712, read 2026-11-23); no prefill link exists.
     { c: "perplexity", label: "Perplexity", for: "perplexity.ai · Mac", html: `<ol><li>Open <a href="https://www.perplexity.ai/computer/plugins" rel="nofollow noopener">Plugins</a> in the sidebar, then <b>Add custom → Add MCP connector</b> (Mac app: <b>Add custom → Connector → Add MCP connector</b>) and select <b>Remote</b>.</li>
-<li>Enter the name <b>${name}</b> and this URL. Under <b>Advanced</b>, choose <b>OAuth</b> and <b>Streamable HTTP</b>:${copyLine(urlShown)}</li>
+<li>Enter the name <b>${cname}</b> and this URL. Under <b>Advanced</b>, choose <b>OAuth</b> and <b>Streamable HTTP</b>:${copyLine(urlShown)}</li>
 <li>Select the risk checkbox, then <b>Add</b>.</li>
-<li>Select the <b>${name}</b> card. ${authStepFor(s, "Perplexity")}.</li></ol>
+<li>Select the <b>${cname}</b> card. ${authStepFor(s, "Perplexity")}.</li></ol>
 <p class="lead small">Custom connectors need Perplexity Pro, Max or Enterprise. Enterprise: an admin adds it in <b>Organization settings → Connectors</b> and turns it on.</p>` },
     { c: "claude-code", label: "Claude Code", html:`<p class="lead">Run this command, then run <code>/mcp</code> in Claude Code to log in:</p>
 ${copyLine(`claude mcp add --transport http ${esc(s.slug)} ${urlShown}`)}
@@ -586,6 +589,7 @@ ${fairUseNote}${billingNote}`
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">usefulapi</a> › <a href="${categoryPath(g)}">${esc(g)}</a></nav>
 <div class="brand"><h1>${esc(s.name)} MCP server</h1></div>
 <p class="sub">${esc(s.description)} Hosted by <strong>usefulapi</strong>: connect it to Claude, ChatGPT, Cursor or any MCP client.</p>
+<p class="indep">Independent service by UsefulAPI. Not affiliated with or endorsed by ${esc(s.name)}.</p>
 ${facts}
 ${live ? examplesSection(s) : ""}
 ${live && CONTENT.has(s.slug) ? `<div id="uses">${useCasesSection(s)}</div>\n` : ""}<h2 class="sec" id="connect">How do I connect ${esc(s.name)}?</h2>
@@ -1109,19 +1113,19 @@ function serverLlms(s) {
   const other = tools.filter((t) => !groups.some(([k]) => k === t.type));
   const links = `## Links\n\n- [${s.name} MCP server page](${pageUrl})\n- [All servers](${base}/llms.txt)\n- [Terms of Service](${base}/terms/)\n- [Privacy Policy](${base}/privacy/)\n- Support: support@usefulapi.io\n`;
   // A server that is not live gets no connection steps, the same as its product page.
-  if (s.status !== "live") return `# ${s.name} MCP server\n\n> ${mdText(what)} A hosted remote MCP server by usefulapi.io, an independent service (not affiliated with ${s.name}).\n\n` +
+  if (s.status !== "live") return `# ${s.name} MCP server\n\n> ${mdText(what)} A hosted remote MCP server by usefulapi.io, an independent service (not affiliated with or endorsed by ${s.name}).\n\n` +
     `This server is not live yet. Check back later: ${pageUrl}\n\n` + links;
   const pricing = (s.pricing || []).map((p) => `- ${p.plan}: ${priceText(p)}${p.scope ? ` ${p.scope}` : ""}, ${limitText(p)}`).join("\n");
   return `# ${s.name} MCP server\n\n` +
-    `> ${mdText(what)} A hosted remote MCP server by usefulapi.io, an independent service (not affiliated with ${s.name}).\n\n` +
+    `> ${mdText(what)} A hosted remote MCP server by usefulapi.io, an independent service (not affiliated with or endorsed by ${s.name}).\n\n` +
     `- Server URL: ${s.endpoint}\n- Transport: Streamable HTTP, OAuth sign-in\n- Status: ${s.status === "live" ? "live" : "launching soon"}\n- Page: ${pageUrl}\n\n` +
     `## Connect\n\n` +
-    `- Claude (claude.ai, Desktop): Customize → Connectors → Add custom connector, name ${s.name}, URL ${s.endpoint}. Prefilled dialog: ${claudeAddLink(s)}\n` +
+    `- Claude (claude.ai, Desktop): Customize → Connectors → Add custom connector, name ${connectorName(s)}, URL ${s.endpoint}. Prefilled dialog: ${claudeAddLink(s)}\n` +
     `- Claude Code: \`claude mcp add --transport http ${s.slug} ${s.endpoint}\`, then run \`/mcp\` to log in. ` +
     `As a plugin: \`claude plugin marketplace add ${base}/claude/marketplace.json\`, then \`claude plugin install ${s.slug}@usefulapi\`.\n` +
     `- Codex: \`codex mcp add ${s.slug} --url ${s.endpoint}\`, then \`codex mcp login ${s.slug}\`.\n` +
-    `- ChatGPT: Plugins → Add custom MCP server, authentication OAuth.\n` +
-    `- Perplexity (Pro, Max, Enterprise): Plugins → Add custom → Add MCP connector → Remote, URL ${s.endpoint}, Advanced: OAuth, Streamable HTTP.\n` +
+    `- ChatGPT: Plugins → Add custom MCP server, name ${connectorName(s)}, authentication OAuth.\n` +
+    `- Perplexity (Pro, Max, Enterprise): Plugins → Add custom → Add MCP connector → Remote, name ${connectorName(s)}, URL ${s.endpoint}, Advanced: OAuth, Streamable HTTP.\n` +
     `- Cursor, VS Code and other MCP clients: add the URL as a remote MCP server.\n\n` +
     `${mdFromHtml(noHeaderText(s), pageUrl)}\n\n` +
     ([s.login?.appHint, s.keyHelp, s.login?.hint].some(Boolean) ? `## Before you connect\n\n${[s.login?.appHint, s.keyHelp, s.login?.hint].filter(Boolean).map((h) => mdEscapeProse(decodeHint(h).trim(), /[<>`]/g, true)).join("\n\n")}\n\n` : "") +
