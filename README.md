@@ -1088,7 +1088,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [SugarCRM](servers/sugarcrm/) | crm | 11 | API token | [servers/sugarcrm/](servers/sugarcrm/) |
 | [MoveitPro+](servers/moveitpro-plus/) | logistics | 31 | API token | [servers/moveitpro-plus/](servers/moveitpro-plus/) |
 | [Billetweb](servers/billetweb/) | commerce | 22 | API token | [servers/billetweb/](servers/billetweb/) |
-| [e-conomic](servers/visma-e-conomic/) | accounting | 33 | API token | [servers/visma-e-conomic/](servers/visma-e-conomic/) |
+| [e-conomic](servers/visma-e-conomic/) | accounting | 34 | API token | [servers/visma-e-conomic/](servers/visma-e-conomic/) |
 | [BoxHero](servers/boxhero/) | inventory | 27 | API token | [servers/boxhero/](servers/boxhero/) |
 | [OCR.space](servers/ocr-space/) | document-ai | 8 | API token | [servers/ocr-space/](servers/ocr-space/) |
 | [Return Prime](servers/return-prime/) | ecommerce | 5 | API token | [servers/return-prime/](servers/return-prime/) |

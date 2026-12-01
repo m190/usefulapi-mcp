@@ -52,6 +52,7 @@ On first connect you provide an **agreement grant token** (e-conomic → All set
 | `economic_get_account` | read | Get account |
 | `economic_list_journals` | read | List journals |
 | `economic_list_journal_vouchers` | read | List journal vouchers |
+| `economic_create_journal_voucher` | **write** | Create journal voucher |
 | `economic_list_suppliers` | read | List suppliers |
 | `economic_get_supplier` | read | Get supplier |
 | `economic_list_currencies` | read | List currencies |
