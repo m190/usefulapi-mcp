@@ -5,7 +5,7 @@ date: 2026-12-08
 products: captivate
 lang: es
 translation: check-captivate-podcast-downloads-and-latest-episodes-in-claude
-source: b0951c936d1115f36b29b28d3cbf106156ed78185e93266431aaed7cbfac9993
+source: 18679d8804c521d4ae5d178bd94471fbff95faf5bc1f472e224fddcdfe680568
 ---
 Puedes preguntarle a Claude, ChatGPT o Cursor cómo le fue a tu pódcast de Captivate en los últimos 30 días. La IA consulta las estadísticas de descargas del programa para ese periodo, la lista de episodios con mejor rendimiento que da Captivate y las descargas de tus episodios más recientes. Añade `https://captivate.usefulapi.io/mcp` como servidor MCP y pregunta con tus propias palabras.
 
@@ -17,7 +17,7 @@ También puedes indicar un programa, otro intervalo de fechas o cuántos episodi
 
 ## ¿Qué hace la IA paso a paso?
 
-1. Busca tus programas con `captivate_list_user_shows`. Esta herramienta necesita tu ID de usuario de Captivate, el ID que Captivate muestra junto a tu clave de API. Si la IA todavía no lo tiene, te lo pide. Si tienes más de un programa, la IA te pregunta a cuál te refieres o consulta los datos de cada uno.
+1. Busca tus programas con `captivate_list_user_shows`. Si la IA no le da un ID de usuario, la herramienta usa el ID de usuario de Captivate con el que te conectaste, así que la IA no tiene que pedírtelo. Si tienes más de un programa, la IA te pregunta a cuál te refieres o consulta los datos de cada uno.
 2. Consulta las estadísticas de descargas del programa para el intervalo de fechas que indiques con `captivate_get_overview_analytics` y activa la opción de incluir los episodios con mejor rendimiento. Para un periodo como «los últimos 30 días», la IA calcula las fechas de inicio y de fin y se las da a la herramienta en formato aaaa-mm-dd.
 3. Lee los episodios del programa con `captivate_list_episodes`. Captivate envía la lista completa de episodios en cada llamada, y el servidor da 10 episodios por respuesta de forma predeterminada (puedes pedir hasta 100). La IA vuelve a llamar a la herramienta con el siguiente desplazamiento que indica la respuesta y repite el proceso hasta que la respuesta ya no incluye otro. Si una respuesta se recorta, la IA vuelve a pedir el mismo desplazamiento con una página más pequeña, para no saltarse episodios. Los episodios programados están en `captivate_list_scheduled_episodes`.
 4. La IA no supone ningún orden. Se queda con los episodios con el estado Published, los ordena por fecha de publicación del más nuevo al más antiguo y toma los tres primeros.

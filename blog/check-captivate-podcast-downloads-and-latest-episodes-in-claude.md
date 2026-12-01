@@ -14,7 +14,7 @@ You can also name one show, a different date range, or a number of episodes. You
 
 ## What does the AI do, step by step?
 
-1. It finds your shows with `captivate_list_user_shows`. This tool needs your Captivate user ID, the ID that Captivate shows next to your API key. If the AI does not have it yet, it asks you for it. If you have more than one show, the AI asks which show you mean, or reads each one.
+1. It finds your shows with `captivate_list_user_shows`. If the AI gives no user ID, the tool uses the Captivate user ID that you connected with, so the AI does not have to ask you for it. If you have more than one show, the AI asks which show you mean, or reads each one.
 2. It reads the download analytics of the show for your date range with `captivate_get_overview_analytics`, and turns on the option to include the top episodes. For a range such as "the last 30 days", the AI calculates the start and end dates and gives them to the tool as yyyy-mm-dd.
 3. It reads the episodes of the show with `captivate_list_episodes`. Captivate sends the full episode list on each call, and the server gives 10 episodes per reply by default (you can ask for up to 100). The AI calls again with the next offset that the reply gives, until no next offset is left. If a reply is shortened, the AI asks for the same offset again with a smaller page size, so that it does not skip episodes. Scheduled episodes are in `captivate_list_scheduled_episodes`.
 4. The AI does not assume an order. It keeps the episodes with the status Published, sorts them by publish date from newest to oldest, and takes the first three.
