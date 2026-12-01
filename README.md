@@ -1711,6 +1711,14 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Shippo](servers/shippo/) | shipping | 29 | API token | [servers/shippo/](servers/shippo/) |
 | [Locize](servers/locize/) | localization | 12 | API token | [servers/locize/](servers/locize/) |
 | [Givebutter](servers/givebutter/) | fundraising | 27 | API token | [servers/givebutter/](servers/givebutter/) |
+| [Process Street](servers/process-street/) | business-operations | 20 | API token | [servers/process-street/](servers/process-street/) |
+| [Sellfy](servers/sellfy/) | digital-commerce | 7 | API token | [servers/sellfy/](servers/sellfy/) |
+| [GlockApps](servers/glockapps/) | email | 17 | API token | [servers/glockapps/](servers/glockapps/) |
+| [Salesmate](servers/salesmate/) | crm | 17 | API token | [servers/salesmate/](servers/salesmate/) |
+| [seven.io](servers/seven-io/) | messaging | 24 | API token | [servers/seven-io/](servers/seven-io/) |
+| [Fergus](servers/fergus/) | project-management | 30 | API token | [servers/fergus/](servers/fergus/) |
+| [Ecomail](servers/ecomail/) | email-marketing | 28 | API token | [servers/ecomail/](servers/ecomail/) |
+| [Payhawk](servers/payhawk/) | payment-operations | 15 | API token | [servers/payhawk/](servers/payhawk/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
