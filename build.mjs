@@ -588,7 +588,7 @@ ${fairUseNote}${billingNote}`
     : "";
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">UsefulAPI</a> › <a href="${categoryPath(g)}">${esc(g)}</a></nav>
 <div class="brand"><h1>${esc(s.name)} MCP server</h1></div>
-<p class="sub">${esc(s.description)} Hosted by <strong>UsefulAPI</strong>: connect it to Claude, ChatGPT, Cursor or any MCP client.</p>
+<p class="sub">${esc(s.description)}<br> Hosted by <strong>UsefulAPI</strong>: connect it to Claude, ChatGPT, Cursor or any MCP client.</p>
 <p class="indep">Independent service by UsefulAPI. Not affiliated with or endorsed by ${esc(s.name)}.</p>
 ${facts}
 ${live ? examplesSection(s) : ""}

@@ -211,6 +211,11 @@ test("intro paragraphs use the full column on every page type", () => {
   }
 });
 
+test("product intro puts the hosting sentence on its own line", () => {
+  const s = manifest.servers.find((x) => x.status === "live");
+  assert.match(read(`${s.slug}/index.html`), /<p class="sub">[^<]+[.!?]<br> Hosted by <strong>UsefulAPI<\/strong>/);
+});
+
 test("product header shows the Connect button and one short free-tier label only", () => {
   const s = manifest.servers.find((x) => x.status === "live" && (x.pricing || []).some((p) => /free/i.test(p.plan)));
   const html = read(`${s.slug}/index.html`);
