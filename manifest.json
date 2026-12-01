@@ -39934,6 +39934,12 @@
           "description": "WRITE: create an employee. Ask the user before. send_invite emails them an invite: set it and confirm_invite true only when the user agrees. POST /users."
         },
         {
+          "name": "rotacloud_assign_user",
+          "type": "write",
+          "title": "Assign user to locations and roles",
+          "description": "WRITE: add locations and/or roles to an employee. It sends the full lists with the ones already assigned, and never asks RotaCloud to remove one. Reads the user, then writes. default_role_id must be one of the user's roles after the change. Run one call per user at a time. Ask the user before. GET and POST /users/{id}."
+        },
+        {
           "name": "rotacloud_usage_status",
           "type": "meta",
           "title": "Usage status (free-tier meter)",
@@ -39958,7 +39964,7 @@
           "description": "Cancel the caller's RotaCloud Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run rotacloud_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.33.0",
+      "version": "1.34.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -48740,7 +48746,7 @@
           "scope": "per account"
         }
       ],
-      "version": "1.28.0",
+      "version": "1.29.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -48828,6 +48834,12 @@
           "type": "read",
           "title": "List stock changes (inventory variances)",
           "description": "List stock changes (physical counts and adjustments already recorded in Finale): id, type, date, status, location, comments. Read-only history. GET /{account}/api/inventoryvariance/."
+        },
+        {
+          "name": "finale_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List invoices (sales and purchase): invoiceId, invoiceIdUser, type (invoiceTypeId), status, invoiceUrl, primaryOrderUrl (the order it bills), invoice date, reference number. Line items (invoiceItemList) only when named in fields. Read-only. GET /{account}/api/invoice/."
         },
         {
           "name": "finale_create_draft_purchase_order",
@@ -165958,11 +165970,11 @@
           "scope": "per user"
         }
       ],
-      "version": "1.2.0",
+      "version": "1.3.0",
       "login": {
         "kind": "upstream",
         "fields": [],
-        "hint": "A **Company Admin** must approve the access. The server reads your data when you ask, and approves or rejects time off and expenses only when you ask it to. You can remove the access any time in Oyster."
+        "hint": "A **Company Admin** must approve the access. The server reads your data when you ask, and approves or rejects time off and expenses, drafts employments and changes payroll only when you ask it to. You can remove the access any time in Oyster."
       },
       "tools": [
         {
@@ -166084,6 +166096,24 @@
           "type": "write",
           "title": "Decline expense",
           "description": "WRITE: decline an unreviewed expense, optionally with a reason the team member sees. Only on the user's explicit request. Needs the manage scope. POST /v1/expenses/{id}/decline."
+        },
+        {
+          "name": "oyster_draft_employment",
+          "type": "write",
+          "title": "Draft employment",
+          "description": "WRITE: create a draft employment for a new team member (legal name, email, nationality, country; optional role, start date and salary). It creates a draft, not a submitted employment. Oyster runs it as an operation and returns an operationKey. Only on the user's explicit request. Needs the manage scope. POST /v1/hiring/employments/draft."
+        },
+        {
+          "name": "oyster_create_payroll_change",
+          "type": "write",
+          "title": "Create payroll change",
+          "description": "WRITE: add a payroll change (for example a one-time BONUS) for one team member and payroll month. It changes pay. Without confirm true it returns a preview and sends nothing. Oyster rejects an exact repeat within 30 seconds. Only on the user's explicit request. Needs the manage scope. POST /v1/payroll_changes."
+        },
+        {
+          "name": "oyster_update_payroll_change",
+          "type": "write",
+          "title": "Update payroll change",
+          "description": "WRITE: change the amount of a payroll change. It changes pay. Without confirm true it returns a preview and sends nothing. Only on the user's explicit request. Needs the manage scope. PATCH /v1/payroll_changes/{id}."
         },
         {
           "name": "oyster_usage_status",

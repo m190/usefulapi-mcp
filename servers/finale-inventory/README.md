@@ -44,6 +44,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `finale_get_product_stock` | read | Get stock levels of a product |
 | `finale_list_inventory_transfers` | read | List stock transfers |
 | `finale_list_stock_changes` | read | List stock changes (inventory variances) |
+| `finale_list_invoices` | read | List invoices |
 | `finale_create_draft_purchase_order` | **write** | Create a draft purchase order (WRITE) |
 | `finale_create_sales_order` | **write** | Create a sales order (WRITE) |
 | `finale_receive_purchase_order` | **write** | Receive a purchase order (WRITE, changes stock) |

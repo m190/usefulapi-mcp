@@ -53,6 +53,9 @@ On first connect you sign in to Oyster and approve access. A Company Admin must 
 | `oyster_reject_time_off_request` | **write** | Reject time off request |
 | `oyster_approve_expense` | **write** | Approve expense |
 | `oyster_decline_expense` | **write** | Decline expense |
+| `oyster_draft_employment` | **write** | Draft employment |
+| `oyster_create_payroll_change` | **write** | Create payroll change |
+| `oyster_update_payroll_change` | **write** | Update payroll change |
 | `oyster_usage_status` | meta | Usage status (free-tier meter) |
 | `oyster_request_feature` | meta | Request a missing feature |
 | `oyster_upgrade` | meta | Upgrade to Pro or Pro+ |

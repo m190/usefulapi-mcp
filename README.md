@@ -229,7 +229,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Nookal](servers/nookal/) | healthcare | 15 | API token | [servers/nookal/](servers/nookal/) |
 | [Ordoro](servers/ordoro/) | shipping | 22 | API token | [servers/ordoro/](servers/ordoro/) |
 | [Photon Health](servers/photon-health/) | healthcare | 25 | API token | [servers/photon-health/](servers/photon-health/) |
-| [RotaCloud](servers/rotacloud/) | productivity | 35 | API token | [servers/rotacloud/](servers/rotacloud/) |
+| [RotaCloud](servers/rotacloud/) | productivity | 36 | API token | [servers/rotacloud/](servers/rotacloud/) |
 | [Shiftbase](servers/shiftbase/) | productivity | 26 | API token | [servers/shiftbase/](servers/shiftbase/) |
 | [Shipday](servers/shipday/) | shipping | 18 | API token | [servers/shipday/](servers/shipday/) |
 | [SlickText](servers/slicktext/) | communications | 28 | API token | [servers/slicktext/](servers/slicktext/) |
@@ -276,7 +276,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [REVIEWS.io](servers/reviews-io/) | ecommerce | 20 | API token | [servers/reviews-io/](servers/reviews-io/) |
 | [Voodoo SMS](servers/voodoo-sms/) | communications | 17 | API token | [servers/voodoo-sms/](servers/voodoo-sms/) |
 | [Eventzilla](servers/eventzilla/) | productivity | 15 | API token | [servers/eventzilla/](servers/eventzilla/) |
-| [Finale Inventory](servers/finale-inventory/) | ecommerce | 19 | API token | [servers/finale-inventory/](servers/finale-inventory/) |
+| [Finale Inventory](servers/finale-inventory/) | ecommerce | 20 | API token | [servers/finale-inventory/](servers/finale-inventory/) |
 | [ClassMarker](servers/classmarker/) | productivity | 19 | API token | [servers/classmarker/](servers/classmarker/) |
 | [SupportBee](servers/supportbee/) | support | 26 | API token | [servers/supportbee/](servers/supportbee/) |
 | [Tokeet](servers/tokeet/) | productivity | 28 | API token | [servers/tokeet/](servers/tokeet/) |
@@ -970,7 +970,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Invoice Maven](servers/invoice-maven/) | billing | 5 | API token | [servers/invoice-maven/](servers/invoice-maven/) |
 | [Royal Mail](servers/royal-mail/) | shipping | 7 | API token | [servers/royal-mail/](servers/royal-mail/) |
 | [Gupy](servers/gupy/) | hr | 7 | API token | [servers/gupy/](servers/gupy/) |
-| [Oyster](servers/oyster/) | hr | 24 | OAuth | [servers/oyster/](servers/oyster/) |
+| [Oyster](servers/oyster/) | hr | 27 | OAuth | [servers/oyster/](servers/oyster/) |
 | [Avirato](servers/avirato/) | property-management | 27 | API token | [servers/avirato/](servers/avirato/) |
 | [ROLLER](servers/roller/) | scheduling | 46 | API token | [servers/roller/](servers/roller/) |
 | [Marmin](servers/marmin/) | accounting | 14 | API token | [servers/marmin/](servers/marmin/) |

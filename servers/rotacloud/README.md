@@ -66,6 +66,7 @@ Your credentials are validated, stored per-user, and scoped to you — no keys i
 | `rotacloud_create_location` | **write** | Create location |
 | `rotacloud_create_role` | **write** | Create role |
 | `rotacloud_create_user` | **write** | Create user |
+| `rotacloud_assign_user` | **write** | Assign user to locations and roles |
 | `rotacloud_usage_status` | meta | Usage status (free-tier meter) |
 | `rotacloud_request_feature` | meta | Request a missing feature |
 | `rotacloud_upgrade` | meta | Upgrade to Pro or Pro+ |
