@@ -56,7 +56,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [EmailOctopus](servers/emailoctopus/) | email | 17 | API token | [servers/emailoctopus/](servers/emailoctopus/) |
 | [Estuary Flow](servers/estuary-flow/) | devops | 19 | API token | [servers/estuary-flow/](servers/estuary-flow/) |
 | [fal.ai](servers/falai/) | image-generation | 11 | API token | [servers/falai/](servers/falai/) |
-| [Finnhub](servers/finnhub/) | financial-data | 19 | API token | [servers/finnhub/](servers/finnhub/) |
+| [Finnhub](servers/finnhub/) | financial-data | 27 | API token | [servers/finnhub/](servers/finnhub/) |
 | [Fireworks AI](servers/fireworks/) | ai-infra | 18 | API token | [servers/fireworks/](servers/fireworks/) |
 | [Fitbit](servers/fitbit/) | health-data | 21 | API token | [servers/fitbit/](servers/fitbit/) |
 | [Folk](servers/folk/) | crm | 18 | API token | [servers/folk/](servers/folk/) |
@@ -73,7 +73,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Healthchecks.io](servers/healthchecksio/) | observability | 16 | API token | [servers/healthchecksio/](servers/healthchecksio/) |
 | [Healthie](servers/healthie/) | healthcare | 20 | API token | [servers/healthie/](servers/healthie/) |
 | [HelpCrunch](servers/helpcrunch/) | support | 16 | API token | [servers/helpcrunch/](servers/helpcrunch/) |
-| [Hetzner Cloud](servers/hetzner-cloud/) | cloud | 36 | API token | [servers/hetzner-cloud/](servers/hetzner-cloud/) |
+| [Hetzner Cloud](servers/hetzner-cloud/) | cloud | 40 | API token | [servers/hetzner-cloud/](servers/hetzner-cloud/) |
 | [Hypertune](servers/hypertune/) | feature-flags | 9 | API token | [servers/hypertune/](servers/hypertune/) |
 | [Increase](servers/increase/) | fintech | 22 | API token | [servers/increase/](servers/increase/) |
 | [Infermedica](servers/infermedica/) | healthcare | 21 | API token | [servers/infermedica/](servers/infermedica/) |
@@ -85,7 +85,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [KnowledgeOwl](servers/knowledgeowl/) | knowledge-base | 28 | API token | [servers/knowledgeowl/](servers/knowledgeowl/) |
 | [Lambda Labs](servers/lambda-labs/) | ai-infra | 19 | API token | [servers/lambda-labs/](servers/lambda-labs/) |
 | [Laravel Forge](servers/laravel-forge/) | devops | 29 | API token | [servers/laravel-forge/](servers/laravel-forge/) |
-| [Lemon Squeezy](servers/lemonsqueezy/) | payments | 22 | API token | [servers/lemonsqueezy/](servers/lemonsqueezy/) |
+| [Lemon Squeezy](servers/lemonsqueezy/) | payments | 25 | API token | [servers/lemonsqueezy/](servers/lemonsqueezy/) |
 | [Linear](servers/linear/) | project-management | 12 | OAuth | [servers/linear/](servers/linear/) |
 | [Lob](servers/lob/) | direct-mail | 24 | API token | [servers/lob/](servers/lob/) |
 | [Loops](servers/loops/) | email | 14 | API token | [servers/loops/](servers/loops/) |
@@ -212,7 +212,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Unleashed Software](servers/unleashed-software/) | ecommerce | 24 | API token | [servers/unleashed-software/](servers/unleashed-software/) |
 | [UpCloud](servers/upcloud/) | cloud | 26 | API token | [servers/upcloud/](servers/upcloud/) |
 | [updown.io](servers/updown-io/) | observability | 18 | API token | [servers/updown-io/](servers/updown-io/) |
-| [Virtuous](servers/virtuous-crm/) | fundraising | 25 | API token | [servers/virtuous-crm/](servers/virtuous-crm/) |
+| [Virtuous](servers/virtuous-crm/) | fundraising | 27 | API token | [servers/virtuous-crm/](servers/virtuous-crm/) |
 | [When I Work](servers/when-i-work/) | productivity | 25 | API token | [servers/when-i-work/](servers/when-i-work/) |
 | [Wild Apricot](servers/wild-apricot/) | membership | 25 | API token | [servers/wild-apricot/](servers/wild-apricot/) |
 | [Wufoo](servers/wufoo/) | productivity | 22 | API token | [servers/wufoo/](servers/wufoo/) |

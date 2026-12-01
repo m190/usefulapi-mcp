@@ -43,6 +43,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `virtuous_list_contact_individuals` | read | List a contact's individuals |
 | `virtuous_list_contact_notes` | read | List a contact's notes |
 | `virtuous_list_contact_note_types` | read | List contact note types |
+| `virtuous_list_task_types` | read | List task types |
 | `virtuous_list_contact_tags` | read | List a contact's tags |
 | `virtuous_list_contact_gifts` | read | List a contact's gifts |
 | `virtuous_get_gift` | read | Get a gift |
@@ -54,6 +55,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `virtuous_query` | read | Query records |
 | `virtuous_create_contact_note` | **write** | Log a note on a contact |
 | `virtuous_add_contact_tag` | **write** | Tag a contact |
+| `virtuous_create_task` | **write** | Create a task |
 | `virtuous_create_contact_transaction` | **write** | Submit a contact for import |
 | `virtuous_create_gift_transaction` | **write** | Submit a gift for import |
 | `virtuous_usage_status` | meta | Usage status (free-tier meter) |

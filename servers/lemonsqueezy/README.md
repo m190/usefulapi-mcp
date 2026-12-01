@@ -51,6 +51,9 @@ On first connect you'll paste your Lemon Squeezy API key. It's validated, stored
 | `lemonsqueezy_create_checkout` | **write** | Create checkout |
 | `lemonsqueezy_update_subscription` | **write** | Update subscription |
 | `lemonsqueezy_cancel_customer_subscription` | **write** | Cancel subscription |
+| `lemonsqueezy_refund_order` | **write** | Refund an order |
+| `lemonsqueezy_activate_license_key` | **write** | Activate a license key |
+| `lemonsqueezy_deactivate_license_key` | **write** | Deactivate a license key instance |
 | `lemonsqueezy_usage_status` | meta | Usage status (free-tier meter) |
 | `lemonsqueezy_request_feature` | meta | Request a missing feature |
 | `lemonsqueezy_upgrade` | meta | Upgrade to Pro or Pro+ |

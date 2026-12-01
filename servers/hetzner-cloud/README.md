@@ -58,6 +58,9 @@ stored per-user, and scoped to you — no keys in config files.
 | `hetzner_get_primary_ips` | read | Get one primary IP |
 | `hetzner_list_certificates` | read | List certificates |
 | `hetzner_get_certificates` | read | Get one certificate |
+| `hetzner_list_zones` | read | List DNS zones |
+| `hetzner_get_zone` | read | Get one DNS zone |
+| `hetzner_list_zone_rrsets` | read | List DNS record sets |
 | `hetzner_create_server` | **write** | Create a server |
 | `hetzner_poweron_server` | **write** | Power on a server |
 | `hetzner_shutdown_server` | **write** | Shut down a server |
@@ -66,6 +69,7 @@ stored per-user, and scoped to you — no keys in config files.
 | `hetzner_enable_server_backup` | **write** | Enable server backups |
 | `hetzner_disable_server_backup` | **write** | Disable server backups |
 | `hetzner_change_server_protection` | **write** | Change a server's protection |
+| `hetzner_create_zone_rrset` | **write** | Create a DNS record set |
 | `hetzner_cloud_usage_status` | meta | Usage status (free-tier meter) |
 | `hetzner_cloud_request_feature` | meta | Request a missing feature |
 | `hetzner_cloud_upgrade` | meta | Upgrade to Pro or Pro+ |

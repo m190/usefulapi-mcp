@@ -46,10 +46,18 @@ keys in config files.
 | `finnhub_price_target` | read | Price target |
 | `finnhub_peers` | read | Company peers |
 | `finnhub_insider_transactions` | read | Insider transactions |
+| `finnhub_sec_filings` | read | SEC filings |
+| `finnhub_earnings_transcripts` | read | Earnings call transcripts list |
+| `finnhub_earnings_transcript` | read | Earnings call transcript |
 | `finnhub_stock_symbols` | read | Stock symbols |
 | `finnhub_market_status` | read | Market status |
+| `finnhub_forex_rates` | read | Forex rates |
+| `finnhub_crypto_candles` | read | Crypto candles |
 | `finnhub_earnings_calendar` | read | Earnings calendar |
 | `finnhub_ipo_calendar` | read | IPO calendar |
+| `finnhub_economic_calendar` | read | Economic calendar |
+| `finnhub_economic_codes` | read | Economic indicator codes |
+| `finnhub_economic_data` | read | Economic indicator data |
 | `finnhub_usage_status` | meta | Usage status (free-tier meter) |
 | `finnhub_request_feature` | meta | Request a missing feature |
 | `finnhub_upgrade` | meta | Upgrade to Pro or Pro+ |
