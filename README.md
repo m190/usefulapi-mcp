@@ -1720,6 +1720,11 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Ecomail](servers/ecomail/) | email-marketing | 28 | API token | [servers/ecomail/](servers/ecomail/) |
 | [Payhawk](servers/payhawk/) | payment-operations | 15 | API token | [servers/payhawk/](servers/payhawk/) |
 | [Tripleseat](servers/tripleseat/) | crm | 20 | OAuth | [servers/tripleseat/](servers/tripleseat/) |
+| [Surfer SEO](servers/surfer-seo/) | marketing | 30 | API token | [servers/surfer-seo/](servers/surfer-seo/) |
+| [Uptime.com](servers/uptime-com/) | monitoring | 22 | API token | [servers/uptime-com/](servers/uptime-com/) |
+| [Jitbit](servers/jitbit-helpdesk/) | support | 25 | API token | [servers/jitbit-helpdesk/](servers/jitbit-helpdesk/) |
+| [Hotmart](servers/hotmart/) | digital-commerce | 12 | API token | [servers/hotmart/](servers/hotmart/) |
+| [Openprovider](servers/openprovider/) | dns | 24 | API token | [servers/openprovider/](servers/openprovider/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
