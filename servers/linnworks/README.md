@@ -45,6 +45,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `linnworks_find_order_by_number` | read | Find order by order number |
 | `linnworks_find_orders_by_reference` | read | Find orders by channel reference |
 | `linnworks_search_processed_orders` | read | Search processed orders |
+| `linnworks_get_sold_quantities` | read | Get sold quantities by SKU |
+| `linnworks_get_stock_levels_batch` | read | Get stock levels (many items) |
 | `linnworks_get_order_notes` | read | Get order notes |
 | `linnworks_list_postal_services` | read | List postal services |
 | `linnworks_set_stock_level` | **write** | Set stock level |
