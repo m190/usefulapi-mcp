@@ -50,6 +50,7 @@ You can remove the access any time in Teamleader Focus. One subscription covers 
 | `teamleader_list_invoices` | read | List invoices |
 | `teamleader_get_invoice` | read | Get an invoice |
 | `teamleader_list_projects` | read | List projects |
+| `teamleader_list_project_groups` | read | List project groups |
 | `teamleader_list_tasks` | read | List tasks |
 | `teamleader_list_time_tracking` | read | List time tracking |
 | `teamleader_list_tickets` | read | List tickets |
@@ -70,6 +71,8 @@ You can remove the access any time in Teamleader Focus. One subscription covers 
 | `teamleader_create_company` | **write** | Create a company |
 | `teamleader_create_deal` | **write** | Create a deal |
 | `teamleader_create_task` | **write** | Create a task |
+| `teamleader_create_project_task` | **write** | Create a project task |
+| `teamleader_create_project_group` | **write** | Create a project group |
 | `teamleader_add_note` | **write** | Add a note |
 | `teamleader_create_event` | **write** | Create a calendar event |
 | `teamleader_complete_task` | **write** | Complete a task |
