@@ -38460,7 +38460,25 @@
           "name": "connecteam_update_shift",
           "type": "write",
           "title": "Update shift",
-          "description": "WRITE: change one shift in a scheduler. Only the given fields change; give at least one. Repeating shifts cannot be edited through the API. notify_users applies to published shifts. Ask the user before changing a shift. PUT /scheduler/v1/schedulers/{schedulerId}/shifts."
+          "description": "WRITE: change one shift in a scheduler, also to reassign it to another user (assigned_user_id; a past shift too). This does not move recorded clock-in/out time: use connecteam_create_time_activity / connecteam_update_time_activity for that. Only the given fields change; give at least one. Reads the shift back: result verified, unverified, unknown or unchanged; never repeat a call that did not return an error. Repeating shifts cannot be edited through the API. notify_users applies to published shifts. Ask the user before changing a shift. PUT /scheduler/v1/schedulers/{schedulerId}/shifts."
+        },
+        {
+          "name": "connecteam_create_time_activity",
+          "type": "write",
+          "title": "Create time activity",
+          "description": "WRITE: add one completed work shift (clock-in and clock-out) for one user on a time clock, at any past date: use it for a missing shift record (clock_in/clock_out reach only 12 hours back). Refused when it overlaps the user's shifts on this time clock unless allow_overlap=true (the check may miss shifts on other clocks, a shift that started more than 72 hours earlier, and, for a shift still open, later shifts). Connecteam rejects locked or approved days and needs job_id when the clock enforces jobs. An identical existing shift returns result unchanged (nothing added). Otherwise it reads the record back: result verified, unverified or unknown. Never repeat a call that did not return an error. Ask the user before adding. POST /time-clock/v1/time-clocks/{timeClockId}/time-activities."
+        },
+        {
+          "name": "connecteam_update_time_activity",
+          "type": "write",
+          "title": "Update time activity",
+          "description": "WRITE: change one recorded work shift (time activity) of a user, at any past date: clock-in/clock-out time, job, sub-job, manager note or employee note. Only the given fields change. Find the id and date with connecteam_list_time_activities. New times must be in the past and must not overlap the user's other shifts on this time clock (the check may miss shifts on other clocks, a shift that started more than 72 hours earlier, and, for a shift still open, later shifts). Connecteam rejects locked or approved days. Reads the record back: result verified, unverified, unknown or unchanged. Ask the user before changing. PUT /time-clock/v1/time-clocks/{timeClockId}/time-activities."
+        },
+        {
+          "name": "connecteam_send_private_message",
+          "type": "write",
+          "title": "Send private chat message",
+          "description": "WRITE: send one private chat message to one user. The sender is a custom publisher (a bot sender an admin creates in Connecteam Settings > Feed settings; its id is sender_id): the API cannot send as a person. A sent message cannot be taken back and is not retried. Connecteam's API cannot read chat messages or replies. Needs the Communications hub. Ask the user before sending. POST /chat/v1/conversations/privateMessage/{userId}."
         },
         {
           "name": "connecteam_list_forms",
@@ -38499,7 +38517,7 @@
           "description": "Cancel the caller's Connecteam Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run connecteam_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.32.1",
+      "version": "1.33.0",
       "login": {
         "kind": "key",
         "fields": [

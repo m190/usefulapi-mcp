@@ -222,7 +222,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Airbrake](servers/airbrake/) | observability | 17 | API token | [servers/airbrake/](servers/airbrake/) |
 | [ChurchSuite](servers/churchsuite/) | crm | 33 | API token | [servers/churchsuite/](servers/churchsuite/) |
 | [Cin7 Core](servers/cin7-core/) | ecommerce | 21 | API token | [servers/cin7-core/](servers/cin7-core/) |
-| [Connecteam](servers/connecteam/) | productivity | 29 | API token | [servers/connecteam/](servers/connecteam/) |
+| [Connecteam](servers/connecteam/) | productivity | 32 | API token | [servers/connecteam/](servers/connecteam/) |
 | [Gingr](servers/gingr/) | productivity | 29 | API token | [servers/gingr/](servers/gingr/) |
 | [Kisi](servers/kisi/) | security | 24 | API token | [servers/kisi/](servers/kisi/) |
 | [Lexware Office](servers/lexware-office/) | billing | 25 | API token | [servers/lexware-office/](servers/lexware-office/) |
