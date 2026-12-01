@@ -613,7 +613,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [BailaYa](servers/bailaya/) | scheduling | 28 | API token | [servers/bailaya/](servers/bailaya/) |
 | [Spryng](servers/spryng/) | messaging | 10 | API token | [servers/spryng/](servers/spryng/) |
 | [MyParcel](servers/myparcel/) | shipping | 14 | API token | [servers/myparcel/](servers/myparcel/) |
-| [ServiceBridge](servers/servicebridge/) | business-operations | 30 | API token | [servers/servicebridge/](servers/servicebridge/) |
+| [ServiceBridge](servers/servicebridge/) | business-operations | 31 | API token | [servers/servicebridge/](servers/servicebridge/) |
 | [BlueFolder](servers/bluefolder/) | business-operations | 21 | API token | [servers/bluefolder/](servers/bluefolder/) |
 | [SugarWOD](servers/sugarwod/) | membership | 19 | API token | [servers/sugarwod/](servers/sugarwod/) |
 | [Equicty](servers/equicty/) | business-operations | 6 | API token | [servers/equicty/](servers/equicty/) |

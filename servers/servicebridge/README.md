@@ -44,6 +44,7 @@ On first connect you provide your **API User ID** and **API User password** (Ser
 | `servicebridge_get_estimate` | read | Get estimate |
 | `servicebridge_list_invoices` | read | List invoices |
 | `servicebridge_get_invoice` | read | Get invoice |
+| `servicebridge_get_invoice_work_order_lines` | read | Get an invoice's work-order lines |
 | `servicebridge_list_payments` | read | List payments |
 | `servicebridge_list_tasks` | read | List tasks |
 | `servicebridge_get_task` | read | Get task |
