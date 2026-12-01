@@ -1725,6 +1725,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Jitbit](servers/jitbit-helpdesk/) | support | 25 | API token | [servers/jitbit-helpdesk/](servers/jitbit-helpdesk/) |
 | [Hotmart](servers/hotmart/) | digital-commerce | 12 | API token | [servers/hotmart/](servers/hotmart/) |
 | [Openprovider](servers/openprovider/) | dns | 24 | API token | [servers/openprovider/](servers/openprovider/) |
+| [WorkflowMAX](servers/workflowmax/) | project-management | 24 | OAuth | [servers/workflowmax/](servers/workflowmax/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
