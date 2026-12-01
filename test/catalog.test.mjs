@@ -203,6 +203,16 @@ test("phones show six category pills and a Show-all button; without JS every pil
   assert.ok(!read("catalog.css").includes("overflow-x:auto;margin:-8px"));
 });
 
+test("product intro is wider than the blog intro", () => {
+  // The last .sub max-width on the page wins the cascade.
+  const subWidth = (path) => [...read(path).matchAll(/\.sub\{[^}]*max-width:(\d+ch)/g)].at(-1)?.[1];
+  const s = manifest.servers.find((x) => x.status === "live");
+  assert.equal(subWidth(`${s.slug}/index.html`), "64ch");
+  for (const path of ["blog/index.html", ...readdirSync(output).filter((d) => existsSync(join(output, d, "blog/index.html"))).map((d) => `${d}/blog/index.html`)]) {
+    assert.equal(subWidth(path), "52ch", path);
+  }
+});
+
 test("product header shows the Connect button and one short free-tier label only", () => {
   const s = manifest.servers.find((x) => x.status === "live" && (x.pricing || []).some((p) => /free/i.test(p.plan)));
   const html = read(`${s.slug}/index.html`);

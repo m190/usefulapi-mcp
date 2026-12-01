@@ -264,6 +264,7 @@ table tr:last-child td{border-bottom:0}
 ${SITE_CSS}`;
 // Product page only: the facts bar, the client tabs, the closed tool list.
 const PAGE_CSS = `
+.sub{max-width:64ch}
 .url,pre.code{word-break:normal;overflow-wrap:anywhere}
 .btn{color:var(--on-accent)!important}
 details.inline{display:inline}details.inline>summary{display:inline;cursor:pointer;list-style:none}
