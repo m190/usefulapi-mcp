@@ -1734,6 +1734,11 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Creatomate](servers/creatomate/) | image-generation | 13 | API token | [servers/creatomate/](servers/creatomate/) |
 | [Daktela](servers/daktela/) | support | 32 | API token | [servers/daktela/](servers/daktela/) |
 | [Offorte](servers/offorte/) | crm | 25 | API token | [servers/offorte/](servers/offorte/) |
+| [Seobility](servers/seobility/) | marketing | 29 | API token | [servers/seobility/](servers/seobility/) |
+| [CallHub](servers/callhub/) | communications | 21 | API token | [servers/callhub/](servers/callhub/) |
+| [Cafe24](servers/cafe24/) | ecommerce | 11 | OAuth | [servers/cafe24/](servers/cafe24/) |
+| [SERPHouse](servers/serphouse/) | data | 25 | API token | [servers/serphouse/](servers/serphouse/) |
+| [JobTread](servers/jobtread/) | project-management | 10 | API token | [servers/jobtread/](servers/jobtread/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
