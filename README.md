@@ -1692,6 +1692,13 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [ThriveCart](servers/thrivecart/) | digital-commerce | 19 | API token | [servers/thrivecart/](servers/thrivecart/) |
 | [FacturaDirecta](servers/facturadirecta/) | accounting | 28 | API token | [servers/facturadirecta/](servers/facturadirecta/) |
 | [PDFMonkey](servers/pdfmonkey/) | documents | 11 | API token | [servers/pdfmonkey/](servers/pdfmonkey/) |
+| [Salesmsg](servers/salesmsg/) | messaging | 9 | API token | [servers/salesmsg/](servers/salesmsg/) |
+| [TenantCloud](servers/tenantcloud/) | property-management | 22 | API token | [servers/tenantcloud/](servers/tenantcloud/) |
+| [Focus NFe](servers/focus-nfe/) | tax | 11 | API token | [servers/focus-nfe/](servers/focus-nfe/) |
+| [Frase](servers/frase/) | marketing | 25 | API token | [servers/frase/](servers/frase/) |
+| [Fireflies](servers/fireflies/) | speech-to-text | 20 | API token | [servers/fireflies/](servers/fireflies/) |
+| [MOCO](servers/moco/) | time-tracking | 25 | API token | [servers/moco/](servers/moco/) |
+| [Hyperping](servers/hyperping/) | monitoring | 23 | API token | [servers/hyperping/](servers/hyperping/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
