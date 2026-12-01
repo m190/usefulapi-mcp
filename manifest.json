@@ -283405,6 +283405,753 @@
         "Acknowledge the ongoing outage on our API monitor.",
         "Pause the nightly backup healthcheck while the job is moved."
       ]
+    },
+    {
+      "slug": "mailpace",
+      "name": "MailPace",
+      "category": "email",
+      "description": "Send transactional emails, check delivery, and manage sending domains in MailPace.",
+      "endpoint": "https://mailpace.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "MailPace organization API token"
+          },
+          {
+            "label": "MailPace domain API token (for sending)",
+            "optional": true
+          }
+        ],
+        "hint": "The organization token is in MailPace → **Organization → API Tokens**; it manages domains and checks email status. The domain token is on the domain's **API Tokens** page; it sends email from that domain. A wrong domain token is not checked when you connect; it shows as an error on the first send. Both are used only to call the API on your behalf and to derive a private account id."
+      },
+      "tools": [
+        {
+          "name": "mailpace_send_email",
+          "type": "write",
+          "title": "Send a transactional email",
+          "description": "Send one transactional email from the domain of the domain token. Use only for transactional email: MailPace terms forbid marketing sends. Confirm the recipients with the user first. The send is queued and returns an id; check delivery with mailpace_get_email_status. Pass an idempotency_key on every send: a timed-out call with a key can be retried safely, and one without a key may send twice. Uses the domain token. POST /api/v1/send."
+        },
+        {
+          "name": "mailpace_get_email_status",
+          "type": "read",
+          "title": "Get an email's delivery status",
+          "description": "Get the delivery status of an email sent with mailpace_send_email: queued, delivered, deferred, bounced or spam, with the bounce or deferral reason. Needs the domain id that sent it and the email id. Uses the organization token when set, else the domain token, unless via says otherwise. GET /api/v1/domains/{domain_id}/emails/{id}."
+        },
+        {
+          "name": "mailpace_list_domains",
+          "type": "read",
+          "title": "List sending domains",
+          "description": "List the sending domains of the organization, with DKIM and advanced verification flags. Good first call: its ids feed the other domain and status tools. GET /api/v1/domains."
+        },
+        {
+          "name": "mailpace_get_domain",
+          "type": "read",
+          "title": "Get a sending domain",
+          "description": "Get one sending domain by id, with its DKIM settings and verification flags. GET /api/v1/domains/{id}."
+        },
+        {
+          "name": "mailpace_create_domain",
+          "type": "write",
+          "title": "Create a sending domain",
+          "description": "Create a sending domain for the organization. Give the lower-case domain name, for example example.com. The reply includes the DKIM selector and key to publish in DNS. Then run mailpace_verify_domain. POST /api/v1/domains."
+        },
+        {
+          "name": "mailpace_update_domain",
+          "type": "write",
+          "title": "Update a sending domain",
+          "description": "Rename a sending domain or change its URL. Give at least one of name or url. PATCH /api/v1/domains/{id}."
+        },
+        {
+          "name": "mailpace_verify_domain",
+          "type": "write",
+          "title": "Verify a domain's DNS records",
+          "description": "Check the DKIM and advanced verification DNS records of a sending domain. Returns the flags and the vendor's error for each record still missing. Safe to repeat. POST /api/v1/domains/{id}/verify."
+        },
+        {
+          "name": "mailpace_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "mailpace_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the MailPace tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "mailpace_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for MailPace (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "mailpace_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's MailPace Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run mailpace_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Send a password reset email to ana@example.com from our help address.",
+        "Did the welcome email for the order we sent yesterday get delivered or bounced?",
+        "List our sending domains and tell me which ones still fail DKIM verification.",
+        "Create a sending domain for mail.example.com and show the DNS records it needs."
+      ]
+    },
+    {
+      "slug": "pagertree",
+      "name": "PagerTree",
+      "category": "monitoring",
+      "description": "Read alerts, teams and on-call shifts; create, acknowledge and resolve alerts in PagerTree.",
+      "endpoint": "https://pagertree.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "PagerTree API key"
+          }
+        ],
+        "hint": "Find it on your PagerTree **User Settings** page. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "pagertree_list_alerts",
+          "type": "read",
+          "title": "List alerts",
+          "description": "List alerts in the PagerTree account. Filter by state (open, dropped, suppressed, snoozed, acknowledged, resolved) or urgency. PagerTree API: GET /alerts."
+        },
+        {
+          "name": "pagertree_get_alert",
+          "type": "read",
+          "title": "Get an alert",
+          "description": "Get one alert by id: title, description, urgency, state, tags, acknowledged and resolved times. PagerTree API: GET /alerts/{id}."
+        },
+        {
+          "name": "pagertree_list_alert_comments",
+          "type": "read",
+          "title": "List alert comments",
+          "description": "List the comments on one alert, in the order PagerTree returns them. PagerTree API: GET /alerts/{id}/comments."
+        },
+        {
+          "name": "pagertree_list_teams",
+          "type": "read",
+          "title": "List teams",
+          "description": "List the teams in the PagerTree account. Each team has one active schedule and one active escalation policy. PagerTree API: GET /teams."
+        },
+        {
+          "name": "pagertree_get_team",
+          "type": "read",
+          "title": "Get a team",
+          "description": "Get one team by id. PagerTree API: GET /teams/{id}."
+        },
+        {
+          "name": "pagertree_get_team_oncall",
+          "type": "read",
+          "title": "Get who is on call for a team",
+          "description": "Return the people on call for a team right now. Handles repeating events and rotations. PagerTree API: GET /teams/{id}/current_oncall."
+        },
+        {
+          "name": "pagertree_list_team_alerts",
+          "type": "read",
+          "title": "List a team's alerts",
+          "description": "List the alerts assigned to one team. PagerTree API: GET /teams/{id}/alerts."
+        },
+        {
+          "name": "pagertree_list_schedules",
+          "type": "read",
+          "title": "List schedules",
+          "description": "List the on-call schedules in the PagerTree account. PagerTree API: GET /schedules."
+        },
+        {
+          "name": "pagertree_get_schedule_oncall",
+          "type": "read",
+          "title": "Get who is on call for a schedule",
+          "description": "Return the people on call for a schedule right now. Handles repeating events and rotations. PagerTree API: GET /schedules/{id}/current_oncall."
+        },
+        {
+          "name": "pagertree_list_schedule_window_events",
+          "type": "read",
+          "title": "List a schedule's on-call shifts in a time window",
+          "description": "Return who is on call for a schedule between two UTC times, with repeating events and rotations expanded. PagerTree API: GET /schedules/{id}/window_events."
+        },
+        {
+          "name": "pagertree_list_escalation_policies",
+          "type": "read",
+          "title": "List escalation policies",
+          "description": "List the escalation policies. Each policy sets how an alert moves through a team's on-call schedule. PagerTree API: GET /escalation_policies."
+        },
+        {
+          "name": "pagertree_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List the users in the PagerTree account with their emails and phones. PagerTree API: GET /users."
+        },
+        {
+          "name": "pagertree_list_integrations",
+          "type": "read",
+          "title": "List integrations",
+          "description": "List the integrations that send alerts into PagerTree (monitoring tools, email, and so on). PagerTree API: GET /integrations."
+        },
+        {
+          "name": "pagertree_list_maintenance_windows",
+          "type": "read",
+          "title": "List maintenance windows",
+          "description": "List the maintenance windows: named start and end times, with a time zone, linked to integrations. PagerTree API: GET /maintenance_windows."
+        },
+        {
+          "name": "pagertree_create_alert",
+          "type": "write",
+          "title": "Create an alert",
+          "description": "Create an alert and notify its destinations right away. Give a title, an urgency and at least one destination (team, router or account user). Set incident to flag it as an incident. PagerTree API: POST /alerts."
+        },
+        {
+          "name": "pagertree_acknowledge_alert",
+          "type": "write",
+          "title": "Acknowledge an alert",
+          "description": "Acknowledge an alert to stop its escalation. The alert must be open, dropped, suppressed or snoozed. PagerTree API: POST /alerts/{id}/acknowledge."
+        },
+        {
+          "name": "pagertree_resolve_alert",
+          "type": "write",
+          "title": "Resolve an alert",
+          "description": "Resolve an alert and close it. The alert must be open, dropped, acknowledged or snoozed. PagerTree API: POST /alerts/{id}/resolve."
+        },
+        {
+          "name": "pagertree_add_alert_comment",
+          "type": "write",
+          "title": "Add a comment to an alert",
+          "description": "Add a comment to an alert, for example a status note for the on-call team. PagerTree API: POST /alerts/{id}/comments."
+        },
+        {
+          "name": "pagertree_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "pagertree_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the PagerTree tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "pagertree_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for PagerTree (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "pagertree_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's PagerTree Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run pagertree_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Who is on call for our platform team right now?",
+        "List the open alerts with critical urgency.",
+        "Create a high-urgency alert for the payments team saying checkout is slow.",
+        "Acknowledge the alert about the database backup and add a comment that I am on it."
+      ]
+    },
+    {
+      "slug": "perdoo",
+      "name": "Perdoo",
+      "category": "productivity",
+      "description": "Read OKR objectives, key results, KPIs, initiatives, pillars and timeframes in Perdoo.",
+      "endpoint": "https://perdoo.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Perdoo Personal API token"
+          }
+        ],
+        "hint": "Find it in Perdoo → **Personal settings → API tokens**. The API needs a Premium or Supreme plan. The token uses your user rights, and it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "perdoo_get_me",
+          "type": "read",
+          "title": "Get current user",
+          "description": "Get the Perdoo user that owns this API token: id, name, and email. The token uses this user's rights. No arguments."
+        },
+        {
+          "name": "perdoo_list_timeframes",
+          "type": "read",
+          "title": "List timeframes",
+          "description": "List planning timeframes (cycles such as quarters) newest first, with pagination. Optional: active, excludeArchived. Returns edges[].node and pageInfo."
+        },
+        {
+          "name": "perdoo_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List users in the Perdoo account (names, emails, roles). Optional: isActive, filter by name. Returns edges[].node and pageInfo."
+        },
+        {
+          "name": "perdoo_list_groups",
+          "type": "read",
+          "title": "List groups",
+          "description": "List teams and groups in the Perdoo account, ordered by name. Optional: filter by name, archived flag. Returns edges[].node and pageInfo."
+        },
+        {
+          "name": "perdoo_list_objectives",
+          "type": "read",
+          "title": "List objectives",
+          "description": "List OKR objectives with pagination. Optional filters: name contains, lead user UUID, group UUID, cadence UUID, parent objective UUID. Returns progress, status, lead, timeframe, and child count."
+        },
+        {
+          "name": "perdoo_get_objective",
+          "type": "read",
+          "title": "Get objective",
+          "description": "Get one OKR objective by UUID: progress, status, stage, dates, lead, timeframe, groups, key results, children, contributors, and tags."
+        },
+        {
+          "name": "perdoo_list_key_results",
+          "type": "read",
+          "title": "List key results",
+          "description": "List key results with pagination. Optional filters: name contains, objective UUID, lead user UUID, parent UUID, archived. Returns values, progress status, lead, and objective."
+        },
+        {
+          "name": "perdoo_get_key_result",
+          "type": "read",
+          "title": "Get key result",
+          "description": "Get one key result by UUID: start, current, and target values, unit, type, dates, lead, objective, contributors, and tags."
+        },
+        {
+          "name": "perdoo_list_kpis",
+          "type": "read",
+          "title": "List KPIs",
+          "description": "List KPIs (metrics) with pagination. Optional filters: name contains, lead user UUID, goal UUID, parent UUID, company goal flag, archived. Returns values, unit, commit status, lead, and goal."
+        },
+        {
+          "name": "perdoo_get_kpi",
+          "type": "read",
+          "title": "Get KPI",
+          "description": "Get one KPI by UUID: start, current, and target values, unit, aggregation, thresholds, lead, goal, groups, tags, and children."
+        },
+        {
+          "name": "perdoo_list_initiatives",
+          "type": "read",
+          "title": "List initiatives",
+          "description": "List initiatives (projects that support an objective) with pagination. Optional filters: name contains, objective UUID, lead user UUID, archived. Returns status, dates, lead, and objective."
+        },
+        {
+          "name": "perdoo_list_strategic_pillars",
+          "type": "read",
+          "title": "List strategic pillars",
+          "description": "List strategic pillars (top-level strategy goals) with pagination. Optional filters: lead user UUID, parent UUID, archived. Returns progress, dates, lead, and timeframe."
+        },
+        {
+          "name": "perdoo_get_strategic_pillar",
+          "type": "read",
+          "title": "Get strategic pillar",
+          "description": "Get one strategic pillar by UUID: progress, dates, lead, timeframe, groups, children, and tags."
+        },
+        {
+          "name": "perdoo_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "perdoo_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Perdoo tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "perdoo_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Perdoo (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "perdoo_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Perdoo Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run perdoo_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which objectives are behind their progress this quarter?",
+        "List the key results led by Sam and show their current values.",
+        "Show the KPIs that are off track with their commit status.",
+        "Which strategic pillars are active in the current timeframe?"
+      ]
+    },
+    {
+      "slug": "plunk",
+      "name": "Plunk",
+      "category": "email-marketing",
+      "description": "Manage contacts, templates and campaigns, read segments, and send email in Plunk.",
+      "endpoint": "https://plunk.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Plunk secret API key"
+          }
+        ],
+        "hint": "Find it in Plunk → **Settings → API Keys**. Use the secret key, not the public key (`pk_…`). Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "plunk_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List contacts in the project, newest first by default. Filter by email substring or subscription state. Returns a `cursor` when `hasMore` is true. Plunk API: GET /contacts."
+        },
+        {
+          "name": "plunk_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Get one contact by id: email, subscription state, custom data and timestamps. Plunk API: GET /contacts/{id}."
+        },
+        {
+          "name": "plunk_list_templates",
+          "type": "read",
+          "title": "List templates",
+          "description": "List email templates with their subject, sender and type. Use a template id with plunk_send_email. Plunk API: GET /templates."
+        },
+        {
+          "name": "plunk_list_campaigns",
+          "type": "read",
+          "title": "List campaigns",
+          "description": "List broadcast campaigns with their status (DRAFT, SCHEDULED, SENDING, SENT, CANCELLED). Plunk API: GET /campaigns."
+        },
+        {
+          "name": "plunk_list_segments",
+          "type": "read",
+          "title": "List segments",
+          "description": "List contact segments (dynamic or static groups of contacts). Use a segment id as a campaign audience. Plunk API: GET /segments."
+        },
+        {
+          "name": "plunk_get_email",
+          "type": "read",
+          "title": "Get an email",
+          "description": "Get one sent, scheduled or cancelled email by id: status (for example SENT, DELIVERED, OPENED), source type, recipient and timestamps. Plunk API: GET /emails/{id}."
+        },
+        {
+          "name": "plunk_create_contact",
+          "type": "write",
+          "title": "Create or update a contact",
+          "description": "Create a contact, or update it when the email already exists (upsert by email). Sets subscription state and custom data. Plunk API: POST /contacts."
+        },
+        {
+          "name": "plunk_update_contact",
+          "type": "write",
+          "title": "Update a contact",
+          "description": "Change a contact's email, subscription state or custom data. Only the fields you pass change. Plunk API: PATCH /contacts/{id}."
+        },
+        {
+          "name": "plunk_delete_contact",
+          "type": "write",
+          "title": "Delete a contact",
+          "description": "Delete one contact by id. This removes the contact from the project and cannot be undone by this server. Plunk API: DELETE /contacts/{id}."
+        },
+        {
+          "name": "plunk_create_template",
+          "type": "write",
+          "title": "Create a template",
+          "description": "Create a reusable email template with an HTML body and a sender address. Creating it sends nothing. Plunk API: POST /templates."
+        },
+        {
+          "name": "plunk_create_campaign",
+          "type": "write",
+          "title": "Create a campaign (draft)",
+          "description": "Create a broadcast campaign as a draft. It sends nothing until plunk_send_campaign runs. Audience: ALL contacts or one SEGMENT (give segmentId). Plunk API: POST /campaigns."
+        },
+        {
+          "name": "plunk_send_campaign",
+          "type": "write",
+          "title": "Send or schedule a campaign",
+          "description": "Send a campaign to its audience now, or at `scheduledFor` (ISO 8601). Real recipients receive the email; a sent campaign cannot be recalled. Plunk API: POST /campaigns/{id}/send."
+        },
+        {
+          "name": "plunk_send_email",
+          "type": "write",
+          "title": "Send a transactional email",
+          "description": "Send one transactional email now to one or more recipients. Give `subject` and `body`, or a `template` id. Pass `from` if Plunk rejects a send without a sender. Recipients receive real email; unknown recipients are created as contacts. Plunk API: POST /v1/send."
+        },
+        {
+          "name": "plunk_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "plunk_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Plunk tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "plunk_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Plunk (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "plunk_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Plunk Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run plunk_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "How many contacts have unsubscribed, and who joined this week?",
+        "Send a password-reset email to ana@example.com using our reset template.",
+        "Show the status of the last five campaigns and which ones are still scheduled.",
+        "Find the contact with this address and add a plan=pro field to it."
+      ]
+    },
+    {
+      "slug": "nimble-crm",
+      "name": "Nimble",
+      "category": "crm",
+      "description": "Search contacts, read notes and pipelines; add contacts, notes and tasks in Nimble.",
+      "endpoint": "https://nimble-crm.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Nimble API key"
+          }
+        ],
+        "hint": "An account admin creates it in Nimble → **Settings → API Token**, and grants API access to your user in **Settings → Users**. The key is used only to call the Nimble API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "nimble_get_current_user",
+          "type": "read",
+          "title": "Get current user",
+          "description": "Return the Nimble user and company the API key belongs to (name, email, user_id, company_id). Use it to confirm which account is connected. Nimble API: GET /api/v1/myself."
+        },
+        {
+          "name": "nimble_search_contacts",
+          "type": "read",
+          "title": "Search contacts",
+          "description": "List or search contacts and companies. Use keyword for a simple text search, or query for an advanced JSON search (not both). The result has meta (page, pages, per_page, total) and resources. Nimble API: GET /api/v1/contacts."
+        },
+        {
+          "name": "nimble_get_contact",
+          "type": "read",
+          "title": "Get contact",
+          "description": "Return one contact or company by id, with its fields. Nimble API: GET /api/v1/contact/{contact_id}."
+        },
+        {
+          "name": "nimble_get_contacts_by_ids",
+          "type": "read",
+          "title": "Get contacts by ids",
+          "description": "Return up to 30 contacts for the given ids in one call. Nimble API: GET /api/v1/contact with the id filter."
+        },
+        {
+          "name": "nimble_list_contact_fields",
+          "type": "read",
+          "title": "List contact fields",
+          "description": "List the contact field tabs, groups and fields (names, field_id values, types and choices). Use it before creating a contact so the field names are right. Nimble API: GET /api/v1/contacts/fields."
+        },
+        {
+          "name": "nimble_list_contact_pipelines",
+          "type": "read",
+          "title": "List contact pipelines",
+          "description": "List the contact pipelines with their stages. Nimble API: GET /api/v1/contacts/pipelines."
+        },
+        {
+          "name": "nimble_list_contact_notes",
+          "type": "read",
+          "title": "List contact notes",
+          "description": "List the notes attached to one contact, newest first, with meta (has_more, page, pages, total). Nimble API: GET /api/v1/contacts/{contact_id}/notes."
+        },
+        {
+          "name": "nimble_get_note",
+          "type": "read",
+          "title": "Get note",
+          "description": "Return one contact note by id. Nimble API: GET /api/v1/contacts/notes/{note_id}."
+        },
+        {
+          "name": "nimble_list_activities",
+          "type": "read",
+          "title": "List activities",
+          "description": "List upcoming (pending) or past activities for the account. Use direction pending for future activities and past for older ones. Nimble API: GET /api/v1/activities."
+        },
+        {
+          "name": "nimble_create_contact",
+          "type": "write",
+          "title": "Create contact",
+          "description": "Create a person or a company. Persons need a first or last name; companies need a company name. Fields are keyed by field name (see nimble_list_contact_fields), each with a list of values. Nimble API: POST /api/v1/contact."
+        },
+        {
+          "name": "nimble_add_contact_note",
+          "type": "write",
+          "title": "Add contact note",
+          "description": "Add a note to one contact. The note is kept as written; it is not edited or deleted afterwards by this tool. Nimble API: POST /api/v1/contacts/{contact_id}/notes."
+        },
+        {
+          "name": "nimble_create_task",
+          "type": "write",
+          "title": "Create task",
+          "description": "Create a task, optionally linked to contacts. Use the user id from nimble_get_current_user or a team member's user_id for assigned_to. Nimble API: POST /api/v1/tasks."
+        },
+        {
+          "name": "nimble_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "nimble_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell usefulapi that the user needs something the Nimble tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "nimble_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Nimble (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "nimble_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Nimble Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run nimble_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Find every contact at Acme Corp and list their last notes.",
+        "Which pipelines do we have, and what stages are in each?",
+        "Add a note to Jane Doe's contact: 'Sent the proposal on Monday.'",
+        "Create a task to follow up with Jane Doe next Friday and mark it important."
+      ]
     }
   ]
 }

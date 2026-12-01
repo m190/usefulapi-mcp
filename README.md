@@ -1699,6 +1699,11 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Fireflies](servers/fireflies/) | speech-to-text | 20 | API token | [servers/fireflies/](servers/fireflies/) |
 | [MOCO](servers/moco/) | time-tracking | 25 | API token | [servers/moco/](servers/moco/) |
 | [Hyperping](servers/hyperping/) | monitoring | 23 | API token | [servers/hyperping/](servers/hyperping/) |
+| [MailPace](servers/mailpace/) | email | 11 | API token | [servers/mailpace/](servers/mailpace/) |
+| [PagerTree](servers/pagertree/) | monitoring | 22 | API token | [servers/pagertree/](servers/pagertree/) |
+| [Perdoo](servers/perdoo/) | productivity | 17 | API token | [servers/perdoo/](servers/perdoo/) |
+| [Plunk](servers/plunk/) | email-marketing | 17 | API token | [servers/plunk/](servers/plunk/) |
+| [Nimble](servers/nimble-crm/) | crm | 16 | API token | [servers/nimble-crm/](servers/nimble-crm/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
