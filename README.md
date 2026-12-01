@@ -1688,6 +1688,10 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [easybill](servers/easybill/) | accounting | 23 | API token | [servers/easybill/](servers/easybill/) |
 | [Outseta](servers/outseta/) | crm | 29 | API token | [servers/outseta/](servers/outseta/) |
 | [Flodesk](servers/flodesk/) | email-marketing | 27 | API token | [servers/flodesk/](servers/flodesk/) |
+| [EngageBay](servers/engagebay/) | crm | 29 | API token | [servers/engagebay/](servers/engagebay/) |
+| [ThriveCart](servers/thrivecart/) | digital-commerce | 19 | API token | [servers/thrivecart/](servers/thrivecart/) |
+| [FacturaDirecta](servers/facturadirecta/) | accounting | 28 | API token | [servers/facturadirecta/](servers/facturadirecta/) |
+| [PDFMonkey](servers/pdfmonkey/) | documents | 11 | API token | [servers/pdfmonkey/](servers/pdfmonkey/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
