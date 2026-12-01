@@ -47,6 +47,8 @@ revoke access any time in FreeAgent (Settings → Approved apps).
 | `freeagent_list_expenses` | read | List expenses |
 | `freeagent_list_bank_accounts` | read | List bank accounts |
 | `freeagent_list_bank_transactions` | read | List bank transactions |
+| `freeagent_list_bank_transaction_explanations` | read | List bank transaction explanations |
+| `freeagent_get_attachment` | read | Get one attachment |
 | `freeagent_list_projects` | read | List projects |
 | `freeagent_list_tasks` | read | List tasks |
 | `freeagent_list_timeslips` | read | List timeslips |
