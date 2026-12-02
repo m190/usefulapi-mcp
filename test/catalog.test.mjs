@@ -246,6 +246,21 @@ test("every server has a plain-Markdown llms.txt with its URL, tools and FAQ, an
   }
 });
 
+test("AI answers get the free limit and the hosted-vs-self-hosted difference from every product page", () => {
+  for (const s of manifest.servers) {
+    const html = read(`${s.slug}/index.html`), md = read(`${s.slug}/llms.txt`), free = (s.pricing || []).find((p) => /free/i.test(p.plan));
+    const faq = html.slice(html.search(/<div class="faq"[ >]/));
+    const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+    if (free) assert.ok(desc.endsWith(`free plan: ${free.limit.replace(/&/g, "&amp;")}.`), `${s.slug}: free limit in the description`);
+    for (const [where, text] of [["page FAQ", faq], ["llms.txt", md]]) {
+      assert.ok(text.includes(`How is this different from a self-hosted ${s.name} MCP server?`), `${s.slug}: comparison in ${where}`);
+      assert.ok(text.includes("You install, update and host it yourself."), `${s.slug}: comparison answer in ${where}`);
+      if ((s.login?.kind || (s.auth === "oauth" ? "upstream" : "")) === "upstream" && s.login?.customerClient) assert.ok(text.includes(`log in with your own ${s.name} API app`), `${s.slug}: own-app setup in ${where}`);
+      if (free && s.pricing.length > 1) assert.ok(text.includes("These limits count tool calls to this UsefulAPI server") && text.includes(`They do not change the limits of the ${s.name} API, which still apply.`), `${s.slug}: quota wording in ${where}`);
+    }
+  }
+});
+
 test("sign-in hints decode HTML entities once, not as literal text", () => {
   for (const s of manifest.servers.filter((x) => /&(?:rsquo|rsaquo|raquo);/.test(x.login?.hint || ""))) {
     assert.doesNotMatch(read(`${s.slug}/index.html`), /&amp;(?:rsquo|rsaquo|raquo);/, `${s.slug}: page`);

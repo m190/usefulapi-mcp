@@ -416,6 +416,15 @@ function faqFor(s) {
   faq.push({ q: `Can I connect ${n} to Claude or ChatGPT?`, a:
     `Yes. In Claude, add this server's URL as a custom connector. In ChatGPT, add it as a custom MCP server in Plugins. ` +
     `Then log in once. Cursor, VS Code, Claude Code and Codex work too. See <a href="#connect">the setup steps</a>.` });
+  // AI answers compare us with self-hosted servers on "API key required" only; state the real differences.
+  faq.push({ q: `How is this different from a self-hosted ${n} MCP server?`, a:
+    `This server runs on UsefulAPI's infrastructure. You add its URL to your AI client and log in` +
+    (ownApp(s) ? ` with your own ${n} API app (see <a href="#setup">Before you connect</a>)` : "") +
+    `. You do not install or run anything, and you do not put a key in a config file. ` +
+    `Because it is a remote server, Claude on the web and on mobile and ChatGPT on the web (on plans and workspaces that allow custom MCP servers) can connect to it directly. ` +
+    `When we add or fix tools, the server changes for every user. Some clients must refresh the connection to show new tools. ` +
+    `A self-hosted server runs on a computer or server that you manage, so you control where ${k === "email" ? "it runs" : "your credentials are kept"}. ` +
+    `You install, update and host it yourself. Web clients such as claude.ai and ChatGPT can use it only through a public HTTPS address or a tunnel.` });
   faq.push({ q: `What do I need to connect?`, a:
     ownApp(s) ? `A ${n} account with API access and your own ${n} API app (its client ID and secret). See <a href="#setup">Before you connect</a> for how to create it.`
     : keyAlt(s) ? `${an(n)} ${n} account. You sign in to ${n} and approve the access. You do not need an API key, but you can enter ${keyAltText(s)} instead.`
@@ -433,6 +442,8 @@ function faqFor(s) {
   if (ft && pt) faq.push({ q: `What does it cost?`, a:
     `The Free plan gives ${esc(ft.limit)}. Pro costs ${esc(priceText(pt).replace(" · ", " or "))}, with ${esc(limitText(pt))}. ` +
     (plus ? `Pro+ costs ${esc(priceText(plus).replace(" · ", " or "))}, with ${esc(limitText(plus))}. ` : "") +
+    // Keep the two quotas apart: an AI answer gave our free plan as 100 calls (2026-12-02).
+    `These limits count tool calls to this UsefulAPI server${usage ? ` (<code>${esc(usage.name)}</code> is free)` : ""}. They do not change the limits of the ${n} API, which still apply. ` +
     `Each subscription covers this ${n} server only. Cancel any time: your paid plan then runs to the end of the paid period.` +
     (usage ? ` Run <code>${esc(usage.name)}</code> to see how many calls you used.` : "") });
   if (up && cancel) faq.push({ q: `How do I subscribe or cancel?`, a:
@@ -607,7 +618,7 @@ ${FOOTER}`;
   // Worded like the question a user asks an AI assistant ("connect Acuity to ChatGPT"): answer engines bring most users.
   // "connector" too: Claude and ChatGPT call these integrations connectors, and Search Console shows "<vendor> connector" queries.
   const title = `${s.name} MCP server & connector for Claude, ChatGPT | UsefulAPI`;
-  const desc = `${s.description.replace(/\.?$/, ".")} Hosted remote MCP server (connector) for Claude, ChatGPT, Cursor & any MCP client — ${n} tools${ft ? ", free tier" : ""}.`;
+  const desc = `${s.description.replace(/\.?$/, ".")} Hosted remote MCP server (connector) for Claude, ChatGPT, Cursor & any MCP client — ${n} tools${ft ? `, free plan: ${ft.limit}` : ""}.`;
   const offers = (s.pricing || []).map((p) => ({
     "@type": "Offer", name: p.plan, priceCurrency: "USD",
     price: String(p.monthly || "$0").replace(/[^0-9.]/g, "") || "0", description: limitText(p)
