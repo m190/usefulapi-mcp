@@ -1745,6 +1745,13 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [fynk](servers/fynk/) | e-sign | 22 | API token | [servers/fynk/](servers/fynk/) |
 | [Ship24](servers/ship24/) | shipping | 14 | API token | [servers/ship24/](servers/ship24/) |
 | [Chili Piper](servers/chili-piper/) | scheduling | 31 | API token | [servers/chili-piper/](servers/chili-piper/) |
+| [Holded](servers/holded/) | accounting | 23 | API token | [servers/holded/](servers/holded/) |
+| [Systeme.io](servers/systeme-io/) | email-marketing | 8 | API token | [servers/systeme-io/](servers/systeme-io/) |
+| [Float](servers/float/) | project-management | 24 | API token | [servers/float/](servers/float/) |
+| [Gupshup](servers/gupshup/) | messaging | 9 | API token | [servers/gupshup/](servers/gupshup/) |
+| [Icypeas](servers/icypeas/) | data-enrichment | 19 | API token | [servers/icypeas/](servers/icypeas/) |
+| [PushEngage](servers/pushengage/) | notifications | 16 | API token | [servers/pushengage/](servers/pushengage/) |
+| [Matomo](servers/matomo/) | analytics | 22 | API token | [servers/matomo/](servers/matomo/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
