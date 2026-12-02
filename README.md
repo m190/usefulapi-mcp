@@ -287,7 +287,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Synchroteam](servers/synchroteam/) | productivity | 37 | API token | [servers/synchroteam/](servers/synchroteam/) |
 | [Dead Man's Snitch](servers/dead-mans-snitch/) | observability | 12 | API token | [servers/dead-mans-snitch/](servers/dead-mans-snitch/) |
 | [WhatConverts](servers/whatconverts/) | marketing | 19 | API token | [servers/whatconverts/](servers/whatconverts/) |
-| [AddEvent](servers/addevent/) | calendar | 22 | API token | [servers/addevent/](servers/addevent/) |
+| [AddEvent](servers/addevent/) | calendar | 23 | API token | [servers/addevent/](servers/addevent/) |
 | [Helpwise](servers/helpwise/) | support | 25 | API token | [servers/helpwise/](servers/helpwise/) |
 | [Qgiv](servers/qgiv/) | fundraising | 25 | API token | [servers/qgiv/](servers/qgiv/) |
 | [Starshipit](servers/starshipit/) | shipping | 23 | API token | [servers/starshipit/](servers/starshipit/) |
@@ -751,7 +751,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Zenamu](servers/zenamu/) | scheduling | 12 | API token | [servers/zenamu/](servers/zenamu/) |
 | [Retainful](servers/retainful/) | email-marketing | 11 | API token | [servers/retainful/](servers/retainful/) |
 | [Kommo](servers/kommo/) | crm | 31 | API token | [servers/kommo/](servers/kommo/) |
-| [LiveWebinar](servers/livewebinar/) | video-hosting | 15 | OAuth | [servers/livewebinar/](servers/livewebinar/) |
+| [LiveWebinar](servers/livewebinar/) | video-hosting | 16 | OAuth | [servers/livewebinar/](servers/livewebinar/) |
 | [Patreon](servers/patreon/) | membership | 11 | OAuth | [servers/patreon/](servers/patreon/) |
 | [Spreaker](servers/spreaker/) | analytics | 17 | OAuth | [servers/spreaker/](servers/spreaker/) |
 | [ProofHub](servers/proofhub/) | project-management | 20 | API token | [servers/proofhub/](servers/proofhub/) |

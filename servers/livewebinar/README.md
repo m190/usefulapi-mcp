@@ -44,6 +44,7 @@ On first connect you sign in to LiveWebinar and approve access. No keys go in co
 | `livewebinar_list_forms` | read | List forms |
 | `livewebinar_list_webhooks` | read | List webhooks |
 | `livewebinar_create_webinar` | **write** | Create a scheduled webinar |
+| `livewebinar_create_registrant` | **write** | Add a webinar registrant |
 | `livewebinar_usage_status` | meta | Usage status (free-tier meter) |
 | `livewebinar_request_feature` | meta | Request a missing feature |
 | `livewebinar_upgrade` | meta | Upgrade to Pro or Pro+ |

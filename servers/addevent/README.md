@@ -50,6 +50,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `addevent_list_event_templates` | read | List event landing page templates |
 | `addevent_list_calendar_templates` | read | List calendar templates |
 | `addevent_list_timezones` | read | List timezones |
+| `addevent_build_add_to_calendar_link` | read | Build Add to Calendar link |
 | `addevent_usage_status` | meta | Usage status (free-tier meter) |
 | `addevent_request_feature` | meta | Request a missing feature |
 | `addevent_upgrade` | meta | Upgrade to Pro or Pro+ |
