@@ -1755,6 +1755,12 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Quire](servers/quire/) | project-management | 17 | OAuth | [servers/quire/](servers/quire/) |
 | [CallRail](servers/callrail/) | marketing | 16 | API token | [servers/callrail/](servers/callrail/) |
 | [signNow](servers/signnow/) | esignature | 18 | API token | [servers/signnow/](servers/signnow/) |
+| [Combo](servers/combo-rota/) | hr | 17 | API token | [servers/combo-rota/](servers/combo-rota/) |
+| [Rootly](servers/rootly/) | devops | 19 | API token | [servers/rootly/](servers/rootly/) |
+| [Freelo](servers/freelo/) | project-management | 24 | API token | [servers/freelo/](servers/freelo/) |
+| [Slite](servers/slite/) | knowledge-base | 17 | API token | [servers/slite/](servers/slite/) |
+| [Basin](servers/basin/) | forms | 12 | API token | [servers/basin/](servers/basin/) |
+| [Clockodo](servers/clockodo/) | time-tracking | 15 | API token | [servers/clockodo/](servers/clockodo/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

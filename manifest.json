@@ -293144,6 +293144,930 @@
         "What did the client fill in on the completed onboarding form?",
         "Which templates have we used to create documents this month?"
       ]
+    },
+    {
+      "slug": "combo-rota",
+      "name": "Combo",
+      "category": "hr",
+      "description": "Read shifts, contracts, absences and revenue; set revenue and employee ID mappings in Combo.",
+      "endpoint": "https://combo-rota.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Combo Partner API token"
+          }
+        ],
+        "hint": "Create the token in Combo → **Configuration → Intégration → Accès API** (owner, admin or HR role). The token is used only to call the Combo API for you and to derive a private account id; it is never shown to anyone. Not affiliated with or endorsed by Combo."
+      },
+      "tools": [
+        {
+          "name": "combo_list_locations",
+          "type": "read",
+          "title": "List locations",
+          "description": "List the locations this token can access, with their teams. Call this first: location ids are needed by most other tools. GET /api/v1/locations."
+        },
+        {
+          "name": "combo_list_contracts",
+          "type": "read",
+          "title": "List contracts",
+          "description": "List the employee contracts active at one location on one day (default today). Personal identifiers are removed; salary fields stay. GET /api/v1/contracts."
+        },
+        {
+          "name": "combo_get_contract_history",
+          "type": "read",
+          "title": "Get contract history",
+          "description": "Get one original contract with all its amendments in date order. Use the original contract id, not an amendment id. Returns null when not found. GET /api/v1/contracts/{id}/history."
+        },
+        {
+          "name": "combo_list_ended_contracts",
+          "type": "read",
+          "title": "List ended contracts",
+          "description": "List contracts that ended in a date range at one location (by contract end date), 50 per page, oldest first. Use meta.has_next_page to read on. GET /api/v1/past_contracts."
+        },
+        {
+          "name": "combo_list_plannings",
+          "type": "read",
+          "title": "List shifts",
+          "description": "List planned and actual shifts in a date range, optionally for one location or team. Includes planned and real start and end times, breaks, notes and labels. GET /api/v1/plannings."
+        },
+        {
+          "name": "combo_get_shift",
+          "type": "read",
+          "title": "Get shift",
+          "description": "Get one shift by id, with its planned and real times, break, notes and label. GET /api/v1/plannings/{id}."
+        },
+        {
+          "name": "combo_list_absences",
+          "type": "read",
+          "title": "List absences",
+          "description": "List absences and time off (paid leave, sick leave and others) at one location in a date range. GET /api/v1/rests."
+        },
+        {
+          "name": "combo_list_revenues",
+          "type": "read",
+          "title": "List revenues",
+          "description": "List estimated and actual revenue per location and day for the whole week that contains the given date. GET /api/v1/revenues."
+        },
+        {
+          "name": "combo_upsert_revenue",
+          "type": "write",
+          "title": "Set revenue for a day",
+          "description": "WRITE: create or replace the revenue of one location on one day. Give amount (actual), estimated_amount (forecast) or both. Replaces the stored value for that day. POST /api/v1/revenues."
+        },
+        {
+          "name": "combo_list_client_partners",
+          "type": "read",
+          "title": "List client partners",
+          "description": "List the client partners (outside systems such as a payroll provider) that can be linked to employees by their own identification codes. GET /api/v1/client_partners."
+        },
+        {
+          "name": "combo_list_employee_id_mappings",
+          "type": "read",
+          "title": "List employee ID mappings",
+          "description": "List the employee codes that one client partner uses for Combo employees. Optionally filter by one code. GET /api/v1/client_partners/{client_partner_id}/employee_id_mappings."
+        },
+        {
+          "name": "combo_get_employee_id_mapping",
+          "type": "read",
+          "title": "Get employee ID mapping",
+          "description": "Get one employee code mapping of a client partner. GET /api/v1/client_partners/{client_partner_id}/employee_id_mappings/{id}."
+        },
+        {
+          "name": "combo_upsert_employee_id_mapping",
+          "type": "write",
+          "title": "Set employee ID mapping",
+          "description": "WRITE: link one employee to a client partner's own code. If a mapping already exists for the membership of that contract and this client partner, its code is replaced. Use the original contract id, not an amendment id. POST /api/v1/client_partners/{client_partner_id}/employee_id_mappings."
+        },
+        {
+          "name": "combo_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "combo_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Combo tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "combo_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Combo (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "combo_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Combo Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run combo_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "How many shifts were planned at our main location last week, and how many were worked?",
+        "Which employees have a contract ending in the next 30 days?",
+        "Show the absences booked for next month at each location.",
+        "Set today's actual revenue for the London location to 4,200."
+      ]
+    },
+    {
+      "slug": "rootly",
+      "name": "Rootly",
+      "category": "devops",
+      "description": "Read incidents, alerts and on-call; update incidents and acknowledge or resolve alerts in Rootly.",
+      "endpoint": "https://rootly.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Rootly API key"
+          }
+        ],
+        "hint": "Create one in Rootly → **Organization dropdown → Organization Settings → API Keys → Generate New API Key**. Every key needs an expiry date (up to 5 years). Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone. A Team key can read incidents but cannot change them."
+      },
+      "tools": [
+        {
+          "name": "rootly_get_current_user",
+          "type": "read",
+          "title": "Get current user",
+          "description": "Return the user behind the API key, with the organization's current user details. Good first call to confirm the connection. Rootly API: GET /v1/users/me."
+        },
+        {
+          "name": "rootly_list_incidents",
+          "type": "read",
+          "title": "List incidents",
+          "description": "List incidents, newest first. Filter by status, severity, service, team or environment; use updated_since for changes only. Cursor pagination: pass next_cursor back as page_after. Rootly API: GET /v1/incidents."
+        },
+        {
+          "name": "rootly_get_incident",
+          "type": "read",
+          "title": "Get an incident",
+          "description": "Get one incident by id. Use include to add related data, for example alerts,services,environments,action_items. Rootly API: GET /v1/incidents/{id}."
+        },
+        {
+          "name": "rootly_list_alerts",
+          "type": "read",
+          "title": "List alerts",
+          "description": "List alerts from all alert sources. Filter by status, source, service or environment, and by start time. Cursor pagination: pass next_cursor back as page_after. Rootly API: GET /v1/alerts."
+        },
+        {
+          "name": "rootly_get_alert",
+          "type": "read",
+          "title": "Get an alert",
+          "description": "Get one alert by id, with its status, source and linked services. Rootly API: GET /v1/alerts/{id}."
+        },
+        {
+          "name": "rootly_list_services",
+          "type": "read",
+          "title": "List services",
+          "description": "List services (the systems incidents and alerts belong to). Rootly API: GET /v1/services."
+        },
+        {
+          "name": "rootly_list_teams",
+          "type": "read",
+          "title": "List teams",
+          "description": "List teams in the organization. Rootly API: GET /v1/teams."
+        },
+        {
+          "name": "rootly_list_severities",
+          "type": "read",
+          "title": "List severities",
+          "description": "List the severity levels an incident can use. Rootly API: GET /v1/severities."
+        },
+        {
+          "name": "rootly_list_schedules",
+          "type": "read",
+          "title": "List on-call schedules",
+          "description": "List on-call schedules, optionally for some teams. Rootly API: GET /v1/schedules."
+        },
+        {
+          "name": "rootly_list_oncalls",
+          "type": "read",
+          "title": "List on-calls",
+          "description": "List who is on call, optionally at a time window and for some schedules, escalation policies, users or services. Not paginated: narrow with filters on a large roster. Rootly API: GET /v1/oncalls."
+        },
+        {
+          "name": "rootly_list_action_items",
+          "type": "read",
+          "title": "List action items",
+          "description": "List follow-up action items from incidents, optionally by status or priority. Rootly API: GET /v1/action_items."
+        },
+        {
+          "name": "rootly_create_incident",
+          "type": "write",
+          "title": "Create an incident",
+          "description": "Create a new incident. Rootly generates a title when none is given. Pass idempotency_key to make a retry safe. Needs a Global or Personal key (a Team key is read-only for incidents). Rootly API: POST /v1/incidents."
+        },
+        {
+          "name": "rootly_update_incident",
+          "type": "write",
+          "title": "Update an incident",
+          "description": "Change the given fields of one incident: title, summary, severity, status, or the mitigation or resolution message. Fields you leave out are not sent. Rootly API: PUT /v1/incidents/{id}."
+        },
+        {
+          "name": "rootly_acknowledge_alert",
+          "type": "write",
+          "title": "Acknowledge an alert",
+          "description": "Acknowledge one alert, to show someone is looking at it. Rootly API: POST /v1/alerts/{id}/acknowledge."
+        },
+        {
+          "name": "rootly_resolve_alert",
+          "type": "write",
+          "title": "Resolve an alert",
+          "description": "Resolve one alert. By default only the alert is resolved; set resolve_related_incidents to also resolve its incidents. Rootly API: POST /v1/alerts/{id}/resolve."
+        },
+        {
+          "name": "rootly_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "rootly_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Rootly tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "rootly_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Rootly (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "rootly_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Rootly Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run rootly_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which incidents are open right now, and how severe are they?",
+        "Who is on call for the payments service this weekend?",
+        "Show me the alerts that fired in the last hour for production.",
+        "Acknowledge the alert from the database monitor."
+      ]
+    },
+    {
+      "slug": "freelo",
+      "name": "Freelo",
+      "category": "project-management",
+      "description": "Read projects, tasks, comments and work reports; create tasks, add comments, finish tasks in Freelo.",
+      "endpoint": "https://freelo.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Freelo account email"
+          },
+          {
+            "label": "Freelo API key"
+          }
+        ],
+        "hint": "Create the key in Freelo → **Settings** (the API section). The connection acts as your user with your permissions. Your key is sent to Freelo on each call, as Freelo requires for HTTP Basic authentication. Revoke the key in Freelo to stop access."
+      },
+      "tools": [
+        {
+          "name": "freelo_get_user",
+          "type": "read",
+          "title": "Get the connected user",
+          "description": "Show the Freelo user this connection acts as. Also checks that the login still works. Freelo: GET /users/me."
+        },
+        {
+          "name": "freelo_list_users",
+          "type": "read",
+          "title": "List coworkers",
+          "description": "List the coworkers the connected user can see (for assigning tasks). Freelo: GET /users."
+        },
+        {
+          "name": "freelo_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List the projects the connected user owns or works on (paginated). Freelo: GET /all-projects. Use the project ids in the other tools."
+        },
+        {
+          "name": "freelo_get_project",
+          "type": "read",
+          "title": "Get a project",
+          "description": "Get one project with its details and tasklists. Freelo: GET /project/{project_id}."
+        },
+        {
+          "name": "freelo_list_tasklists",
+          "type": "read",
+          "title": "List tasklists",
+          "description": "List tasklists across projects (paginated), optionally for some projects. Freelo: GET /all-tasklists."
+        },
+        {
+          "name": "freelo_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "Find tasks (paginated). Filters: state (1 active, 5 finished), project, tasklist, worker, due-date range, text. The text search matches task names of top-level tasks only; use freelo_search for full text. Freelo: GET /all-tasks."
+        },
+        {
+          "name": "freelo_get_task",
+          "type": "read",
+          "title": "Get a task",
+          "description": "Get one task: name, dates, state, assignee, project, tasklist, labels, time estimates, custom fields and recent comments. Freelo: GET /task/{task_id}."
+        },
+        {
+          "name": "freelo_get_task_description",
+          "type": "read",
+          "title": "Get a task description",
+          "description": "Read the description text of a task. Freelo: GET /task/{task_id}/description."
+        },
+        {
+          "name": "freelo_list_comments",
+          "type": "read",
+          "title": "List comments",
+          "description": "List comments across projects (paginated), newest first by default. Freelo: GET /all-comments."
+        },
+        {
+          "name": "freelo_search",
+          "type": "read",
+          "title": "Search Freelo",
+          "description": "Full-text search across tasks, subtasks, checklist items, projects, tasklists, files and comments. Use this when freelo_list_tasks is too narrow. Freelo: POST /search (read only)."
+        },
+        {
+          "name": "freelo_list_clients",
+          "type": "read",
+          "title": "List clients",
+          "description": "List clients (paginated). Freelo: GET /clients."
+        },
+        {
+          "name": "freelo_get_client",
+          "type": "read",
+          "title": "Get a client",
+          "description": "Get one client with its contact and company fields. Freelo: GET /client/{client_id}."
+        },
+        {
+          "name": "freelo_get_timetracking_status",
+          "type": "read",
+          "title": "Get the running timer",
+          "description": "Show the time tracking session that is running now, if any. Freelo: GET /timetracking/status."
+        },
+        {
+          "name": "freelo_list_work_reports",
+          "type": "read",
+          "title": "List work reports",
+          "description": "List logged work reports (time entries), paginated. Filter by project, user, task or report date. Freelo: GET /work-reports."
+        },
+        {
+          "name": "freelo_list_notifications",
+          "type": "read",
+          "title": "List notifications",
+          "description": "List the connected user's notifications (paginated), optionally unread only. Freelo: GET /all-notifications."
+        },
+        {
+          "name": "freelo_list_issued_invoices",
+          "type": "read",
+          "title": "List issued invoices",
+          "description": "List invoices issued from Freelo (paginated), optionally by date range or project. Freelo: GET /issued-invoices."
+        },
+        {
+          "name": "freelo_get_issued_invoice",
+          "type": "read",
+          "title": "Get an issued invoice",
+          "description": "Get one issued invoice with its items. Freelo: GET /issued-invoice/{invoice_id}."
+        },
+        {
+          "name": "freelo_create_task",
+          "type": "write",
+          "title": "Create a task",
+          "description": "Create one task in a tasklist. The connected user becomes the author. Each call creates a new task: do not retry it blindly. Freelo: POST /project/{project_id}/tasklist/{tasklist_id}/tasks."
+        },
+        {
+          "name": "freelo_add_comment",
+          "type": "write",
+          "title": "Add a comment to a task",
+          "description": "Add one comment to a task. Each call posts a new comment: do not retry it blindly. Freelo: POST /task/{task_id}/comments."
+        },
+        {
+          "name": "freelo_finish_task",
+          "type": "write",
+          "title": "Finish a task",
+          "description": "Mark one task as finished. Finishing a finished task is harmless. Reopen it in Freelo if needed. Freelo: POST /task/{task_id}/finish."
+        },
+        {
+          "name": "freelo_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "freelo_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Freelo tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "freelo_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Freelo (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "freelo_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Freelo Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run freelo_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which tasks in the Website project are due this week and still open?",
+        "Create a task 'Check the new landing page copy' in the Marketing tasklist, due Friday.",
+        "Add a comment to task 4821 saying the design is approved.",
+        "Show the work reports for Anna last week and the total hours."
+      ]
+    },
+    {
+      "slug": "slite",
+      "name": "Slite",
+      "category": "knowledge-base",
+      "description": "Search and read notes and users, ask workspace questions, create and update notes in Slite.",
+      "endpoint": "https://slite.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Slite personal API key"
+          }
+        ],
+        "hint": "Create it in Slite → **Settings → API → Create a new key**. The key is shown only once. Slite offers a read-only option: with a read-only key, the note write tools will fail. The key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "slite_me",
+          "type": "read",
+          "title": "Get the signed-in user",
+          "description": "Return the Slite user that owns the API key: email, display name, organization name and domain. Good first call to confirm which workspace is connected. Slite API: GET /v1/me."
+        },
+        {
+          "name": "slite_search_notes",
+          "type": "read",
+          "title": "Search notes",
+          "description": "Search notes in the workspace visible to the key's user. Returns hits with highlights, plus page info. Use an empty query to list by filters. Slite API: GET /v1/search-notes."
+        },
+        {
+          "name": "slite_list_notes",
+          "type": "read",
+          "title": "List notes",
+          "description": "List notes, optionally by owner or parent note, newest first by default. Use nextCursor to page. Slite API: GET /v1/notes."
+        },
+        {
+          "name": "slite_get_note",
+          "type": "read",
+          "title": "Get a note",
+          "description": "Return one note with its content, in Markdown (default), HTML or SliteML. Slite API: GET /v1/notes/{noteId}."
+        },
+        {
+          "name": "slite_get_note_children",
+          "type": "read",
+          "title": "List child notes",
+          "description": "List the child notes of a note. Set includeDescendants to return the whole subtree in one call. Slite API: GET /v1/notes/{noteId}/children."
+        },
+        {
+          "name": "slite_ask",
+          "type": "read",
+          "title": "Ask a question",
+          "description": "Ask a question in natural language about the workspace notes. Returns an answer with sources. If the answer takes longer than about 50 seconds, it returns status 'processing' and a threadId: poll it with slite_get_thread, waiting retryAfterSeconds between polls. Slite API: GET /v1/ask."
+        },
+        {
+          "name": "slite_get_thread",
+          "type": "read",
+          "title": "Read an ask thread",
+          "description": "Read an ask thread as question and answer rounds. Use it to poll an answer that slite_ask returned as 'processing'. Slite API: GET /v1/threads/{threadId}."
+        },
+        {
+          "name": "slite_search_users",
+          "type": "read",
+          "title": "Search users",
+          "description": "Find workspace users by email, name or username. Use the returned id with other tools. Slite API: GET /v1/users."
+        },
+        {
+          "name": "slite_get_user",
+          "type": "read",
+          "title": "Get a user",
+          "description": "Return one workspace user by id. Slite API: GET /v1/users/{userId}."
+        },
+        {
+          "name": "slite_search_groups",
+          "type": "read",
+          "title": "Search groups",
+          "description": "Find workspace groups by name. Slite API: GET /v1/groups."
+        },
+        {
+          "name": "slite_get_group",
+          "type": "read",
+          "title": "Get a group",
+          "description": "Return one workspace group by id. Slite API: GET /v1/groups/{groupId}."
+        },
+        {
+          "name": "slite_create_note",
+          "type": "write",
+          "title": "Create a note",
+          "description": "Create a note from Markdown under a parent note. Without parentNoteId the note goes to the user's personal channel. Who can see it follows the permissions of its location. Slite API: POST /v1/notes."
+        },
+        {
+          "name": "slite_update_note",
+          "type": "write",
+          "title": "Update a note",
+          "description": "Update a note's title and/or content. The body you send replaces the whole note body. Read the note first with slite_get_note. To keep rich Slite blocks, read with format sliteml and write back with sliteml. Never write back a read that says the result was cut: it is incomplete. Send markdown or sliteml, not both. Slite API: PUT /v1/notes/{noteId}."
+        },
+        {
+          "name": "slite_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "slite_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Slite tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "slite_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Slite (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "slite_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Slite Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run slite_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which notes in our workspace were edited this week?",
+        "Ask our knowledge base what the refund policy is, and show the sources.",
+        "Find the onboarding checklist and list its child pages.",
+        "Add a 'Status: done' line at the top of the release notes page."
+      ]
+    },
+    {
+      "slug": "basin",
+      "name": "Basin",
+      "category": "forms",
+      "description": "Read forms and submissions; mark submissions as read, spam or trashed in Basin.",
+      "endpoint": "https://basin.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Basin API key"
+          }
+        ],
+        "hint": "Use an **account API key** (Account Settings → API Settings) for all your forms, or a **form API key** (form → Integrations → API) for one form. Basin's AI Assistant (MCP) key does not work here. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "basin_list_forms",
+          "type": "read",
+          "title": "List forms",
+          "description": "List the forms the key can access: name, uuid, project, redirect and notification settings, and spam settings. Good first call to find a form uuid. Basin API: GET /api/v1/forms."
+        },
+        {
+          "name": "basin_get_form",
+          "type": "read",
+          "title": "Get a form",
+          "description": "Get one form by uuid, including its timezone, notification settings, spam and CAPTCHA flags, and retention days. Basin API: GET /api/v1/forms/{id}."
+        },
+        {
+          "name": "basin_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List the projects the key can access. Projects group forms. Basin API: GET /api/v1/projects."
+        },
+        {
+          "name": "basin_get_project",
+          "type": "read",
+          "title": "Get a project",
+          "description": "Get one project by uuid. Basin API: GET /api/v1/projects/{id}."
+        },
+        {
+          "name": "basin_list_submissions",
+          "type": "read",
+          "title": "List submissions",
+          "description": "List form submissions. Filter by form, state (new, spam, trash, all), search text, order and a date range (from and to, yyyy-mm-dd). Each call returns one page; pass the next page number to read more. Basin API: GET /api/v1/submissions/."
+        },
+        {
+          "name": "basin_get_submission",
+          "type": "read",
+          "title": "Get a submission",
+          "description": "Get one submission by id: the submitted fields, state (spam, read, trash) and its form. Basin API: GET /api/v1/submissions/{id}."
+        },
+        {
+          "name": "basin_update_submission_state",
+          "type": "write",
+          "title": "Mark a submission as spam, read or trashed",
+          "description": "Change the state of one submission: set spam, read or trash to true or false. Only the fields you pass change. This tool never deletes a submission. Basin permanently deletes spam 60 days after it was last changed (or sooner under a shorter form retention period), so marking spam starts that clock. Basin API: PATCH /api/v1/submissions/{id}."
+        },
+        {
+          "name": "basin_list_domains",
+          "type": "read",
+          "title": "List sending domains",
+          "description": "List the custom email sending domains available to the key. Basin API: GET /api/v1/domains."
+        },
+        {
+          "name": "basin_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "basin_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Basin tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "basin_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Basin (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "basin_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Basin Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run basin_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which forms got new submissions in the last 7 days?",
+        "Show me the submissions from the contact form that look like spam.",
+        "Mark submission 1234 as read.",
+        "How many submissions did the newsletter form get this month?"
+      ]
+    },
+    {
+      "slug": "clockodo",
+      "name": "Clockodo",
+      "category": "time-tracking",
+      "description": "Read time entries, customers and projects; book and change time entries in Clockodo.",
+      "endpoint": "https://clockodo.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Clockodo login email"
+          },
+          {
+            "label": "Clockodo personal API key"
+          }
+        ],
+        "hint": "Find the API key in Clockodo under **Personal data** (your own account). The key is used only to call the Clockodo API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "clockodo_get_me",
+          "type": "read",
+          "title": "Get the current user",
+          "description": "Get the Clockodo co-worker that the API key belongs to: name, email, role and time zone. Good first call to check the login. Clockodo API: GET /api/v4/users/me."
+        },
+        {
+          "name": "clockodo_list_users",
+          "type": "read",
+          "title": "List co-workers",
+          "description": "List the co-workers (users) that the login can see, with their active state and whether each uses company defaults (for example for target hours). Clockodo API: GET /api/v3/users."
+        },
+        {
+          "name": "clockodo_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers the login can access, with their id, name and billing data. Use the ids in time entries and projects. Clockodo API: GET /api/v3/customers."
+        },
+        {
+          "name": "clockodo_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List projects the login can access, with customer, budget and billing settings. Clockodo API: GET /api/v4/projects."
+        },
+        {
+          "name": "clockodo_list_services",
+          "type": "read",
+          "title": "List services",
+          "description": "List the services (activities such as consulting or development) that time can be booked to. Clockodo API: GET /api/v4/services."
+        },
+        {
+          "name": "clockodo_list_rates",
+          "type": "read",
+          "title": "List hourly rates",
+          "description": "List the hourly rates that the account uses to price time. Clockodo API: GET /api/v4/rates."
+        },
+        {
+          "name": "clockodo_list_time_entries",
+          "type": "read",
+          "title": "List time entries",
+          "description": "List time entries in a period (UTC). Optional filters: co-worker, customer, project. Page-by-page output: use page to read more. Clockodo API: GET /api/v2/entries."
+        },
+        {
+          "name": "clockodo_get_time_entry",
+          "type": "read",
+          "title": "Get a time entry",
+          "description": "Get one time entry by id: period, duration, customer, project, service and text. Clockodo API: GET /api/v2/entries/{id}."
+        },
+        {
+          "name": "clockodo_get_running_clock",
+          "type": "read",
+          "title": "Get the running clock",
+          "description": "Get the timer that is running now for the login's co-worker, or for another co-worker id. Clockodo API: GET /api/v2/clock."
+        },
+        {
+          "name": "clockodo_create_time_entry",
+          "type": "write",
+          "title": "Create a time entry",
+          "description": "Book a time entry for a customer and a service, from time_since to time_until (UTC). Not idempotent: a second call books again. A running timer can be stopped by this entry; the reply then has a stopped field. Clockodo API: POST /api/v2/entries."
+        },
+        {
+          "name": "clockodo_update_time_entry",
+          "type": "write",
+          "title": "Update a time entry",
+          "description": "Change the period, customer, project, subproject, service, billability or text of an existing time entry. Changing the customer, project or subproject sets billability to the default of the new assignment unless the entry is billed; pass billable to keep or set it. Clockodo API: PUT /api/v2/entries/{id}."
+        },
+        {
+          "name": "clockodo_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "clockodo_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Clockodo tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "clockodo_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Clockodo (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "clockodo_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Clockodo Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run clockodo_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "How many hours did each co-worker book to the Acme project this month?",
+        "Which time entries are missing a customer or a service?",
+        "Book 1.5 hours of development for Acme on yesterday's date.",
+        "Who has a timer running right now?"
+      ]
     }
   ]
 }
