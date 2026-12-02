@@ -1,0 +1,65 @@
+# Ship24 MCP by usefulapi
+
+Use your [Ship24](https://www.ship24.com) account from Claude, Cursor, or any MCP client. Look up parcels, start tracking shipments, list and update trackers, and read tracking results. Hosted, no local install: connect with your own credentials.
+
+**Live endpoint:** `https://ship24.usefulapi.io/mcp` · **Homepage:** https://usefulapi.io
+
+## Connect
+
+- **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://ship24.usefulapi.io/mcp`.
+- **Claude Code:** `claude mcp add --transport http ship24 https://ship24.usefulapi.io/mcp`, then run `/mcp` to log in.
+- **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=ship24&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fship24.usefulapi.io%2Fmcp%22%7D).
+- **Cursor and other clients:** add the URL as a remote MCP server:
+
+```json
+{
+  "mcpServers": {
+    "ship24": {
+      "url": "https://ship24.usefulapi.io/mcp"
+    }
+  }
+}
+```
+
+Add only the URL. Do not add an `Authorization` header or an API key to the client config: the server signs you in with OAuth, and the login page asks for your Ship24 credentials.
+
+Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.io/ship24/
+
+<!-- connect:end (generated above, edit below) -->
+
+On first connect you provide a **Ship24 API key** (Ship24 dashboard → Integrations → API keys; it starts with `apik_`). The server validates it and stores it per user. No keys go in config files.
+
+## Tools
+
+| Tool | Type | What it does |
+|------|------|--------------|
+| `ship24_get_couriers` | read | List couriers |
+| `ship24_search_tracking` | read | Look up a tracking number (per-call) |
+| `ship24_list_trackers` | read | List trackers |
+| `ship24_get_tracker` | read | Get a tracker |
+| `ship24_get_tracking_results` | read | Get tracking results for a tracker |
+| `ship24_get_tracking_results_by_number` | read | Get tracking results by tracking number |
+| `ship24_create_tracker` | **write** | Create a tracker |
+| `ship24_track_shipment` | **write** | Track a shipment now |
+| `ship24_bulk_create_trackers` | **write** | Create many trackers |
+| `ship24_update_tracker` | **write** | Update a tracker |
+| `ship24_usage_status` | meta | Usage status (free-tier meter) |
+| `ship24_request_feature` | meta | Request a missing feature |
+| `ship24_upgrade` | meta | Upgrade to Pro or Pro+ |
+| `ship24_cancel_subscription` | meta | Cancel the Pro subscription |
+
+`read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
+
+## Pricing
+
+| Plan | Price | Limit |
+|------|-------|-------|
+| **Free** | $0 | 50 tool calls / month |
+| **Pro** (per user) | **$9/mo** or **$90/yr** (2 months free) | 10,000 tool calls / month |
+| **Pro+** (per user) | **$39/mo** or **$390/yr** (2 months free) | 100,000 tool calls / month |
+
+Each paid plan covers this server only. Ask your AI to run `ship24_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `ship24_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `ship24_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
+
+## License
+
+MIT — see [LICENSE](../LICENSE). Documentation only; the server is hosted.

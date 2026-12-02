@@ -1739,6 +1739,12 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Cafe24](servers/cafe24/) | ecommerce | 11 | OAuth | [servers/cafe24/](servers/cafe24/) |
 | [SERPHouse](servers/serphouse/) | data | 25 | API token | [servers/serphouse/](servers/serphouse/) |
 | [JobTread](servers/jobtread/) | project-management | 10 | API token | [servers/jobtread/](servers/jobtread/) |
+| [Resemble AI](servers/resemble-ai/) | ai-infra | 22 | API token | [servers/resemble-ai/](servers/resemble-ai/) |
+| [Kylas](servers/kylas/) | crm | 14 | API token | [servers/kylas/](servers/kylas/) |
+| [DeployHQ](servers/deployhq/) | devops | 15 | API token | [servers/deployhq/](servers/deployhq/) |
+| [fynk](servers/fynk/) | e-sign | 22 | API token | [servers/fynk/](servers/fynk/) |
+| [Ship24](servers/ship24/) | shipping | 14 | API token | [servers/ship24/](servers/ship24/) |
+| [Chili Piper](servers/chili-piper/) | scheduling | 31 | API token | [servers/chili-piper/](servers/chili-piper/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
