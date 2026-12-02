@@ -28,7 +28,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 
 <!-- connect:end (generated above, edit below) -->
 
-On first connect you'll provide your **sevDesk API token** (Settings → Users → your user → API token).
+On first connect you'll provide your **sevDesk API token** (Erweiterungen → Integrationen → Einblenden).
 They're validated, stored per-user, and scoped to you — no keys in config files.
 
 ## Tools
