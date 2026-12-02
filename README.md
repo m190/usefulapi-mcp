@@ -11,7 +11,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 |--------|----------|------:|------|------|
 | [Ably](servers/ably/) | realtime | 20 | API token | [servers/ably/](servers/ably/) |
 | [Accelo](servers/accelo/) | project-management | 27 | API token | [servers/accelo/](servers/accelo/) |
-| [Acuity Scheduling](servers/acuity-scheduling/) | calendar | 24 | API token | [servers/acuity-scheduling/](servers/acuity-scheduling/) |
+| [Acuity Scheduling](servers/acuity-scheduling/) | calendar | 25 | API token | [servers/acuity-scheduling/](servers/acuity-scheduling/) |
 | [Aircall](servers/aircall/) | communications | 31 | API token | [servers/aircall/](servers/aircall/) |
 | [All Quiet](servers/all-quiet/) | observability | 15 | API token | [servers/all-quiet/](servers/all-quiet/) |
 | [Amberflo](servers/amberflo/) | usage-metering | 18 | API token | [servers/amberflo/](servers/amberflo/) |
@@ -734,7 +734,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [GoAffPro](servers/goaffpro/) | marketing | 19 | API token | [servers/goaffpro/](servers/goaffpro/) |
 | [ipdata](servers/ipdata/) | data-enrichment | 10 | API token | [servers/ipdata/](servers/ipdata/) |
 | [Kolay IK](servers/kolay-ik/) | hr | 34 | API token | [servers/kolay-ik/](servers/kolay-ik/) |
-| [NCBI PubMed](servers/pubmed-ncbi-e-utilities/) | knowledge-base | 9 | API token | [servers/pubmed-ncbi-e-utilities/](servers/pubmed-ncbi-e-utilities/) |
+| [NCBI PubMed](servers/pubmed-ncbi-e-utilities/) | knowledge-base | 10 | API token | [servers/pubmed-ncbi-e-utilities/](servers/pubmed-ncbi-e-utilities/) |
 | [ReturnLogic](servers/returnlogic/) | ecommerce | 22 | API token | [servers/returnlogic/](servers/returnlogic/) |
 | [Shopper Approved](servers/shopper-approved/) | marketing | 11 | API token | [servers/shopper-approved/](servers/shopper-approved/) |
 | [Tharstern](servers/tharstern/) | business-operations | 23 | API token | [servers/tharstern/](servers/tharstern/) |

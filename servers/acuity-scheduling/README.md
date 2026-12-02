@@ -56,6 +56,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `acuity_cancel_appointment` | **write** | Cancel appointment |
 | `acuity_reschedule_appointment` | **write** | Reschedule appointment |
 | `acuity_create_client` | **write** | Create client |
+| `acuity_create_certificate` | **write** | Create package or coupon code |
 | `acuity_usage_status` | meta | Usage status (free-tier meter) |
 | `acuity_request_feature` | meta | Request a missing feature |
 | `acuity_upgrade` | meta | Upgrade to Pro or Pro+ |

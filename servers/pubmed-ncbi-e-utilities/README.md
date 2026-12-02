@@ -36,6 +36,7 @@ On first connect you provide your **NCBI API key**, created in your NCBI account
 | `pubmed_search` | read | Search PubMed |
 | `pubmed_summary` | read | Get article summaries |
 | `pubmed_fetch_abstracts` | read | Get abstracts |
+| `pubmed_fetch_fulltext` | read | Get full text |
 | `pubmed_related` | read | Find related articles |
 | `pubmed_database_info` | read | PubMed database info |
 | `pubmed_usage_status` | meta | Usage status (free-tier meter) |
