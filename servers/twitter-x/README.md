@@ -21,7 +21,7 @@ Use your [X](https://x.com) account from Claude, Cursor, or any MCP client. Look
 }
 ```
 
-Add only the URL. Do not add an `Authorization` header or an API key to the client config: the server signs you in with OAuth, and the login page asks for your X (Twitter) credentials.
+Add only the URL. Do not add an `Authorization` header or an API key to the client config: the server signs you in with OAuth, and you enter your own X (Twitter) app's client ID and secret, then sign in with your X (Twitter) account.
 
 Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.io/twitter-x/
 
