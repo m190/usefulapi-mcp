@@ -1788,6 +1788,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Dwolla](servers/dwolla/) | payments | 29 | API token | [servers/dwolla/](servers/dwolla/) |
 | [Ticket Tailor](servers/ticket-tailor/) | commerce | 24 | API token | [servers/ticket-tailor/](servers/ticket-tailor/) |
 | [Invoicetronic](servers/invoicetronic/) | accounting | 21 | API token | [servers/invoicetronic/](servers/invoicetronic/) |
+| [Gem](servers/gem/) | hr | 23 | API token | [servers/gem/](servers/gem/) |
+| [Publer](servers/publer/) | marketing | 24 | API token | [servers/publer/](servers/publer/) |
+| [Fly.io](servers/flyio/) | paas | 12 | API token | [servers/flyio/](servers/flyio/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
