@@ -750,7 +750,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Getform](servers/getform/) | forms | 6 | API token | [servers/getform/](servers/getform/) |
 | [Zenamu](servers/zenamu/) | scheduling | 12 | API token | [servers/zenamu/](servers/zenamu/) |
 | [Retainful](servers/retainful/) | email-marketing | 11 | API token | [servers/retainful/](servers/retainful/) |
-| [Kommo](servers/kommo/) | crm | 31 | API token | [servers/kommo/](servers/kommo/) |
+| [Kommo](servers/kommo/) | crm | 89 | API token | [servers/kommo/](servers/kommo/) |
 | [LiveWebinar](servers/livewebinar/) | video-hosting | 16 | OAuth | [servers/livewebinar/](servers/livewebinar/) |
 | [Patreon](servers/patreon/) | membership | 11 | OAuth | [servers/patreon/](servers/patreon/) |
 | [Spreaker](servers/spreaker/) | analytics | 17 | OAuth | [servers/spreaker/](servers/spreaker/) |

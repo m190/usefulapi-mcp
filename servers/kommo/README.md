@@ -60,6 +60,64 @@ On first connect you provide your **account subdomain** (the `yourcompany` part 
 | `kommo_update_custom_field` | **write** | Update custom field |
 | `kommo_create_pipeline_stage` | **write** | Create pipeline stage |
 | `kommo_update_pipeline_stage` | **write** | Update pipeline stage |
+| `kommo_get_account_context` | read | Get account context |
+| `kommo_get_lead_context` | read | Get lead context |
+| `kommo_list_events` | read | List events |
+| `kommo_get_lead_timeline` | read | Get lead timeline |
+| `kommo_get_pipeline_brief` | read | Get pipeline brief |
+| `kommo_list_stagnant_leads` | read | List stagnant leads |
+| `kommo_read_messages` | read | Read messages |
+| `kommo_list_unanswered_conversations` | read | List unanswered conversations |
+| `kommo_send_message` | **write** | Send message |
+| `kommo_list_chat_templates` | read | List chat templates |
+| `kommo_create_chat_template` | **write** | Create chat template |
+| `kommo_submit_template_review` | **write** | Submit template review |
+| `kommo_add_notes` | **write** | Add notes |
+| `kommo_update_note` | **write** | Update note |
+| `kommo_pin_note` | **write** | Pin note |
+| `kommo_create_leads` | **write** | Create leads |
+| `kommo_update_leads` | **write** | Update leads |
+| `kommo_create_contacts` | **write** | Create contacts |
+| `kommo_update_contacts` | **write** | Update contacts |
+| `kommo_create_companies` | **write** | Create companies |
+| `kommo_update_companies` | **write** | Update companies |
+| `kommo_create_tasks` | **write** | Create tasks |
+| `kommo_update_tasks` | **write** | Update tasks |
+| `kommo_link_records` | **write** | Link records |
+| `kommo_unlink_records` | **write** | Unlink records |
+| `kommo_search_products` | read | Search products |
+| `kommo_create_product` | **write** | Create product |
+| `kommo_update_product` | **write** | Update product |
+| `kommo_set_lead_products` | **write** | Set lead products |
+| `kommo_remove_lead_products` | **write** | Remove lead products |
+| `kommo_list_tags` | read | List tags |
+| `kommo_update_tags` | **write** | Update tags |
+| `kommo_list_incoming_leads` | read | List incoming leads |
+| `kommo_accept_incoming_lead` | **write** | Accept incoming lead |
+| `kommo_decline_incoming_leads` | **write** | Decline incoming leads |
+| `kommo_link_incoming_lead` | **write** | Link incoming lead |
+| `kommo_log_call` | **write** | Log call |
+| `kommo_list_files` | read | List files |
+| `kommo_list_record_files` | read | List record files |
+| `kommo_attach_files` | **write** | Attach files |
+| `kommo_detach_files` | **write** | Detach files |
+| `kommo_list_salesbots` | read | List Salesbots |
+| `kommo_run_salesbots` | **write** | Run Salesbots |
+| `kommo_stop_salesbot` | **write** | Stop Salesbot |
+| `kommo_list_webhooks` | read | List webhooks |
+| `kommo_subscribe_webhook` | **write** | Subscribe webhook |
+| `kommo_unsubscribe_webhook` | **write** | Unsubscribe webhook |
+| `kommo_create_pipeline` | **write** | Create pipeline |
+| `kommo_update_pipeline` | **write** | Update pipeline |
+| `kommo_delete_pipeline` | **write** | Delete pipeline |
+| `kommo_delete_pipeline_stage` | **write** | Delete pipeline stage |
+| `kommo_delete_custom_field` | **write** | Delete custom field |
+| `kommo_list_field_groups` | read | List field groups |
+| `kommo_save_field_group` | **write** | Save field group |
+| `kommo_delete_field_group` | **write** | Delete field group |
+| `kommo_list_loss_reasons` | read | List loss reasons |
+| `kommo_save_loss_reason` | **write** | Save loss reason |
+| `kommo_delete_loss_reason` | **write** | Delete loss reason |
 | `kommo_usage_status` | meta | Usage status (free-tier meter) |
 | `kommo_request_feature` | meta | Request a missing feature |
 | `kommo_upgrade` | meta | Upgrade to Pro or Pro+ |
