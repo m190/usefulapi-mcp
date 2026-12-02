@@ -1787,6 +1787,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [ShipHero](servers/shiphero/) | logistics | 15 | API token | [servers/shiphero/](servers/shiphero/) |
 | [Dwolla](servers/dwolla/) | payments | 29 | API token | [servers/dwolla/](servers/dwolla/) |
 | [Ticket Tailor](servers/ticket-tailor/) | commerce | 24 | API token | [servers/ticket-tailor/](servers/ticket-tailor/) |
+| [Invoicetronic](servers/invoicetronic/) | accounting | 21 | API token | [servers/invoicetronic/](servers/invoicetronic/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
