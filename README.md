@@ -1782,6 +1782,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Coupler.io](servers/coupler-io/) | data | 12 | API token | [servers/coupler-io/](servers/coupler-io/) |
 | [Bitrise](servers/bitrise/) | dev-infra | 23 | API token | [servers/bitrise/](servers/bitrise/) |
 | [incident.io](servers/incidentio/) | monitoring | 22 | API token | [servers/incidentio/](servers/incidentio/) |
+| [Flowlu](servers/flowlu/) | crm | 29 | API token | [servers/flowlu/](servers/flowlu/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
