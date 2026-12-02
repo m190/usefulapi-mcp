@@ -1776,6 +1776,12 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Omie](servers/omie/) | business-operations | 16 | API token | [servers/omie/](servers/omie/) |
 | [Privy](servers/privy/) | fintech | 15 | API token | [servers/privy/](servers/privy/) |
 | [Whop](servers/whop/) | digital-commerce | 20 | OAuth | [servers/whop/](servers/whop/) |
+| [Honeybadger](servers/honeybadger/) | observability | 28 | API token | [servers/honeybadger/](servers/honeybadger/) |
+| [Fakturownia](servers/fakturownia/) | accounting | 15 | API token | [servers/fakturownia/](servers/fakturownia/) |
+| [Rule](servers/rule-io/) | email-marketing | 22 | API token | [servers/rule-io/](servers/rule-io/) |
+| [Coupler.io](servers/coupler-io/) | data | 12 | API token | [servers/coupler-io/](servers/coupler-io/) |
+| [Bitrise](servers/bitrise/) | dev-infra | 23 | API token | [servers/bitrise/](servers/bitrise/) |
+| [incident.io](servers/incidentio/) | monitoring | 22 | API token | [servers/incidentio/](servers/incidentio/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
