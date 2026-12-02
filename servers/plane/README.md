@@ -1,0 +1,71 @@
+# Plane MCP by usefulapi
+
+Use your [Plane](https://plane.so) account from Claude, Cursor, or any MCP client. Read projects, cycles and modules, search and read work items, and create or update work items. Hosted, no local install: connect with your own credentials.
+
+**Live endpoint:** `https://plane.usefulapi.io/mcp` · **Homepage:** https://usefulapi.io
+
+## Connect
+
+- **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://plane.usefulapi.io/mcp`.
+- **Claude Code:** `claude mcp add --transport http plane https://plane.usefulapi.io/mcp`, then run `/mcp` to log in.
+- **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=plane&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fplane.usefulapi.io%2Fmcp%22%7D).
+- **Cursor and other clients:** add the URL as a remote MCP server:
+
+```json
+{
+  "mcpServers": {
+    "plane": {
+      "url": "https://plane.usefulapi.io/mcp"
+    }
+  }
+}
+```
+
+Add only the URL. Do not add an `Authorization` header or an API key to the client config: the server signs you in with OAuth, and the login page asks for your Plane credentials.
+
+Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.io/plane/
+
+<!-- connect:end (generated above, edit below) -->
+
+On first connect you provide a **Plane API key** (Settings → API tokens in Plane) and your **workspace slug** (the part after app.plane.so/ in your address). The server validates them and stores them per user. No keys go in config files.
+
+## Tools
+
+| Tool | Type | What it does |
+|------|------|--------------|
+| `plane_get_current_user` | read | Get current user |
+| `plane_list_projects` | read | List projects |
+| `plane_get_project` | read | Get project |
+| `plane_list_work_items` | read | List work items in a project |
+| `plane_list_workspace_work_items` | read | Search work items across the workspace |
+| `plane_get_work_item` | read | Get work item |
+| `plane_get_work_item_by_identifier` | read | Get work item by identifier |
+| `plane_list_work_item_comments` | read | List work item comments |
+| `plane_list_states` | read | List workflow states |
+| `plane_list_labels` | read | List labels |
+| `plane_list_cycles` | read | List cycles |
+| `plane_get_cycle` | read | Get cycle |
+| `plane_list_modules` | read | List modules |
+| `plane_get_module` | read | Get module |
+| `plane_create_work_item` | **write** | Create work item |
+| `plane_update_work_item` | **write** | Update work item |
+| `plane_usage_status` | meta | Usage status (free-tier meter) |
+| `plane_request_feature` | meta | Request a missing feature |
+| `plane_upgrade` | meta | Upgrade to Pro or Pro+ |
+| `plane_cancel_subscription` | meta | Cancel the Pro subscription |
+
+`read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
+
+## Pricing
+
+| Plan | Price | Limit |
+|------|-------|-------|
+| **Free** | $0 | 50 tool calls / month |
+| **Pro** (per user) | **$9/mo** or **$90/yr** (2 months free) | 10,000 tool calls / month |
+| **Pro+** (per user) | **$39/mo** or **$390/yr** (2 months free) | 100,000 tool calls / month |
+
+Each paid plan covers this server only. Ask your AI to run `plane_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `plane_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `plane_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
+
+## License
+
+MIT — see [LICENSE](../LICENSE). Documentation only; the server is hosted.

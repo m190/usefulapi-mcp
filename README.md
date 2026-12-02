@@ -1799,6 +1799,13 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Phrase](servers/phrase/) | localization | 21 | API token | [servers/phrase/](servers/phrase/) |
 | [Ignition](servers/ignition/) | accounting-practice | 29 | API token | [servers/ignition/](servers/ignition/) |
 | [EspoCRM](servers/espocrm/) | crm | 11 | API token | [servers/espocrm/](servers/espocrm/) |
+| [Buffer](servers/buffer/) | marketing | 12 | API token | [servers/buffer/](servers/buffer/) |
+| [Redo](servers/redo/) | ecommerce | 23 | API token | [servers/redo/](servers/redo/) |
+| [SerpApi](servers/serpapi/) | data | 8 | API token | [servers/serpapi/](servers/serpapi/) |
+| [DataForSEO](servers/dataforseo/) | analytics | 21 | API token | [servers/dataforseo/](servers/dataforseo/) |
+| [Plane](servers/plane/) | project-management | 20 | API token | [servers/plane/](servers/plane/) |
+| [HeyGen](servers/heygen/) | video-hosting | 14 | API token | [servers/heygen/](servers/heygen/) |
+| [Concord](servers/concord/) | documents | 34 | API token | [servers/concord/](servers/concord/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
