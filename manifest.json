@@ -27144,7 +27144,7 @@
           "name": "hostaway_list_listings",
           "type": "read",
           "title": "List listings",
-          "description": "List the account's properties (listings) with name, address, capacity, base price, fees and check-in times. Filter by name, city, country, property type, availability for a date range and guest count, or active/archived status. Returns 10 listings per page by default; use limit (max 500) and offset to get more. Hostaway: GET /v1/listings."
+          "description": "List the account's properties (listings) with name, address, capacity, rooms, base price, fees and check-in times (summary rows by default; view \"full\" returns Hostaway's whole records, 20-50k characters each, so use a small limit with it). Filter by name, city, country, property type, availability for a date range and guest count, or active/archived status. Returns 10 listings per page by default; use limit (max 500) and offset to get more. includeResources (amenities, bed types, images) needs view \"full\". For one listing's descriptions, access info, amenities and images use hostaway_get_listing with includeResources true. Hostaway: GET /v1/listings."
         },
         {
           "name": "hostaway_get_listing",
@@ -27297,7 +27297,7 @@
           "description": "Cancel the caller's Hostaway Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run hostaway_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.43.0",
+      "version": "1.44.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -33805,7 +33805,7 @@
           "description": "Cancel the caller's Recruitee Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run recruitee_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.44.0",
+      "version": "1.44.1",
       "login": {
         "kind": "key",
         "fields": [
@@ -34357,6 +34357,12 @@
           "description": "Find work orders by case-insensitive name substring, creation date, customer or status. Reads pages and checks filters locally because some shops ignore GET filters. Scans 300 orders by default and at most 500 per call; continue with nextScanSkip. On vendor throttling, wait retryAfterSeconds before continuing; do not restart from 0. Matches are sorted by createdDate, newest first, then paged with limit/matchSkip (default 10 results). complete: false means only a segment was scanned: newer matches may exist outside it; continue with nextScanSkip or increase maxOrders. scanSkip is a scan offset, not a matched-result offset. A changing order list can shift offsets; restart from 0 for a fresh search. Shopmonkey: GET /v3/order."
         },
         {
+          "name": "shopmonkey_order_profit_report",
+          "type": "read",
+          "title": "Order profit for a date range",
+          "description": "Sum the profit of work orders invoiced (or fully paid) in a date range, e.g. net profit for October by invoiced date. Profit is each order's profitability.totalProfitCents as Shopmonkey computes it (labor, parts, tires, subcontracts after discounts); it is not an accounting net profit. Deleted orders are left out. Shopmonkey's API has no documented filter or sort on invoicedDate/fullyPaidDate, so this tool reads orders newest created first and checks the date itself: at most 500 orders per call. complete: true means every order in scanScope was read and the sums are final. While nextScanSkip is present, call again with it and the same arguments, and ADD the matched and totalProfitCents of all calls (from scanSkip 0). The sums assume the order list does not change during the scan (new or deleted orders shift the offsets). createdFrom (optional) stops the scan at the first order created before it: faster, but an order created earlier and invoiced in the range is then not counted (e.g. use 90 days before from). On vendor throttling, wait retryAfterSeconds and continue with nextScanSkip. Shopmonkey: GET /v3/order."
+        },
+        {
           "name": "shopmonkey_list_purchase_orders",
           "type": "read",
           "title": "List purchase orders",
@@ -34597,7 +34603,7 @@
           "description": "Cancel the caller's Shopmonkey Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run shopmonkey_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.49.0",
+      "version": "1.50.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -38613,7 +38619,7 @@
           "description": "Cancel the caller's Connecteam Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run connecteam_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.33.0",
+      "version": "1.33.1",
       "login": {
         "kind": "key",
         "fields": [
@@ -58499,7 +58505,7 @@
           "scope": "per calendar"
         }
       ],
-      "version": "1.27.8",
+      "version": "1.27.9",
       "login": {
         "kind": "key",
         "fields": [
@@ -58547,7 +58553,7 @@
           "name": "teamup_search_events",
           "type": "read",
           "title": "Search events",
-          "description": "Search events by keyword (2-100 characters) within a date range (default: today only, so always pass the range you mean). Recurring events are expanded. Paged with limit and offset. GET /{calendarKey}/events?query=."
+          "description": "Search events by keyword (2-100 characters, at most 8 search terms) within a date range (default: today only, so always pass the range you mean). Recurring events are expanded. Paged with limit and offset. GET /{calendarKey}/events?query=."
         },
         {
           "name": "teamup_get_event",
@@ -141764,7 +141770,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.5.0",
+      "version": "1.5.1",
       "login": {
         "kind": "key",
         "fields": [

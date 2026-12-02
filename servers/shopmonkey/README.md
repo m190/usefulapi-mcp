@@ -45,6 +45,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `shopmonkey_get_vehicle` | read | Get one vehicle |
 | `shopmonkey_list_orders` | read | List orders |
 | `shopmonkey_search_orders` | read | Search orders by name and creation date |
+| `shopmonkey_order_profit_report` | read | Order profit for a date range |
 | `shopmonkey_list_purchase_orders` | read | List purchase orders |
 | `shopmonkey_get_purchase_order` | read | Get a purchase order |
 | `shopmonkey_get_order` | read | Get one order |
