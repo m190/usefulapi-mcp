@@ -70,6 +70,11 @@ stored per-user, and scoped to you — no keys in config files.
 | `hetzner_disable_server_backup` | **write** | Disable server backups |
 | `hetzner_change_server_protection` | **write** | Change a server's protection |
 | `hetzner_create_zone_rrset` | **write** | Create a DNS record set |
+| `hetzner_create_volume` | **write** | Create a volume |
+| `hetzner_attach_volume` | **write** | Attach a volume to a server |
+| `hetzner_detach_volume` | **write** | Detach a volume |
+| `hetzner_create_network` | **write** | Create a private network |
+| `hetzner_create_load_balancer` | **write** | Create a load balancer |
 | `hetzner_cloud_usage_status` | meta | Usage status (free-tier meter) |
 | `hetzner_cloud_request_feature` | meta | Request a missing feature |
 | `hetzner_cloud_upgrade` | meta | Upgrade to Pro or Pro+ |

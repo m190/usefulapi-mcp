@@ -73,7 +73,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Healthchecks.io](servers/healthchecksio/) | observability | 16 | API token | [servers/healthchecksio/](servers/healthchecksio/) |
 | [Healthie](servers/healthie/) | healthcare | 20 | API token | [servers/healthie/](servers/healthie/) |
 | [HelpCrunch](servers/helpcrunch/) | support | 16 | API token | [servers/helpcrunch/](servers/helpcrunch/) |
-| [Hetzner Cloud](servers/hetzner-cloud/) | cloud | 40 | API token | [servers/hetzner-cloud/](servers/hetzner-cloud/) |
+| [Hetzner Cloud](servers/hetzner-cloud/) | cloud | 45 | API token | [servers/hetzner-cloud/](servers/hetzner-cloud/) |
 | [Hypertune](servers/hypertune/) | feature-flags | 9 | API token | [servers/hypertune/](servers/hypertune/) |
 | [Increase](servers/increase/) | fintech | 22 | API token | [servers/increase/](servers/increase/) |
 | [Infermedica](servers/infermedica/) | healthcare | 21 | API token | [servers/infermedica/](servers/infermedica/) |
@@ -167,7 +167,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Depot](servers/depot/) | devops | 28 | API token | [servers/depot/](servers/depot/) |
 | [Mindbody](servers/mindbody/) | calendar | 24 | API token | [servers/mindbody/](servers/mindbody/) |
 | [Buildium](servers/buildium/) | productivity | 27 | API token | [servers/buildium/](servers/buildium/) |
-| [Housecall Pro](servers/housecall-pro/) | productivity | 29 | API token | [servers/housecall-pro/](servers/housecall-pro/) |
+| [Housecall Pro](servers/housecall-pro/) | productivity | 30 | API token | [servers/housecall-pro/](servers/housecall-pro/) |
 | [Hostaway](servers/hostaway/) | calendar | 28 | API token | [servers/hostaway/](servers/hostaway/) |
 | [Invoice Ninja](servers/invoice-ninja/) | billing | 28 | API token | [servers/invoice-ninja/](servers/invoice-ninja/) |
 | [Atera](servers/atera/) | support | 24 | API token | [servers/atera/](servers/atera/) |
@@ -725,7 +725,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Searchanise](servers/searchanise/) | ecommerce | 10 | API token | [servers/searchanise/](servers/searchanise/) |
 | [ShippingEasy](servers/shippingeasy/) | shipping | 10 | API token | [servers/shippingeasy/](servers/shippingeasy/) |
 | [Mailshake](servers/mailshake/) | email-marketing | 24 | API token | [servers/mailshake/](servers/mailshake/) |
-| [Fiken](servers/fiken/) | accounting | 35 | OAuth | [servers/fiken/](servers/fiken/) |
+| [Fiken](servers/fiken/) | accounting | 39 | OAuth | [servers/fiken/](servers/fiken/) |
 | [Apilo](servers/apilo/) | commerce | 21 | API token | [servers/apilo/](servers/apilo/) |
 | [ClickTime](servers/clicktime/) | time-tracking | 31 | API token | [servers/clicktime/](servers/clicktime/) |
 | [Coursebox](servers/coursebox/) | education | 16 | API token | [servers/coursebox/](servers/coursebox/) |

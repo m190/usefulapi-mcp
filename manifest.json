@@ -10600,7 +10600,7 @@
       "transport": "streamable-http",
       "auth": "token",
       "status": "live",
-      "version": "1.41.0",
+      "version": "1.42.0",
       "pricing": [
         {
           "plan": "Free",
@@ -10667,7 +10667,7 @@
           "name": "hetzner_get_action",
           "type": "read",
           "title": "Get one action",
-          "description": "Fetch the status of one asynchronous action. Every write tool here returns an action id — poll it with this to see whether the operation finished. Hetzner Cloud: GET /actions/{id}."
+          "description": "Fetch the status of one asynchronous action. Most write tools here return an action id — poll it with this to see whether the operation finished. Hetzner Cloud: GET /actions/{id}."
         },
         {
           "name": "hetzner_list_volumes",
@@ -10836,6 +10836,36 @@
           "type": "write",
           "title": "Create a DNS record set",
           "description": "WRITE: Add a NEW record set (for example an A record for api) to a primary DNS zone. This adds a record to live DNS, so ask the user before calling it. It never edits an existing set: call hetzner_list_zone_rrsets first to check the name and type are free. The response holds an action: poll it with hetzner_get_action until its status is success or error. Hetzner Cloud: POST /zones/{id_or_name}/rrsets."
+        },
+        {
+          "name": "hetzner_create_volume",
+          "type": "write",
+          "title": "Create a volume",
+          "description": "WRITE: Create a block-storage volume. Volumes are charged by size, so call hetzner_get_pricing first. Ask the user before calling it. Give a location, or a server_id to create it in that server's location and attach it. Hetzner Cloud: POST /volumes."
+        },
+        {
+          "name": "hetzner_attach_volume",
+          "type": "write",
+          "title": "Attach a volume to a server",
+          "description": "WRITE: Attach a volume to a server in the same location as the volume. Ask the user before calling it. Returns an action id: poll it with hetzner_get_action. Hetzner Cloud: POST /volumes/{id}/actions/attach."
+        },
+        {
+          "name": "hetzner_detach_volume",
+          "type": "write",
+          "title": "Detach a volume",
+          "description": "WRITE: Detach a volume from the server it is attached to. The volume can be attached again later. Ask the user before calling it. Returns an action id: poll it with hetzner_get_action. Hetzner Cloud: POST /volumes/{id}/actions/detach."
+        },
+        {
+          "name": "hetzner_create_network",
+          "type": "write",
+          "title": "Create a private network",
+          "description": "WRITE: Create a private network with an IP range. The range can be extended later, never reduced. Ask the user before calling it. With network_zone it adds one cloud subnet, using the first free /24. Hetzner Cloud: POST /networks."
+        },
+        {
+          "name": "hetzner_create_load_balancer",
+          "type": "write",
+          "title": "Create a load balancer",
+          "description": "WRITE: Create a load balancer. It costs money from creation: check the type price with hetzner_get_pricing first. Ask the user before calling it. It creates no services or targets. Hetzner Cloud: POST /load_balancers."
         },
         {
           "name": "hetzner_cloud_usage_status",
@@ -26986,6 +27016,12 @@
           "description": "Add a text note to a job. Housecall Pro: POST /jobs/{job_id}/notes."
         },
         {
+          "name": "housecall_add_job_line_item",
+          "type": "write",
+          "title": "Add a line item to a job",
+          "description": "WRITE: add one line item (service, material, labor or discount) to an existing job. Money is in CENTS. Ask the user before adding a line item. Housecall Pro: POST /jobs/{job_id}/line_items (rate limited)."
+        },
+        {
           "name": "housecall_create_estimate",
           "type": "write",
           "title": "Create an estimate",
@@ -27022,7 +27058,7 @@
           "description": "Cancel the caller's Housecall Pro Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run housecall_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.40.6",
+      "version": "1.41.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -29955,7 +29991,7 @@
           "description": "Cancel the caller's Follow Up Boss Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run fub_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.45.1",
+      "version": "1.46.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -129349,11 +129385,11 @@
           "scope": "per user"
         }
       ],
-      "version": "1.7.0",
+      "version": "1.8.0",
       "login": {
         "kind": "upstream",
         "fields": [],
-        "hint": "This server reads your companies, contacts, invoices, purchases, sales, products, ledger and bank balances. It can create contacts, products and invoice drafts, and, only when you ask, issue an invoice from a draft and send an invoice to a customer (both cannot be undone). It never deletes anything. The company needs Fiken's API module (99 kr per month, ordered in Fiken under Innstillinger). You can revoke access any time in Fiken: Rediger konto, Sikkerhet, Apper du har gitt tilgang til."
+        "hint": "This server reads your companies, contacts, invoices, purchases, sales, products, ledger and bank balances. It can create contacts, products, invoice drafts and purchase and sale drafts (saved unpaid), and, only when you ask, book a purchase or sale, issue an invoice from a draft and send an invoice to a customer (these cannot be undone here). It never deletes anything. The company needs Fiken's API module (99 kr per month, ordered in Fiken under Innstillinger). You can revoke access any time in Fiken: Rediger konto, Sikkerhet, Apper du har gitt tilgang til."
       },
       "tools": [
         {
@@ -129541,6 +129577,30 @@
           "type": "write",
           "title": "Send an invoice to the customer (IRREVERSIBLE)",
           "description": "IRREVERSIBLE. Delivers an issued invoice to the customer by email, EHF, eFaktura, SMS or physical letter (a letter costs extra and goes to Norwegian addresses only). A sent message cannot be recalled and Fiken records the invoice as sent. Only call this when the user has clearly asked to send this exact invoice to this recipient. method lists delivery channels in priority order; Fiken uses the first one that works. Fiken: POST /companies/{companySlug}/invoices/send."
+        },
+        {
+          "name": "fiken_create_purchase_draft",
+          "type": "write",
+          "title": "Create a purchase draft",
+          "description": "WRITE: Create a DRAFT purchase (supplier bill or cash purchase). It is saved UNPAID, because this server registers no payments. The draft is not booked; fiken_create_purchase books it. The draft id comes back in `id`. Ask the user before creating or booking. Fiken: POST /companies/{companySlug}/purchases/drafts."
+        },
+        {
+          "name": "fiken_create_purchase",
+          "type": "write",
+          "title": "Book a purchase draft",
+          "description": "WRITE: Book a purchase draft as a purchase in the ledger (supplier debt and expense, with VAT). Ask the user before booking. This server cannot delete a booked purchase; Fiken can. The new purchase id comes back in `id`. Fiken: POST /companies/{companySlug}/purchases/drafts/{draftId}/createPurchase."
+        },
+        {
+          "name": "fiken_create_sale_draft",
+          "type": "write",
+          "title": "Create a sale draft",
+          "description": "WRITE: Create a DRAFT sale without an invoice. It is saved UNPAID, because this server registers no payments. The draft is not booked; fiken_create_sale books it. The draft id comes back in `id`. Ask the user before creating or booking. Fiken: POST /companies/{companySlug}/sales/drafts."
+        },
+        {
+          "name": "fiken_create_sale",
+          "type": "write",
+          "title": "Book a sale draft",
+          "description": "WRITE: Book a sale draft as a sale in the ledger (revenue, with VAT). Ask the user before booking. This server cannot delete a booked sale; Fiken can. The new sale id comes back in `id`. Fiken: POST /companies/{companySlug}/sales/drafts/{draftId}/createSale."
         },
         {
           "name": "fiken_usage_status",

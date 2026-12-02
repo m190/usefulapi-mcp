@@ -64,6 +64,10 @@ On first connect you sign in to Fiken and approve access for the companies you c
 | `fiken_create_invoice_draft` | **write** | Create an invoice draft |
 | `fiken_issue_invoice_from_draft` | **write** | Issue an invoice from a draft (IRREVERSIBLE) |
 | `fiken_send_invoice` | **write** | Send an invoice to the customer (IRREVERSIBLE) |
+| `fiken_create_purchase_draft` | **write** | Create a purchase draft |
+| `fiken_create_purchase` | **write** | Book a purchase draft |
+| `fiken_create_sale_draft` | **write** | Create a sale draft |
+| `fiken_create_sale` | **write** | Book a sale draft |
 | `fiken_usage_status` | meta | Usage status (free-tier meter) |
 | `fiken_request_feature` | meta | Request a missing feature |
 | `fiken_upgrade` | meta | Upgrade to Pro or Pro+ |

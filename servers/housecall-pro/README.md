@@ -58,6 +58,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `housecall_update_job_schedule` | **write** | Reschedule a job |
 | `housecall_dispatch_job` | **write** | Dispatch a job to employees |
 | `housecall_add_job_note` | **write** | Add a note to a job |
+| `housecall_add_job_line_item` | **write** | Add a line item to a job |
 | `housecall_create_estimate` | **write** | Create an estimate |
 | `housecall_create_lead` | **write** | Create a lead |
 | `housecall_usage_status` | meta | Usage status (free-tier meter) |
