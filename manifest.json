@@ -296160,6 +296160,313 @@
         "What is the stock position of product 1234 today?",
         "Which receivables are due in the next 7 days?"
       ]
+    },
+    {
+      "slug": "privy",
+      "name": "Privy",
+      "category": "fintech",
+      "description": "Read-only: wallets, balances, transactions, users and policies in Privy.",
+      "endpoint": "https://privy.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Privy app ID"
+          },
+          {
+            "label": "Privy app secret"
+          }
+        ],
+        "hint": "Find both in the **Privy Dashboard → App settings → Basics → API keys**. Use a **read-only app secret**: it reads wallets, users and policies, but it cannot create wallets, sign transactions or change settings. Read-only secrets cannot read intents. Your app secret is sent to Privy on each call, as Privy requires for HTTP Basic authentication. Delete the secret in Privy to stop access."
+      },
+      "tools": [
+        {
+          "name": "privy_list_wallets",
+          "type": "read",
+          "title": "List wallets",
+          "description": "List the wallets in the Privy app, with chain type, address, owner and policy ids. Filters narrow the list. Privy API: GET /v1/wallets."
+        },
+        {
+          "name": "privy_get_wallet",
+          "type": "read",
+          "title": "Get a wallet",
+          "description": "Get one wallet by its wallet id, with chain type, address, owner and policy ids. Privy API: GET /v1/wallets/{wallet_id}."
+        },
+        {
+          "name": "privy_get_wallet_balance",
+          "type": "read",
+          "title": "Get a wallet balance",
+          "description": "Get the balance of one wallet, optionally for one chain, asset or token. Privy API: GET /v1/wallets/{wallet_id}/balance."
+        },
+        {
+          "name": "privy_get_wallet_transactions",
+          "type": "read",
+          "title": "List wallet transactions",
+          "description": "List the incoming and outgoing transactions of one wallet on one chain, newest first, with pagination. Privy API: GET /v1/wallets/{wallet_id}/transactions."
+        },
+        {
+          "name": "privy_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List the users of the Privy app, with their linked accounts and created dates, with pagination. Privy API: GET /v1/users."
+        },
+        {
+          "name": "privy_get_user",
+          "type": "read",
+          "title": "Get a user",
+          "description": "Get one user by Privy user id (did:privy:...), with linked accounts and wallets. Privy API: GET /v1/users/{user_id}."
+        },
+        {
+          "name": "privy_search_users",
+          "type": "read",
+          "title": "Search users",
+          "description": "Search users of the Privy app by a search term (an email, phone number, wallet address or name). Privy API: POST /v1/users/search (a lookup; it changes nothing)."
+        },
+        {
+          "name": "privy_get_user_by_email",
+          "type": "read",
+          "title": "Find a user by email",
+          "description": "Find the user with this email address among linked accounts. Privy API: POST /v1/users/email/address (a lookup; it changes nothing)."
+        },
+        {
+          "name": "privy_get_user_by_wallet_address",
+          "type": "read",
+          "title": "Find a user by wallet address",
+          "description": "Find the user who owns this wallet address (a linked wallet account). Privy API: POST /v1/users/wallet/address (a lookup; it changes nothing)."
+        },
+        {
+          "name": "privy_list_policies",
+          "type": "read",
+          "title": "List policies",
+          "description": "List the policies of the Privy app (spending and signing rules for wallets), without their rules, with pagination. Privy API: GET /v1/policies."
+        },
+        {
+          "name": "privy_get_policy",
+          "type": "read",
+          "title": "Get a policy",
+          "description": "Get one policy by policy id, with its rules. Privy API: GET /v1/policies/{policy_id}."
+        },
+        {
+          "name": "privy_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "privy_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Privy tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "privy_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Privy (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "privy_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Privy Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run privy_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which wallets in our app hold USDC, and how much?",
+        "Show the last 20 transactions of wallet 0x... on Base.",
+        "Find the user who registered with ana@example.com.",
+        "Which policies apply to our treasury wallets?"
+      ]
+    },
+    {
+      "slug": "whop",
+      "name": "Whop",
+      "category": "digital-commerce",
+      "description": "Read accounts, products, members, memberships, payments, invoices and reviews in Whop.",
+      "endpoint": "https://whop.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "upstream",
+        "fields": [],
+        "hint": "This server reads your accounts, products, variants, members, memberships, payments, invoices and reviews. It does not change anything in Whop. You can revoke access any time in your Whop account settings."
+      },
+      "tools": [
+        {
+          "name": "whop_get_current_user",
+          "type": "read",
+          "title": "Get current user",
+          "description": "Return the Whop user the connection acts for (name, username, email, country). GET /users/me."
+        },
+        {
+          "name": "whop_list_accounts",
+          "type": "read",
+          "title": "List accounts",
+          "description": "List the Whop business accounts the connection can see. Use the returned ids as account_id in other tools. GET /accounts."
+        },
+        {
+          "name": "whop_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Return one Whop business account by id (business name, country, capabilities, created date). GET /accounts/{id}."
+        },
+        {
+          "name": "whop_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List the products one business sells (name, visibility, price range, created date). Only that account's products are returned. GET /products."
+        },
+        {
+          "name": "whop_get_product",
+          "type": "read",
+          "title": "Get product",
+          "description": "Return one product by id (title, description, visibility, billing type). GET /products/{id}."
+        },
+        {
+          "name": "whop_list_variants",
+          "type": "read",
+          "title": "List variants",
+          "description": "List the prices (variants) of one business: billing type, price, visibility, created date. This replaces the deprecated plans list. GET /variants."
+        },
+        {
+          "name": "whop_get_variant",
+          "type": "read",
+          "title": "Get variant",
+          "description": "Return one variant (price) by id: billing type, price, currency. GET /variants/{id}."
+        },
+        {
+          "name": "whop_list_members",
+          "type": "read",
+          "title": "List members",
+          "description": "List one business's members (customers): status, access level, spend, last activity. GET /members."
+        },
+        {
+          "name": "whop_get_member",
+          "type": "read",
+          "title": "Get member",
+          "description": "Return one member by id (name, email, status, access level, total spent). GET /members/{id}."
+        },
+        {
+          "name": "whop_list_memberships",
+          "type": "read",
+          "title": "List memberships",
+          "description": "List one business's subscriptions (memberships): status, product, billing period end, cancel-at-period-end flag. Use it for recurring-revenue questions. GET /memberships."
+        },
+        {
+          "name": "whop_get_membership",
+          "type": "read",
+          "title": "Get membership",
+          "description": "Return one membership by id (status, product, plan, current period, cancel flags). GET /memberships/{id}."
+        },
+        {
+          "name": "whop_list_payments",
+          "type": "read",
+          "title": "List payments",
+          "description": "List payments one business took: amount, currency, status, created date, product. Use created_after and created_before for a period. GET /payments."
+        },
+        {
+          "name": "whop_get_payment",
+          "type": "read",
+          "title": "Get payment",
+          "description": "Return one payment by id (amount, fees, status, billing reason, product). GET /payments/{id}."
+        },
+        {
+          "name": "whop_get_payment_summary",
+          "type": "read",
+          "title": "Get payment summary",
+          "description": "Return payment COUNTS for one business over a period, grouped by substatus and by currency. It has no money amounts: use whop_list_payments for amounts. GET /payments/summary."
+        },
+        {
+          "name": "whop_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List one business's receipt-backed invoices: status, amount, due state, created date. Legacy invoices are excluded, so this is not a complete invoice history. GET /invoices."
+        },
+        {
+          "name": "whop_list_reviews",
+          "type": "read",
+          "title": "List reviews",
+          "description": "List customer reviews of one business's products: stars, text, product, created date. GET /reviews."
+        },
+        {
+          "name": "whop_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "whop_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Whop tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "whop_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Whop (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "whop_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Whop Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run whop_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "How much revenue did our Whop business take this month, and from which products?",
+        "Which memberships are set to cancel at the end of their current period?",
+        "Show me the reviews with fewer than 3 stars from the last 30 days.",
+        "List the members who joined in the last week and what they bought."
+      ]
     }
   ]
 }

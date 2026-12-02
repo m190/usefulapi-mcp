@@ -1774,6 +1774,8 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Billingo](servers/billingo/) | accounting | 22 | API token | [servers/billingo/](servers/billingo/) |
 | [Prospeo](servers/prospeo/) | data-enrichment | 12 | API token | [servers/prospeo/](servers/prospeo/) |
 | [Omie](servers/omie/) | business-operations | 16 | API token | [servers/omie/](servers/omie/) |
+| [Privy](servers/privy/) | fintech | 15 | API token | [servers/privy/](servers/privy/) |
+| [Whop](servers/whop/) | digital-commerce | 20 | OAuth | [servers/whop/](servers/whop/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
