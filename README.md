@@ -1761,6 +1761,19 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Slite](servers/slite/) | knowledge-base | 17 | API token | [servers/slite/](servers/slite/) |
 | [Basin](servers/basin/) | forms | 12 | API token | [servers/basin/](servers/basin/) |
 | [Clockodo](servers/clockodo/) | time-tracking | 15 | API token | [servers/clockodo/](servers/clockodo/) |
+| [Papaya POS](servers/papaya-pos/) | Food & Beverage | 12 | API token | [servers/papaya-pos/](servers/papaya-pos/) |
+| [DispatchTrack](servers/dispatchtrack/) | logistics | 19 | API token | [servers/dispatchtrack/](servers/dispatchtrack/) |
+| [Jumpseller](servers/jumpseller/) | ecommerce | 22 | API token | [servers/jumpseller/](servers/jumpseller/) |
+| [Wialon](servers/wialon/) | logistics | 10 | API token | [servers/wialon/](servers/wialon/) |
+| [Domotz](servers/domotz/) | monitoring | 26 | API token | [servers/domotz/](servers/domotz/) |
+| [Planyo](servers/planyo/) | scheduling | 11 | API token | [servers/planyo/](servers/planyo/) |
+| [Tolgee](servers/tolgee/) | localization | 18 | API token | [servers/tolgee/](servers/tolgee/) |
+| [Upflow](servers/upflow/) | accounting | 22 | API token | [servers/upflow/](servers/upflow/) |
+| [Oh Dear](servers/ohdear/) | monitoring | 24 | API token | [servers/ohdear/](servers/ohdear/) |
+| [Mouseflow](servers/mouseflow/) | analytics | 23 | API token | [servers/mouseflow/](servers/mouseflow/) |
+| [Billingo](servers/billingo/) | accounting | 22 | API token | [servers/billingo/](servers/billingo/) |
+| [Prospeo](servers/prospeo/) | data-enrichment | 12 | API token | [servers/prospeo/](servers/prospeo/) |
+| [Omie](servers/omie/) | business-operations | 16 | API token | [servers/omie/](servers/omie/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

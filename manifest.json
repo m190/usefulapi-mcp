@@ -294074,6 +294074,2092 @@
         "Book 1.5 hours of development for Acme on yesterday's date.",
         "Who has a timer running right now?"
       ]
+    },
+    {
+      "slug": "papaya-pos",
+      "name": "Papaya POS",
+      "category": "Food & Beverage",
+      "description": "Read orders, goods receipts, menus and action logs in Papaya POS.",
+      "endpoint": "https://papaya-pos.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Papaya Open API key"
+          }
+        ],
+        "hint": "Create it in the Papaya merchant dashboard: Settings → Open API → New API Key (use case Order Data for orders and goods receipts). The key is scoped to one outlet. It is used only to call the Papaya API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "papaya_list_outlets",
+          "type": "read",
+          "title": "List outlets",
+          "description": "List the outlets (restaurants, shops, branches) that this API key can read. Good first call to get outlet details. Open API: GET /api/v1/outlets."
+        },
+        {
+          "name": "papaya_list_channels",
+          "type": "read",
+          "title": "List channels",
+          "description": "List the sales channels of the outlet: delivery and ordering platforms (type partner) and dine-in tables. Open API: GET /api/v1/channels."
+        },
+        {
+          "name": "papaya_get_menu",
+          "type": "read",
+          "title": "Get menu",
+          "description": "Get the current menu for a channel type. For channelType partner, also pass partnerChannel (for example grab) to get that platform's menu overrides. Open API: GET /api/v1/menus."
+        },
+        {
+          "name": "papaya_list_orders",
+          "type": "read",
+          "title": "List orders by date range",
+          "description": "List complete and cancelled orders with their items and payments, in a date range of at most 31 days. Good for reconciliation and backfills; use webhooks for live updates. Returns a `next` cursor when more pages exist. Open API: GET /api/v1/orders."
+        },
+        {
+          "name": "papaya_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Get one order by id, with its items and payments. Open API: GET /api/v1/orders/{id}."
+        },
+        {
+          "name": "papaya_get_order_action_log",
+          "type": "read",
+          "title": "Get an order's action log",
+          "description": "Get the full action log of one order, newest first: who did what and when (for example a payment or a status change). Open API: GET /api/v1/orders/{id}/action-log."
+        },
+        {
+          "name": "papaya_list_order_action_logs",
+          "type": "read",
+          "title": "List order action logs by date range",
+          "description": "List action log entries of the outlet in a date range of at most 31 days, newest first. Filter by action, actorId, actorType, channelId or a free-text search. Returns a `next` cursor. Open API: GET /api/v1/orders/action-logs."
+        },
+        {
+          "name": "papaya_list_goods_receipts",
+          "type": "read",
+          "title": "List goods receipts by date range",
+          "description": "List goods receipts (supplier bills recorded against inventory) oldest first, in a date range of at most 31 days. from/to filter on when the receipt was recorded, not the delivery date. Defaults to completed receipts only. Returns a `next` cursor. Open API: GET /api/v1/inventory/goods-receipts."
+        },
+        {
+          "name": "papaya_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "papaya_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Papaya POS tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "papaya_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Papaya POS (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "papaya_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Papaya POS Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run papaya_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which orders were completed yesterday, and what did each one total?",
+        "List the goods receipts from last week with their supplier and amounts.",
+        "Show the menu for our Grab channel."
+      ]
+    },
+    {
+      "slug": "dispatchtrack",
+      "name": "DispatchTrack",
+      "category": "logistics",
+      "description": "Read routes, dispatches and vehicles; create routes and dispatch guides in DispatchTrack.",
+      "endpoint": "https://dispatchtrack.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "DispatchTrack subdomain"
+          },
+          {
+            "label": "DispatchTrack API key"
+          }
+        ],
+        "hint": "The subdomain is the part before **.dispatchtrack.com** in your DispatchTrack web address. Create the API key in DispatchTrack → **Settings → Advanced Settings**. The key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "dispatchtrack_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List the contacts (customers or recipients) of the account, 10 per page by default, max 20. DispatchTrack API: GET /api/external/v1/contacts."
+        },
+        {
+          "name": "dispatchtrack_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Show one contact with its guides (dispatch guides addressed to it), paginated. DispatchTrack API: GET /api/external/v1/contacts/{id}."
+        },
+        {
+          "name": "dispatchtrack_list_routes",
+          "type": "read",
+          "title": "List routes for a date",
+          "description": "List the routes (one vehicle's planned deliveries) of one day, optionally for one vehicle. Set minified to true for a shorter result without tags and guide items. DispatchTrack API: GET /api/external/v1/routes?date=."
+        },
+        {
+          "name": "dispatchtrack_get_route",
+          "type": "read",
+          "title": "Get a route",
+          "description": "Show one route by its id, with its dispatches. DispatchTrack API: GET /api/external/v1/routes/{route_id}."
+        },
+        {
+          "name": "dispatchtrack_filter_dispatches",
+          "type": "read",
+          "title": "Filter dispatches",
+          "description": "Find dispatches by contact, date range, days back from today, or status id (2 = delivered, 3 = not delivered, 4 = partly delivered). DispatchTrack API: GET /api/external/v1/dispatches with the filter parameters i, s, e, rd and st."
+        },
+        {
+          "name": "dispatchtrack_get_dispatch",
+          "type": "read",
+          "title": "Get a dispatch",
+          "description": "Show one dispatch guide by its identifier, optionally with histories and evaluations. DispatchTrack API: GET /api/external/v1/dispatches/{identifier}."
+        },
+        {
+          "name": "dispatchtrack_list_reviews",
+          "type": "read",
+          "title": "List reviews",
+          "description": "List delivery reviews (customer feedback on dispatches), filtered by guide code or date. DispatchTrack API: GET /api/external/v1/reviews."
+        },
+        {
+          "name": "dispatchtrack_list_vehicles",
+          "type": "read",
+          "title": "List vehicles",
+          "description": "List the vehicles (trucks) of the account. DispatchTrack API: GET /api/external/v1/trucks."
+        },
+        {
+          "name": "dispatchtrack_get_vehicle",
+          "type": "read",
+          "title": "Get a vehicle",
+          "description": "Show one vehicle (truck) by its id. DispatchTrack API: GET /api/external/v1/trucks/{id}."
+        },
+        {
+          "name": "dispatchtrack_list_group_categories",
+          "type": "read",
+          "title": "List group categories",
+          "description": "List the group categories of the account (groups that dispatches can belong to). DispatchTrack API: GET /api/external/v1/groups."
+        },
+        {
+          "name": "dispatchtrack_list_sub_statuses",
+          "type": "read",
+          "title": "List sub-statuses",
+          "description": "List the sub-statuses of the account (reasons that a dispatch was delivered or not). DispatchTrack API: GET /api/external/v1/sub_statuses."
+        },
+        {
+          "name": "dispatchtrack_list_data_exports",
+          "type": "read",
+          "title": "List data exports",
+          "description": "List the most recent data exports of the account. DispatchTrack API: GET /api/external/v1/data_exports."
+        },
+        {
+          "name": "dispatchtrack_get_data_export",
+          "type": "read",
+          "title": "Get a data export",
+          "description": "Show the status and details of one data export. DispatchTrack API: GET /api/external/v1/data_exports/{id}."
+        },
+        {
+          "name": "dispatchtrack_create_route",
+          "type": "write",
+          "title": "Create a route",
+          "description": "Create a route for one vehicle on one day. Each dispatch needs its integer identifier (guide or invoice number) and can carry contact and address fields inline. Creates data in the account. DispatchTrack API: POST /api/external/v1/routes."
+        },
+        {
+          "name": "dispatchtrack_create_dispatch_guide",
+          "type": "write",
+          "title": "Create a dispatch guide",
+          "description": "Create a dispatch guide (one delivery with its contact, address and items) that a route can use later. Creates data in the account. DispatchTrack API: POST /api/external/v1/dispatch_guides."
+        },
+        {
+          "name": "dispatchtrack_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "dispatchtrack_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the DispatchTrack tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "dispatchtrack_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for DispatchTrack (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "dispatchtrack_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's DispatchTrack Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run dispatchtrack_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which routes are planned for tomorrow, and which vehicles are on them?",
+        "Show the dispatches that were not delivered in the last 7 days.",
+        "List the vehicles in our fleet.",
+        "Create a route for vehicle ABC-123 on 05-12-2026 with dispatches 1001 and 1002."
+      ]
+    },
+    {
+      "slug": "jumpseller",
+      "name": "Jumpseller",
+      "category": "ecommerce",
+      "description": "Read orders, products and customers; update product price and stock in Jumpseller.",
+      "endpoint": "https://jumpseller.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Store login key"
+          },
+          {
+            "label": "Store auth token"
+          }
+        ],
+        "hint": "Both values are in your Admin Panel under **Account → Preferences**. The auth token is shown after you confirm your password; **Reset** there replaces it and the old token stops working at once. Use a token for this connection only. Your credentials are sent to Jumpseller on each call, as the API requires."
+      },
+      "tools": [
+        {
+          "name": "jumpseller_get_store",
+          "type": "read",
+          "title": "Get store information",
+          "description": "Return the connected store's name, code, currency, country, timezone and admin email. Good first call to confirm which store is connected. Jumpseller API: GET /v1/store/info.json."
+        },
+        {
+          "name": "jumpseller_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List orders, newest first, with optional status, fulfillment, date and paging filters. Jumpseller API: GET /v1/orders.json."
+        },
+        {
+          "name": "jumpseller_search_orders",
+          "type": "read",
+          "title": "Search orders",
+          "description": "Search orders by free text (order number, customer name, e-mail) with the same filters as list. Returns {orders, count}. Jumpseller API: GET /v1/orders/search.json."
+        },
+        {
+          "name": "jumpseller_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Return one order with its customer, line items, totals, payment and shipping details. Jumpseller API: GET /v1/orders/{id}.json."
+        },
+        {
+          "name": "jumpseller_get_order_history",
+          "type": "read",
+          "title": "Get order history",
+          "description": "Return the history entries of one order (status changes and notes, in order). Jumpseller API: GET /v1/orders/{id}/history.json."
+        },
+        {
+          "name": "jumpseller_list_customer_orders",
+          "type": "read",
+          "title": "List a customer's orders",
+          "description": "List the orders of one customer, by the customer's id. Jumpseller API: GET /v1/customers/{id}/orders.json."
+        },
+        {
+          "name": "jumpseller_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products with paging. Use jumpseller_search_products to find one by name or SKU. Jumpseller API: GET /v1/products.json."
+        },
+        {
+          "name": "jumpseller_search_products",
+          "type": "read",
+          "title": "Search products",
+          "description": "Search products by free text, with an optional status and category filter. Jumpseller API: GET /v1/products/search.json."
+        },
+        {
+          "name": "jumpseller_get_product",
+          "type": "read",
+          "title": "Get a product",
+          "description": "Return one product with its price, stock, status, categories, variants and images. Jumpseller API: GET /v1/products/{id}.json."
+        },
+        {
+          "name": "jumpseller_list_categories",
+          "type": "read",
+          "title": "List categories",
+          "description": "List all product categories of the store. Jumpseller API: GET /v1/categories.json."
+        },
+        {
+          "name": "jumpseller_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers with paging. Jumpseller API: GET /v1/customers.json."
+        },
+        {
+          "name": "jumpseller_search_customers",
+          "type": "read",
+          "title": "Search customers",
+          "description": "Search customers by free text (name, e-mail, phone). Jumpseller API: GET /v1/customers/search.json."
+        },
+        {
+          "name": "jumpseller_get_customer",
+          "type": "read",
+          "title": "Get a customer",
+          "description": "Return one customer by id: contact details, addresses and customer category. Jumpseller API: GET /v1/customers/{id}.json."
+        },
+        {
+          "name": "jumpseller_get_customer_by_email",
+          "type": "read",
+          "title": "Get a customer by e-mail",
+          "description": "Return the customer with this e-mail address. Jumpseller API: GET /v1/customers/email/{email}.json."
+        },
+        {
+          "name": "jumpseller_list_promotions",
+          "type": "read",
+          "title": "List promotions",
+          "description": "List discounts and promotions of the store, with paging. Jumpseller API: GET /v1/promotions.json."
+        },
+        {
+          "name": "jumpseller_list_fulfillments",
+          "type": "read",
+          "title": "List fulfillments",
+          "description": "List shipments (fulfillments) of the store, with paging. Jumpseller API: GET /v1/fulfillments.json."
+        },
+        {
+          "name": "jumpseller_update_product",
+          "type": "write",
+          "title": "Update a product's price or stock",
+          "description": "Change one product: name and price are required by the vendor, so read the product first and send its current name and price with the change. Optional: stock, compare_at_price, sku, description, featured. This changes the live store. Jumpseller API: PUT /v1/products/{id}.json."
+        },
+        {
+          "name": "jumpseller_add_order_note",
+          "type": "write",
+          "title": "Add a note to an order history",
+          "description": "Add one history entry with a message to an existing order. It never changes the order's status, items or payment and never deletes anything. Jumpseller API: POST /v1/orders/{id}/history.json."
+        },
+        {
+          "name": "jumpseller_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "jumpseller_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Jumpseller tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "jumpseller_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Jumpseller (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "jumpseller_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Jumpseller Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run jumpseller_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which orders are still waiting for payment, and since when?",
+        "Show me the customer with the e-mail address jane@example.com and her last orders.",
+        "Which products are out of stock or disabled?",
+        "Add a note to order 1042 that the parcel was handed to the courier."
+      ]
+    },
+    {
+      "slug": "wialon",
+      "name": "Wialon",
+      "category": "logistics",
+      "description": "Read units, unit groups, resources, last locations and messages in Wialon.",
+      "endpoint": "https://wialon.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Wialon access token"
+          },
+          {
+            "label": "Data centre"
+          }
+        ],
+        "hint": "Create a token in Wialon Hosting from your profile → **Access tokens**. The data centre is the host your account uses, for example hst-api.wialon.com. Your token is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "wialon_get_account",
+          "type": "read",
+          "title": "Get the connected account",
+          "description": "Show the Wialon account this token signs in to: user name, host, server time and billing features. Session ids are removed. Wialon API: POST token/login (fl 1, 2 and 16)."
+        },
+        {
+          "name": "wialon_search_units",
+          "type": "read",
+          "title": "Search units",
+          "description": "List tracked units (vehicles, trackers, assets) with id and name, optionally filtered by name. Wialon API: core/search_items with itemsType avl_unit."
+        },
+        {
+          "name": "wialon_get_unit",
+          "type": "read",
+          "title": "Get a unit",
+          "description": "Get one unit by id, with its general properties and, by default, its last known message and location (position, speed, time). Optional advanced properties. Wialon API: core/search_item (flags 1, 1024, and 256 when advanced)."
+        },
+        {
+          "name": "wialon_list_unit_groups",
+          "type": "read",
+          "title": "List unit groups",
+          "description": "List unit groups (fleets, depots, customers) with id and name, optionally filtered by name. Wialon API: core/search_items with itemsType avl_unit_group."
+        },
+        {
+          "name": "wialon_list_resources",
+          "type": "read",
+          "title": "List resources",
+          "description": "List resources (accounts and their containers that hold units, geofences and reports), optionally filtered by name. Wialon API: core/search_items with itemsType avl_resource."
+        },
+        {
+          "name": "wialon_get_unit_messages",
+          "type": "read",
+          "title": "Get unit messages",
+          "description": "Get the data messages (position, speed, time, parameters) of one unit between two times, oldest first. The window may be at most 31 days. Wialon API: messages/load_interval (resource-intensive)."
+        },
+        {
+          "name": "wialon_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "wialon_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Wialon tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "wialon_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Wialon (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "wialon_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Wialon Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run wialon_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of my units have not sent a position in the last hour?",
+        "Show the last known location and speed of unit 12345678.",
+        "List all unit groups in my account.",
+        "Show the messages of unit 12345678 from yesterday."
+      ]
+    },
+    {
+      "slug": "domotz",
+      "name": "Domotz",
+      "category": "monitoring",
+      "description": "Read devices, alerts and audit logs; resolve alerts and set inventory fields in Domotz.",
+      "endpoint": "https://domotz.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Domotz region"
+          },
+          {
+            "label": "Domotz API key"
+          }
+        ],
+        "hint": "In Domotz open **Settings → API Keys** and create a key. The key is shown once. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "domotz_get_account",
+          "type": "read",
+          "title": "Get account details",
+          "description": "Return the Domotz account the API key belongs to. Good first call to confirm the connection. GET /user."
+        },
+        {
+          "name": "domotz_get_api_usage",
+          "type": "read",
+          "title": "Get API usage and limits",
+          "description": "Return API usage and the limits of the subscription (the API Calls allowance). GET /meta/usage."
+        },
+        {
+          "name": "domotz_list_organizations",
+          "type": "read",
+          "title": "List organizations",
+          "description": "List the organizations (customers or sites) in the account, with optional filters. Use the ids to find their collectors. GET /organization."
+        },
+        {
+          "name": "domotz_list_collectors",
+          "type": "read",
+          "title": "List collectors",
+          "description": "List the Domotz collectors (agents) that monitor the networks, with their names and teams. GET /agent."
+        },
+        {
+          "name": "domotz_get_collector",
+          "type": "read",
+          "title": "Get a collector",
+          "description": "Return one collector's details: name, status, version and team. GET /agent/{agent_id}."
+        },
+        {
+          "name": "domotz_get_collector_uptime",
+          "type": "read",
+          "title": "Get collector uptime",
+          "description": "Return the uptime of one collector over a time window. GET /agent/{agent_id}/uptime."
+        },
+        {
+          "name": "domotz_get_network_topology",
+          "type": "read",
+          "title": "Get network topology",
+          "description": "Return the network topology that one collector sees: devices and their links. GET /agent/{agent_id}/network-topology."
+        },
+        {
+          "name": "domotz_list_devices",
+          "type": "read",
+          "title": "List devices",
+          "description": "List the devices that one collector monitors: IP, MAC, type, vendor and status. Hidden devices are off by default. GET /agent/{agent_id}/device."
+        },
+        {
+          "name": "domotz_list_unmanaged_devices",
+          "type": "read",
+          "title": "List unmanaged devices",
+          "description": "List the devices of one collector that are found but not monitored (unmanaged). GET /agent/{agent_id}/device/monitoring-state/unmanaged."
+        },
+        {
+          "name": "domotz_get_device",
+          "type": "read",
+          "title": "Get a device",
+          "description": "Return one device's details: addresses, type, vendor, model and status. GET /agent/{agent_id}/device/{device_id}."
+        },
+        {
+          "name": "domotz_get_device_uptime",
+          "type": "read",
+          "title": "Get device uptime",
+          "description": "Return the uptime of one device over a time window. GET /agent/{agent_id}/device/{device_id}/uptime."
+        },
+        {
+          "name": "domotz_get_device_status_history",
+          "type": "read",
+          "title": "Get device status history",
+          "description": "Return the online and offline changes of one device over a time window (state change history). GET /agent/{agent_id}/device/{device_id}/history/network/event."
+        },
+        {
+          "name": "domotz_get_device_rtd_history",
+          "type": "read",
+          "title": "Get device round-trip history",
+          "description": "Return the round-trip delay (RTD, ping latency) statistics of one device over a time window. GET /agent/{agent_id}/device/{device_id}/history/rtd."
+        },
+        {
+          "name": "domotz_get_device_inventory",
+          "type": "read",
+          "title": "Get device inventory",
+          "description": "Return the inventory fields (custom owner, location and similar values) of one device. GET /agent/{agent_id}/device/{device_id}/inventory."
+        },
+        {
+          "name": "domotz_list_device_variables",
+          "type": "read",
+          "title": "List device variables",
+          "description": "List the variables (metrics and values Domotz reads from one device) with paging and filters. GET /agent/{agent_id}/device/{device_id}/variable."
+        },
+        {
+          "name": "domotz_list_alerts",
+          "type": "read",
+          "title": "List alerts",
+          "description": "List alert events in a time window, newest first. Filter by severity, status (Open or Resolved), rule, collector or device. GET /alert."
+        },
+        {
+          "name": "domotz_resolve_alert",
+          "type": "write",
+          "title": "Resolve an alert",
+          "description": "Resolve one active alert by hand. The API records the account that resolved it. Changes alert state: confirm with the user first. POST /alert/{alert_id}/resolve."
+        },
+        {
+          "name": "domotz_list_alert_rules",
+          "type": "read",
+          "title": "List alert rules",
+          "description": "List the alert rules of the account: what triggers an alert and how it is sent. GET /alert-rule."
+        },
+        {
+          "name": "domotz_get_alert_rule",
+          "type": "read",
+          "title": "Get an alert rule",
+          "description": "Return one alert rule's details and conditions. GET /alert-rule/{alert_rule_id}."
+        },
+        {
+          "name": "domotz_list_contact_channels",
+          "type": "read",
+          "title": "List contact channels",
+          "description": "List the contact channels that alerts are sent to (for example Teams, Slack or webhook targets). GET /contact-channel."
+        },
+        {
+          "name": "domotz_list_audit_logs",
+          "type": "read",
+          "title": "List audit logs",
+          "description": "List account actions in a time window, newest first: who did what, from which surface, and on which collector or device. GET /audit-log."
+        },
+        {
+          "name": "domotz_set_device_inventory_field",
+          "type": "write",
+          "title": "Set a device inventory field",
+          "description": "Set the value of one inventory field on one device (max 255 characters; null is not accepted). Repeating the call with the same value gives the same result. PUT /agent/{agent_id}/device/{device_id}/inventory/{inventory_field}."
+        },
+        {
+          "name": "domotz_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "domotz_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Domotz tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "domotz_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Domotz (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "domotz_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Domotz Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run domotz_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which devices are offline across our collectors right now?",
+        "Show the open critical alerts from the last 24 hours and the device each one is on.",
+        "List the unmanaged devices on the office collector so I can decide what to monitor.",
+        "Set the inventory field 'Owner' on device 1234 to 'Network team'."
+      ]
+    },
+    {
+      "slug": "planyo",
+      "name": "Planyo",
+      "category": "scheduling",
+      "description": "Search availability, read reservations and usage; make reservations in Planyo.",
+      "endpoint": "https://planyo.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Planyo API key"
+          },
+          {
+            "label": "Hash key (only if your API key uses one)",
+            "optional": true
+          }
+        ],
+        "hint": "Find it in Planyo → **Settings → API - Planyo Web Services** (click the API key button). Only fill in the hash key if your API key uses one. Your key is used only to call the Planyo API on your behalf."
+      },
+      "tools": [
+        {
+          "name": "planyo_list_resources",
+          "type": "read",
+          "title": "List resources",
+          "description": "List the bookable resources (rentable items, rooms, courts, units) of a Planyo site, with ids, names and settings. Good first call to find resource_id values. Planyo API: list_resources."
+        },
+        {
+          "name": "planyo_resource_search",
+          "type": "read",
+          "title": "Search available resources",
+          "description": "Find resources that are free for a period and quantity, with prices when requested. Use it to answer 'what is available between these dates'. Planyo API: resource_search."
+        },
+        {
+          "name": "planyo_can_make_reservation",
+          "type": "read",
+          "title": "Check one booking",
+          "description": "Check whether one resource can be booked for a period and quantity, with the price if requested. It also applies rules such as minimum stay and weekday limits, which a plain availability check misses. Planyo API: can_make_reservation."
+        },
+        {
+          "name": "planyo_get_resource_usage",
+          "type": "read",
+          "title": "Get resource usage",
+          "description": "Show when one resource (or all resources of the site) is booked or closed between two dates. Only periods with usage are returned. Planyo API: get_resource_usage."
+        },
+        {
+          "name": "planyo_list_reservations",
+          "type": "read",
+          "title": "List reservations",
+          "description": "List reservations that start in a period (or were created in it, when list_by_creation_date is true). Returns at most 500 per page; use page for more. Planyo API: list_reservations."
+        },
+        {
+          "name": "planyo_get_reservation",
+          "type": "read",
+          "title": "Get a reservation",
+          "description": "Get the details of one reservation: resource, dates, status, customer, form answers and price. Planyo API: get_reservation_data."
+        },
+        {
+          "name": "planyo_make_reservation",
+          "type": "write",
+          "title": "Make a reservation",
+          "description": "Create a reservation for a customer. This books the resource, may charge the price by Planyo's rules, and by default e-mails the customer. Check availability first with planyo_can_make_reservation. Planyo API: make_reservation."
+        },
+        {
+          "name": "planyo_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "planyo_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Planyo tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "planyo_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Planyo (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "planyo_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Planyo Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run planyo_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which resources at our site are free next Saturday from 10:00 to 16:00?",
+        "List all reservations that start this week and show their status.",
+        "Book court 2 for a customer on 2027-03-01 from 18:00 to 19:00 and send the confirmation.",
+        "Show the usage of resource 12 for March 2027."
+      ]
+    },
+    {
+      "slug": "tolgee",
+      "name": "Tolgee",
+      "category": "localization",
+      "description": "Read projects, keys, translations and tasks; set translations and review states in Tolgee.",
+      "endpoint": "https://tolgee.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Tolgee personal access token"
+          }
+        ],
+        "hint": "Create it in Tolgee under your account settings → **Personal access tokens**. The token is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "tolgee_get_current_user",
+          "type": "read",
+          "title": "Get the current user",
+          "description": "Return the Tolgee account behind the token: name, username and email. Good first call to confirm which account is connected. Tolgee API: GET /v2/user."
+        },
+        {
+          "name": "tolgee_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List the Tolgee projects this token can access, with ids, names, base language and settings. Call this first to find a projectId. Tolgee API: GET /v2/projects."
+        },
+        {
+          "name": "tolgee_get_project",
+          "type": "read",
+          "title": "Get a project",
+          "description": "Return one project: name, slug, base language, namespace and branching settings, and the caller's permission. Tolgee API: GET /v2/projects/{projectId}."
+        },
+        {
+          "name": "tolgee_list_languages",
+          "type": "read",
+          "title": "List project languages",
+          "description": "List the languages of a project with their tags (for example en, de-DE), names and which one is the base language. Tolgee API: GET /v2/projects/{projectId}/languages."
+        },
+        {
+          "name": "tolgee_list_namespaces",
+          "type": "read",
+          "title": "List namespaces",
+          "description": "List the namespaces of a project (keys can be grouped in namespaces). Tolgee API: GET /v2/projects/{projectId}/namespaces."
+        },
+        {
+          "name": "tolgee_list_branches",
+          "type": "read",
+          "title": "List branches",
+          "description": "List the branches of a project (when branching is on, keys and translations differ per branch). Tolgee API: GET /v2/projects/{projectId}/branches."
+        },
+        {
+          "name": "tolgee_list_members",
+          "type": "read",
+          "title": "List project members",
+          "description": "List the people with access to a project, with their permissions and roles. Tolgee API: GET /v2/projects/{projectId}/users."
+        },
+        {
+          "name": "tolgee_list_keys",
+          "type": "read",
+          "title": "List keys",
+          "description": "List the localization keys of a project, one page at a time, with names, namespaces and descriptions. Tolgee API: GET /v2/projects/{projectId}/keys."
+        },
+        {
+          "name": "tolgee_get_key",
+          "type": "read",
+          "title": "Get a key",
+          "description": "Return one localization key with its id, name, namespace, description and character limit. Tolgee API: GET /v2/projects/{projectId}/keys/{id}."
+        },
+        {
+          "name": "tolgee_search_translations",
+          "type": "read",
+          "title": "Search translations",
+          "description": "Find keys with their translations, filtered by text, key name, namespace or missing language. Returns one cursor page; pass the returned cursor to get the next page. Tolgee API: GET /v2/projects/{projectId}/translations."
+        },
+        {
+          "name": "tolgee_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "List translation tasks of a project, with state, language, assignees and progress. Filter by state or language. Tolgee API: GET /v2/projects/{projectId}/tasks."
+        },
+        {
+          "name": "tolgee_get_task",
+          "type": "read",
+          "title": "Get a task",
+          "description": "Return one translation task by its number: name, language, due date, assignees and progress. Tolgee API: GET /v2/projects/{projectId}/tasks/{taskNumber}."
+        },
+        {
+          "name": "tolgee_set_translations",
+          "type": "write",
+          "title": "Set translations",
+          "description": "Create a key if it is missing, then set its translation text for the given languages. Existing text in those languages is overwritten. Other languages stay as they are. Tolgee API: POST /v2/projects/{projectId}/translations."
+        },
+        {
+          "name": "tolgee_set_translation_state",
+          "type": "write",
+          "title": "Set translation state",
+          "description": "Set one translation to TRANSLATED or REVIEWED. Use the translation id from tolgee_search_translations. Tolgee API: PUT /v2/projects/{projectId}/translations/{translationId}/set-state/{state}."
+        },
+        {
+          "name": "tolgee_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "tolgee_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Tolgee tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "tolgee_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Tolgee (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "tolgee_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Tolgee Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run tolgee_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which keys in the web app project have no German translation yet?",
+        "Show the open translation tasks for French and their progress.",
+        "Set the English and German text for the checkout.button.pay key.",
+        "Mark the Spanish translation of the login.title key as reviewed."
+      ]
+    },
+    {
+      "slug": "upflow",
+      "name": "Upflow",
+      "category": "accounting",
+      "description": "Read customers, invoices, payments, refunds and collection actions in Upflow.",
+      "endpoint": "https://upflow.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Upflow API key"
+          },
+          {
+            "label": "Upflow API secret"
+          }
+        ],
+        "hint": "Create both in Upflow under **Organization settings → Apps → API**. A key pair covers one organization. Your key and secret are used only to call the API on your behalf and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "upflow_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers with balances, amount due and dunning plan. Use it to find the debtors. Upflow API: GET /customers."
+        },
+        {
+          "name": "upflow_get_customer",
+          "type": "read",
+          "title": "Get a customer",
+          "description": "Get one customer with its address, balance and dunning plan. Upflow API: GET /customers/{customerId}."
+        },
+        {
+          "name": "upflow_list_customer_contacts",
+          "type": "read",
+          "title": "List customer contacts",
+          "description": "List the contacts of one customer (accounting, payer and other positions). Upflow API: GET /customers/{customer_id}/contacts."
+        },
+        {
+          "name": "upflow_list_customer_account_managers",
+          "type": "read",
+          "title": "List customer account managers",
+          "description": "List the users assigned to one customer as account managers. Upflow API: GET /customers/{customerId}/account-managers."
+        },
+        {
+          "name": "upflow_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List invoices with state (DUE, OVERDUE, PAID, WRITTEN_OFF, DISPUTED), amounts and due dates. Filter by customer or state. Upflow API: GET /invoices."
+        },
+        {
+          "name": "upflow_get_invoice",
+          "type": "read",
+          "title": "Get an invoice",
+          "description": "Get one invoice with its payments, allocations and state. Upflow API: GET /invoices/{invoiceId}."
+        },
+        {
+          "name": "upflow_list_payments",
+          "type": "read",
+          "title": "List payments",
+          "description": "List payments with amounts, dates, the customer and the invoices they cover. Upflow API: GET /payments."
+        },
+        {
+          "name": "upflow_get_payment",
+          "type": "read",
+          "title": "Get a payment",
+          "description": "Get one payment with the invoices it is linked to. Upflow API: GET /payments/{paymentId}."
+        },
+        {
+          "name": "upflow_list_credit_notes",
+          "type": "read",
+          "title": "List credit notes",
+          "description": "List credit notes with amounts and the invoices they are linked to. Upflow API: GET /credit_notes."
+        },
+        {
+          "name": "upflow_get_credit_note",
+          "type": "read",
+          "title": "Get a credit note",
+          "description": "Get one credit note with its allocations. Upflow API: GET /credit_notes/{creditNoteId}."
+        },
+        {
+          "name": "upflow_list_refunds",
+          "type": "read",
+          "title": "List refunds",
+          "description": "List refunds with amounts and the payments or credit notes they are linked to. Upflow API: GET /refunds."
+        },
+        {
+          "name": "upflow_get_refund",
+          "type": "read",
+          "title": "Get a refund",
+          "description": "Get one refund with its linked payments and credit notes. Upflow API: GET /refunds/{refund_id}."
+        },
+        {
+          "name": "upflow_list_actions",
+          "type": "read",
+          "title": "List collection actions",
+          "description": "List collection actions (reminders, calls, letters and tasks) with their state, due date and customer. Upflow API: GET /actions."
+        },
+        {
+          "name": "upflow_list_notes",
+          "type": "read",
+          "title": "List notes",
+          "description": "List collection notes on customers, users or invoices. Upflow API: GET /notes."
+        },
+        {
+          "name": "upflow_list_dunning_plans",
+          "type": "read",
+          "title": "List dunning plans",
+          "description": "List the dunning plans (collection workflows) of the organization. Upflow API: GET /dunning_plans."
+        },
+        {
+          "name": "upflow_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List the users of the organization, for example to find an account manager or an action owner. Upflow API: GET /users."
+        },
+        {
+          "name": "upflow_list_bank_accounts",
+          "type": "read",
+          "title": "List bank accounts",
+          "description": "List the bank accounts of the organization used to match incoming payments. Upflow API: GET /bank_accounts."
+        },
+        {
+          "name": "upflow_list_custom_fields",
+          "type": "read",
+          "title": "List custom fields",
+          "description": "List the custom fields defined for customers, invoices and contacts. Upflow API: GET /custom_fields."
+        },
+        {
+          "name": "upflow_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "upflow_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Upflow tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "upflow_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Upflow (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "upflow_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Upflow Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run upflow_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Who are our top 5 debtors by outstanding balance?",
+        "Which invoices are overdue by more than 60 days?",
+        "How much did we collect from payments this month?",
+        "Show the open collection actions assigned to me and their due dates."
+      ]
+    },
+    {
+      "slug": "ohdear",
+      "name": "Oh Dear",
+      "category": "monitoring",
+      "description": "Read monitors, uptime and broken links; snooze checks and start maintenance in Oh Dear.",
+      "endpoint": "https://ohdear.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Oh Dear API token"
+          }
+        ],
+        "hint": "Create it in Oh Dear → **API access**. Your token is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "ohdear_get_account",
+          "type": "read",
+          "title": "Get the account",
+          "description": "Return the Oh Dear user behind the API token, with the teams it can access. Use it to confirm the connection. Oh Dear API: GET /api/me."
+        },
+        {
+          "name": "ohdear_list_monitors",
+          "type": "read",
+          "title": "List monitors",
+          "description": "List the monitors (sites) in the account, paginated. Each monitor lists its checks with ids. Oh Dear API: GET /api/monitors."
+        },
+        {
+          "name": "ohdear_get_monitor",
+          "type": "read",
+          "title": "Get a monitor",
+          "description": "Return one monitor by id, with its checks (the check ids are used by the snooze tools). Oh Dear API: GET /api/monitors/{monitorId}."
+        },
+        {
+          "name": "ohdear_find_monitor_by_url",
+          "type": "read",
+          "title": "Find a monitor by URL",
+          "description": "Return the monitor for a monitored URL, for example https://example.com. Oh Dear API: GET /api/monitors/url/{monitorUrl}."
+        },
+        {
+          "name": "ohdear_get_uptime",
+          "type": "read",
+          "title": "Get uptime percentages",
+          "description": "Return uptime percentages for a monitor, grouped by hour, day or month. Oh Dear API: GET /api/monitors/{monitorId}/uptime."
+        },
+        {
+          "name": "ohdear_list_downtime_periods",
+          "type": "read",
+          "title": "List downtime periods",
+          "description": "List the downtime periods of a monitor, filtered by start and end time. Oh Dear API: GET /api/monitors/{monitorId}/downtime."
+        },
+        {
+          "name": "ohdear_get_check_summary",
+          "type": "read",
+          "title": "Get a check summary",
+          "description": "Return the current result and summary text for one check type on a monitor (for example uptime or broken_links). Oh Dear API: GET /api/monitors/{monitorId}/check-summary/{checkType}."
+        },
+        {
+          "name": "ohdear_list_check_runs",
+          "type": "read",
+          "title": "List check runs",
+          "description": "List the historical runs of one check type on a monitor, filtered by time and result. Oh Dear API: GET /api/monitors/{monitorId}/checks/{checkType}/runs."
+        },
+        {
+          "name": "ohdear_get_broken_links",
+          "type": "read",
+          "title": "Get broken links",
+          "description": "Return the broken links found by the last crawl (or one run) of a monitor. Oh Dear API: GET /api/broken-links/{monitorId}."
+        },
+        {
+          "name": "ohdear_get_mixed_content",
+          "type": "read",
+          "title": "Get mixed content",
+          "description": "Return the mixed-content results (HTTP resources on HTTPS pages) of a monitor. Oh Dear API: GET /api/mixed-content/{monitorId}."
+        },
+        {
+          "name": "ohdear_get_certificate_health",
+          "type": "read",
+          "title": "Get certificate health",
+          "description": "Return the TLS certificate health and chain details of a monitor. Oh Dear API: GET /api/certificate-health/{monitorId}."
+        },
+        {
+          "name": "ohdear_get_latest_lighthouse_report",
+          "type": "read",
+          "title": "Get the latest Lighthouse report",
+          "description": "Return the latest Lighthouse report of a monitor: scores, core web vitals and issues. Oh Dear API: GET /api/monitors/{monitorId}/lighthouse-reports/latest."
+        },
+        {
+          "name": "ohdear_list_status_pages",
+          "type": "read",
+          "title": "List status pages",
+          "description": "List the status pages in the account, paginated. Oh Dear API: GET /api/status-pages."
+        },
+        {
+          "name": "ohdear_get_status_page",
+          "type": "read",
+          "title": "Get a status page",
+          "description": "Return one status page by id, with its recent updates. Oh Dear API: GET /api/status-pages/{statusPageId}."
+        },
+        {
+          "name": "ohdear_list_maintenance_periods",
+          "type": "read",
+          "title": "List maintenance periods",
+          "description": "List the maintenance periods of a monitor, filtered by start and end time. Oh Dear API: GET /api/monitors/{monitorId}/maintenance-periods."
+        },
+        {
+          "name": "ohdear_list_tags",
+          "type": "read",
+          "title": "List tags",
+          "description": "List the tags of the account and the sites each tag covers. Oh Dear API: GET /api/tags."
+        },
+        {
+          "name": "ohdear_snooze_check",
+          "type": "write",
+          "title": "Snooze a check",
+          "description": "WRITE: pause the notifications of one check for a number of minutes (the check stays monitored). Get the check id from ohdear_get_monitor. Each call restarts the timer from now, so a repeated call extends the snooze. Oh Dear API: POST /api/checks/{checkId}/snooze."
+        },
+        {
+          "name": "ohdear_unsnooze_check",
+          "type": "write",
+          "title": "Remove a check snooze",
+          "description": "WRITE: end the snooze of one check so its notifications resume. Oh Dear API: POST /api/checks/{checkId}/unsnooze."
+        },
+        {
+          "name": "ohdear_start_maintenance",
+          "type": "write",
+          "title": "Start maintenance",
+          "description": "WRITE: start an immediate maintenance window on a monitor. Alerts for it are paused until the window ends (default 3600 seconds, minimum 5). Oh Dear API: POST /api/monitors/{monitorId}/start-maintenance."
+        },
+        {
+          "name": "ohdear_stop_maintenance",
+          "type": "write",
+          "title": "Stop maintenance",
+          "description": "WRITE: stop the running maintenance window on a monitor so alerts resume. Oh Dear API: POST /api/monitors/{monitorId}/stop-maintenance."
+        },
+        {
+          "name": "ohdear_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "ohdear_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Oh Dear tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "ohdear_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Oh Dear (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "ohdear_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Oh Dear Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run ohdear_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of our monitors are down right now?",
+        "What was the uptime of example.com over the last 30 days, by day?",
+        "Snooze the broken-links check on our blog for 60 minutes while we fix the links.",
+        "List the broken links from the latest crawl of our shop."
+      ]
+    },
+    {
+      "slug": "mouseflow",
+      "name": "Mouseflow",
+      "category": "analytics",
+      "description": "Read session recordings, funnels, forms, feedback surveys and heatmap pages in Mouseflow.",
+      "endpoint": "https://mouseflow.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Mouseflow account email"
+          },
+          {
+            "label": "Mouseflow API key"
+          },
+          {
+            "label": "Mouseflow data center"
+          }
+        ],
+        "hint": "Find the API key and your endpoint in Mouseflow under **API Keys**. The key has the same rights as your user, so use a dedicated user if you can. Your key is sent to Mouseflow on each call, as HTTP Basic authentication requires. Revoke the key in Mouseflow to stop access."
+      },
+      "tools": [
+        {
+          "name": "mouseflow_list_websites",
+          "type": "read",
+          "title": "List websites",
+          "description": "List the websites (tracked sites) in the Mouseflow account, with their ids, URLs and recording status. Start here to get a website id. GET /websites."
+        },
+        {
+          "name": "mouseflow_get_website",
+          "type": "read",
+          "title": "Get a website",
+          "description": "Get one website's settings and recording configuration by id. GET /websites/{website-id}."
+        },
+        {
+          "name": "mouseflow_list_account_users",
+          "type": "read",
+          "title": "List account users",
+          "description": "List the users on the Mouseflow account (names, emails and roles). Read-only. GET /account/users/list."
+        },
+        {
+          "name": "mouseflow_list_recordings",
+          "type": "read",
+          "title": "List session recordings",
+          "description": "List recorded sessions for a website, with optional filters: date range, free-text search, tags, variables, starred or watched, friction score, entry/exit/funnel page paths and visit length. Use limit and offset to page. GET /websites/{website-id}/recordings."
+        },
+        {
+          "name": "mouseflow_get_recording",
+          "type": "read",
+          "title": "Get a session recording",
+          "description": "Get the details of one recorded session. GET /websites/{website-id}/recordings/{recording-id}."
+        },
+        {
+          "name": "mouseflow_list_live_sessions",
+          "type": "read",
+          "title": "List live sessions",
+          "description": "List visitors who are on the site now, or whose visit is still being processed. This list cannot be filtered. GET /websites/{website-id}/recordings/inprogress."
+        },
+        {
+          "name": "mouseflow_list_recording_tags",
+          "type": "read",
+          "title": "List recording tags",
+          "description": "List the tags used on the website's recordings. Use them as the tags filter of mouseflow_list_recordings. GET /websites/{website-id}/recordings/tags."
+        },
+        {
+          "name": "mouseflow_list_recording_variables",
+          "type": "read",
+          "title": "List recording variables",
+          "description": "List the custom variables recorded on the website's sessions. Use them as the vars filter of mouseflow_list_recordings. GET /websites/{website-id}/recordings/variables."
+        },
+        {
+          "name": "mouseflow_list_heatmap_pages",
+          "type": "read",
+          "title": "List heatmap pages",
+          "description": "List the heatmap pages of a website, optionally for one URL and one segment (browser, country, device, visitor type, referrer). GET /websites/{website-id}/pagelist."
+        },
+        {
+          "name": "mouseflow_list_heatmap_page_urls",
+          "type": "read",
+          "title": "List heatmap page URLs",
+          "description": "List only the page URLs that have heatmap data for a website. GET /websites/{website-id}/pagelist/urls."
+        },
+        {
+          "name": "mouseflow_list_funnels",
+          "type": "read",
+          "title": "List funnels",
+          "description": "List the conversion funnels defined on a website (names, ids and steps). GET /websites/{website-id}/funnels."
+        },
+        {
+          "name": "mouseflow_get_funnel_report",
+          "type": "read",
+          "title": "Get a funnel report",
+          "description": "Get the report for one conversion funnel over an optional date range. GET /websites/{website-id}/funnels/{funnel-id}."
+        },
+        {
+          "name": "mouseflow_list_forms",
+          "type": "read",
+          "title": "List forms",
+          "description": "List the forms tracked on a website for form analytics (names, ids and URLs). GET /websites/{website-id}/forms."
+        },
+        {
+          "name": "mouseflow_get_form_report",
+          "type": "read",
+          "title": "Get a form report",
+          "description": "Get the report for one form over an optional date range. GET /websites/{website-id}/forms/{form-id}."
+        },
+        {
+          "name": "mouseflow_list_feedback_surveys",
+          "type": "read",
+          "title": "List feedback surveys",
+          "description": "List the feedback surveys defined on a website (names, ids and status). GET /websites/{website-id}/feedback."
+        },
+        {
+          "name": "mouseflow_get_feedback_survey",
+          "type": "read",
+          "title": "Get a feedback survey",
+          "description": "Get the details of one feedback survey. GET /websites/{website-id}/feedback/{feedback-id}."
+        },
+        {
+          "name": "mouseflow_list_feedback_responses",
+          "type": "read",
+          "title": "List feedback responses",
+          "description": "List the answers a feedback survey received, optionally within a date range. GET /websites/{website-id}/feedback/{feedback-id}/responses."
+        },
+        {
+          "name": "mouseflow_list_journeys",
+          "type": "read",
+          "title": "List journeys",
+          "description": "List the journey analytics setups of a website (names, ids and focus pages). GET /websites/{website-id}/flows."
+        },
+        {
+          "name": "mouseflow_get_journey",
+          "type": "read",
+          "title": "Get a journey",
+          "description": "Get one journey's definition and its settings. GET /websites/{website-id}/flows/{flow-id}."
+        },
+        {
+          "name": "mouseflow_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "mouseflow_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Mouseflow tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "mouseflow_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Mouseflow (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "mouseflow_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Mouseflow Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run mouseflow_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which recorded sessions on our checkout page had a friction score above 2.5 last week?",
+        "Show the conversion funnel report for our signup funnel for November.",
+        "What did customers answer in our post-purchase feedback survey this month?",
+        "Which form on our site has the most abandonment, and which one should we fix first?"
+      ]
+    },
+    {
+      "slug": "billingo",
+      "name": "Billingo",
+      "category": "accounting",
+      "description": "Read invoices, payments and partners; create and update partners and products in Billingo.",
+      "endpoint": "https://billingo.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Billingo API key"
+          }
+        ],
+        "hint": "Create it in Billingo at **app.billingo.hu/api-key**. Your account needs an active Billingo subscription with API access. A read-only key can read invoices, partners and products. A read/write key can also create and update partners and products. The key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "billingo_get_organization",
+          "type": "read",
+          "title": "Get organization",
+          "description": "Get the Billingo organization that the API key belongs to (its tax number). Use it to confirm which company this connection reads. Billingo API: GET /organization."
+        },
+        {
+          "name": "billingo_list_bank_accounts",
+          "type": "read",
+          "title": "List bank accounts",
+          "description": "List the organization's bank accounts (name, account number, IBAN, SWIFT, currency). Invoices reference these. Billingo API: GET /bank-accounts."
+        },
+        {
+          "name": "billingo_list_document_blocks",
+          "type": "read",
+          "title": "List document blocks",
+          "description": "List document blocks: the numbered invoice series (for example one per year or per type). Invoice list filters use the block id. Billingo API: GET /document-blocks."
+        },
+        {
+          "name": "billingo_get_currency_rate",
+          "type": "read",
+          "title": "Get currency rate",
+          "description": "Get the exchange rate from one currency to another as Billingo uses it (for foreign-currency invoices). Billingo API: GET /currencies?from=&to=."
+        },
+        {
+          "name": "billingo_convert_legacy_id",
+          "type": "read",
+          "title": "Convert legacy id",
+          "description": "Convert an old (v2) Billingo numeric id to its v3 id. Use it when an older record id from before the v3 API is the only id you have. Billingo API: GET /utils/convert-legacy-id/{id}."
+        },
+        {
+          "name": "billingo_list_partners",
+          "type": "read",
+          "title": "List partners",
+          "description": "List partners (customers and suppliers) with name, address, tax number and emails. Use it to find a partner id for invoice lists. Billingo API: GET /partners."
+        },
+        {
+          "name": "billingo_get_partner",
+          "type": "read",
+          "title": "Get a partner",
+          "description": "Get one partner by id. Billingo API: GET /partners/{id}."
+        },
+        {
+          "name": "billingo_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products and services with unit price, currency, VAT and unit. Use it to find a product id. Billingo API: GET /products."
+        },
+        {
+          "name": "billingo_get_product",
+          "type": "read",
+          "title": "Get a product",
+          "description": "Get one product or service by id. Billingo API: GET /products/{id}."
+        },
+        {
+          "name": "billingo_list_documents",
+          "type": "read",
+          "title": "List documents",
+          "description": "List invoices and other documents, filterable by document block, partner, payment method and status, date range and number range (each bound needs both a number and its year). Each item has invoice number, type, gross total, currency, payment status and dates. Billingo API: GET /documents."
+        },
+        {
+          "name": "billingo_get_document",
+          "type": "read",
+          "title": "Get a document",
+          "description": "Get one invoice or document by id: items, totals, partner, dates, payment status, cancelled flag and notification status. Billingo API: GET /documents/{id}."
+        },
+        {
+          "name": "billingo_get_document_public_url",
+          "type": "read",
+          "title": "Get document public link",
+          "description": "Get the public download link of one document (a PDF page anyone with the link can open). Share it only with the document's partner. Billingo API: GET /documents/{id}/public-url."
+        },
+        {
+          "name": "billingo_get_document_payments",
+          "type": "read",
+          "title": "Get document payments",
+          "description": "Get the payment history of one document: each recorded payment with its date, amount and method. Billingo API: GET /documents/{id}/payments."
+        },
+        {
+          "name": "billingo_get_document_online_szamla_status",
+          "type": "read",
+          "title": "Get NAV Online Számla status",
+          "description": "Get the NAV Online Számla reporting status of one document: transaction id, status and any messages from NAV. Billingo API: GET /documents/{id}/online-szamla."
+        },
+        {
+          "name": "billingo_create_partner",
+          "type": "write",
+          "title": "Create a partner",
+          "description": "Create a partner (customer or supplier) with name and address, optionally tax number, emails and bank details. Creates a new record every call. Billingo API: POST /partners."
+        },
+        {
+          "name": "billingo_update_partner",
+          "type": "write",
+          "title": "Update a partner",
+          "description": "Update a partner by id. Billingo's PUT requires name and address, so send both with every update. Billingo API: PUT /partners/{id}."
+        },
+        {
+          "name": "billingo_create_product",
+          "type": "write",
+          "title": "Create a product",
+          "description": "Create a product or service with currency, VAT rate and unit, optionally net unit price. Creates a new record every call. Billingo API: POST /products."
+        },
+        {
+          "name": "billingo_update_product",
+          "type": "write",
+          "title": "Update a product",
+          "description": "Update a product by id. Billingo's PUT takes the full product, so send name, currency, VAT and unit with every update. Billingo API: PUT /products/{id}."
+        },
+        {
+          "name": "billingo_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "billingo_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Billingo tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "billingo_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Billingo (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "billingo_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Billingo Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run billingo_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which invoices from last month are still unpaid?",
+        "Show me the payment history of invoice 1234.",
+        "Create a customer named Acme Kft. in Budapest with this tax number.",
+        "What is the EUR to HUF rate in Billingo right now?"
+      ]
+    },
+    {
+      "slug": "prospeo",
+      "name": "Prospeo",
+      "category": "data-enrichment",
+      "description": "Search people and companies, enrich contacts and check credits in Prospeo.",
+      "endpoint": "https://prospeo.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Prospeo API key"
+          }
+        ],
+        "hint": "Find it in the Prospeo dashboard under **API**. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "prospeo_account_information",
+          "type": "read",
+          "title": "Show account and credits",
+          "description": "Show the Prospeo plan, remaining and used credits, team size and the next quota renewal date. Free: spends no credits. Use it first to check the credit balance. Prospeo: GET /account-information."
+        },
+        {
+          "name": "prospeo_search_suggestions",
+          "type": "read",
+          "title": "Look up valid search values",
+          "description": "Return the canonical values for one search filter, such as a location, job title, technology, industry, NAICS or SIC code, or a company filter field (for example company_integrations_search). Use the results as exact filter values for the search tools. Free: spends no credits. Prospeo: POST /search-suggestions."
+        },
+        {
+          "name": "prospeo_search_person",
+          "type": "write",
+          "title": "Search people",
+          "description": "Find people who match a filter set (job title, seniority, company, location and more). Returns up to 25 people per page with their current job, and person_id values to pass to prospeo_enrich_person. Contact fields in the results are masked: reveal them with the enrich tools. The plan limits which filters you can use (PLAN_REQUIRED). Spends 1 credit per page that returns at least one result. A page your team already paid for within 30 days is free. Prospeo: POST /search-person."
+        },
+        {
+          "name": "prospeo_search_company",
+          "type": "write",
+          "title": "Search companies",
+          "description": "Find companies that match a filter set (industry, headcount, funding, technology, location and more). Returns up to 25 companies per page, with company_id values for the company enrich tools. The plan limits which filters you can use (PLAN_REQUIRED). Spends 1 credit per page that returns at least one result. A page your team already paid for within 30 days is free. Prospeo: POST /search-company."
+        },
+        {
+          "name": "prospeo_enrich_person",
+          "type": "write",
+          "title": "Enrich one person",
+          "description": "Find one person's work email (verified only when only_verified_email is true) and full B2B profile, and the mobile when enrich_mobile is true. Spends credits: 1 per email found, 10 per mobile found (the mobile charge includes the email). Nothing is charged when no match is found, and a record enriched again within 90 days is not charged again. Prospeo: POST /enrich-person."
+        },
+        {
+          "name": "prospeo_bulk_enrich_person",
+          "type": "write",
+          "title": "Enrich up to 50 people",
+          "description": "Enrich up to 50 people in one call. Each record needs a unique identifier you choose; the response uses it to match results to input. Spends credits: 1 per email found, 10 per mobile found (the mobile charge includes the email). Nothing is charged when no match is found, and a record enriched again within 90 days is not charged again. Prospeo: POST /bulk-enrich-person."
+        },
+        {
+          "name": "prospeo_enrich_company",
+          "type": "write",
+          "title": "Enrich one company",
+          "description": "Return one company's full B2B profile (industry, headcount, funding, technology and more). Give a website or LinkedIn URL where you can. Spends 1 credit per matched company. Nothing is charged when no match is found, and a company enriched again within 90 days is not charged again. Prospeo: POST /enrich-company."
+        },
+        {
+          "name": "prospeo_bulk_enrich_company",
+          "type": "write",
+          "title": "Enrich up to 50 companies",
+          "description": "Enrich up to 50 companies in one call. Each record needs a unique identifier you choose. Spends 1 credit per matched company. Nothing is charged when no match is found, and a company enriched again within 90 days is not charged again. Prospeo: POST /bulk-enrich-company."
+        },
+        {
+          "name": "prospeo_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "prospeo_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Prospeo tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "prospeo_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Prospeo (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "prospeo_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Prospeo Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run prospeo_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "How many Prospeo credits do we have left this month?",
+        "Find founders of software companies in Germany and list their titles.",
+        "Find the verified work email of Jane Doe at acme.com.",
+        "Enrich these 20 companies in one bulk call and show which ones matched."
+      ]
+    },
+    {
+      "slug": "omie",
+      "name": "Omie",
+      "category": "business-operations",
+      "description": "Read customers, sales and service orders, stock and receivables in Omie.",
+      "endpoint": "https://omie.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "App Key"
+          },
+          {
+            "label": "App Secret"
+          }
+        ],
+        "hint": "In Omie open Meus aplicativos (an administrator is needed), choose your app, and copy the App Key and App Secret. The app needs the Omie API package. Your keys are used only to call the API on your behalf and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "omie_list_companies",
+          "type": "read",
+          "title": "List companies",
+          "description": "List the company records in the connected Omie app, with their names and ids. Good first call to confirm which company is connected. Omie API: POST /api/v1/geral/empresas/ (ListarEmpresas)."
+        },
+        {
+          "name": "omie_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers and suppliers (clientes e fornecedores) with their codes and tax ids. The date range matches inclusion and change dates; give both dates or neither. Omie API: POST /api/v1/geral/clientes/ (ListarClientes)."
+        },
+        {
+          "name": "omie_get_customer",
+          "type": "read",
+          "title": "Get a customer",
+          "description": "Get one customer or supplier by its Omie code (codigo_cliente_omie) or its integration code (codigo_cliente_integracao). Omie API: POST /api/v1/geral/clientes/ (ConsultarCliente)."
+        },
+        {
+          "name": "omie_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products and services with their codes, descriptions and status. Omie API: POST /api/v1/geral/produtos/ (ListarProdutos)."
+        },
+        {
+          "name": "omie_get_product",
+          "type": "read",
+          "title": "Get a product",
+          "description": "Get one product by its Omie code (codigo_produto) or its integration code (codigo_produto_integracao). Omie API: POST /api/v1/geral/produtos/ (ConsultarProduto)."
+        },
+        {
+          "name": "omie_list_sales_orders",
+          "type": "read",
+          "title": "List sales orders",
+          "description": "List sales orders (pedidos de venda) with customer, date, stage and totals. The date range matches inclusion and change dates; give both dates or neither. Omie API: POST /api/v1/produtos/pedido/ (ListarPedidos)."
+        },
+        {
+          "name": "omie_get_sales_order",
+          "type": "read",
+          "title": "Get a sales order",
+          "description": "Get one sales order by its Omie code (codigo_pedido), its order number (numero_pedido) or its integration code (codigo_pedido_integracao). Omie API: POST /api/v1/produtos/pedido/ (ConsultarPedido)."
+        },
+        {
+          "name": "omie_list_service_orders",
+          "type": "read",
+          "title": "List service orders",
+          "description": "List service orders (ordens de serviço) with customer, status, stage and dates. The date range matches inclusion and change dates; give both dates or neither. Omie API: POST /api/v1/servicos/os/ (ListarOS)."
+        },
+        {
+          "name": "omie_get_service_order",
+          "type": "read",
+          "title": "Get a service order",
+          "description": "Get one service order by its Omie code (nCodOS) or its integration code (cCodIntOS). Omie API: POST /api/v1/servicos/os/ (ConsultarOS)."
+        },
+        {
+          "name": "omie_get_stock_position",
+          "type": "read",
+          "title": "Get stock position",
+          "description": "Get the stock position of one product on a date: quantities per stock location. Give the Omie product id (nIdProduto) or the product code shown in Omie (cCodigo). Omie API: POST /api/v1/estoque/resumo/ (ObterEstoqueProduto)."
+        },
+        {
+          "name": "omie_search_financial_titles",
+          "type": "read",
+          "title": "Search receivables and payables",
+          "description": "Search accounts receivable and payable titles (títulos) by due, issue or customer filters. Omie API: POST /api/v1/financas/pesquisartitulos/ (PesquisarLancamentos)."
+        },
+        {
+          "name": "omie_get_financial_summary",
+          "type": "read",
+          "title": "Get financial summary",
+          "description": "Get the financial summary of the company on a date: bank balances, payables and receivables. Omie API: POST /api/v1/financas/resumo/ (ObterResumoFinancas)."
+        },
+        {
+          "name": "omie_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "omie_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Omie tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "omie_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Omie (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "omie_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Omie Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run omie_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which customers changed in Omie this week?",
+        "Show the sales orders from November and their totals.",
+        "What is the stock position of product 1234 today?",
+        "Which receivables are due in the next 7 days?"
+      ]
     }
   ]
 }
