@@ -292679,6 +292679,459 @@
         "Where did my visitors come from this month: search engines, campaigns or other websites?",
         "How many goal conversions did we get this month, and what was the revenue?"
       ]
+    },
+    {
+      "slug": "quire",
+      "name": "Quire",
+      "category": "project-management",
+      "description": "Search tasks and read projects, comments, members and reminders in Quire.",
+      "endpoint": "https://quire.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "upstream",
+        "fields": [],
+        "hint": "This server reads your organizations, projects, tasks, comments, statuses, tags and reminders. It makes no changes. You can revoke access any time in Quire → Settings → Authorized apps."
+      },
+      "tools": [
+        {
+          "name": "quire_get_current_user",
+          "type": "read",
+          "title": "Get the signed-in user",
+          "description": "Get the Quire account this server is connected to: name, email, id and profile URL. Quire API: GET /api/user/id/me."
+        },
+        {
+          "name": "quire_list_organizations",
+          "type": "read",
+          "title": "List organizations",
+          "description": "List the Quire organizations (workspaces) the user can access. Use the ids with quire_list_projects. Quire API: GET /api/organization/list."
+        },
+        {
+          "name": "quire_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List the projects in one organization that the user authorized. Archived projects are left out unless archived is true. Quire API: GET /api/project/list/id/{organizationId}."
+        },
+        {
+          "name": "quire_get_project",
+          "type": "read",
+          "title": "Get a project",
+          "description": "Get one project by id: name, description, statuses and settings. Quire API: GET /api/project/id/{projectId}."
+        },
+        {
+          "name": "quire_list_project_members",
+          "type": "read",
+          "title": "List project members",
+          "description": "List the members of a project, the current user first. Members who have not authorized this app show only id, oid and name, unless the user granted contacts access. Quire API: GET /api/user/list/project/id/{projectId}."
+        },
+        {
+          "name": "quire_list_statuses",
+          "type": "read",
+          "title": "List statuses",
+          "description": "List the status values of a project (name, color and numeric value). Pass a value to quire_list_tasks or quire_search_tasks as status. Quire API: GET /api/status/list/id/{projectId}."
+        },
+        {
+          "name": "quire_list_tags",
+          "type": "read",
+          "title": "List tags",
+          "description": "List the tags of a project and the global tags of its organization. Use project_id '-' for tags on personal tasks. Quire API: GET /api/tag/list/id/{projectId}."
+        },
+        {
+          "name": "quire_list_tasks",
+          "type": "read",
+          "title": "List root tasks",
+          "description": "List the root tasks of a project. Pages with limit and cursor: when the last item has a cursor, call again with that cursor and the same limit and status. Quire API: GET /api/task/list/id/{projectId}."
+        },
+        {
+          "name": "quire_list_subtasks",
+          "type": "read",
+          "title": "List subtasks",
+          "description": "List the direct subtasks of one task. Pages with limit and cursor like quire_list_tasks. Quire API: GET /api/task/list/id/{projectId}/{taskId}."
+        },
+        {
+          "name": "quire_get_task",
+          "type": "read",
+          "title": "Get a task",
+          "description": "Get one task with its full record: name, description, status, assignees, due date, tags and custom fields. Quire API: GET /api/task/id/{projectId}/{taskId}."
+        },
+        {
+          "name": "quire_search_tasks",
+          "type": "read",
+          "title": "Search tasks",
+          "description": "Search the tasks of a project, most recently edited first. Pass at least one filter; the call returns 400 without one. Default page is 30. Pages with limit and cursor, repeating the same filters (not with sublist). Quire API: GET /api/task/search/id/{projectId}."
+        },
+        {
+          "name": "quire_list_comments",
+          "type": "read",
+          "title": "List task comments",
+          "description": "List all comments of one task, in one response with no paging: pinned first, then newest first. Quire API: GET /api/comment/list/id/{projectId}/{taskId}."
+        },
+        {
+          "name": "quire_list_reminders",
+          "type": "read",
+          "title": "List task reminders",
+          "description": "List the reminders the user can see on one task. Quire API: GET /api/reminder/list/id/task/{projectId}/{taskId}."
+        },
+        {
+          "name": "quire_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "quire_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Quire tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "quire_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Quire (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "quire_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Quire Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run quire_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which tasks are assigned to me in the Marketing project?",
+        "What is the status of the launch project's root tasks?",
+        "Show me the comments on task 42 in project launch-2026.",
+        "List the projects in my organization that are not archived."
+      ]
+    },
+    {
+      "slug": "callrail",
+      "name": "CallRail",
+      "category": "marketing",
+      "description": "Read calls, trackers and call summaries; update calls and create tags in CallRail.",
+      "endpoint": "https://callrail.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "CallRail API key"
+          },
+          {
+            "label": "CallRail account id (optional if your key sees one account)",
+            "optional": true
+          }
+        ],
+        "hint": "Create the key in CallRail → **Settings → API** (it is tied to your user and has your access). The account id is the ACC… or numeric id of the account you want to use. Leave it blank only if your key sees exactly one account."
+      },
+      "tools": [
+        {
+          "name": "callrail_list_accounts",
+          "type": "read",
+          "title": "List accounts",
+          "description": "List the CallRail accounts this API key can access, with their ids and HIPAA flag. Use it to check which account id to use. CallRail API: GET /v3/a.json."
+        },
+        {
+          "name": "callrail_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Get the connected CallRail account: name, id and recording settings. CallRail API: GET /v3/a/{account_id}.json."
+        },
+        {
+          "name": "callrail_list_calls",
+          "type": "read",
+          "title": "List calls",
+          "description": "List phone calls for the account with caller, source, duration, answer status and lead status. Filter by date range, company, tracking number, answer status or direction. CallRail API: GET /v3/a/{account_id}/calls.json."
+        },
+        {
+          "name": "callrail_get_call",
+          "type": "read",
+          "title": "Get call",
+          "description": "Get one call by id with its caller, source, tags, notes and milestones. CallRail API: GET /v3/a/{account_id}/calls/{call_id}.json."
+        },
+        {
+          "name": "callrail_get_call_recording",
+          "type": "read",
+          "title": "Get call recording",
+          "description": "Get a temporary MP3 URL for one call recording. The URL expires, so play or download it at once. For HIPAA accounts the URL is not a link. CallRail API: GET /v3/a/{account_id}/calls/{call_id}/recording.json."
+        },
+        {
+          "name": "callrail_call_summary",
+          "type": "read",
+          "title": "Call summary",
+          "description": "Summarise calls: totals, missed, answered, first-time callers, average duration and leads, optionally grouped by source, tracker, keyword, campaign, landing page or company. CallRail API: GET /v3/a/{account_id}/calls/summary.json."
+        },
+        {
+          "name": "callrail_list_companies",
+          "type": "read",
+          "title": "List companies",
+          "description": "List the account's companies (sub-accounts that own trackers). CallRail API: GET /v3/a/{account_id}/companies.json."
+        },
+        {
+          "name": "callrail_list_trackers",
+          "type": "read",
+          "title": "List trackers",
+          "description": "List tracking numbers (trackers) with their type (session or source), status and destination number. CallRail API: GET /v3/a/{account_id}/trackers.json."
+        },
+        {
+          "name": "callrail_list_tags",
+          "type": "read",
+          "title": "List tags",
+          "description": "List call tags at account or company level. CallRail API: GET /v3/a/{account_id}/tags.json."
+        },
+        {
+          "name": "callrail_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List users on the account with their role (admin, manager, reporting). CallRail API: GET /v3/a/{account_id}/users.json."
+        },
+        {
+          "name": "callrail_update_call",
+          "type": "write",
+          "title": "Update call",
+          "description": "Change a call: its tags, note, value, lead status, customer name or spam flag. Only fields you pass change. Tags replace existing tags unless append_tags is true. CallRail API: PUT /v3/a/{account_id}/calls/{call_id}.json."
+        },
+        {
+          "name": "callrail_create_tag",
+          "type": "write",
+          "title": "Create tag",
+          "description": "Create a call tag for a company, with an optional colour. Creating the same name again makes a second tag. CallRail API: POST /v3/a/{account_id}/tags.json."
+        },
+        {
+          "name": "callrail_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "callrail_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the CallRail tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "callrail_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for CallRail (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "callrail_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's CallRail Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run callrail_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which tracking numbers brought in the most answered calls last month?",
+        "List the missed calls from yesterday and their caller names.",
+        "Tag the call CAL… as Existing Customer and add a note.",
+        "Give me a summary of calls grouped by source for this year."
+      ]
+    },
+    {
+      "slug": "signnow",
+      "name": "signNow",
+      "category": "esignature",
+      "description": "Read documents, signing history, filled fields and templates in signNow.",
+      "endpoint": "https://signnow.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "signNow API key"
+          }
+        ],
+        "hint": "Find it in the signNow API dashboard: **Apps and Keys**, select your app, then **API Keys**. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "signnow_get_user",
+          "type": "read",
+          "title": "Get the signed-in user",
+          "description": "Return the profile of the account that owns the API key. Good first call to check the connection. signNow API: GET /user."
+        },
+        {
+          "name": "signnow_list_folders",
+          "type": "read",
+          "title": "List folders",
+          "description": "List the folders of the signed-in account. signNow API: GET /user/folder."
+        },
+        {
+          "name": "signnow_list_event_subscriptions",
+          "type": "read",
+          "title": "List event subscriptions",
+          "description": "List the webhook event subscriptions (callback URLs and the events they receive). signNow API: GET /v2/event-subscriptions."
+        },
+        {
+          "name": "signnow_list_documents",
+          "type": "read",
+          "title": "List documents",
+          "description": "List the documents of the signed-in account (documents and templates, with their status). signNow API: GET /user/documents."
+        },
+        {
+          "name": "signnow_get_document",
+          "type": "read",
+          "title": "Get a document",
+          "description": "Return one document: its name, fields, signers and signing status. signNow API: GET /document/{document_id}."
+        },
+        {
+          "name": "signnow_get_document_history",
+          "type": "read",
+          "title": "Get document history",
+          "description": "Return the audit history of a document: who did what and when (sent, viewed, signed, declined). signNow API: GET /document/{document_id}/historyfull."
+        },
+        {
+          "name": "signnow_get_document_fields",
+          "type": "read",
+          "title": "Get field values of a completed document",
+          "description": "Return the values that signers filled in on a completed document. signNow API: GET /v2/documents/{document_id}/fields."
+        },
+        {
+          "name": "signnow_list_document_roles",
+          "type": "read",
+          "title": "List document roles",
+          "description": "List the signer and viewer roles of a document. signNow API: GET /v2/documents/{document_id}/roles."
+        },
+        {
+          "name": "signnow_list_freeform_invites",
+          "type": "read",
+          "title": "List freeform invites of a document",
+          "description": "List the freeform signing invites sent for a document, with their recipients. signNow API: GET /v2/documents/{document_id}/free-form-invites."
+        },
+        {
+          "name": "signnow_list_document_groups",
+          "type": "read",
+          "title": "List document groups",
+          "description": "List the document groups (multi-document packets) of the signed-in account. signNow API: GET /user/documentgroups."
+        },
+        {
+          "name": "signnow_get_document_group",
+          "type": "read",
+          "title": "Get a document group",
+          "description": "Return one document group with its documents, fields and invites. signNow API: GET /v2/document-groups/{document_group_id}."
+        },
+        {
+          "name": "signnow_list_document_group_templates",
+          "type": "read",
+          "title": "List document group templates",
+          "description": "List the document group templates (reusable multi-document packets) of the signed-in account. signNow API: GET /user/documentgroup/templates."
+        },
+        {
+          "name": "signnow_get_template_routing",
+          "type": "read",
+          "title": "Get template recipients and routing",
+          "description": "Return the recipient roles and signing order of a template. signNow API: GET /document/{template_id}/template/routing/detail."
+        },
+        {
+          "name": "signnow_list_template_copies",
+          "type": "read",
+          "title": "List documents created from a template",
+          "description": "List the documents that were created from one template, with their signing status. signNow API: GET /v2/templates/{template_id}/copies."
+        },
+        {
+          "name": "signnow_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "signnow_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the signNow tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "signnow_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for signNow (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "signnow_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's signNow Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run signnow_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of our documents are still waiting for a signature?",
+        "Show me the audit history of the sales agreement we sent last week.",
+        "What did the client fill in on the completed onboarding form?",
+        "Which templates have we used to create documents this month?"
+      ]
     }
   ]
 }

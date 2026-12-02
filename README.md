@@ -1752,6 +1752,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Icypeas](servers/icypeas/) | data-enrichment | 19 | API token | [servers/icypeas/](servers/icypeas/) |
 | [PushEngage](servers/pushengage/) | notifications | 16 | API token | [servers/pushengage/](servers/pushengage/) |
 | [Matomo](servers/matomo/) | analytics | 22 | API token | [servers/matomo/](servers/matomo/) |
+| [Quire](servers/quire/) | project-management | 17 | OAuth | [servers/quire/](servers/quire/) |
+| [CallRail](servers/callrail/) | marketing | 16 | API token | [servers/callrail/](servers/callrail/) |
+| [signNow](servers/signnow/) | esignature | 18 | API token | [servers/signnow/](servers/signnow/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
