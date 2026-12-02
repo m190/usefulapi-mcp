@@ -297730,6 +297730,733 @@
         "Create an opportunity for Acme Ltd with a budget of 12000 in the first pipeline stage.",
         "Show the time logged by each team member last month."
       ]
+    },
+    {
+      "slug": "sendcloud",
+      "name": "Sendcloud",
+      "category": "shipping",
+      "description": "Read shipments, parcels, orders, returns and service points in Sendcloud.",
+      "endpoint": "https://sendcloud.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Sendcloud Public key"
+          },
+          {
+            "label": "Sendcloud Private key"
+          }
+        ],
+        "hint": "Find both in Sendcloud → **Settings → Integrations** (create an API integration). Your keys are used only to call the API on your behalf and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "sendcloud_get_organization",
+          "type": "read",
+          "title": "Get organization",
+          "description": "Retrieve information about the Sendcloud organization that the API keys belong to. Good first call to confirm the connection. API v3: GET /organization."
+        },
+        {
+          "name": "sendcloud_list_shipments",
+          "type": "read",
+          "title": "List shipments",
+          "description": "List shipments, filtered by status, tracking number, external reference, order number, integration or update/announce time. Paginated: pass next_cursor back as cursor. API v3: GET /shipments."
+        },
+        {
+          "name": "sendcloud_get_shipment",
+          "type": "read",
+          "title": "Get shipment",
+          "description": "Retrieve one shipment by its id, with its parcels and status. API v3: GET /shipments/{id}."
+        },
+        {
+          "name": "sendcloud_track_parcel",
+          "type": "read",
+          "title": "Track parcel",
+          "description": "Retrieve tracking information for one parcel by its tracking number. API v3: GET /parcels/tracking/{tracking_number}."
+        },
+        {
+          "name": "sendcloud_list_parcel_statuses",
+          "type": "read",
+          "title": "List parcel statuses",
+          "description": "List the parcel status values Sendcloud uses. Use them as filters for sendcloud_list_shipments. Returns use their own lowercase values (see sendcloud_list_returns). API v3: GET /parcels/statuses."
+        },
+        {
+          "name": "sendcloud_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List incoming orders, filtered by integration, order number, order id, status, or creation and update time. Paginated: pass next_cursor back as cursor. API v3: GET /orders."
+        },
+        {
+          "name": "sendcloud_get_order",
+          "type": "read",
+          "title": "Get order",
+          "description": "Retrieve one order by its id, with its address and items. API v3: GET /orders/{id}."
+        },
+        {
+          "name": "sendcloud_list_returns",
+          "type": "read",
+          "title": "List returns",
+          "description": "List returns created between two datetimes, optionally by parent parcel status. from_date and to_date are required. Paginated: pass next_cursor back as cursor. API v3: GET /returns."
+        },
+        {
+          "name": "sendcloud_get_return",
+          "type": "read",
+          "title": "Get return",
+          "description": "Retrieve one return by its id. API v3: GET /returns/{id}."
+        },
+        {
+          "name": "sendcloud_list_sender_addresses",
+          "type": "read",
+          "title": "List sender addresses",
+          "description": "List the sender addresses configured in the account. Paginated: pass next_cursor back as cursor. API v3: GET /addresses/sender-addresses."
+        },
+        {
+          "name": "sendcloud_list_brands",
+          "type": "read",
+          "title": "List brands",
+          "description": "List the brands configured in the account, with their properties. Paginated: pass next_cursor back as cursor. API v3: GET /brands."
+        },
+        {
+          "name": "sendcloud_list_pickups",
+          "type": "read",
+          "title": "List pickups",
+          "description": "List scheduled carrier pickups for the account. API v3: GET /pickups."
+        },
+        {
+          "name": "sendcloud_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List the Sendcloud invoices for the account (billing for shipping and platform fees). Paginated: pass next_cursor back as cursor. API v3: GET /invoices."
+        },
+        {
+          "name": "sendcloud_list_service_points",
+          "type": "read",
+          "title": "List service points",
+          "description": "List carrier service points (pickup and drop-off points) in a country, optionally near an address and filtered by carrier. API v3: GET /service-points."
+        },
+        {
+          "name": "sendcloud_list_events",
+          "type": "read",
+          "title": "List events",
+          "description": "List change events (create, update, delete) for shipments in the account, after a start time. Paginated: pass next_cursor back as cursor. API v3: GET /events."
+        },
+        {
+          "name": "sendcloud_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "sendcloud_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Sendcloud tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "sendcloud_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Sendcloud (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "sendcloud_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Sendcloud Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run sendcloud_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of today's shipments are still waiting to be sent?",
+        "Track parcel 3SBCTEST123 and tell me its latest status.",
+        "List the returns from last week that are still in transit.",
+        "Find the nearest PostNL service points in Eindhoven."
+      ]
+    },
+    {
+      "slug": "shiphero",
+      "name": "ShipHero",
+      "category": "logistics",
+      "description": "Read orders, stock, shipments, returns and warehouse locations in ShipHero.",
+      "endpoint": "https://shiphero.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "ShipHero Bearer Token"
+          }
+        ],
+        "hint": "In ShipHero, open **Dashboard → Users**, click **+ Add Third-Party Developer**, then copy the **Bearer Token**. It expires after 28 days; create a new one then. Your token is used only to call the API on your behalf and to derive a private account id."
+      },
+      "tools": [
+        {
+          "name": "shiphero_get_account",
+          "type": "read",
+          "title": "Get the connected account",
+          "description": "Show the ShipHero user and account behind the access token: user id, email, and account id, whether the account is a 3PL, and whether it runs several warehouses. Good first call to check the connection. ShipHero GraphQL: me."
+        },
+        {
+          "name": "shiphero_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List orders with status, totals, hold-related tags and dates. Filter by order number, store order id, SKU, email, fulfillment status, warehouse, tag, or update/order-date range. Use shiphero_get_order for shipping address and line items. ShipHero GraphQL: orders."
+        },
+        {
+          "name": "shiphero_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Get one order by its ShipHero id (from shiphero_list_orders), with the shipping address, totals, tags and line items (SKU, quantity, fulfillment status, warehouse). ShipHero GraphQL: order."
+        },
+        {
+          "name": "shiphero_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products (SKUs) with name, barcode, price and kit or dropship flags. Filter by SKU, tag, or update range. Use shiphero_get_product for stock per warehouse. ShipHero GraphQL: products."
+        },
+        {
+          "name": "shiphero_get_product",
+          "type": "read",
+          "title": "Get a product and its stock",
+          "description": "Get one product by id, SKU or barcode, with stock per warehouse: on hand, allocated, available, backorder and in-tote quantities. Give one of id, sku or barcode. ShipHero GraphQL: product."
+        },
+        {
+          "name": "shiphero_list_shipments",
+          "type": "read",
+          "title": "List shipments",
+          "description": "List shipments with the order they belong to, warehouse, creation date and shipped or delivered flags. Filter by order id, date range, or customer account (3PL). Use shiphero_get_shipment for tracking numbers. ShipHero GraphQL: shipments."
+        },
+        {
+          "name": "shiphero_get_shipment",
+          "type": "read",
+          "title": "Get a shipment",
+          "description": "Get one shipment by ShipHero id, with its shipping labels (carrier, tracking number, status) and line items. ShipHero GraphQL: shipment."
+        },
+        {
+          "name": "shiphero_list_returns",
+          "type": "read",
+          "title": "List returns",
+          "description": "List returns (RMAs) with their order, reason, status and label type. Filter by order id, warehouse, or update range. ShipHero GraphQL: returns."
+        },
+        {
+          "name": "shiphero_get_return",
+          "type": "read",
+          "title": "Get a return",
+          "description": "Get one return by ShipHero id, with its status, reason, label type, label cost and return labels (carrier and tracking number). ShipHero GraphQL: return."
+        },
+        {
+          "name": "shiphero_list_locations",
+          "type": "read",
+          "title": "List warehouse locations",
+          "description": "List warehouse bin locations with their zone, type, and whether they are pickable or sellable. Filter by warehouse, SKU, name, or pickable and sellable flags. ShipHero GraphQL: locations."
+        },
+        {
+          "name": "shiphero_list_vendors",
+          "type": "read",
+          "title": "List vendors",
+          "description": "List the vendors (suppliers) of the account with name, email, account number and currency. Use them with purchase order data. ShipHero GraphQL: vendors."
+        },
+        {
+          "name": "shiphero_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "shiphero_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the ShipHero tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "shiphero_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for ShipHero (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "shiphero_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's ShipHero Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run shiphero_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which SKUs are low on stock in our warehouse right now?",
+        "Show me orders that are still pending and were placed this week.",
+        "What is the tracking number and status of the shipment for order 10582?",
+        "List the returns opened in the last seven days and their reasons."
+      ]
+    },
+    {
+      "slug": "dwolla",
+      "name": "Dwolla",
+      "category": "payments",
+      "description": "Read accounts, customers, transfers, mass payments and alerts in Dwolla.",
+      "endpoint": "https://dwolla.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Dwolla environment"
+          },
+          {
+            "label": "Application key (client ID)"
+          },
+          {
+            "label": "Application secret (client secret)"
+          }
+        ],
+        "hint": "In the Dwolla dashboard open **Applications** and copy the key and secret. Sandbox and production keys differ, so pick the matching environment. Production keys work only after Dwolla approves the application. Keep the application's IP allowlist empty, because this server calls Dwolla from changing addresses. Your credentials are used only to call the API on your behalf and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "dwolla_get_account",
+          "type": "read",
+          "title": "Get the account",
+          "description": "Retrieve the application's own Dwolla account: status, type and balance links. GET /accounts/{id}."
+        },
+        {
+          "name": "dwolla_list_account_transfers",
+          "type": "read",
+          "title": "List account transfers",
+          "description": "List and search transfers on the application's account, newest first. Filter by status, date range or amount. GET /accounts/{id}/transfers."
+        },
+        {
+          "name": "dwolla_list_account_funding_sources",
+          "type": "read",
+          "title": "List account funding sources",
+          "description": "List the funding sources (balances and bank accounts) of the application's account. GET /accounts/{id}/funding-sources."
+        },
+        {
+          "name": "dwolla_list_account_mass_payments",
+          "type": "read",
+          "title": "List account mass payments",
+          "description": "List the mass payment batches sent from the application's account. GET /accounts/{id}/mass-payments."
+        },
+        {
+          "name": "dwolla_search_customers",
+          "type": "read",
+          "title": "Search customers",
+          "description": "Search and list customers (personal and business) of the application. Use the search text or a status filter. GET /customers."
+        },
+        {
+          "name": "dwolla_get_customer",
+          "type": "read",
+          "title": "Get a customer",
+          "description": "Retrieve one customer: name, type, status and verification details. GET /customers/{id}."
+        },
+        {
+          "name": "dwolla_list_customer_transfers",
+          "type": "read",
+          "title": "List customer transfers",
+          "description": "List and search transfers that belong to one customer. GET /customers/{id}/transfers."
+        },
+        {
+          "name": "dwolla_list_customer_funding_sources",
+          "type": "read",
+          "title": "List customer funding sources",
+          "description": "List one customer's funding sources (bank accounts and cards). GET /customers/{id}/funding-sources."
+        },
+        {
+          "name": "dwolla_list_customer_mass_payments",
+          "type": "read",
+          "title": "List customer mass payments",
+          "description": "List mass payments that one customer took part in. GET /customers/{id}/mass-payments."
+        },
+        {
+          "name": "dwolla_list_customer_beneficial_owners",
+          "type": "read",
+          "title": "List beneficial owners",
+          "description": "List the beneficial owners recorded for a business customer. Contains personal data. GET /customers/{id}/beneficial-owners."
+        },
+        {
+          "name": "dwolla_get_beneficial_ownership_status",
+          "type": "read",
+          "title": "Get beneficial ownership status",
+          "description": "Retrieve whether a business customer has certified its beneficial ownership. GET /customers/{id}/beneficial-ownership."
+        },
+        {
+          "name": "dwolla_list_customer_documents",
+          "type": "read",
+          "title": "List customer documents",
+          "description": "List the verification documents uploaded for a customer, with their review status. GET /customers/{id}/documents."
+        },
+        {
+          "name": "dwolla_get_document",
+          "type": "read",
+          "title": "Get a verification document",
+          "description": "Retrieve one verification document's metadata and review status. GET /documents/{id}."
+        },
+        {
+          "name": "dwolla_get_funding_source",
+          "type": "read",
+          "title": "Get a funding source",
+          "description": "Retrieve one funding source (bank account, card or balance): type, status and name. GET /funding-sources/{id}."
+        },
+        {
+          "name": "dwolla_get_funding_source_balance",
+          "type": "read",
+          "title": "Get a funding source balance",
+          "description": "Retrieve the balance of one funding source (a Dwolla balance). GET /funding-sources/{id}/balance."
+        },
+        {
+          "name": "dwolla_get_transfer",
+          "type": "read",
+          "title": "Get a transfer",
+          "description": "Retrieve one transfer: amount, status, source, destination and timestamps. GET /transfers/{id}."
+        },
+        {
+          "name": "dwolla_get_transfer_failure",
+          "type": "read",
+          "title": "Get a transfer failure reason",
+          "description": "Explain why one transfer failed: the Dwolla code and a plain description. GET /transfers/{id}/failure."
+        },
+        {
+          "name": "dwolla_list_transfer_fees",
+          "type": "read",
+          "title": "List transfer fees",
+          "description": "List the fees charged on one transfer. GET /transfers/{id}/fees."
+        },
+        {
+          "name": "dwolla_get_mass_payment",
+          "type": "read",
+          "title": "Get a mass payment",
+          "description": "Retrieve one mass payment batch: status, totals and funding source. GET /mass-payments/{id}."
+        },
+        {
+          "name": "dwolla_list_mass_payment_items",
+          "type": "read",
+          "title": "List mass payment items",
+          "description": "List the individual payments in one mass payment batch, with optional status filter. GET /mass-payments/{id}/items."
+        },
+        {
+          "name": "dwolla_list_events",
+          "type": "read",
+          "title": "List events",
+          "description": "List recent platform events (for example transfer and customer status changes), newest first. GET /events."
+        },
+        {
+          "name": "dwolla_get_event",
+          "type": "read",
+          "title": "Get an event",
+          "description": "Retrieve one platform event with its resource link. GET /events/{id}."
+        },
+        {
+          "name": "dwolla_list_alerts",
+          "type": "read",
+          "title": "List alerts",
+          "description": "List the application's alerts (for example failed deposits), open or resolved. GET /alerts."
+        },
+        {
+          "name": "dwolla_list_webhook_subscriptions",
+          "type": "read",
+          "title": "List webhook subscriptions",
+          "description": "List the webhook subscriptions of the application: target URL and paused state. GET /webhook-subscriptions."
+        },
+        {
+          "name": "dwolla_list_business_classifications",
+          "type": "read",
+          "title": "List business classifications",
+          "description": "List the business classifications Dwolla accepts when a business customer is created. GET /business-classifications."
+        },
+        {
+          "name": "dwolla_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "dwolla_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Dwolla tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "dwolla_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Dwolla (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "dwolla_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Dwolla Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run dwolla_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which transfers failed this week, and why did each one fail?",
+        "Show the balance of our main Dwolla funding source.",
+        "List the customers still waiting for identity verification.",
+        "Which mass payment batches are still pending, and how many items are unprocessed?"
+      ]
+    },
+    {
+      "slug": "ticket-tailor",
+      "name": "Ticket Tailor",
+      "category": "commerce",
+      "description": "Read events, orders, tickets, check-ins, discounts and vouchers in Ticket Tailor.",
+      "endpoint": "https://ticket-tailor.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Ticket Tailor API key"
+          }
+        ],
+        "hint": "Find it in Ticket Tailor → **box office settings → API**. The key only reaches the box office that issued it. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "tickettailor_get_api_key",
+          "type": "read",
+          "title": "Check API key",
+          "description": "Return the name and roles of the API key in use, so you can see which box office and endpoints it can reach. Ticket Tailor API: GET /v1/api_key."
+        },
+        {
+          "name": "tickettailor_get_overview",
+          "type": "read",
+          "title": "Box office overview",
+          "description": "Get summary statistics for the box office (sales and attendance totals). Ticket Tailor API: GET /v1/overview."
+        },
+        {
+          "name": "tickettailor_list_events",
+          "type": "read",
+          "title": "List events",
+          "description": "List the events in the box office with their dates, status and sales settings. Good first call to find an event id. Ticket Tailor API: GET /v1/events."
+        },
+        {
+          "name": "tickettailor_get_event",
+          "type": "read",
+          "title": "Get an event",
+          "description": "Get one event by id, with its details and settings. Ticket Tailor API: GET /v1/events/{event_id}."
+        },
+        {
+          "name": "tickettailor_list_event_series",
+          "type": "read",
+          "title": "List event series",
+          "description": "List the event series (recurring or grouped events) in the box office. Ticket Tailor API: GET /v1/event_series."
+        },
+        {
+          "name": "tickettailor_list_event_series_overrides",
+          "type": "read",
+          "title": "List event series overrides",
+          "description": "List the overrides (changes to single dates) of one event series. Ticket Tailor API: GET /v1/event_series/{event_series_id}/overrides."
+        },
+        {
+          "name": "tickettailor_list_event_series_waitlist",
+          "type": "read",
+          "title": "List event series waitlist",
+          "description": "List the waitlist signups for one event series. Ticket Tailor API: GET /v1/event_series/{event_series_id}/waitlist_signups."
+        },
+        {
+          "name": "tickettailor_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List orders in the box office, with buyer, totals and status. Ticket Tailor API: GET /v1/orders."
+        },
+        {
+          "name": "tickettailor_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Get one order by id, including its items, buyer and payment status. Ticket Tailor API: GET /v1/orders/{order_id}."
+        },
+        {
+          "name": "tickettailor_list_issued_tickets",
+          "type": "read",
+          "title": "List issued tickets",
+          "description": "List the individual tickets issued in the box office (one per attendee seat). Ticket Tailor API: GET /v1/issued_tickets."
+        },
+        {
+          "name": "tickettailor_list_check_ins",
+          "type": "read",
+          "title": "List check-ins",
+          "description": "List the check-ins recorded at the door (who was scanned in, and when). Ticket Tailor API: GET /v1/check_ins."
+        },
+        {
+          "name": "tickettailor_list_holds",
+          "type": "read",
+          "title": "List holds",
+          "description": "List the holds (tickets reserved for manual sales, not yet paid). Ticket Tailor API: GET /v1/holds."
+        },
+        {
+          "name": "tickettailor_list_membership_types",
+          "type": "read",
+          "title": "List membership types",
+          "description": "List the membership types the box office sells (validity, benefits). Ticket Tailor API: GET /v1/membership_types."
+        },
+        {
+          "name": "tickettailor_list_issued_memberships",
+          "type": "read",
+          "title": "List issued memberships",
+          "description": "List the memberships issued to members (status and validity dates). Ticket Tailor API: GET /v1/issued_memberships."
+        },
+        {
+          "name": "tickettailor_list_discounts",
+          "type": "read",
+          "title": "List discount codes",
+          "description": "List the discount codes in the box office. Ticket Tailor API: GET /v1/discounts."
+        },
+        {
+          "name": "tickettailor_list_vouchers",
+          "type": "read",
+          "title": "List vouchers",
+          "description": "List the vouchers (gift cards and promotional vouchers) in the box office. Ticket Tailor API: GET /v1/vouchers."
+        },
+        {
+          "name": "tickettailor_list_voucher_codes",
+          "type": "read",
+          "title": "List voucher codes",
+          "description": "List the codes generated for one voucher. Ticket Tailor API: GET /v1/vouchers/{voucher_id}/codes."
+        },
+        {
+          "name": "tickettailor_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List the merchandise and add-on products the box office sells. Ticket Tailor API: GET /v1/products."
+        },
+        {
+          "name": "tickettailor_list_checkout_forms",
+          "type": "read",
+          "title": "List checkout forms",
+          "description": "List the checkout forms (custom questions asked at purchase). Ticket Tailor API: GET /v1/checkout_forms."
+        },
+        {
+          "name": "tickettailor_list_stores",
+          "type": "read",
+          "title": "List stores",
+          "description": "List the stores (sales channels) of the box office. Ticket Tailor API: GET /v1/stores."
+        },
+        {
+          "name": "tickettailor_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "tickettailor_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Ticket Tailor tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "tickettailor_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Ticket Tailor (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "tickettailor_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Ticket Tailor Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run tickettailor_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which events in our box office are on in the next 30 days, and how many tickets have sold?",
+        "Show me the orders placed in the last week that are not yet paid.",
+        "How many people checked in to the Saturday event so far?",
+        "List the discount codes and vouchers that are still active."
+      ]
     }
   ]
 }

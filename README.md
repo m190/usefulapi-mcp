@@ -1783,6 +1783,10 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Bitrise](servers/bitrise/) | dev-infra | 23 | API token | [servers/bitrise/](servers/bitrise/) |
 | [incident.io](servers/incidentio/) | monitoring | 22 | API token | [servers/incidentio/](servers/incidentio/) |
 | [Flowlu](servers/flowlu/) | crm | 29 | API token | [servers/flowlu/](servers/flowlu/) |
+| [Sendcloud](servers/sendcloud/) | shipping | 19 | API token | [servers/sendcloud/](servers/sendcloud/) |
+| [ShipHero](servers/shiphero/) | logistics | 15 | API token | [servers/shiphero/](servers/shiphero/) |
+| [Dwolla](servers/dwolla/) | payments | 29 | API token | [servers/dwolla/](servers/dwolla/) |
+| [Ticket Tailor](servers/ticket-tailor/) | commerce | 24 | API token | [servers/ticket-tailor/](servers/ticket-tailor/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
