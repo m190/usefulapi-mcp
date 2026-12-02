@@ -56,6 +56,8 @@ keys in config files.
 | `aircall_get_call_topics` | read | Get call topics |
 | `aircall_get_call_summary` | read | Get call summary |
 | `aircall_get_call_action_items` | read | Get call action items |
+| `aircall_get_call_evaluations` | read | Get call evaluations |
+| `aircall_get_call_predicted_csat` | read | Get call predicted CSAT |
 | `aircall_create_contact` | **write** | Create contact |
 | `aircall_update_contact` | **write** | Update contact |
 | `aircall_add_call_comment` | **write** | Add call comment |

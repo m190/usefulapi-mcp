@@ -45,6 +45,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `recruitee_get_offer` | read | Get one job |
 | `recruitee_get_pipeline_template` | read | Get a hiring pipeline |
 | `recruitee_list_departments` | read | List departments |
+| `recruitee_list_locations` | read | List locations |
 | `recruitee_list_tags` | read | List candidate tags |
 | `recruitee_list_disqualify_reasons` | read | List disqualify reasons |
 | `recruitee_list_tasks` | read | List tasks |
@@ -57,6 +58,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `recruitee_assign_candidate_to_offer` | **write** | Add a candidate to a job |
 | `recruitee_move_candidate_stage` | **write** | Move a candidate to another stage |
 | `recruitee_create_task` | **write** | Create a task |
+| `recruitee_create_job` | **write** | Create a job |
 | `recruitee_usage_status` | meta | Usage status (free-tier meter) |
 | `recruitee_request_feature` | meta | Request a missing feature |
 | `recruitee_upgrade` | meta | Upgrade to Pro or Pro+ |

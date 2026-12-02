@@ -753,6 +753,18 @@
           "description": "Get the AI-extracted action items / follow-ups from a call (Aircall AI Voice feature). Aircall REST: GET /calls/{id}/action_items."
         },
         {
+          "name": "aircall_get_call_evaluations",
+          "type": "read",
+          "title": "Get call evaluations",
+          "description": "Get the QA scorecard evaluations of a call, scored by AI or a supervisor. Requires the company's AI Assist or AI Assist Pro add-on. Aircall REST: GET /calls/{id}/evaluations."
+        },
+        {
+          "name": "aircall_get_call_predicted_csat",
+          "type": "read",
+          "title": "Get call predicted CSAT",
+          "description": "Get the predicted customer satisfaction (CSAT) score of a call, with the drivers behind it. Aircall REST: GET /calls/{id}/predicted_csat."
+        },
+        {
           "name": "aircall_create_contact",
           "type": "write",
           "title": "Create contact",
@@ -801,7 +813,7 @@
           "description": "Cancel the caller's Aircall Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run aircall_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.40.5",
+      "version": "1.41.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -33679,6 +33691,12 @@
           "description": "List the company's departments with their ids and job counts. Returns 25 per call by default: pass limit (1-100) and offset, and continue with next_offset until it is null (total gives the count). Recruitee: GET /c/{company_id}/departments."
         },
         {
+          "name": "recruitee_list_locations",
+          "type": "read",
+          "title": "List locations",
+          "description": "List the company's locations with their ids. Use these ids as location_ids when you create a job. Filter with scope (active, archived or all). Paginated with limit + page (default 60 per page). Recruitee: GET /c/{company_id}/locations."
+        },
+        {
           "name": "recruitee_list_tags",
           "type": "read",
           "title": "List candidate tags",
@@ -33751,6 +33769,12 @@
           "description": "WRITE: create a recruiting task, optionally about a candidate, assigned to team members (admin ids from recruitee_list_team_members), with an optional due date. Recruitee: POST /c/{company_id}/tasks."
         },
         {
+          "name": "recruitee_create_job",
+          "type": "write",
+          "title": "Create a job",
+          "description": "WRITE: create a job (kind job, the default) or a talent pool (kind talent_pool). Needs a title, description and at least one location; a job also needs requirements (optional for a talent pool). Get location ids from recruitee_list_locations and department ids from recruitee_list_departments. When you set a work model, at least one of on_site, hybrid or remote must be true. Ask the user before calling this. Recruitee: POST /c/{company_id}/offers."
+        },
+        {
           "name": "recruitee_usage_status",
           "type": "meta",
           "title": "Usage status (free-tier meter)",
@@ -33775,7 +33799,7 @@
           "description": "Cancel the caller's Recruitee Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run recruitee_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.43.1",
+      "version": "1.44.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -84473,6 +84497,24 @@
           "description": "WRITE: create a sales invoice for a customer. status defaults to draft (nothing posted to the ledger), status ready finalizes it and affects the books. payment_mode credit needs term_items, cash needs deposit_items. Companies with MyInvois submission switched on must pass myinvois_action when status is ready: NORMAL (not sent), EXTERNAL (already validated elsewhere) or VALIDATE (submits the invoice to LHDN MyInvois, which cannot be taken back). Look up contact, account, term and tax code ids first. POST /sales/invoices."
         },
         {
+          "name": "bukku_create_sales_document",
+          "type": "write",
+          "title": "Create sales document",
+          "description": "WRITE: create a sales quote, order, delivery order or credit note for a customer. status defaults to draft (nothing posted); ready finalizes it. A credit_note previews until confirm is true: ask the user before confirm true. term_items apply to quote and order only; link_items (invoices the credit applies to) to credit_note only; myinvois_action to a credit_note with status ready only. Look up contact, account and tax code ids first. POST /sales/quotes, /sales/orders, /sales/delivery_orders or /sales/credit_notes."
+        },
+        {
+          "name": "bukku_create_purchase_document",
+          "type": "write",
+          "title": "Create purchase document",
+          "description": "WRITE: create a purchase order, bill, goods received note, payment or refund for a supplier, or for an employee on a payment or claim bill. A bill needs payment_mode: cash (needs deposit_items), credit (term_id or due_date) or claim (employee contact_id, supplier contact2_id). A payment needs amount and deposit_items; a refund needs deposit_items and records cash received, never money paid out. payment and refund preview until confirm is true; a bill with deposit_items or myinvois_action VALIDATE previews too: ask the user before confirm true. link_items apply a payment or refund to the transactions Bukku accepts for it. Look up contact, account, term, payment method and tax code ids first. POST /purchases/orders, /purchases/bills, /purchases/goods_received_notes, /purchases/payments or /purchases/refunds."
+        },
+        {
+          "name": "bukku_create_bank_transaction",
+          "type": "write",
+          "title": "Create bank transaction",
+          "description": "WRITE: create a money in (receipt, POST /banking/incomes) or money out (payment, POST /banking/expenses) bank transaction. bank_items give the accounts and amounts; deposit_items give the payment method breakdown. Previews until confirm is true: ask the user before confirm true. status defaults to draft; ready posts it to the ledger. Look up account, payment method and tax code ids first."
+        },
+        {
           "name": "bukku_usage_status",
           "type": "meta",
           "title": "Usage status (free-tier meter)",
@@ -84503,7 +84545,7 @@
         "Create a draft invoice for Alpha Company Sdn Bhd for 3 hours of consulting at RM 200.",
         "List the bank money-in transactions for this week."
       ],
-      "version": "1.16.4",
+      "version": "1.17.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -129848,7 +129890,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.8.0",
+      "version": "1.9.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -130020,6 +130062,12 @@
           "type": "write",
           "title": "Log time off",
           "description": "WRITE: book time off for the token user (vacation, sick...) on one day. The type must be active and must not need approval; the tool checks this first (GET /Me/TimeOffTypes/{id}) and refuses other types. Creates a NEW entry each call (not idempotent); check clicktime_list_time_off for that day first. Confirm the type, date, hours and notes with the user first. POST /Me/TimeOff."
+        },
+        {
+          "name": "clicktime_create_time_off_for_user",
+          "type": "write",
+          "title": "Log time off for a user",
+          "description": "WRITE: book time off for ANOTHER user on one day (not the token user; use clicktime_create_time_off for your own). Needs an Admin, or a Manager with the Override timesheets permission. The type must be active and must not need approval. Creates a NEW entry each call (not idempotent); check that user's time off in ClickTime first. Ask the user before calling it. POST /TimeOff."
         },
         {
           "name": "clicktime_usage_status",

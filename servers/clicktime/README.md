@@ -60,6 +60,7 @@ On first connect you provide your **ClickTime API token**, found in ClickTime un
 | `clicktime_create_client` | **write** | Create client |
 | `clicktime_create_job` | **write** | Create job |
 | `clicktime_create_time_off` | **write** | Log time off |
+| `clicktime_create_time_off_for_user` | **write** | Log time off for a user |
 | `clicktime_usage_status` | meta | Usage status (free-tier meter) |
 | `clicktime_request_feature` | meta | Request a missing feature |
 | `clicktime_upgrade` | meta | Upgrade to Pro or Pro+ |

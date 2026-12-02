@@ -12,7 +12,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Ably](servers/ably/) | realtime | 20 | API token | [servers/ably/](servers/ably/) |
 | [Accelo](servers/accelo/) | project-management | 27 | API token | [servers/accelo/](servers/accelo/) |
 | [Acuity Scheduling](servers/acuity-scheduling/) | calendar | 24 | API token | [servers/acuity-scheduling/](servers/acuity-scheduling/) |
-| [Aircall](servers/aircall/) | communications | 29 | API token | [servers/aircall/](servers/aircall/) |
+| [Aircall](servers/aircall/) | communications | 31 | API token | [servers/aircall/](servers/aircall/) |
 | [All Quiet](servers/all-quiet/) | observability | 15 | API token | [servers/all-quiet/](servers/all-quiet/) |
 | [Amberflo](servers/amberflo/) | usage-metering | 18 | API token | [servers/amberflo/](servers/amberflo/) |
 | [Anvil](servers/anvil/) | documents | 14 | API token | [servers/anvil/](servers/anvil/) |
@@ -199,7 +199,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [OptimoRoute](servers/optimoroute/) | shipping | 19 | API token | [servers/optimoroute/](servers/optimoroute/) |
 | [Paymo](servers/paymo/) | project-management | 25 | API token | [servers/paymo/](servers/paymo/) |
 | [Printful](servers/printful/) | ecommerce | 25 | API token | [servers/printful/](servers/printful/) |
-| [Recruitee](servers/recruitee/) | productivity | 26 | API token | [servers/recruitee/](servers/recruitee/) |
+| [Recruitee](servers/recruitee/) | productivity | 28 | API token | [servers/recruitee/](servers/recruitee/) |
 | [Rewardful](servers/rewardful/) | marketing | 24 | API token | [servers/rewardful/](servers/rewardful/) |
 | [sevdesk](servers/sevdesk/) | billing | 33 | API token | [servers/sevdesk/](servers/sevdesk/) |
 | [Shopmonkey](servers/shopmonkey/) | productivity | 50 | API token | [servers/shopmonkey/](servers/shopmonkey/) |
@@ -456,7 +456,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Semble](servers/semble/) | healthcare | 23 | API token | [servers/semble/](servers/semble/) |
 | [Yuki](servers/yuki/) | billing | 20 | API token | [servers/yuki/](servers/yuki/) |
 | [KiotViet](servers/kiotviet/) | ecommerce | 34 | API token | [servers/kiotviet/](servers/kiotviet/) |
-| [Bukku](servers/bukku/) | billing | 27 | API token | [servers/bukku/](servers/bukku/) |
+| [Bukku](servers/bukku/) | billing | 30 | API token | [servers/bukku/](servers/bukku/) |
 | [Laudus](servers/laudus/) | billing | 42 | API token | [servers/laudus/](servers/laudus/) |
 | [NewsMAN](servers/newsman/) | email | 30 | API token | [servers/newsman/](servers/newsman/) |
 | [Sellasist](servers/sellasist/) | ecommerce | 31 | API token | [servers/sellasist/](servers/sellasist/) |
@@ -727,7 +727,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Mailshake](servers/mailshake/) | email-marketing | 24 | API token | [servers/mailshake/](servers/mailshake/) |
 | [Fiken](servers/fiken/) | accounting | 39 | OAuth | [servers/fiken/](servers/fiken/) |
 | [Apilo](servers/apilo/) | commerce | 21 | API token | [servers/apilo/](servers/apilo/) |
-| [ClickTime](servers/clicktime/) | time-tracking | 31 | API token | [servers/clicktime/](servers/clicktime/) |
+| [ClickTime](servers/clicktime/) | time-tracking | 32 | API token | [servers/clicktime/](servers/clicktime/) |
 | [Coursebox](servers/coursebox/) | education | 16 | API token | [servers/coursebox/](servers/coursebox/) |
 | [Defontana](servers/defontana/) | accounting | 32 | API token | [servers/defontana/](servers/defontana/) |
 | [Engagedly](servers/engagedly/) | hr | 24 | API token | [servers/engagedly/](servers/engagedly/) |
