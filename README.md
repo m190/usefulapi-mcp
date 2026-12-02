@@ -1791,6 +1791,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Gem](servers/gem/) | hr | 23 | API token | [servers/gem/](servers/gem/) |
 | [Publer](servers/publer/) | marketing | 24 | API token | [servers/publer/](servers/publer/) |
 | [Fly.io](servers/flyio/) | paas | 12 | API token | [servers/flyio/](servers/flyio/) |
+| [Trello](servers/trello/) | project-management | 24 | OAuth | [servers/trello/](servers/trello/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
