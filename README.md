@@ -1792,6 +1792,13 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Publer](servers/publer/) | marketing | 24 | API token | [servers/publer/](servers/publer/) |
 | [Fly.io](servers/flyio/) | paas | 12 | API token | [servers/flyio/](servers/flyio/) |
 | [Trello](servers/trello/) | project-management | 24 | OAuth | [servers/trello/](servers/trello/) |
+| [Spaceship](servers/spaceship/) | dns | 11 | API token | [servers/spaceship/](servers/spaceship/) |
+| [Shortcut](servers/shortcut/) | project-management | 19 | API token | [servers/shortcut/](servers/shortcut/) |
+| [Crawlbase](servers/crawlbase/) | data | 7 | API token | [servers/crawlbase/](servers/crawlbase/) |
+| [Timely](servers/timely/) | time-tracking | 17 | OAuth | [servers/timely/](servers/timely/) |
+| [Phrase](servers/phrase/) | localization | 21 | API token | [servers/phrase/](servers/phrase/) |
+| [Ignition](servers/ignition/) | accounting-practice | 29 | API token | [servers/ignition/](servers/ignition/) |
+| [EspoCRM](servers/espocrm/) | crm | 11 | API token | [servers/espocrm/](servers/espocrm/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
