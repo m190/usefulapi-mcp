@@ -5,7 +5,7 @@ date: 2026-12-13
 products: neon-crm
 lang: es
 translation: find-neon-crm-donors-who-gave-last-year-but-not-this-year-in-claude
-source: 6935590a1555fbd13109fb809e3c4168cd462f5764b03b903406e89116d39c10
+source: 283e2512d7705776f32e77a96eb68f59e6322b9a95998eda18652be078085326
 ---
 Puedes pedirle a Claude o ChatGPT que encuentre a los donantes de tu cuenta de Neon CRM que donaron el año pasado pero que aún no han donado este año. La IA busca las donaciones de los dos años, compara las cuentas de los donantes y muestra cuáles de esos donantes aún no han donado este año y cuánto donaron el año pasado. Si se lo pides, también redacta una tarea de seguimiento para cada donante y registra las tareas que le indiques guardar. Agrega `https://neon-crm.usefulapi.io/mcp` como conector y pregunta con tus propias palabras.
 
@@ -18,7 +18,7 @@ También puedes especificar una sola campaña o un solo fondo, o fijar un total 
 ## ¿Qué hace la IA, paso a paso?
 
 1. Lee los campos de las donaciones con `neon_list_search_fields`: una llamada para los campos de búsqueda (los filtros y sus operadores) y una llamada para los campos de salida (las columnas). Los campos estándar tienen nombres y los campos personalizados tienen ID numéricos. La IA usa solo los nombres y los ID de estas listas, porque Neon rechaza una búsqueda con un campo que no conoce.
-2. Busca las donaciones del año pasado con `neon_search`, con un filtro de fecha del 1 de enero al 31 de diciembre del año pasado. Pide columnas como el ID de la cuenta, el nombre de la cuenta, el monto y la fecha. Una llamada da una página de filas: 50 de forma predeterminada y hasta 500. La IA pide la página siguiente hasta tener todas las filas. Si el servidor dice que acortó una respuesta, la IA empieza de nuevo en la página 0 con un tamaño de página menor, para no saltarse filas.
+2. Busca las donaciones del año pasado con `neon_search`, con un filtro de fecha del 1 de enero al 31 de diciembre del año pasado. Pide columnas como el ID de la cuenta, el nombre de la cuenta, el monto y la fecha. Una llamada da una página de filas: 50 de forma predeterminada y hasta 200 (el límite de Neon para una búsqueda). La IA pide la página siguiente hasta tener todas las filas. Si el servidor dice que acortó una respuesta, la IA empieza de nuevo en la página 0 con un tamaño de página menor, para no saltarse filas.
 3. Busca las donaciones de este año de la misma forma, del 1 de enero a hoy. Neon permite solo una búsqueda de donaciones a la vez, así que la IA hace las dos búsquedas una después de la otra.
 4. La búsqueda de donaciones de Neon también puede devolver promesas de donación (pledges), pagos de promesas de donación y donaciones que fallaron o que aún no se pagaron. Antes de comparar los años, la IA conserva solo las donaciones recibidas, con los mismos filtros de tipo y de estado para los dos años. Una donación fallida de este año no debe quitar a un donante de la lista. Si los campos no muestran la diferencia, la IA te dice que la lista no está completa.
 5. Suma las donaciones recibidas del año pasado por ID de cuenta y deja fuera cada cuenta con una donación recibida este año. Muestra los donantes que quedan, ordenados por el total del año pasado.
