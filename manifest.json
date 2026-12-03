@@ -34101,7 +34101,7 @@
           "name": "sevdesk_list_vouchers",
           "type": "read",
           "title": "List vouchers (receipts)",
-          "description": "List vouchers — receipts and incoming/outgoing bills. Status: 50 draft, 100 unpaid/due, 1000 paid. credit_debit C = credit (revenue), D = debit (expense). At most 25 vouchers per reply (a larger limit is reduced); fields without a value (null or empty) are left out of each row. sevdesk: GET /Voucher."
+          "description": "List vouchers — receipts and incoming/outgoing bills. Status: 50 draft, 100 unpaid/due, 1000 paid. credit_debit C = credit (expense: you bought something), D = debit (revenue: you sold something). At most 25 vouchers per reply (a larger limit is reduced); fields without a value (null or empty) are left out of each row. sevdesk: GET /Voucher."
         },
         {
           "name": "sevdesk_get_voucher",
@@ -34114,6 +34114,36 @@
           "type": "write",
           "title": "Set the supplier on a draft voucher",
           "description": "Assign an existing sevdesk contact as the supplier on an unlocked draft voucher (status 50). Use sevdesk_list_contacts or sevdesk_get_contact for the contact id. The tool verifies the saved supplier."
+        },
+        {
+          "name": "sevdesk_list_voucher_positions",
+          "type": "read",
+          "title": "List a voucher's positions",
+          "description": "List the positions (lines) of one voucher: id, tax rate, net/tax/gross amounts, booking account (accountDatev) and comment. Use the position id with sevdesk_set_draft_voucher_tax_rate. sevdesk: GET /VoucherPos."
+        },
+        {
+          "name": "sevdesk_attach_draft_voucher_file",
+          "type": "write",
+          "title": "Attach a receipt file to a draft voucher",
+          "description": "Upload a PDF, JPEG or PNG and attach it as the receipt document of an unlocked DRAFT voucher (status 50). A voucher holds one document: if it already has one, the tool refuses unless replace_existing is true. The voucher's fields and positions stay as they are; the tool reads them back. Attach one file per voucher at a time, not in parallel. sevdesk: POST /Voucher/Factory/uploadTempFile, then POST /Voucher/Factory/saveVoucher with the file name."
+        },
+        {
+          "name": "sevdesk_set_draft_voucher_tax_rate",
+          "type": "write",
+          "title": "Change the tax rate of a draft voucher position",
+          "description": "Change the VAT rate of one position of an unlocked DRAFT voucher (status 50). keep_amount says which amount stays: gross (sevdesk recalculates net and tax) or net (it recalculates tax and gross). Default: the amount the position was entered with. The rate must be allowed for the position's booking account under the voucher's tax rule (sevdesk ReceiptGuidance): sevdesk itself saves any rate, so the tool checks. The tool sends all positions again (sevdesk recalculates the voucher total from the positions sent) and reads them back. Bookkeeping version 2.0 only; a voucher with asset, GWG, catering, percentage, special-field or foreign-currency positions is refused (change it in the sevdesk app). Get position ids from sevdesk_list_voucher_positions. sevdesk: POST /Voucher/Factory/saveVoucher."
+        },
+        {
+          "name": "sevdesk_set_voucher_status",
+          "type": "write",
+          "title": "Change a voucher's status (draft / open)",
+          "description": "Move a voucher between draft and open. status open: a draft (50) becomes an open, unpaid booking (100), which counts in the evaluations and the VAT return; a paid or partially paid voucher (1000/750) goes back to open, which unlinks its payments (the bank transactions become open again) and resets asset depreciation. status draft: an open voucher (100) becomes an editable draft again (asset depreciation is reset). A paid voucher must be set to open first. Enshrined vouchers are refused. Without confirm_token it only returns a preview with a confirm_token and changes nothing. Show the preview to the user; after they agree, call again with the same arguments and that confirm_token. sevdesk: POST /Voucher/Factory/saveVoucher (draft to open), PUT /Voucher/{id}/resetToOpen, PUT /Voucher/{id}/resetToDraft."
+        },
+        {
+          "name": "sevdesk_link_voucher_transaction",
+          "type": "write",
+          "title": "Book a voucher against a bank transaction",
+          "description": "Link an OPEN voucher (status 100, or 750 partially paid) to one open bank transaction (status 100) and book the payment: the voucher becomes paid (or partially paid) and the transaction is linked. A draft must be set to open first (sevdesk_set_voucher_status); sevdesk refuses to pay a draft. amount defaults to the voucher's open amount (sumGross minus paidAmount); a smaller amount is a partial payment. The booking date is the transaction's value date. The transaction's sign must fit the voucher (C expense: money out; D revenue: money in) and its bank account must have the voucher's currency. Without confirm_token it only returns a preview with a confirm_token and books nothing. Show the preview to the user; after they agree, call again with the same arguments and that confirm_token. Book once, not in parallel. Undo: sevdesk_set_voucher_status open (unlinks the payment) while the voucher is not enshrined. Find transactions with sevdesk_list_transactions. sevdesk: PUT /Voucher/{id}/bookAmount."
         },
         {
           "name": "sevdesk_list_credit_notes",
@@ -34248,7 +34278,7 @@
           "description": "Cancel the caller's sevdesk Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run sevdesk_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.48.1",
+      "version": "1.49.0",
       "login": {
         "kind": "key",
         "fields": [

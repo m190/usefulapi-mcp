@@ -46,6 +46,11 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `sevdesk_list_vouchers` | read | List vouchers (receipts) |
 | `sevdesk_get_voucher` | read | Get one voucher |
 | `sevdesk_set_draft_voucher_supplier` | **write** | Set the supplier on a draft voucher |
+| `sevdesk_list_voucher_positions` | read | List a voucher's positions |
+| `sevdesk_attach_draft_voucher_file` | **write** | Attach a receipt file to a draft voucher |
+| `sevdesk_set_draft_voucher_tax_rate` | **write** | Change the tax rate of a draft voucher position |
+| `sevdesk_set_voucher_status` | **write** | Change a voucher's status (draft / open) |
+| `sevdesk_link_voucher_transaction` | **write** | Book a voucher against a bank transaction |
 | `sevdesk_list_credit_notes` | read | List credit notes |
 | `sevdesk_list_orders` | read | List orders and quotes |
 | `sevdesk_list_parts` | read | List parts (products) |
