@@ -1076,7 +1076,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [TapGoods](servers/tapgoods/) | rental | 11 | API token | [servers/tapgoods/](servers/tapgoods/) |
 | [Veracross](servers/veracross/) | education | 16 | API token | [servers/veracross/](servers/veracross/) |
 | [Bookster](servers/bookster/) | rental | 14 | API token | [servers/bookster/](servers/bookster/) |
-| [TeamSnap](servers/teamsnap/) | sports | 10 | OAuth | [servers/teamsnap/](servers/teamsnap/) |
+| [TeamSnap](servers/teamsnap/) | sports | 12 | OAuth | [servers/teamsnap/](servers/teamsnap/) |
 | [TS Facturas](servers/ts-facturas/) | accounting | 13 | API token | [servers/ts-facturas/](servers/ts-facturas/) |
 | [FieldAware](servers/fieldaware/) | scheduling | 20 | API token | [servers/fieldaware/](servers/fieldaware/) |
 | [Resi](servers/resi/) | property-management | 23 | API token | [servers/resi/](servers/resi/) |

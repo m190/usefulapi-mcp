@@ -182564,42 +182564,54 @@
           "scope": "per user"
         }
       ],
-      "version": "1.1.0",
+      "version": "1.2.0",
       "login": {
         "kind": "upstream",
         "fields": [],
-        "hint": "This server reads your teams, members, events and locations, and can create events when you ask it to. Team members are not notified unless you ask. You can revoke access any time from your TeamSnap account."
+        "hint": "This server reads your teams, divisions, members, events and locations, and can create events when you ask it to. Team members are not notified unless you ask. You can revoke access any time from your TeamSnap account."
       },
       "tools": [
         {
           "name": "teamsnap_get_me",
           "type": "read",
           "title": "Get my TeamSnap profile",
-          "description": "Return the signed-in TeamSnap user, including the user id that teamsnap_list_teams uses. TeamSnap API: GET /v3/me."
+          "description": "Return the signed-in TeamSnap user, including the user id that teamsnap_list_teams and teamsnap_list_divisions use. TeamSnap API: GET /v3/me."
+        },
+        {
+          "name": "teamsnap_list_divisions",
+          "type": "read",
+          "title": "List divisions",
+          "description": "List divisions (an organization, its seasons and its divisions) with name, season_name, parent_id and league. Without arguments: the divisions the signed-in user is linked to (commissioners see the ones they manage). With parent_division_id: the direct child divisions of that division (walk down an organization's tree). Use a division id in teamsnap_list_teams, teamsnap_list_division_events and teamsnap_list_locations. TeamSnap API: GET /v3/divisions/search?user_id= or GET /v3/divisions/children?id=."
         },
         {
           "name": "teamsnap_list_teams",
           "type": "read",
           "title": "List teams",
-          "description": "List the teams a user belongs to, with name, sport, season and league. Without user_id, the signed-in user is used (one extra call to /v3/me). TeamSnap API: GET /v3/teams?userId=."
+          "description": "List teams with name, season_name, division_id, division_name, league and sport. Without arguments: the teams of the signed-in user. With division_id: the teams in that division (for commissioners and organization admins; find division ids with teamsnap_list_divisions). Paged: call again with next_page_number while it is set. TeamSnap API: GET /v3/teams/search?user_id= or GET /v3/teams/division_search?division_id=."
         },
         {
           "name": "teamsnap_list_members",
           "type": "read",
           "title": "List team members",
-          "description": "List the members (roster) of a team: name, position, jersey number, manager flag and team id. TeamSnap API: GET /v3/members?teamId=."
+          "description": "List the members (roster) of a team: name, position, jersey number, manager flag and team id. Paged: call again with next_page_number while it is set. TeamSnap API: GET /v3/members/search?team_id=."
         },
         {
           "name": "teamsnap_list_events",
           "type": "read",
           "title": "List team events",
-          "description": "List the events (games, practices and other events) of a team with start date, duration, location id and status. TeamSnap API: GET /v3/events?teamId=."
+          "description": "List the events (games, practices and other events) of a team: name, start_date, duration_in_minutes, location_id, is_game, is_canceled, time_zone. Filter by start date with started_after / started_before. Paged: call again with next_page_number while it is set. For events a league schedules for a whole division, use teamsnap_list_division_events. TeamSnap API: GET /v3/events/search?team_id=."
+        },
+        {
+          "name": "teamsnap_list_division_events",
+          "type": "read",
+          "title": "List division events",
+          "description": "List the events a division schedules (league games, ice or field times): name, event_type, start_date, duration_in_minutes, team_ids, location_id, is_canceled. For commissioners and organization admins; find division ids with teamsnap_list_divisions. Paged: call again with next_page_number while it is set. TeamSnap API: GET /v3/division_events/search?division_id=."
         },
         {
           "name": "teamsnap_list_locations",
           "type": "read",
-          "title": "List team locations",
-          "description": "List the saved locations (fields, venues) of a team. Use a location id in teamsnap_create_event. TeamSnap API: GET /v3/locations?teamId=."
+          "title": "List locations",
+          "description": "List saved locations (fields, rinks, venues) with name, address and notes: a team's locations (team_id) or a division's locations (division_id). Pass exactly one of team_id or division_id. Only a team location id works in teamsnap_create_event. TeamSnap API: GET /v3/locations/search?team_id= or GET /v3/division_locations/search?division_id=."
         },
         {
           "name": "teamsnap_create_event",
@@ -182636,7 +182648,8 @@
         "Which teams am I on, and what is coming up for them this week?",
         "Who is on the roster of my U12 team, and who is a manager?",
         "What events are scheduled for my team in the next 14 days, and where?",
-        "Add a practice for my team next Tuesday at 18:00 at our usual field."
+        "Add a practice for my team next Tuesday at 18:00 at our usual field.",
+        "As commissioner: list the teams in each division of our organization and their games this month."
       ]
     },
     {

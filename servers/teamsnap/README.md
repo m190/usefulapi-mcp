@@ -34,10 +34,12 @@ On first connect you sign in to TeamSnap and approve access. The server validate
 | Tool | Type | What it does |
 |------|------|--------------|
 | `teamsnap_get_me` | read | Get my TeamSnap profile |
+| `teamsnap_list_divisions` | read | List divisions |
 | `teamsnap_list_teams` | read | List teams |
 | `teamsnap_list_members` | read | List team members |
 | `teamsnap_list_events` | read | List team events |
-| `teamsnap_list_locations` | read | List team locations |
+| `teamsnap_list_division_events` | read | List division events |
+| `teamsnap_list_locations` | read | List locations |
 | `teamsnap_create_event` | **write** | Create team event |
 | `teamsnap_usage_status` | meta | Usage status (free-tier meter) |
 | `teamsnap_request_feature` | meta | Request a missing feature |
