@@ -1852,6 +1852,17 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Freshservice](servers/freshservice/) | support | 30 | API token | [servers/freshservice/](servers/freshservice/) |
 | [Circle](servers/circle/) | communications | 25 | API token | [servers/circle/](servers/circle/) |
 | [Ongoing WMS](servers/ongoing-wms/) | inventory | 20 | API token | [servers/ongoing-wms/](servers/ongoing-wms/) |
+| [MailerSend](servers/mailersend/) | email | 22 | API token | [servers/mailersend/](servers/mailersend/) |
+| [Moneybird](servers/moneybird/) | accounting | 20 | API token | [servers/moneybird/](servers/moneybird/) |
+| [Orderry](servers/orderry/) | business-operations | 33 | API token | [servers/orderry/](servers/orderry/) |
+| [Rentman](servers/rentman/) | rental | 31 | API token | [servers/rentman/](servers/rentman/) |
+| [SafetyCulture](servers/safetyculture/) | business-operations | 14 | API token | [servers/safetyculture/](servers/safetyculture/) |
+| [Wodify](servers/wodify/) | membership | 25 | API token | [servers/wodify/](servers/wodify/) |
+| [Signable](servers/signable/) | e-sign | 16 | API token | [servers/signable/](servers/signable/) |
+| [Ruddr](servers/ruddr/) | project-management | 20 | API token | [servers/ruddr/](servers/ruddr/) |
+| [Beekeeper](servers/beekeeper/) | communications | 21 | API token | [servers/beekeeper/](servers/beekeeper/) |
+| [Coralogix](servers/coralogix/) | observability | 9 | API token | [servers/coralogix/](servers/coralogix/) |
+| [SuperSaaS](servers/supersaas/) | scheduling | 21 | API token | [servers/supersaas/](servers/supersaas/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
