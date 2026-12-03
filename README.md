@@ -1844,6 +1844,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [ClickHouse](servers/clickhouse/) | data | 11 | API token | [servers/clickhouse/](servers/clickhouse/) |
 | [Ministry Platform](servers/ministry-platform/) | membership | 7 | API token | [servers/ministry-platform/](servers/ministry-platform/) |
 | [VTENEXT](servers/vtenext/) | crm | 12 | API token | [servers/vtenext/](servers/vtenext/) |
+| [BigCommerce](servers/bigcommerce/) | ecommerce | 16 | API token | [servers/bigcommerce/](servers/bigcommerce/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

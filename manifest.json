@@ -307420,6 +307420,154 @@
         "Show the ten newest Leads with their status.",
         "Create an Accounts record named Globex Srl with the owner id 19x1."
       ]
+    },
+    {
+      "slug": "bigcommerce",
+      "name": "BigCommerce",
+      "category": "ecommerce",
+      "description": "Read orders, products, customers and shipments; set a product price or order status in BigCommerce.",
+      "endpoint": "https://bigcommerce.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Store hash"
+          },
+          {
+            "label": "API account access token"
+          }
+        ],
+        "hint": "In BigCommerce, open **Settings → API → Store-level API accounts** and create an account with read scopes (Products, Orders, Customers, Store Information). The store hash is the code in the API path **https://api.bigcommerce.com/stores/<store_hash>/...**. Your credentials are used only to call the API on your behalf and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "bigcommerce_get_store",
+          "type": "read",
+          "title": "Get store information",
+          "description": "Get the connected store's name, domain, secure URL, plan, currency, timezone and status. Good first call to confirm which store is connected. REST: GET /v2/store."
+        },
+        {
+          "name": "bigcommerce_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List catalog products with price, stock and visibility. Filter by name, SKU, keyword, visibility or ids. REST: GET /v3/catalog/products."
+        },
+        {
+          "name": "bigcommerce_get_product",
+          "type": "read",
+          "title": "Get a product",
+          "description": "Get one catalog product by id, including price, sale price, inventory and visibility. REST: GET /v3/catalog/products/{product_id}."
+        },
+        {
+          "name": "bigcommerce_list_categories",
+          "type": "read",
+          "title": "List categories",
+          "description": "List catalog categories with their parent, visibility and URL. Use parent_id to walk the tree. REST: GET /v3/catalog/categories."
+        },
+        {
+          "name": "bigcommerce_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List orders, newest first by default, filtered by date, status, customer or email. Returns customer names and addresses. REST: GET /v2/orders."
+        },
+        {
+          "name": "bigcommerce_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Get one order by id: totals, status, billing and shipping addresses, and payment status. REST: GET /v2/orders/{order_id}."
+        },
+        {
+          "name": "bigcommerce_list_order_products",
+          "type": "read",
+          "title": "List products in an order",
+          "description": "List the line items of one order: product, variant, quantity, price and discounts. REST: GET /v2/orders/{order_id}/products."
+        },
+        {
+          "name": "bigcommerce_list_order_shipments",
+          "type": "read",
+          "title": "List shipments of an order",
+          "description": "List the shipments of one order: carrier, tracking number and shipped items. REST: GET /v2/orders/{order_id}/shipments."
+        },
+        {
+          "name": "bigcommerce_list_order_statuses",
+          "type": "read",
+          "title": "List order statuses",
+          "description": "List the order statuses of the store with their ids. Use the id with bigcommerce_list_orders or bigcommerce_update_order_status. REST: GET /v2/order_statuses."
+        },
+        {
+          "name": "bigcommerce_update_order_status",
+          "type": "write",
+          "title": "Update an order status",
+          "description": "Change the status of one order (for example to shipped or refunded). This changes live store data and may email the shopper. REST: PUT /v2/orders/{order_id}."
+        },
+        {
+          "name": "bigcommerce_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List store customers with name, email, company, phone and customer group. Returns personal data: use only for the store's own customer work. REST: GET /v3/customers."
+        },
+        {
+          "name": "bigcommerce_update_product_price",
+          "type": "write",
+          "title": "Update a product price",
+          "description": "Set the base price of one catalog product. This changes the live price shown to shoppers. Other fields are not touched. REST: PUT /v3/catalog/products/{product_id}."
+        },
+        {
+          "name": "bigcommerce_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "bigcommerce_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the BigCommerce tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "bigcommerce_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for BigCommerce (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "bigcommerce_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's BigCommerce Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run bigcommerce_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which orders came in yesterday, and which of them are still awaiting fulfillment?",
+        "Show the products that are hidden in the catalog and the categories they belong to.",
+        "Set the price of product 42 to 19.99.",
+        "Mark order 1138 as shipped."
+      ]
     }
   ]
 }
