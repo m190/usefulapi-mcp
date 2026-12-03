@@ -479,6 +479,8 @@ const OPENAI_MCP_GUIDE = "https://help.openai.com/en/articles/12584461-connectin
 // Owners use the admin page with the same parameters to add it for the whole organization.
 // The name users give the connector in their AI client: vendors asked that it shows who provides it (Laposta, 2026-12-01).
 const connectorName = (s) => `${s.name} by UsefulAPI`;
+// POSIX single quotes, so names like "Teach 'n Go" survive copy and paste into a shell.
+const shellQuote = (v) => `'${String(v).replace(/'/g, `'\\''`)}'`;
 const claudeAddLink = (s, page = "customize") => `https://claude.ai/${page}/connectors?modal=add-custom-connector&connectorName=${encodeURIComponent(connectorName(s))}&connectorUrl=${encodeURIComponent(s.endpoint)}`;
 
 function productPage(s) {
@@ -514,6 +516,9 @@ ${copyLine(urlShown)}
 <p class="lead small">Custom connectors need Perplexity Pro, Max or Enterprise. Enterprise: an admin adds it in <b>Organization settings → Connectors</b> and turns it on.</p>` },
     { c: "claude-code", label: "Claude Code", html:`<p class="lead">Run this command, then run <code>/mcp</code> in Claude Code to log in:</p>
 ${copyLine(`claude mcp add --transport http ${esc(s.slug)} ${urlShown}`)}
+<details class="inline"><summary>or add it to claude.ai from here</summary>
+<div class="fold"><p>Claude Code 2.1.335 or later, signed in with a claude.ai Pro, Max or Ultra plan: this command opens claude.ai with the connector filled in. Add it and connect it there. Claude Code then loads it when it starts again, and it also works in Claude on the web, desktop and phone.</p>
+${copyLine(`claude mcp add --web ${esc(shellQuote(connectorName(s)))} ${urlShown}`)}</div></details>
 <details class="inline"><summary>or install it as a plugin</summary>
 <div class="fold"><p>Add the UsefulAPI plugin marketplace once, then install <b>${name}</b> from it. Run <code>/mcp</code> to log in.</p>
 ${copyLine(`claude plugin marketplace add ${SITE}/claude/marketplace.json`)}
@@ -1133,7 +1138,8 @@ function serverLlms(s) {
     `## Connect\n\n` +
     `- Claude (claude.ai, Desktop): Customize → Connectors → Add custom connector, name ${connectorName(s)}, URL ${s.endpoint}. Prefilled dialog: ${claudeAddLink(s)}\n` +
     `- Claude Code: \`claude mcp add --transport http ${s.slug} ${s.endpoint}\`, then run \`/mcp\` to log in. ` +
-    `As a plugin: \`claude plugin marketplace add ${base}/claude/marketplace.json\`, then \`claude plugin install ${s.slug}@usefulapi\`.\n` +
+    `As a plugin: \`claude plugin marketplace add ${base}/claude/marketplace.json\`, then \`claude plugin install ${s.slug}@usefulapi\`. ` +
+    `As a claude.ai connector (Claude Code 2.1.335 or later, signed in with a claude.ai Pro, Max or Ultra plan): \`claude mcp add --web ${shellQuote(connectorName(s))} ${s.endpoint}\` opens claude.ai with the form filled in; add and connect it there.\n` +
     `- Codex: \`codex mcp add ${s.slug} --url ${s.endpoint}\`, then \`codex mcp login ${s.slug}\`.\n` +
     `- ChatGPT: Plugins → Add custom MCP server, name ${connectorName(s)}, authentication OAuth.\n` +
     `- Perplexity (Pro, Max, Enterprise): Plugins → Add custom → Add MCP connector → Remote, name ${connectorName(s)}, URL ${s.endpoint}, Advanced: OAuth, Streamable HTTP.\n` +
