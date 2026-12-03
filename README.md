@@ -1867,6 +1867,10 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Disruptive Technologies](servers/disruptive-technologies/) | monitoring | 13 | API token | [servers/disruptive-technologies/](servers/disruptive-technologies/) |
 | [Birdeye](servers/birdeye/) | marketing | 13 | API token | [servers/birdeye/](servers/birdeye/) |
 | [Handwrytten](servers/handwrytten/) | direct-mail | 25 | API token | [servers/handwrytten/](servers/handwrytten/) |
+| [Upgates](servers/upgates/) | ecommerce | 15 | API token | [servers/upgates/](servers/upgates/) |
+| [GatherUp](servers/gatherup/) | marketing | 20 | API token | [servers/gatherup/](servers/gatherup/) |
+| [ProAbono](servers/proabono/) | billing | 20 | API token | [servers/proabono/](servers/proabono/) |
+| [Mobile Text Alerts](servers/mobile-text-alerts/) | messaging | 20 | API token | [servers/mobile-text-alerts/](servers/mobile-text-alerts/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

@@ -311276,6 +311276,674 @@
         "What is my basket count and my account billing details?",
         "Show the stamp options and their prices for an order."
       ]
+    },
+    {
+      "slug": "upgates",
+      "name": "Upgates",
+      "category": "ecommerce",
+      "description": "Read orders, products, prices, customers and warehouses in Upgates.",
+      "endpoint": "https://upgates.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Shop (first part of the API URL)"
+          },
+          {
+            "label": "Server (second part of the API URL)"
+          },
+          {
+            "label": "API user login"
+          },
+          {
+            "label": "API user password"
+          }
+        ],
+        "hint": "Create the API user in Upgates admin under **Doplňky → API**. The API URL there has the form `https://<shop>.admin.<server>.upgates.com/api/v2`: enter the two parts. Upgates blocks the IP for an hour after 5 failed logins, so check the password before you submit. Your details are used only to call the API on your behalf and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "upgates_api_status",
+          "type": "read",
+          "title": "API status and allowed endpoints",
+          "description": "Show which Upgates API endpoints this API user may call. Use it first to see what the login can read. Upgates API: GET /api/v2/status."
+        },
+        {
+          "name": "upgates_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List orders of the shop, one page at a time (max 100). Filter by creation time, payment, delivery, status, customer email or external number. Upgates API: GET /api/v2/orders."
+        },
+        {
+          "name": "upgates_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Get one order with its customer, products, prices, status and shipment. Upgates API: GET /api/v2/orders/{order_number}."
+        },
+        {
+          "name": "upgates_list_order_statuses",
+          "type": "read",
+          "title": "List order statuses",
+          "description": "List the order statuses set up in the shop, with their ids and types. Use the ids to filter orders. Upgates API: GET /api/v2/order-statuses."
+        },
+        {
+          "name": "upgates_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products, one page at a time (max 100). Filter by code, change time, active or stock state, language or price list. Upgates API: GET /api/v2/products."
+        },
+        {
+          "name": "upgates_get_product",
+          "type": "read",
+          "title": "Get a product",
+          "description": "Get one product by its code, with descriptions, parameters, categories and availability. Upgates API: GET /api/v2/products/{code}."
+        },
+        {
+          "name": "upgates_list_product_prices",
+          "type": "read",
+          "title": "List product prices",
+          "description": "List product prices, optionally for one price list, one page at a time (max 100). Upgates API: GET /api/v2/products/prices."
+        },
+        {
+          "name": "upgates_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers, one page at a time. Filter by creation or change time, email, phone, company or price list. Contains personal data. Upgates API: GET /api/v2/customers."
+        },
+        {
+          "name": "upgates_list_categories",
+          "type": "read",
+          "title": "List categories",
+          "description": "List product categories, one page at a time. Filter by code, parent, active state or language. Upgates API: GET /api/v2/categories."
+        },
+        {
+          "name": "upgates_list_stocks",
+          "type": "read",
+          "title": "List warehouses",
+          "description": "List warehouses (stocks) of the shop, one page at a time. Upgates API: GET /api/v2/stocks."
+        },
+        {
+          "name": "upgates_get_stock",
+          "type": "read",
+          "title": "Get a warehouse",
+          "description": "Get one warehouse (stock) by id, with its address and localized names. Upgates API: GET /api/v2/stocks/{id}."
+        },
+        {
+          "name": "upgates_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "upgates_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Upgates tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "upgates_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Upgates (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "upgates_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Upgates Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run upgates_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which orders are waiting for payment this week?",
+        "Show the last 20 orders from this month with their status and total.",
+        "Which products are out of stock or inactive right now?",
+        "List customers who joined in the last 30 days and accepted the newsletter."
+      ]
+    },
+    {
+      "slug": "gatherup",
+      "name": "GatherUp",
+      "category": "marketing",
+      "description": "Read locations, online reviews and feedback; reply to reviews in GatherUp.",
+      "endpoint": "https://gatherup.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.1",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "GatherUp clientId"
+          },
+          {
+            "label": "GatherUp Bearer token"
+          },
+          {
+            "label": "Agent number (agency accounts only, optional)",
+            "optional": true
+          }
+        ],
+        "hint": "Find both in GatherUp → **Account Owner Details**. For an agency account, the optional **agent** number selects one client. Your credentials are used only to call the API on your behalf and to derive a private account id."
+      },
+      "tools": [
+        {
+          "name": "gatherup_list_businesses",
+          "type": "read",
+          "title": "List businesses",
+          "description": "List the business locations on the account, with names, addresses and ids. Start here to find a businessId. GET /api/v2/businesses/get."
+        },
+        {
+          "name": "gatherup_get_business",
+          "type": "read",
+          "title": "Get a business",
+          "description": "Get the details of one business location: name, address, phone, time zone and type. GET /api/v2/business/get."
+        },
+        {
+          "name": "gatherup_search_businesses",
+          "type": "read",
+          "title": "Search businesses",
+          "description": "Find a business by one of its own fields, such as the custom extra field your team set. GET /api/v2/business/search."
+        },
+        {
+          "name": "gatherup_list_agency_clients",
+          "type": "read",
+          "title": "List agency clients",
+          "description": "For an agency account: list the client accounts (the agent numbers) and optionally their businesses. GET /api/v2/agency/clients."
+        },
+        {
+          "name": "gatherup_get_review_links",
+          "type": "read",
+          "title": "Get review links",
+          "description": "List the online review links (Google, Facebook and others) configured for one business. GET /api/v2/business/online-review-links/get."
+        },
+        {
+          "name": "gatherup_list_reviews",
+          "type": "read",
+          "title": "List online reviews",
+          "description": "List the online reviews one business received on the review sites, with rating, text and date. Use page to read more. GET /api/v2/online-review/all-reviews."
+        },
+        {
+          "name": "gatherup_get_review_sources",
+          "type": "read",
+          "title": "Get review sources",
+          "description": "Count the online reviews per review site (Google, Facebook, and so on) for one business. GET /api/v2/online-review/review-source."
+        },
+        {
+          "name": "gatherup_get_monthly_review_counts",
+          "type": "read",
+          "title": "Get monthly review counts",
+          "description": "Count the online reviews per month for one business, to see the trend over time. GET /api/v2/online-review/monthly-review-count."
+        },
+        {
+          "name": "gatherup_get_overall_rating",
+          "type": "read",
+          "title": "Get overall rating",
+          "description": "Get the overall online rating (average and count). Pass businessId for one location: accounts that cannot read the account-wide rating get 'cannot manage selected business' without it. GET /api/v2/online-review/overall-rating."
+        },
+        {
+          "name": "gatherup_get_smart_insight",
+          "type": "read",
+          "title": "Get smart insight",
+          "description": "Get the latest AI-written insight GatherUp produced from one business's reviews. Read only: it does not start a new analysis. GET /api/v2/smart-insight."
+        },
+        {
+          "name": "gatherup_reply_to_review",
+          "type": "write",
+          "title": "Reply to an online review",
+          "description": "Post a public reply to one online review. The reply is visible to everyone who reads the review. Not idempotent: each call posts a new reply. POST /api/v2/online-review/reply."
+        },
+        {
+          "name": "gatherup_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List the customers of one business: names, contact details, job and custom ids, rating and review status. Contains personal data. GET /api/v2/customers/get."
+        },
+        {
+          "name": "gatherup_get_customer",
+          "type": "read",
+          "title": "Get a customer",
+          "description": "Get one customer's details and review status. Contains personal data. GET /api/v2/customer/get."
+        },
+        {
+          "name": "gatherup_get_customer_feedback",
+          "type": "read",
+          "title": "Get a customer's feedback",
+          "description": "List the private feedback one customer sent after a feedback request (rating, recommend score, date). GET /api/v2/feedbacks/get."
+        },
+        {
+          "name": "gatherup_get_feedback_request_count",
+          "type": "read",
+          "title": "Count feedback requests",
+          "description": "Count the feedback requests one business sent in a date range, by delivery channel (email, SMS, both). Dates are inclusive, in the business time zone. GET /api/v2/feedback-requests/count."
+        },
+        {
+          "name": "gatherup_get_survey_results",
+          "type": "read",
+          "title": "Get survey results",
+          "description": "Get the average survey answers for one business in a date range. GET /api/v2/survey-questions/average/get."
+        },
+        {
+          "name": "gatherup_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "gatherup_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the GatherUp tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "gatherup_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for GatherUp (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "gatherup_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's GatherUp Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run gatherup_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of our locations got the most new online reviews this month?",
+        "Show me the 1-star and 2-star reviews from the last 30 days, with their dates.",
+        "What is our overall rating across all locations?",
+        "Reply to the newest Google review for the downtown branch."
+      ]
+    },
+    {
+      "slug": "proabono",
+      "name": "ProAbono",
+      "category": "billing",
+      "description": "Read subscriptions, offers, usage and invoices; create or update customers in ProAbono.",
+      "endpoint": "https://proabono.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.1",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "ProAbono business number"
+          },
+          {
+            "label": "ProAbono agent key (username)"
+          },
+          {
+            "label": "ProAbono API key (password)"
+          }
+        ],
+        "hint": "In the ProAbono BackOffice open **Integration → API**. The business number is the digits in the Endpoint API field (api-**number**.proabono.com). The agent key is the username and the API key is the password. Your keys are sent only to call the API on your behalf and to derive a private account id."
+      },
+      "tools": [
+        {
+          "name": "proabono_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers of the business with their reference, name, email, status and currency. Filter by segment or by a feature. GET /v1/Customers."
+        },
+        {
+          "name": "proabono_get_customer",
+          "type": "read",
+          "title": "Get customer",
+          "description": "Get one customer by reference: name, email, language, status and affiliation. Pass reference_offer to include the hosted subscribe link for that offer. GET /v1/Customer."
+        },
+        {
+          "name": "proabono_get_customer_billing_address",
+          "type": "read",
+          "title": "Get customer billing address",
+          "description": "Get the billing address and tax information of one customer. GET /v1/CustomerAddressBilling."
+        },
+        {
+          "name": "proabono_get_customer_payment_settings",
+          "type": "read",
+          "title": "Get customer payment settings",
+          "description": "Get the payment settings of one customer: payment type, billing mode, next billing date, invoice note and grey-list flag. GET /v1/CustomerSettingsPayment."
+        },
+        {
+          "name": "proabono_upsert_customer",
+          "type": "write",
+          "title": "Create or update customer",
+          "description": "Create a customer, or update it when reference_customer already exists (matched by reference). An update overwrites the name, email and language you send. Does not create a subscription. POST /v1/Customer."
+        },
+        {
+          "name": "proabono_list_customer_balance_lines",
+          "type": "read",
+          "title": "List balance lines",
+          "description": "List balance lines (credits and debits not yet invoiced) for a customer, subscription or feature. GET /v1/Balance."
+        },
+        {
+          "name": "proabono_list_subscriptions",
+          "type": "read",
+          "title": "List subscriptions",
+          "description": "List subscriptions with status, offer, period dates, next billing date and recurring amount. Filter by segment, customer or buyer. GET /v1/Subscriptions."
+        },
+        {
+          "name": "proabono_get_subscription",
+          "type": "read",
+          "title": "Get subscription",
+          "description": "Get the subscription of one customer: status, offer, dates, next billing date, recurring and trial amounts and features. GET /v1/Subscription."
+        },
+        {
+          "name": "proabono_list_offers",
+          "type": "read",
+          "title": "List offers",
+          "description": "List offers (plans) of a segment with name, price, currency, recurrence and visibility. Pass reference_customer to see the offers that customer may buy. GET /v1/Offers."
+        },
+        {
+          "name": "proabono_get_offer",
+          "type": "read",
+          "title": "Get offer",
+          "description": "Get one offer by reference: name, description, price, recurrence, trial and included features. GET /v1/Offer."
+        },
+        {
+          "name": "proabono_list_features",
+          "type": "read",
+          "title": "List features",
+          "description": "List the features (entitlements and metered counters) of a segment with title, type and visibility. GET /v1/Features."
+        },
+        {
+          "name": "proabono_get_feature",
+          "type": "read",
+          "title": "Get feature",
+          "description": "Get one feature by reference: title, description, type and visibility. GET /v1/Feature."
+        },
+        {
+          "name": "proabono_get_customer_usage",
+          "type": "read",
+          "title": "Get customer usage",
+          "description": "Get one usage line for one customer or subscription: the current and included quantity and the period. For an on/off feature, IsEnabled and IsIncluded carry the result. GET /v1/Usage."
+        },
+        {
+          "name": "proabono_list_customer_usages",
+          "type": "read",
+          "title": "List customer usages",
+          "description": "List usage lines, optionally for one customer, one feature or one subscription. Metered features show consumption against the included quantity; on/off features show IsEnabled and IsIncluded. GET /v1/Usages."
+        },
+        {
+          "name": "proabono_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List invoices with number, dates, amounts, currency, state and payment status. Filter by customer or subscription. GET /v1/Invoices."
+        },
+        {
+          "name": "proabono_get_invoice",
+          "type": "read",
+          "title": "Get invoice",
+          "description": "Get one invoice by its full number (e.g. the number printed on the invoice). GET /v1/Invoice."
+        },
+        {
+          "name": "proabono_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "proabono_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the ProAbono tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "proabono_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for ProAbono (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "proabono_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's ProAbono Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run proabono_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which customers are on the Pro offer, and when is each next billing date?",
+        "Show the invoices for customer cust-42 from the last six months.",
+        "How much of the included API calls did each customer use this month?",
+        "Create or update the customer cust-43 with the email they gave us."
+      ]
+    },
+    {
+      "slug": "mobile-text-alerts",
+      "name": "Mobile Text Alerts",
+      "category": "messaging",
+      "description": "Read subscribers, groups, sent messages and unsubscribes; send texts in Mobile Text Alerts.",
+      "endpoint": "https://mobile-text-alerts.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Mobile Text Alerts API key"
+          }
+        ],
+        "hint": "Find it in the Mobile Text Alerts dashboard → **Settings → Developer → Developer Resources** → GENERATE A NEW KEY. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "mobiletextalerts_list_subscribers",
+          "type": "read",
+          "title": "List subscribers",
+          "description": "List subscribers (contacts) on the account. Use it to find a subscriber id. API: GET /subscribers."
+        },
+        {
+          "name": "mobiletextalerts_get_subscriber",
+          "type": "read",
+          "title": "Get a subscriber",
+          "description": "Get one subscriber by id, phone number, or email. API: GET /subscribers/{idOrNumberOrEmail}."
+        },
+        {
+          "name": "mobiletextalerts_list_groups",
+          "type": "read",
+          "title": "List groups",
+          "description": "List subscriber groups (used for targeted sends). API: GET /groups."
+        },
+        {
+          "name": "mobiletextalerts_get_group",
+          "type": "read",
+          "title": "Get a group",
+          "description": "Get one group by id. API: GET /groups/{groupId}."
+        },
+        {
+          "name": "mobiletextalerts_list_sent_messages",
+          "type": "read",
+          "title": "List sent messages",
+          "description": "List messages already sent from the account. API: GET /sent-messages."
+        },
+        {
+          "name": "mobiletextalerts_get_sent_message",
+          "type": "read",
+          "title": "Get a sent message",
+          "description": "Get one sent message by outboundId. Set isMMS to match how it was sent. API: GET /sent-messages/{outboundId}."
+        },
+        {
+          "name": "mobiletextalerts_get_delivery_report",
+          "type": "read",
+          "title": "Get a delivery report",
+          "description": "Get the delivery report for one sent message. API: GET /sent-messages/{outboundId}/delivery-report."
+        },
+        {
+          "name": "mobiletextalerts_get_sent_message_analytics",
+          "type": "read",
+          "title": "Get sent message analytics",
+          "description": "Get analytics for one sent message. API: GET /sent-messages/{outboundId}/analytics."
+        },
+        {
+          "name": "mobiletextalerts_list_deliveries",
+          "type": "read",
+          "title": "List deliveries",
+          "description": "List message deliveries on the account. API: GET /deliveries."
+        },
+        {
+          "name": "mobiletextalerts_list_unsubscribes",
+          "type": "read",
+          "title": "List unsubscribes",
+          "description": "List phone numbers that unsubscribed from this account. Check this before a campaign. API: GET /unsubscribes."
+        },
+        {
+          "name": "mobiletextalerts_get_unsubscribe",
+          "type": "read",
+          "title": "Check an unsubscribe",
+          "description": "Check whether one phone number is unsubscribed from this account. API: GET /unsubscribes/{number}."
+        },
+        {
+          "name": "mobiletextalerts_get_message_cost",
+          "type": "read",
+          "title": "Estimate message cost",
+          "description": "Estimate the cost and segment count of one message to one phone number, before sending. Sends nothing. API: POST /send/cost."
+        },
+        {
+          "name": "mobiletextalerts_send_message",
+          "type": "write",
+          "title": "Send a text message",
+          "description": "SENDS REAL SMS MESSAGES that the account pays for. Recipients: subscriberIds, groups (group ids), or subscribers (phone numbers or emails; a new number becomes a subscriber). Set scheduledDate to schedule the send instead of sending now. Use mobiletextalerts_get_message_cost first. API: POST /send."
+        },
+        {
+          "name": "mobiletextalerts_create_subscriber",
+          "type": "write",
+          "title": "Create or update a subscriber",
+          "description": "Add a subscriber by phone number or email. If the number or email already exists on the account, the existing subscriber is updated. Give number or email. API: POST /subscribers."
+        },
+        {
+          "name": "mobiletextalerts_add_subscriber_to_group",
+          "type": "write",
+          "title": "Add a subscriber to a group",
+          "description": "Add an existing subscriber to a group. API: POST /groups/{groupId}/subscribers."
+        },
+        {
+          "name": "mobiletextalerts_remove_subscriber_from_group",
+          "type": "write",
+          "title": "Remove a subscriber from a group",
+          "description": "Remove a subscriber from a group. API: DELETE /groups/{groupId}/subscribers/{subscriberId}."
+        },
+        {
+          "name": "mobiletextalerts_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "mobiletextalerts_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Mobile Text Alerts tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "mobiletextalerts_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Mobile Text Alerts (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "mobiletextalerts_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Mobile Text Alerts Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run mobiletextalerts_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Who unsubscribed from our texts this month?",
+        "Estimate the cost of sending 'Your order shipped' to our VIP group.",
+        "Show the delivery report for our last sent message.",
+        "Add the new customer +14155550123 to the Spring Offer group."
+      ]
     }
   ]
 }
