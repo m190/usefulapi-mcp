@@ -1811,6 +1811,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [SuperOps](servers/superops/) | support | 22 | API token | [servers/superops/](servers/superops/) |
 | [Xentral](servers/xentral/) | business-operations | 11 | API token | [servers/xentral/](servers/xentral/) |
 | [Shopware](servers/shopware/) | ecommerce | 8 | API token | [servers/shopware/](servers/shopware/) |
+| [Flexie CRM](servers/flexie-crm/) | crm | 27 | API token | [servers/flexie-crm/](servers/flexie-crm/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
