@@ -1845,6 +1845,12 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Ministry Platform](servers/ministry-platform/) | membership | 7 | API token | [servers/ministry-platform/](servers/ministry-platform/) |
 | [VTENEXT](servers/vtenext/) | crm | 12 | API token | [servers/vtenext/](servers/vtenext/) |
 | [BigCommerce](servers/bigcommerce/) | ecommerce | 16 | API token | [servers/bigcommerce/](servers/bigcommerce/) |
+| [Peek Pro](servers/peek-pro/) | scheduling | 16 | API token | [servers/peek-pro/](servers/peek-pro/) |
+| [Jina AI](servers/jina-ai/) | ai-infra | 8 | API token | [servers/jina-ai/](servers/jina-ai/) |
+| [Handoff](servers/handoff/) | business-operations | 11 | API token | [servers/handoff/](servers/handoff/) |
+| [Dolibarr](servers/dolibarr/) | crm | 24 | API token | [servers/dolibarr/](servers/dolibarr/) |
+| [Freshservice](servers/freshservice/) | support | 30 | API token | [servers/freshservice/](servers/freshservice/) |
+| [Circle](servers/circle/) | communications | 25 | API token | [servers/circle/](servers/circle/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
