@@ -1863,6 +1863,10 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Beekeeper](servers/beekeeper/) | communications | 21 | API token | [servers/beekeeper/](servers/beekeeper/) |
 | [Coralogix](servers/coralogix/) | observability | 9 | API token | [servers/coralogix/](servers/coralogix/) |
 | [SuperSaaS](servers/supersaas/) | scheduling | 21 | API token | [servers/supersaas/](servers/supersaas/) |
+| [SurrealDB](servers/surrealdb/) | data | 12 | API token | [servers/surrealdb/](servers/surrealdb/) |
+| [Disruptive Technologies](servers/disruptive-technologies/) | monitoring | 13 | API token | [servers/disruptive-technologies/](servers/disruptive-technologies/) |
+| [Birdeye](servers/birdeye/) | marketing | 13 | API token | [servers/birdeye/](servers/birdeye/) |
+| [Handwrytten](servers/handwrytten/) | direct-mail | 25 | API token | [servers/handwrytten/](servers/handwrytten/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

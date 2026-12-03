@@ -310681,6 +310681,601 @@
         "Which bookings changed since yesterday?",
         "Show the user record for the customer with foreign key 1042fk."
       ]
+    },
+    {
+      "slug": "surrealdb",
+      "name": "SurrealDB",
+      "category": "data",
+      "description": "Read records and schema, run SurrealQL, and create, update or delete records in SurrealDB.",
+      "endpoint": "https://surrealdb.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Instance URL"
+          },
+          {
+            "label": "Namespace"
+          },
+          {
+            "label": "Database"
+          },
+          {
+            "label": "Database user"
+          },
+          {
+            "label": "Database user password"
+          }
+        ],
+        "hint": "The instance must be reachable over **https://** from the internet (SurrealDB Cloud, or your server behind TLS). The namespace and database are the ones the user is defined on. Root users are not supported here. Your password is stored only to call the instance on your behalf."
+      },
+      "tools": [
+        {
+          "name": "surrealdb_get_version",
+          "type": "read",
+          "title": "Get SurrealDB version",
+          "description": "Return the SurrealDB server version of the instance. Good first call to check the connection. HTTP: GET /version."
+        },
+        {
+          "name": "surrealdb_get_database_info",
+          "type": "read",
+          "title": "Get database schema info",
+          "description": "Return the schema of the configured database: tables, functions, analyzers, users and params (SurrealQL INFO FOR DB). Read-only. HTTP: POST /sql."
+        },
+        {
+          "name": "surrealdb_list_records",
+          "type": "read",
+          "title": "List records in a table",
+          "description": "List records of one table, with paging and an optional field list. Use it to look at data before a query. HTTP: GET /key/{table}."
+        },
+        {
+          "name": "surrealdb_get_record",
+          "type": "read",
+          "title": "Get a record",
+          "description": "Return one record by table and id. HTTP: GET /key/{table}/{id}."
+        },
+        {
+          "name": "surrealdb_run_query",
+          "type": "write",
+          "title": "Run a SurrealQL query",
+          "description": "Run SurrealQL text and return one result per statement. It can read or change data and the schema (DEFINE, REMOVE, UPDATE, DELETE). Prefer the read tools for simple reads. HTTP: POST /sql."
+        },
+        {
+          "name": "surrealdb_create_record",
+          "type": "write",
+          "title": "Create a record",
+          "description": "Create a new record in a table with an id SurrealDB generates. Writes data. HTTP: POST /key/{table} (CREATE … CONTENT)."
+        },
+        {
+          "name": "surrealdb_update_record",
+          "type": "write",
+          "title": "Update fields of a record",
+          "description": "Merge the given fields into one record. Fields you do not pass stay as they are. Writes data. HTTP: PATCH /key/{table}/{id} (UPDATE … MERGE)."
+        },
+        {
+          "name": "surrealdb_delete_record",
+          "type": "write",
+          "title": "Delete a record",
+          "description": "Delete one record by table and id. The record cannot be recovered by this server. HTTP: DELETE /key/{table}/{id}."
+        },
+        {
+          "name": "surrealdb_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "surrealdb_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the SurrealDB tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "surrealdb_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for SurrealDB (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "surrealdb_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's SurrealDB Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run surrealdb_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "What tables and fields are defined in our database?",
+        "Show me the 20 most recent orders and their status.",
+        "Find the record for customer tobie and update its email address.",
+        "Count how many users signed up each day this month with a SurrealQL query."
+      ]
+    },
+    {
+      "slug": "disruptive-technologies",
+      "name": "Disruptive Technologies",
+      "category": "monitoring",
+      "description": "Read sensors, events, projects and access; update device labels in Disruptive Technologies.",
+      "endpoint": "https://disruptive-technologies.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.1",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Service account key ID"
+          },
+          {
+            "label": "Service account secret"
+          },
+          {
+            "label": "Service account email"
+          }
+        ],
+        "hint": "In DT Studio create a **service account** with a role for the projects you want to read or label. Copy its key ID, its secret and its email address. Your secret signs the access requests, so keep it private."
+      },
+      "tools": [
+        {
+          "name": "disruptivetechnologies_list_organizations",
+          "type": "read",
+          "title": "List organizations",
+          "description": "List the organizations the service account can access. Start here to find organization IDs. DT API: GET /v2/organizations."
+        },
+        {
+          "name": "disruptivetechnologies_get_organization",
+          "type": "read",
+          "title": "Get organization",
+          "description": "Get one organization by ID. DT API: GET /v2/organizations/{organizationId}."
+        },
+        {
+          "name": "disruptivetechnologies_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List projects, optionally inside one organization or matching a text query. Projects hold the devices. DT API: GET /v2/projects."
+        },
+        {
+          "name": "disruptivetechnologies_get_project",
+          "type": "read",
+          "title": "Get project",
+          "description": "Get one project by ID. DT API: GET /v2/projects/{projectId}."
+        },
+        {
+          "name": "disruptivetechnologies_list_project_members",
+          "type": "read",
+          "title": "List project members",
+          "description": "List the members (users and service accounts) that have access to a project, with their roles. DT API: GET /v2/projects/{projectId}/members."
+        },
+        {
+          "name": "disruptivetechnologies_list_devices",
+          "type": "read",
+          "title": "List devices",
+          "description": "List sensors (devices) in a project, with their labels and last reported values. Use project_id \"-\" with organization_id to list devices across all projects of an organization. Returns one page; pass nextPageToken as page_token for the next page. DT API: GET /v2/projects/{projectId}/devices."
+        },
+        {
+          "name": "disruptivetechnologies_get_device",
+          "type": "read",
+          "title": "Get device",
+          "description": "Get one device with its labels, product number and last reported values (temperature, touch counts, battery and connection status). DT API: GET /v2/projects/{projectId}/devices/{deviceId}."
+        },
+        {
+          "name": "disruptivetechnologies_list_device_events",
+          "type": "read",
+          "title": "List device events",
+          "description": "List the event history of one device: touch, temperature, objectPresent, humidity, batteryStatus, connectionStatus, labelsChanged and others. Returns one page; pass nextPageToken as page_token for more. DT API: GET /v2/projects/{projectId}/devices/{deviceId}/events."
+        },
+        {
+          "name": "disruptivetechnologies_update_device_labels",
+          "type": "write",
+          "title": "Update device labels",
+          "description": "Add or change labels (key and value) on several devices, and remove labels by key. Give set_labels, remove_labels or both. Returns batchErrors for any device that failed. DT API: POST /v2/projects/{projectId}/devices:batchUpdate."
+        },
+        {
+          "name": "disruptivetechnologies_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "disruptivetechnologies_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Disruptive Technologies tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "disruptivetechnologies_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Disruptive Technologies (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "disruptivetechnologies_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Disruptive Technologies Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run disruptivetechnologies_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of our sensors have not reported in the last hour?",
+        "Show the temperature events of the cold room sensors for yesterday.",
+        "List all devices in the warehouse project with a low battery status.",
+        "Label the three new touch sensors as room-number 12."
+      ]
+    },
+    {
+      "slug": "birdeye",
+      "name": "Birdeye",
+      "category": "marketing",
+      "description": "Read reviews, ratings and the business overview; post public review replies in Birdeye.",
+      "endpoint": "https://birdeye.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Birdeye API key"
+          },
+          {
+            "label": "Business number"
+          }
+        ],
+        "hint": "Get the key in the Birdeye dashboard under **Security** (Generate key). The business number is the numeric id of the location you manage. Your key is used only to call the Birdeye API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "birdeye_get_business",
+          "type": "read",
+          "title": "Get business profile",
+          "description": "Get the business profile for the connected business number: name, address, and enabled product features. Birdeye API: GET /v1/business/{business_id}."
+        },
+        {
+          "name": "birdeye_get_reviews",
+          "type": "read",
+          "title": "List reviews",
+          "description": "List customer reviews for the connected business, with rating, comment, reviewer, source and status. Filter by date, star rating, status or text. Birdeye API: POST /v1/review/businessId/{businessId}."
+        },
+        {
+          "name": "birdeye_get_review_summary",
+          "type": "read",
+          "title": "Review summary by source",
+          "description": "Get review totals and average ratings grouped by review source (for example Google or Facebook). Birdeye API: GET /v1/review/businessid/{businessId}/summary."
+        },
+        {
+          "name": "birdeye_get_review_responses",
+          "type": "read",
+          "title": "List review responses",
+          "description": "List only the owner's replies to reviews: review id, reply text and reply date. Use it to check which reviews have a reply. Birdeye API: POST /v1/review/response."
+        },
+        {
+          "name": "birdeye_get_review_tags",
+          "type": "read",
+          "title": "List review tags",
+          "description": "List the review tags defined for the business account. Birdeye API: GET /v1/tag/all."
+        },
+        {
+          "name": "birdeye_get_dashboard",
+          "type": "read",
+          "title": "Get dashboard overview",
+          "description": "Get an overview of the business: review and rating counts, sentiment, positive and negative reviews, and recent reviews with replies. Birdeye API: GET /v1/reports/smb."
+        },
+        {
+          "name": "birdeye_get_review_rating_over_time",
+          "type": "read",
+          "title": "Review volume and rating over time",
+          "description": "Get the number of reviews and the average rating for the last N days, by time bucket. Birdeye API: POST /v1/reports/review/analytic/time."
+        },
+        {
+          "name": "birdeye_count_reviews_by_rating",
+          "type": "read",
+          "title": "Review count by star rating",
+          "description": "Get the number of reviews for each star rating (1 to 5) in a date range, optionally for one source. Birdeye API: POST /v1/review/report/count-by-rating/{BusinessId}."
+        },
+        {
+          "name": "birdeye_reply_to_review",
+          "type": "write",
+          "title": "Reply to a review",
+          "description": "Post a PUBLIC reply to one customer review. The reply is visible to everyone on the review site. Only use it when the user asked for this reply. Birdeye API: PUT /v1/review/reply/business/{businessNumber}/review/{reviewId}."
+        },
+        {
+          "name": "birdeye_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "birdeye_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Birdeye tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "birdeye_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Birdeye (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "birdeye_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Birdeye Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run birdeye_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "What are my newest Google reviews, and which ones still have no reply?",
+        "How many reviews did we get per star rating this year?",
+        "Show my review volume and average rating for the last 90 days.",
+        "Draft and post a public reply to the one-star review from last week."
+      ]
+    },
+    {
+      "slug": "handwrytten",
+      "name": "Handwrytten",
+      "category": "direct-mail",
+      "description": "Read cards, fonts and orders; manage recipient and default sender addresses in Handwrytten.",
+      "endpoint": "https://handwrytten.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.1",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Handwrytten API key"
+          }
+        ],
+        "hint": "Find it in Handwrytten → **Integrations** (app.handwrytten.com/integrations). Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "handwrytten_get_account",
+          "type": "read",
+          "title": "Get account status",
+          "description": "Show the account behind the API key: login, test mode on or off, and last sign-in. Good first call. Handwrytten API: GET /checkauth/auth."
+        },
+        {
+          "name": "handwrytten_list_cards",
+          "type": "read",
+          "title": "List cards",
+          "description": "List stationery cards you can send, optionally from one category, as short summaries (id, name, category, price, size). The full catalogue is large (about 1,000 cards of 3 KB each), so this tool pages its own output: call again with next_offset and the same filters until next_offset is null. Use handwrytten_get_card for one card's full details and images. Handwrytten API: GET /cards/list."
+        },
+        {
+          "name": "handwrytten_get_card",
+          "type": "read",
+          "title": "Get a card",
+          "description": "Show one card by id: name, size, category and images. Handwrytten API: GET /cards/view."
+        },
+        {
+          "name": "handwrytten_list_card_categories",
+          "type": "read",
+          "title": "List card categories",
+          "description": "List the card categories and their ids. Handwrytten API: GET /categories/list."
+        },
+        {
+          "name": "handwrytten_list_fonts",
+          "type": "read",
+          "title": "List handwriting fonts",
+          "description": "List the handwriting styles (fonts) you can pick for a note, with their labels. Handwrytten API: GET /fonts/list."
+        },
+        {
+          "name": "handwrytten_list_signatures",
+          "type": "read",
+          "title": "List signatures",
+          "description": "List the saved signatures on the account. Handwrytten API: GET /profile/signatures."
+        },
+        {
+          "name": "handwrytten_list_recipient_addresses",
+          "type": "read",
+          "title": "List recipient addresses",
+          "description": "List the saved recipient addresses (people you send notes to). Handwrytten API: GET /profile/recipientsList."
+        },
+        {
+          "name": "handwrytten_list_sender_addresses",
+          "type": "read",
+          "title": "List sender addresses",
+          "description": "List the saved sender (return) addresses on the account. Handwrytten API: GET /profile/listAddresses."
+        },
+        {
+          "name": "handwrytten_get_account_billing",
+          "type": "read",
+          "title": "Get account billing",
+          "description": "Show the billing info and subscription of the account. Handwrytten API: GET /profile/address (the spec calls it 'Default Sender Address Info'; its reply holds billing_info and subscription)."
+        },
+        {
+          "name": "handwrytten_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Show one order by id: status, card, recipient and tracking details. Handwrytten API: GET /orders/details."
+        },
+        {
+          "name": "handwrytten_get_basket_count",
+          "type": "read",
+          "title": "Count basket items",
+          "description": "Count the items in the open basket (not yet sent). Handwrytten API: GET /basket/count."
+        },
+        {
+          "name": "handwrytten_list_stamp_options",
+          "type": "read",
+          "title": "List stamp options",
+          "description": "List the postage stamp options and their prices. Handwrytten API: GET /shipping/stampOptions."
+        },
+        {
+          "name": "handwrytten_list_countries",
+          "type": "read",
+          "title": "List countries",
+          "description": "List the countries with their ids. Use the id as country_id in address tools. Handwrytten API: GET /countries/list."
+        },
+        {
+          "name": "handwrytten_list_states",
+          "type": "read",
+          "title": "List states",
+          "description": "List the states or provinces of one country. Handwrytten API: GET /countries/listStates."
+        },
+        {
+          "name": "handwrytten_list_inserts",
+          "type": "read",
+          "title": "List inserts",
+          "description": "List the optional inserts (extra paper) you can add to an envelope. Handwrytten API: GET /inserts/list."
+        },
+        {
+          "name": "handwrytten_list_bundles",
+          "type": "read",
+          "title": "List bundles",
+          "description": "List the product bundles you can order. Handwrytten API: GET /bundles/list."
+        },
+        {
+          "name": "handwrytten_list_gift_cards",
+          "type": "read",
+          "title": "List gift cards",
+          "description": "List the gift cards you can include with a note. Handwrytten API: GET /giftCards/list."
+        },
+        {
+          "name": "handwrytten_add_recipient_address",
+          "type": "write",
+          "title": "Add a recipient address",
+          "description": "Save a new recipient address to the address book. It does not send anything. Handwrytten API: POST /profile/addRecipient."
+        },
+        {
+          "name": "handwrytten_update_recipient_address",
+          "type": "write",
+          "title": "Update a recipient address",
+          "description": "Change a saved recipient address. Fields you leave out keep their value. It does not send anything. Handwrytten API: PUT /profile/updateRecipient."
+        },
+        {
+          "name": "handwrytten_delete_recipient_address",
+          "type": "write",
+          "title": "Delete a recipient address",
+          "description": "Permanently delete a saved recipient address. This cannot be undone. Handwrytten API: POST /profile/deleteRecipient."
+        },
+        {
+          "name": "handwrytten_set_default_sender_address",
+          "type": "write",
+          "title": "Set default sender address",
+          "description": "Make one saved sender address the default for new orders. This replaces the current default. It does not send anything. Handwrytten API: POST /profile/setDefaultAddress."
+        },
+        {
+          "name": "handwrytten_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "handwrytten_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Handwrytten tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "handwrytten_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Handwrytten (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "handwrytten_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Handwrytten Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run handwrytten_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which handwriting fonts and cards can I use for a thank-you note?",
+        "Save this new client as a recipient address in Handwrytten.",
+        "What is my basket count and my account billing details?",
+        "Show the stamp options and their prices for an order."
+      ]
     }
   ]
 }
