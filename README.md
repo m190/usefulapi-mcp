@@ -1873,6 +1873,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Mobile Text Alerts](servers/mobile-text-alerts/) | messaging | 20 | API token | [servers/mobile-text-alerts/](servers/mobile-text-alerts/) |
 | [Parcel2Go](servers/parcel2go/) | shipping | 7 | API token | [servers/parcel2go/](servers/parcel2go/) |
 | [Pinpoint](servers/pinpoint-ats/) | hr | 14 | API token | [servers/pinpoint-ats/](servers/pinpoint-ats/) |
+| [ConfigCat](servers/configcat/) | feature-flags | 21 | API token | [servers/configcat/](servers/configcat/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
