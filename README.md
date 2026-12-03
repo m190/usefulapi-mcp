@@ -1838,6 +1838,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Porkbun](servers/porkbun/) | dns | 17 | API token | [servers/porkbun/](servers/porkbun/) |
 | [Bonsai](servers/bonsai/) | project-management | 29 | API token | [servers/bonsai/](servers/bonsai/) |
 | [Umami](servers/umami/) | analytics | 16 | API token | [servers/umami/](servers/umami/) |
+| [DeepL](servers/deepl/) | localization | 14 | API token | [servers/deepl/](servers/deepl/) |
+| [Remote](servers/remote/) | hr | 13 | API token | [servers/remote/](servers/remote/) |
+| [freee](servers/freee/) | accounting | 24 | OAuth | [servers/freee/](servers/freee/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
