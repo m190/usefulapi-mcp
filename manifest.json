@@ -307074,6 +307074,352 @@
         "List the bank statement lines of my main account for last month.",
         "Create an expense deal for the 3,000 yen office supplies from Partner X, tax code 2."
       ]
+    },
+    {
+      "slug": "clickhouse",
+      "name": "ClickHouse",
+      "category": "data",
+      "description": "Run read-only SQL, list databases and tables, describe columns, explain queries in ClickHouse.",
+      "endpoint": "https://clickhouse.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "ClickHouse host name and port"
+          },
+          {
+            "label": "ClickHouse user name"
+          },
+          {
+            "label": "ClickHouse password (empty if the user has none)",
+            "optional": true
+          }
+        ],
+        "hint": "The host is the public name of your server with its port, for example **abc.region.provider.clickhouse.cloud:8443** for ClickHouse Cloud. Use https on port 8443 (the default) or 443 only. Use a user that can read the databases you want to query. The server allows read statements only, whatever the user may do."
+      },
+      "tools": [
+        {
+          "name": "clickhouse_get_server_info",
+          "type": "read",
+          "title": "Get server info",
+          "description": "Show the ClickHouse server version, the user this connection runs as, the server time zone and its uptime in seconds. Good first call to check the connection. ClickHouse HTTP interface: SELECT on the server."
+        },
+        {
+          "name": "clickhouse_list_running_queries",
+          "type": "read",
+          "title": "List running queries",
+          "description": "List the queries running now (system.processes), slowest first, with the user, elapsed seconds, rows and memory read. The query text is cut to 500 characters."
+        },
+        {
+          "name": "clickhouse_list_databases",
+          "type": "read",
+          "title": "List databases",
+          "description": "List the databases on the server with their engine and comment (system.databases)."
+        },
+        {
+          "name": "clickhouse_list_tables",
+          "type": "read",
+          "title": "List tables",
+          "description": "List tables with their database, engine, row count, size in bytes and comment (system.tables). Give a database to list only its tables. Stops at 1000 tables."
+        },
+        {
+          "name": "clickhouse_describe_table",
+          "type": "read",
+          "title": "Describe table",
+          "description": "Show the columns of one table: type, default, whether the column is in the primary key or sorting key, and comment (system.columns)."
+        },
+        {
+          "name": "clickhouse_run_query",
+          "type": "read",
+          "title": "Run a read-only query",
+          "description": "Run one SELECT (or other read) statement and return the rows as JSON objects. The server refuses INSERT, CREATE, ALTER, DROP and any SETTINGS change. Results stop at 1 MiB; then truncated is true, so add a LIMIT or filter."
+        },
+        {
+          "name": "clickhouse_explain_query",
+          "type": "read",
+          "title": "Explain a query",
+          "description": "Show the query plan of one SELECT statement (EXPLAIN) without running it for results. Use it to check which parts and indexes a query reads."
+        },
+        {
+          "name": "clickhouse_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "clickhouse_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the ClickHouse tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "clickhouse_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for ClickHouse (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "clickhouse_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's ClickHouse Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run clickhouse_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which databases and tables do we have, and how many rows are in each table?",
+        "Describe the events table and tell me which columns are in the sorting key.",
+        "Count the orders per day for the last 30 days from the orders table.",
+        "Show the queries that have been running the longest right now."
+      ]
+    },
+    {
+      "slug": "ministry-platform",
+      "name": "Ministry Platform",
+      "category": "membership",
+      "description": "Read-only: list tables, read records and list events in Ministry Platform.",
+      "endpoint": "https://ministry-platform.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Instance name"
+          },
+          {
+            "label": "API Client ID"
+          },
+          {
+            "label": "API Client Secret"
+          }
+        ],
+        "hint": "In Ministry Platform, open **Administration → API Clients** and create a client for this connection. The instance name is the part before **.ministryplatform.com** in your web address. The API user's security roles decide which tables and records the server can read. Custom domains are not supported."
+      },
+      "tools": [
+        {
+          "name": "ministryplatform_list_tables",
+          "type": "read",
+          "title": "List tables",
+          "description": "List the tables this API Client can read in the Ministry Platform instance. Use the table names in ministryplatform_get_records. Path: GET /tables."
+        },
+        {
+          "name": "ministryplatform_get_records",
+          "type": "read",
+          "title": "Get records",
+          "description": "Read records from one table, with optional columns, a SQL WHERE filter and a row limit. Only rows the API Client's security roles allow are returned. Path: GET /table/{table}."
+        },
+        {
+          "name": "ministryplatform_list_events",
+          "type": "read",
+          "title": "List events",
+          "description": "List non-cancelled events in the Events table, optionally between two start dates (yyyy-mm-dd). Returns event id, title, start and end. Path: GET /table/Events."
+        },
+        {
+          "name": "ministryplatform_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "ministryplatform_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Ministry Platform tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "ministryplatform_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Ministry Platform (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "ministryplatform_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Ministry Platform Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run ministryplatform_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which events are coming up in the next two weeks?",
+        "Show the first 20 rows of the Contacts table with only the name and ID columns.",
+        "Which tables can this API client read?",
+        "List the events that start in March 2027, without cancelled ones."
+      ]
+    },
+    {
+      "slug": "vtenext",
+      "name": "VTENEXT",
+      "category": "crm",
+      "description": "Query, search, create and update CRM records and list modules in VTENEXT.",
+      "endpoint": "https://vtenext.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "VTENEXT instance address"
+          },
+          {
+            "label": "Username"
+          },
+          {
+            "label": "Webservice Access Key"
+          }
+        ],
+        "hint": "The instance address is the https address you open VTENEXT at, for example **https://crm.example.com**. In VTENEXT open your profile menu → **My Preferences**, find the **Webservices** section (REST Api) and copy the **Access Key**. Webservices must be enabled on your VTENEXT. The key acts with that user's permissions and record visibility. Your credentials are used only to call your VTENEXT on your behalf; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "vtenext_list_modules",
+          "type": "read",
+          "title": "List modules",
+          "description": "List the CRM modules this user can see, with their ids, names and visibility. Good first call to learn the module names and the moduleid values. REST: POST /restapi/v1/vtews/getmenulist."
+        },
+        {
+          "name": "vtenext_describe_module",
+          "type": "read",
+          "title": "Describe a module",
+          "description": "List the fields of one module with their types, labels and whether they are required. Set include_hidden_fields to also list hidden fields. REST: describe or describeall."
+        },
+        {
+          "name": "vtenext_run_query",
+          "type": "read",
+          "title": "Run a VTQL query",
+          "description": "Run one read-only VTQL SELECT and return its rows, for example: SELECT * FROM Accounts WHERE accountname LIKE '%acme%'; Only SELECT statements are accepted. REST: POST query."
+        },
+        {
+          "name": "vtenext_search_records",
+          "type": "read",
+          "title": "Search records",
+          "description": "Find records of one module whose listed fields contain a search value (a simple text search). Returns basic record information. REST: POST oldoquery."
+        },
+        {
+          "name": "vtenext_get_record",
+          "type": "read",
+          "title": "Get a record",
+          "description": "Return all fields and values of one record. REST: POST retrieve."
+        },
+        {
+          "name": "vtenext_get_inventory_record",
+          "type": "read",
+          "title": "Get an inventory record",
+          "description": "Return one inventory record (invoice, quote, sales order or purchase order) with its product lines. REST: POST retrieveinventory."
+        },
+        {
+          "name": "vtenext_create_record",
+          "type": "write",
+          "title": "Create a record",
+          "description": "Create one record in a module with the given fields. Returns the created record. Creates data in the CRM. REST: POST create."
+        },
+        {
+          "name": "vtenext_update_record",
+          "type": "write",
+          "title": "Update a record",
+          "description": "Change the given fields of one existing record and keep the others. Returns the updated record. Changes CRM data. REST: POST update."
+        },
+        {
+          "name": "vtenext_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "vtenext_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the VTENEXT tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "vtenext_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for VTENEXT (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "vtenext_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's VTENEXT Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run vtenext_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which CRM modules can I see, and what are their ids?",
+        "Find the account whose name contains Acme and show its record.",
+        "Show the ten newest Leads with their status.",
+        "Create an Accounts record named Globex Srl with the owner id 19x1."
+      ]
     }
   ]
 }
