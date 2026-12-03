@@ -1806,6 +1806,11 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Plane](servers/plane/) | project-management | 20 | API token | [servers/plane/](servers/plane/) |
 | [HeyGen](servers/heygen/) | video-hosting | 14 | API token | [servers/heygen/](servers/heygen/) |
 | [Concord](servers/concord/) | documents | 34 | API token | [servers/concord/](servers/concord/) |
+| [Weaviate](servers/weaviate/) | ai-infra | 17 | API token | [servers/weaviate/](servers/weaviate/) |
+| [Urlbox](servers/urlbox/) | devtools | 7 | API token | [servers/urlbox/](servers/urlbox/) |
+| [SuperOps](servers/superops/) | support | 22 | API token | [servers/superops/](servers/superops/) |
+| [Xentral](servers/xentral/) | business-operations | 11 | API token | [servers/xentral/](servers/xentral/) |
+| [Shopware](servers/shopware/) | ecommerce | 8 | API token | [servers/shopware/](servers/shopware/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

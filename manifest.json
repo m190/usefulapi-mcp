@@ -301897,6 +301897,655 @@
         "List the folders and how many documents each one holds.",
         "What changed between version 2 and version 3 of the supplier agreement?"
       ]
+    },
+    {
+      "slug": "weaviate",
+      "name": "Weaviate",
+      "category": "ai-infra",
+      "description": "Search collections, read and count objects, and create, update or delete objects in Weaviate.",
+      "endpoint": "https://weaviate.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Weaviate host name"
+          },
+          {
+            "label": "Weaviate API key"
+          }
+        ],
+        "hint": "The host is the public name of your cluster, for example **my-cluster.weaviate.cloud** for Weaviate Cloud. Use https on port 443 only. The key must be allowed to read the schema. A key that only allows objects in one collection is not enough to connect."
+      },
+      "tools": [
+        {
+          "name": "weaviate_get_meta",
+          "type": "read",
+          "title": "Get server metadata",
+          "description": "Get the Weaviate version, hostname and enabled modules. Weaviate API: GET /v1/meta."
+        },
+        {
+          "name": "weaviate_list_collections",
+          "type": "read",
+          "title": "List collections",
+          "description": "List all collections (classes) with their properties, vectorizer and sharding settings. Good first call to see what can be queried. Weaviate API: GET /v1/schema."
+        },
+        {
+          "name": "weaviate_get_collection",
+          "type": "read",
+          "title": "Get a collection",
+          "description": "Get one collection's schema: properties, vectorizer and index settings. Weaviate API: GET /v1/schema/{className}."
+        },
+        {
+          "name": "weaviate_list_tenants",
+          "type": "read",
+          "title": "List tenants",
+          "description": "List the tenants of a multi-tenant collection with their activity status. Weaviate API: GET /v1/schema/{className}/tenants."
+        },
+        {
+          "name": "weaviate_get_nodes",
+          "type": "read",
+          "title": "Get cluster nodes",
+          "description": "Get the status of each cluster node (health, shard counts, version). Use output 'verbose' for shard and object counts per collection. Weaviate Cloud keys, even admin keys, usually get HTTP 403 here; use weaviate_aggregate for counts. Weaviate API: GET /v1/nodes."
+        },
+        {
+          "name": "weaviate_list_objects",
+          "type": "read",
+          "title": "List objects",
+          "description": "List objects of one collection, one page at a time. Pass the id of the last object as 'after' to get the next page. Weaviate API: GET /v1/objects."
+        },
+        {
+          "name": "weaviate_get_object",
+          "type": "read",
+          "title": "Get an object",
+          "description": "Get one object by collection and id, with its properties and vector. Weaviate API: GET /v1/objects/{className}/{id}."
+        },
+        {
+          "name": "weaviate_graphql_query",
+          "type": "read",
+          "title": "Run a GraphQL query (deprecated)",
+          "description": "Run one read-only GraphQL query (Get or Aggregate). Deprecated by Weaviate: new Weaviate Cloud clusters have GraphQL turned off, and Weaviate Cloud turns it off everywhere on 2027-05-01. Prefer weaviate_search and weaviate_aggregate; use this only for older or self-hosted servers or for features they lack. Weaviate API: POST /v1/graphql."
+        },
+        {
+          "name": "weaviate_search",
+          "type": "read",
+          "title": "Search a collection",
+          "description": "Search one collection. Modes: bm25 (keyword), hybrid (keyword + vector), near_text (meaning; needs a vectorizer on the collection), near_vector (your vector), near_object (objects similar to one object). Returns results with id, properties and metadata (score or distance). Add a where filter to narrow results. Weaviate API: POST /v1/search/{collection}/{mode} (REST Search API, Preview)."
+        },
+        {
+          "name": "weaviate_aggregate",
+          "type": "read",
+          "title": "Count objects",
+          "description": "Count the objects of a collection, optionally per value of one property (group_by; the largest 100 groups unless group_limit is set) and only those matching a where filter. Weaviate API: POST /v1/aggregate/{collection} (REST Search API, Preview; counts only)."
+        },
+        {
+          "name": "weaviate_create_object",
+          "type": "write",
+          "title": "Create an object",
+          "description": "Create one object in a collection. Give properties; the server vectorizes it unless you pass a vector. Weaviate API: POST /v1/objects."
+        },
+        {
+          "name": "weaviate_update_object",
+          "type": "write",
+          "title": "Update an object",
+          "description": "Update an existing object: each property you pass replaces its old value; properties you leave out keep their values. Weaviate API: PATCH /v1/objects/{className}/{id}."
+        },
+        {
+          "name": "weaviate_delete_object",
+          "type": "write",
+          "title": "Delete an object",
+          "description": "Delete one object by collection and id. This cannot be undone. Weaviate API: DELETE /v1/objects/{className}/{id}."
+        },
+        {
+          "name": "weaviate_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "weaviate_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Weaviate tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "weaviate_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Weaviate (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "weaviate_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Weaviate Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run weaviate_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which collections do we have, and what properties does each one have?",
+        "Find the five articles most related to 'refund policy' and show their titles.",
+        "How many objects are in each collection, and which tenants are inactive?",
+        "Update the status property of article 3f2a… to published and keep its other fields."
+      ]
+    },
+    {
+      "slug": "urlbox",
+      "name": "Urlbox",
+      "category": "devtools",
+      "description": "Render web pages to screenshots, PDFs and Markdown, and check async renders in Urlbox.",
+      "endpoint": "https://urlbox.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Urlbox project secret key"
+          }
+        ],
+        "hint": "Find it in the Urlbox dashboard, under **Projects**. The key is used only to call the render API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "urlbox_render_sync",
+          "type": "write",
+          "title": "Render now",
+          "description": "Render a web page or HTML to a screenshot, PDF, video or Markdown and wait for the result. Returns renderUrl (valid 30 days) and size in bytes. Each call uses one render on the Urlbox plan. For a long page, use urlbox_render_async. Urlbox API: POST /v1/render/sync."
+        },
+        {
+          "name": "urlbox_render_async",
+          "type": "write",
+          "title": "Start a render",
+          "description": "Start a render and return at once with renderId and statusUrl. Check it later with urlbox_get_render. Use this for slow pages. Each call uses one render on the Urlbox plan. Urlbox API: POST /v1/render/async."
+        },
+        {
+          "name": "urlbox_get_render",
+          "type": "read",
+          "title": "Get render status",
+          "description": "Get the status of a render started with urlbox_render_async: created, retrying, succeeded, failed or not-found. A succeeded render has renderUrl and size. A failed render has reason. Urlbox API: GET /v1/render/:renderId."
+        },
+        {
+          "name": "urlbox_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "urlbox_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Urlbox tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "urlbox_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Urlbox (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "urlbox_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Urlbox Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run urlbox_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Take a full-page screenshot of https://example.com without cookie banners.",
+        "Save https://urlbox.com as a PDF and give me the link.",
+        "Start an async render of this long page and check its status in a minute.",
+        "Render this HTML snippet as a 1200 by 630 PNG."
+      ]
+    },
+    {
+      "slug": "superops",
+      "name": "SuperOps",
+      "category": "support",
+      "description": "Read tickets, assets, alerts and invoices; create tickets, add notes, resolve alerts in SuperOps.",
+      "endpoint": "https://superops.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "SuperOps API token"
+          },
+          {
+            "label": "Customer subdomain"
+          }
+        ],
+        "hint": "Get the token in SuperOps → **Settings → My Profile → API token** (one token per user). The subdomain is under **Settings → MSP Information**. Your token is used only to call the API on your behalf and to derive a private account id."
+      },
+      "tools": [
+        {
+          "name": "superops_list_clients",
+          "type": "read",
+          "title": "List clients",
+          "description": "List MSP clients (companies) with their name, stage and status. Good first call to find a client's accountId. Vendor: getClientList."
+        },
+        {
+          "name": "superops_get_client",
+          "type": "read",
+          "title": "Get client",
+          "description": "Get one MSP client by accountId, with its HQ site and contacts. Vendor: getClient."
+        },
+        {
+          "name": "superops_list_client_sites",
+          "type": "read",
+          "title": "List client sites",
+          "description": "List sites (locations) of clients. Pass client_id to limit to one client. Vendor: getClientSiteList."
+        },
+        {
+          "name": "superops_list_client_users",
+          "type": "read",
+          "title": "List client users",
+          "description": "List end users (requesters) of clients. Pass client_id to limit to one client. Vendor: getClientUserList."
+        },
+        {
+          "name": "superops_list_tickets",
+          "type": "read",
+          "title": "List tickets",
+          "description": "List service tickets (PSA). Use filter to narrow by a field such as status or subject. Vendor: getTicketList."
+        },
+        {
+          "name": "superops_get_ticket",
+          "type": "read",
+          "title": "Get ticket",
+          "description": "Get one ticket by its ticketId, with status, priority, client, site, requester, technician and SLA times. Vendor: getTicket."
+        },
+        {
+          "name": "superops_list_ticket_notes",
+          "type": "read",
+          "title": "List ticket notes",
+          "description": "List the notes of one ticket, in order. Vendor: getTicketNoteList."
+        },
+        {
+          "name": "superops_create_ticket",
+          "type": "write",
+          "title": "Create ticket",
+          "description": "Create a new service ticket for a client. The source is set to INTEGRATION. Required: subject, client_id and status (a status name from this platform). Many platforms also require request_type. Vendor: createTicket."
+        },
+        {
+          "name": "superops_update_ticket",
+          "type": "write",
+          "title": "Update ticket",
+          "description": "Change the subject, status, priority or technician of one ticket. Only the fields you pass change. Vendor: updateTicket."
+        },
+        {
+          "name": "superops_add_ticket_note",
+          "type": "write",
+          "title": "Add ticket note",
+          "description": "Add a note to a ticket. privacy_type PUBLIC shows the note to the requester; PRIVATE (the default) keeps it internal. Vendor: createNote."
+        },
+        {
+          "name": "superops_list_assets",
+          "type": "read",
+          "title": "List assets",
+          "description": "List managed assets (RMM devices) with their status, platform, host name and last contact time. Vendor: getAssetList."
+        },
+        {
+          "name": "superops_get_asset",
+          "type": "read",
+          "title": "Get asset",
+          "description": "Get one asset by assetId, with client, site, platform, serial number and patch status. Vendor: getAsset."
+        },
+        {
+          "name": "superops_list_alerts",
+          "type": "read",
+          "title": "List alerts",
+          "description": "List RMM alerts with severity, status and the asset that raised them. Vendor: getAlertList."
+        },
+        {
+          "name": "superops_resolve_alerts",
+          "type": "write",
+          "title": "Resolve alerts",
+          "description": "Mark one or more alerts as resolved. Resolving an alert that is already resolved does nothing. Vendor: resolveAlerts."
+        },
+        {
+          "name": "superops_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "List project and ticket tasks with status, due date and overdue flag. Vendor: getTaskList."
+        },
+        {
+          "name": "superops_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List client invoices with status, dates and total amount. Vendor: getInvoiceList."
+        },
+        {
+          "name": "superops_get_invoice",
+          "type": "read",
+          "title": "Get invoice",
+          "description": "Get one invoice by invoiceId, with dates, status, total and payment details. Vendor: getInvoice."
+        },
+        {
+          "name": "superops_list_technicians",
+          "type": "read",
+          "title": "List technicians",
+          "description": "List technicians (staff users) with their team and role. Use the userId in ticket tools. Vendor: getTechnicianList."
+        },
+        {
+          "name": "superops_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "superops_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the SuperOps tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "superops_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for SuperOps (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "superops_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's SuperOps Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run superops_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which tickets are open for our biggest client, and who is working on each?",
+        "List the RMM alerts from the last day that are still unresolved.",
+        "Create a ticket for Acme's office printer and add a private note with the details.",
+        "Which assets have not checked in for more than 7 days?"
+      ]
+    },
+    {
+      "slug": "xentral",
+      "name": "Xentral",
+      "category": "business-operations",
+      "description": "Read invoices, sales orders, customers, products and product stock in Xentral.",
+      "endpoint": "https://xentral.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Xentral instance id"
+          },
+          {
+            "label": "Personal access token"
+          }
+        ],
+        "hint": "The instance id is the part before **.xentral.biz** in your Xentral address. For a trial instance, enter its full address (**…demo.xentral.com**). Create the token in Xentral under **Account settings → Developer Settings → Personal Access Tokens** (admin rights needed). Your token is used only to call Xentral on your behalf and is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "xentral_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List invoices (Rechnungen) with their document number, date, address, status and totals. Paginated. Xentral API: GET /api/v3/invoices (scope invoice:read)."
+        },
+        {
+          "name": "xentral_get_invoice",
+          "type": "read",
+          "title": "Get invoice",
+          "description": "Get one invoice with its line items and status. Xentral API: GET /api/v3/invoices/{id} (scope invoice:read)."
+        },
+        {
+          "name": "xentral_list_sales_orders",
+          "type": "read",
+          "title": "List sales orders",
+          "description": "List sales orders (Auftraege) with their number, date, customer address, status and totals. Paginated. Xentral API: GET /api/v3/salesOrders (scope salesOrder:read)."
+        },
+        {
+          "name": "xentral_get_sales_order",
+          "type": "read",
+          "title": "Get sales order",
+          "description": "Get one sales order with its line items and status. Xentral API: GET /api/v3/salesOrders/{id} (scope salesOrder:read)."
+        },
+        {
+          "name": "xentral_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers (addresses with the customer role). Page-based by default; pass cursor from a previous response for cursor pagination. Xentral API: GET /api/v2/customers."
+        },
+        {
+          "name": "xentral_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products (Artikel) with their number, name and status. Page-based. Xentral API: GET /api/v2/products."
+        },
+        {
+          "name": "xentral_get_product_stock",
+          "type": "read",
+          "title": "Get product stock",
+          "description": "Get the stock figures of one product: totals, storage locations and reservations. Xentral API: GET /api/v1/products/{id}/stocks (scope productStock:read)."
+        },
+        {
+          "name": "xentral_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "xentral_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Xentral tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "xentral_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Xentral (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "xentral_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Xentral Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run xentral_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which invoices are still open this month, and what do they total?",
+        "Show the latest sales orders for customer Acme GmbH.",
+        "How much stock do we have of product 4711, and where is it stored?"
+      ]
+    },
+    {
+      "slug": "shopware",
+      "name": "Shopware",
+      "category": "ecommerce",
+      "description": "Search shop entities, read records and list recent orders in Shopware.",
+      "endpoint": "https://shopware.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "monthly": "$9",
+          "yearly": "$90",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "monthly": "$39",
+          "yearly": "$390",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Shop domain"
+          },
+          {
+            "label": "Access key ID"
+          },
+          {
+            "label": "Secret access key"
+          }
+        ],
+        "hint": "Create the integration in your shop admin under **Settings → System → Integrations** and set it to **Administrator**. Your keys are used only to call your own shop on your behalf."
+      },
+      "tools": [
+        {
+          "name": "shopware_list_entities",
+          "type": "read",
+          "title": "List Shopware entities",
+          "description": "List the entity names the other Shopware tools accept, with what each one holds. Makes no call to the shop. Use it first to pick an entity."
+        },
+        {
+          "name": "shopware_search_entities",
+          "type": "read",
+          "title": "Search Shopware entities",
+          "description": "Search one entity of the shop with optional text, exact-match filters, a sort and paging. Returns the Admin API search reply (data, total). Shopware API: POST /api/search/{entity}."
+        },
+        {
+          "name": "shopware_get_entity",
+          "type": "read",
+          "title": "Get a Shopware entity",
+          "description": "Read one entity by its id (32 hex characters, no dashes). Shopware API: GET /api/{entity}/{id}."
+        },
+        {
+          "name": "shopware_list_recent_orders",
+          "type": "read",
+          "title": "List recent orders",
+          "description": "List the newest orders, newest first, with order number, date, totals and state. Shopware API: POST /api/search/order."
+        },
+        {
+          "name": "shopware_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "shopware_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Shopware tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "shopware_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro or Pro+",
+          "description": "Get a paid plan for Shopware (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" ($9/month) or \"yearly\" ($90/year, 2 months free). Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" ($39/month) or \"plus_yearly\" ($390/year). Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, and a Pro subscriber gets the Pro+ link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing Pro subscription changes to Pro+ in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full Pro+ price, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "shopware_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the Pro subscription",
+          "description": "Cancel the caller's Shopware Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run shopware_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which orders came in today, and what is the total value?",
+        "Show me the product with number SW10001 and its current stock.",
+        "List the customers in the Wholesale customer group.",
+        "Which payment methods are active in the shop?"
+      ]
     }
   ]
 }
