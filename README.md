@@ -1812,6 +1812,26 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Xentral](servers/xentral/) | business-operations | 11 | API token | [servers/xentral/](servers/xentral/) |
 | [Shopware](servers/shopware/) | ecommerce | 8 | API token | [servers/shopware/](servers/shopware/) |
 | [Flexie CRM](servers/flexie-crm/) | crm | 27 | API token | [servers/flexie-crm/](servers/flexie-crm/) |
+| [AlterEstate](servers/alterestate/) | real-estate | 23 | API token | [servers/alterestate/](servers/alterestate/) |
+| [apaleo](servers/apaleo/) | property-management | 18 | API token | [servers/apaleo/](servers/apaleo/) |
+| [BambooHR](servers/bamboohr/) | hr | 15 | OAuth | [servers/bamboohr/](servers/bamboohr/) |
+| [Brewfather](servers/brewfather/) | Food & Beverage | 19 | API token | [servers/brewfather/](servers/brewfather/) |
+| [CompanyCam](servers/companycam/) | project-management | 20 | API token | [servers/companycam/](servers/companycam/) |
+| [Datadog](servers/datadog/) | observability | 23 | API token | [servers/datadog/](servers/datadog/) |
+| [Gorgias](servers/gorgias/) | support | 14 | API token | [servers/gorgias/](servers/gorgias/) |
+| [Hireflix](servers/hireflix/) | hr | 10 | API token | [servers/hireflix/](servers/hireflix/) |
+| [Hiver](servers/hiver/) | support | 16 | API token | [servers/hiver/](servers/hiver/) |
+| [Humaans](servers/humaans/) | hr | 21 | API token | [servers/humaans/](servers/humaans/) |
+| [Photoroom](servers/photoroom/) | image-generation | 7 | API token | [servers/photoroom/](servers/photoroom/) |
+| [Rebrandly](servers/rebrandly/) | marketing | 15 | API token | [servers/rebrandly/](servers/rebrandly/) |
+| [Repuso](servers/repuso/) | marketing | 21 | API token | [servers/repuso/](servers/repuso/) |
+| [Rock RMS](servers/rock-rms/) | membership | 13 | API token | [servers/rock-rms/](servers/rock-rms/) |
+| [Saloning](servers/saloning/) | scheduling | 6 | API token | [servers/saloning/](servers/saloning/) |
+| [SurveySparrow](servers/surveysparrow/) | forms-surveys | 10 | API token | [servers/surveysparrow/](servers/surveysparrow/) |
+| [Textmagic](servers/textmagic/) | messaging | 20 | API token | [servers/textmagic/](servers/textmagic/) |
+| [Wachete](servers/wachete/) | monitoring | 16 | API token | [servers/wachete/](servers/wachete/) |
+| [WATI](servers/wati/) | messaging | 17 | API token | [servers/wati/](servers/wati/) |
+| [Wiza](servers/wiza/) | data-enrichment | 9 | API token | [servers/wiza/](servers/wiza/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
