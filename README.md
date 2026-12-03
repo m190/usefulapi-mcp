@@ -1832,6 +1832,12 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Wachete](servers/wachete/) | monitoring | 16 | API token | [servers/wachete/](servers/wachete/) |
 | [WATI](servers/wati/) | messaging | 17 | API token | [servers/wati/](servers/wati/) |
 | [Wiza](servers/wiza/) | data-enrichment | 9 | API token | [servers/wiza/](servers/wiza/) |
+| [Paystack](servers/paystack/) | payments | 31 | API token | [servers/paystack/](servers/paystack/) |
+| [AbuseIPDB](servers/abuseipdb/) | security | 7 | API token | [servers/abuseipdb/](servers/abuseipdb/) |
+| [Hover](servers/hover/) | real-estate | 10 | OAuth | [servers/hover/](servers/hover/) |
+| [Porkbun](servers/porkbun/) | dns | 17 | API token | [servers/porkbun/](servers/porkbun/) |
+| [Bonsai](servers/bonsai/) | project-management | 29 | API token | [servers/bonsai/](servers/bonsai/) |
+| [Umami](servers/umami/) | analytics | 16 | API token | [servers/umami/](servers/umami/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
