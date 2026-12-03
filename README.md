@@ -1851,6 +1851,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Dolibarr](servers/dolibarr/) | crm | 24 | API token | [servers/dolibarr/](servers/dolibarr/) |
 | [Freshservice](servers/freshservice/) | support | 30 | API token | [servers/freshservice/](servers/freshservice/) |
 | [Circle](servers/circle/) | communications | 25 | API token | [servers/circle/](servers/circle/) |
+| [Ongoing WMS](servers/ongoing-wms/) | inventory | 20 | API token | [servers/ongoing-wms/](servers/ongoing-wms/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
