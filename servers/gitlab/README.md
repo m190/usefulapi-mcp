@@ -51,8 +51,8 @@ On first connect you sign in to GitLab and approve access. The server validates 
 | `gitlab_create_issue_note` | **write** | Add an issue comment |
 | `gitlab_usage_status` | meta | Usage status (free-tier meter) |
 | `gitlab_request_feature` | meta | Request a missing feature |
-| `gitlab_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `gitlab_cancel_subscription` | meta | Cancel the Pro subscription |
+| `gitlab_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `gitlab_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

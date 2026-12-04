@@ -43,8 +43,8 @@ On first connect you provide your **GoAudits username** (the email you sign in w
 | `goaudits_get_action_plan` | read | Get action plan for an audit |
 | `goaudits_usage_status` | meta | Usage status (free-tier meter) |
 | `goaudits_request_feature` | meta | Request a missing feature |
-| `goaudits_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `goaudits_cancel_subscription` | meta | Cancel the Pro subscription |
+| `goaudits_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `goaudits_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

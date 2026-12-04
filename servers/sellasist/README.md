@@ -60,8 +60,8 @@ On first connect you will enter your **Sellasist address** and a **Sellasist API
 | `sellasist_update_order_status` | **write** | Change order status |
 | `sellasist_usage_status` | meta | Usage status (free-tier meter) |
 | `sellasist_request_feature` | meta | Request a missing feature |
-| `sellasist_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sellasist_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sellasist_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sellasist_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

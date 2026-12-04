@@ -54,8 +54,8 @@ On first connect you provide a **Planable Public API token** (starts with pln_; 
 | `planable_upload_media` | **write** | Upload media from URLs |
 | `planable_usage_status` | meta | Usage status (free-tier meter) |
 | `planable_request_feature` | meta | Request a missing feature |
-| `planable_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `planable_cancel_subscription` | meta | Cancel the Pro subscription |
+| `planable_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `planable_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

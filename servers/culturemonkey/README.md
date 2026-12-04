@@ -40,8 +40,8 @@ On first connect you provide your **CultureMonkey subdomain** (the acme part of 
 | `culturemonkey_deactivate_employee` | **write** | Deactivate employee |
 | `culturemonkey_usage_status` | meta | Usage status (free-tier meter) |
 | `culturemonkey_request_feature` | meta | Request a missing feature |
-| `culturemonkey_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `culturemonkey_cancel_subscription` | meta | Cancel the Pro subscription |
+| `culturemonkey_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `culturemonkey_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

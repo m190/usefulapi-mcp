@@ -53,8 +53,8 @@ On first connect you provide a **fynk API token** (fynk → Account Settings →
 | `fynk_unarchive_document` | **write** | Unarchive a document |
 | `fynk_usage_status` | meta | Usage status (free-tier meter) |
 | `fynk_request_feature` | meta | Request a missing feature |
-| `fynk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `fynk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `fynk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fynk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

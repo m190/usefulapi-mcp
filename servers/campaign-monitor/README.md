@@ -53,8 +53,8 @@ On first connect you provide your **Campaign Monitor API key** (Account settings
 | `campaignmonitor_get_campaign_unsubscribes` | read | List campaign unsubscribes |
 | `campaignmonitor_usage_status` | meta | Usage status (free-tier meter) |
 | `campaignmonitor_request_feature` | meta | Request a missing feature |
-| `campaignmonitor_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `campaignmonitor_cancel_subscription` | meta | Cancel the Pro subscription |
+| `campaignmonitor_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `campaignmonitor_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

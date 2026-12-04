@@ -47,8 +47,8 @@ On first connect you provide your **Wachete user ID** and **API key** from your 
 | `wachete_delete_wachet` | **write** | Delete wachet |
 | `wachete_usage_status` | meta | Usage status (free-tier meter) |
 | `wachete_request_feature` | meta | Request a missing feature |
-| `wachete_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `wachete_cancel_subscription` | meta | Cancel the Pro subscription |
+| `wachete_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `wachete_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

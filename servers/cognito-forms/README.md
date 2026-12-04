@@ -45,8 +45,8 @@ On first connect you provide a **Cognito Forms API key** (Integrations → + New
 | `cognitoforms_set_public_link_availability` | **write** | Set public link availability |
 | `cognitoforms_usage_status` | meta | Usage status (free-tier meter) |
 | `cognitoforms_request_feature` | meta | Request a missing feature |
-| `cognitoforms_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cognitoforms_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cognitoforms_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cognitoforms_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

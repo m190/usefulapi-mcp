@@ -53,8 +53,8 @@ On first connect you provide a **Personal Access Token** and your **region** (US
 | `buddyworks_create_pull_request` | **write** | Open a pull request |
 | `buddyworks_usage_status` | meta | Usage status (free-tier meter) |
 | `buddyworks_request_feature` | meta | Request a missing feature |
-| `buddyworks_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `buddyworks_cancel_subscription` | meta | Cancel the Pro subscription |
+| `buddyworks_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `buddyworks_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

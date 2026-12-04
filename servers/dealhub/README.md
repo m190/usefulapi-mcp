@@ -44,8 +44,8 @@ On first connect you provide your **DealHub instance** and your **DealHub Authen
 | `dealhub_create_opportunity` | **write** | Create an opportunity |
 | `dealhub_usage_status` | meta | Usage status (free-tier meter) |
 | `dealhub_request_feature` | meta | Request a missing feature |
-| `dealhub_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `dealhub_cancel_subscription` | meta | Cancel the Pro subscription |
+| `dealhub_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dealhub_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -53,8 +53,8 @@ On first connect you provide your **Simplicate subdomain** (the part before .sim
 | `simplicate_create_timeline_note` | **write** | Add a timeline note |
 | `simplicate_usage_status` | meta | Usage status (free-tier meter) |
 | `simplicate_request_feature` | meta | Request a missing feature |
-| `simplicate_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `simplicate_cancel_subscription` | meta | Cancel the Pro subscription |
+| `simplicate_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `simplicate_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

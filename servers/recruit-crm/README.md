@@ -66,8 +66,8 @@ On first connect you provide a **Recruit CRM API token** (Admin Settings → API
 | `recruitcrm_list_custom_fields` | read | List custom fields |
 | `recruitcrm_usage_status` | meta | Usage status (free-tier meter) |
 | `recruitcrm_request_feature` | meta | Request a missing feature |
-| `recruitcrm_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `recruitcrm_cancel_subscription` | meta | Cancel the Pro subscription |
+| `recruitcrm_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `recruitcrm_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

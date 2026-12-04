@@ -60,8 +60,8 @@ On first connect you provide a **Nusii API key** (Nusii → Settings → API). T
 | `nusii_list_currencies` | read | List currencies |
 | `nusii_usage_status` | meta | Usage status (free-tier meter) |
 | `nusii_request_feature` | meta | Request a missing feature |
-| `nusii_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `nusii_cancel_subscription` | meta | Cancel the Pro subscription |
+| `nusii_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nusii_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

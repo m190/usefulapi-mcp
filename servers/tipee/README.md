@@ -50,8 +50,8 @@ On first connect you provide your **tipee instance** (the `acme` part of `acme.t
 | `tipee_list_day_tasks` | read | List day tasks |
 | `tipee_usage_status` | meta | Usage status (free-tier meter) |
 | `tipee_request_feature` | meta | Request a missing feature |
-| `tipee_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tipee_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tipee_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tipee_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

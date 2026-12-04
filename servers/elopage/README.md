@@ -49,8 +49,8 @@ On first connect you provide the **Ablefy API key** and the **Ablefy API secret*
 | `elopage_get_transfer` | read | Get a transfer |
 | `elopage_usage_status` | meta | Usage status (free-tier meter) |
 | `elopage_request_feature` | meta | Request a missing feature |
-| `elopage_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `elopage_cancel_subscription` | meta | Cancel the Pro subscription |
+| `elopage_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `elopage_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

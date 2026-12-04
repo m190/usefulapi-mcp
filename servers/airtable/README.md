@@ -42,8 +42,8 @@ On first connect you provide an **Airtable personal access token** (created at a
 | `airtable_update_records` | **write** | Update records |
 | `airtable_usage_status` | meta | Usage status (free-tier meter) |
 | `airtable_request_feature` | meta | Request a missing feature |
-| `airtable_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `airtable_cancel_subscription` | meta | Cancel the Pro subscription |
+| `airtable_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `airtable_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

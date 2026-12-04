@@ -52,8 +52,8 @@ On first connect you provide a **Productive API token** (Settings → API integr
 | `productiveio_update_task` | **write** | Update a task |
 | `productiveio_usage_status` | meta | Usage status (free-tier meter) |
 | `productiveio_request_feature` | meta | Request a missing feature |
-| `productiveio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `productiveio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `productiveio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `productiveio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

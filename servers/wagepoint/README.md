@@ -46,8 +46,8 @@ On first connect you provide your **Wagepoint API bearer token**. The server val
 | `wagepoint_list_person_time_off_balances` | read | List a person's time-off balances |
 | `wagepoint_usage_status` | meta | Usage status (free-tier meter) |
 | `wagepoint_request_feature` | meta | Request a missing feature |
-| `wagepoint_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `wagepoint_cancel_subscription` | meta | Cancel the Pro subscription |
+| `wagepoint_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `wagepoint_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

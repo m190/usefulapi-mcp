@@ -46,8 +46,8 @@ On first connect you provide your **KennelBooker API key**, found under Settings
 | `kennelbooker_check_api_status` | read | Check API status |
 | `kennelbooker_usage_status` | meta | Usage status (free-tier meter) |
 | `kennelbooker_request_feature` | meta | Request a missing feature |
-| `kennelbooker_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `kennelbooker_cancel_subscription` | meta | Cancel the Pro subscription |
+| `kennelbooker_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `kennelbooker_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

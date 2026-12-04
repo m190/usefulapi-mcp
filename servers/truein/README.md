@@ -55,8 +55,8 @@ On first connect you provide your **Truein access key ID** and **secret access k
 | `truein_cancel_leave_request` | **write** | Cancel a leave request |
 | `truein_usage_status` | meta | Usage status (free-tier meter) |
 | `truein_request_feature` | meta | Request a missing feature |
-| `truein_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `truein_cancel_subscription` | meta | Cancel the Pro subscription |
+| `truein_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `truein_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

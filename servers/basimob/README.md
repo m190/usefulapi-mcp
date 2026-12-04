@@ -65,8 +65,8 @@ On first connect you provide your **Basimob API key** (create it in the Basimob 
 | `basimob_schedule_appointment` | **write** | Schedule an appointment |
 | `basimob_usage_status` | meta | Usage status (free-tier meter) |
 | `basimob_request_feature` | meta | Request a missing feature |
-| `basimob_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `basimob_cancel_subscription` | meta | Cancel the Pro subscription |
+| `basimob_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `basimob_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

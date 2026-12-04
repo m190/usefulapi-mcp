@@ -57,8 +57,8 @@ On first connect you provide a **Ringover API key** (Developer → API Keys in R
 | `ringover_list_webhooks` | read | List webhooks |
 | `ringover_usage_status` | meta | Usage status (free-tier meter) |
 | `ringover_request_feature` | meta | Request a missing feature |
-| `ringover_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ringover_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ringover_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ringover_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

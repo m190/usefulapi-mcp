@@ -48,8 +48,8 @@ On first connect you provide a **client ID** and **client secret** of your own L
 | `loket_get_workflow` | read | Get workflow |
 | `loket_usage_status` | meta | Usage status (free-tier meter) |
 | `loket_request_feature` | meta | Request a missing feature |
-| `loket_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `loket_cancel_subscription` | meta | Cancel the Pro subscription |
+| `loket_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `loket_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

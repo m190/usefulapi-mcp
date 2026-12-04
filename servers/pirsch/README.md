@@ -61,8 +61,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `pirsch_list_filter_values` | read | List filter values |
 | `pirsch_usage_status` | meta | Usage status (free-tier meter) |
 | `pirsch_request_feature` | meta | Request a missing feature |
-| `pirsch_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `pirsch_cancel_subscription` | meta | Cancel the Pro subscription |
+| `pirsch_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pirsch_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

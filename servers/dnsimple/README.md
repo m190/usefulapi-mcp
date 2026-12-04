@@ -49,8 +49,8 @@ On first connect you'll paste your DNSimple API token. It's validated, stored pe
 | `dnsimple_set_domain_nameservers` | **write** | Change domain nameservers |
 | `dnsimple_usage_status` | meta | Usage status (free-tier meter) |
 | `dnsimple_request_feature` | meta | Request a missing feature |
-| `dnsimple_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `dnsimple_cancel_subscription` | meta | Cancel the Pro subscription |
+| `dnsimple_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dnsimple_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

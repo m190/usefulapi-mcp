@@ -41,8 +41,8 @@ On first connect you provide a **Storecove API key**, found under **API keys** i
 | `storecove_submit_document` | **write** | Send an invoice |
 | `storecove_usage_status` | meta | Usage status (free-tier meter) |
 | `storecove_request_feature` | meta | Request a missing feature |
-| `storecove_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `storecove_cancel_subscription` | meta | Cancel the Pro subscription |
+| `storecove_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `storecove_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

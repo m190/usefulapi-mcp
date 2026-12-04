@@ -60,8 +60,8 @@ On first connect you provide the **Country of your Briox account** (Sweden or Fi
 | `briox_create_customer_invoice` | **write** | Create an unposted customer invoice |
 | `briox_usage_status` | meta | Usage status (free-tier meter) |
 | `briox_request_feature` | meta | Request a missing feature |
-| `briox_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `briox_cancel_subscription` | meta | Cancel the Pro subscription |
+| `briox_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `briox_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

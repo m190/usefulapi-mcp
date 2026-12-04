@@ -43,8 +43,8 @@ On first connect you provide a **Vinsight Personal Access Token** (create it in 
 | `vinsight_create_sales_order` | **write** | Create a sales order |
 | `vinsight_usage_status` | meta | Usage status (free-tier meter) |
 | `vinsight_request_feature` | meta | Request a missing feature |
-| `vinsight_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `vinsight_cancel_subscription` | meta | Cancel the Pro subscription |
+| `vinsight_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `vinsight_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -47,8 +47,8 @@ On first connect you provide your **Calendesk tenant ID** and **Calendesk API ke
 | `calendesk_update_booking` | **write** | Update booking |
 | `calendesk_usage_status` | meta | Usage status (free-tier meter) |
 | `calendesk_request_feature` | meta | Request a missing feature |
-| `calendesk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `calendesk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `calendesk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `calendesk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

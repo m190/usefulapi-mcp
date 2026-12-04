@@ -52,8 +52,8 @@ On first connect you provide a **Phrase access token** (create it in Phrase unde
 | `phrase_update_translation` | **write** | Update translation |
 | `phrase_usage_status` | meta | Usage status (free-tier meter) |
 | `phrase_request_feature` | meta | Request a missing feature |
-| `phrase_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `phrase_cancel_subscription` | meta | Cancel the Pro subscription |
+| `phrase_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `phrase_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -58,8 +58,8 @@ On first connect you provide a **BoxHero API token**. Create it in BoxHero under
 | `boxhero_get_sales_order` | read | Get sales order |
 | `boxhero_usage_status` | meta | Usage status (free-tier meter) |
 | `boxhero_request_feature` | meta | Request a missing feature |
-| `boxhero_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `boxhero_cancel_subscription` | meta | Cancel the Pro subscription |
+| `boxhero_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `boxhero_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

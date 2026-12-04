@@ -42,8 +42,8 @@ On first connect you provide a **ShipX API token** and an **Organisation ID**, b
 | `inpost_get_dispatch_order` | read | Get a dispatch order |
 | `inpost_usage_status` | meta | Usage status (free-tier meter) |
 | `inpost_request_feature` | meta | Request a missing feature |
-| `inpost_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `inpost_cancel_subscription` | meta | Cancel the Pro subscription |
+| `inpost_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `inpost_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -47,8 +47,8 @@ On first connect you provide your **school route**, **OAuth client ID** and **OA
 | `veracross_read_student` | read | Get a student |
 | `veracross_usage_status` | meta | Usage status (free-tier meter) |
 | `veracross_request_feature` | meta | Request a missing feature |
-| `veracross_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `veracross_cancel_subscription` | meta | Cancel the Pro subscription |
+| `veracross_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `veracross_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

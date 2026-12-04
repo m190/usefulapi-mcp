@@ -51,8 +51,8 @@ On first connect you provide a **Donately API token** (Donately → Settings →
 | `donately_get_webhook` | read | Get webhook |
 | `donately_usage_status` | meta | Usage status (free-tier meter) |
 | `donately_request_feature` | meta | Request a missing feature |
-| `donately_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `donately_cancel_subscription` | meta | Cancel the Pro subscription |
+| `donately_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `donately_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

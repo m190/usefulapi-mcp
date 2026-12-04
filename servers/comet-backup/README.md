@@ -47,8 +47,8 @@ On first connect you provide your **Comet Server address** (the public https add
 | `cometbackup_list_storage_buckets` | read | List storage buckets |
 | `cometbackup_usage_status` | meta | Usage status (free-tier meter) |
 | `cometbackup_request_feature` | meta | Request a missing feature |
-| `cometbackup_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cometbackup_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cometbackup_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cometbackup_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

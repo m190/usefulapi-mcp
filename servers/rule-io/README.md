@@ -53,8 +53,8 @@ On first connect you provide a **Rule API key** (create it on the account settin
 | `rule_remove_subscriber_tag` | **write** | Remove tag from subscriber |
 | `rule_usage_status` | meta | Usage status (free-tier meter) |
 | `rule_request_feature` | meta | Request a missing feature |
-| `rule_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `rule_cancel_subscription` | meta | Cancel the Pro subscription |
+| `rule_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rule_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -40,8 +40,8 @@ On first connect you provide a **Kourses API key** (Kourses → Settings → API
 | `kourses_revoke_membership_access` | **write** | Revoke membership access |
 | `kourses_usage_status` | meta | Usage status (free-tier meter) |
 | `kourses_request_feature` | meta | Request a missing feature |
-| `kourses_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `kourses_cancel_subscription` | meta | Cancel the Pro subscription |
+| `kourses_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `kourses_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

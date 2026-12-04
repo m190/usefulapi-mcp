@@ -52,8 +52,8 @@ On first connect you provide your **Delfi workspace domain** (for example yourco
 | `delfipms_get_supplier` | read | Get a supplier |
 | `delfipms_usage_status` | meta | Usage status (free-tier meter) |
 | `delfipms_request_feature` | meta | Request a missing feature |
-| `delfipms_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `delfipms_cancel_subscription` | meta | Cancel the Pro subscription |
+| `delfipms_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `delfipms_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

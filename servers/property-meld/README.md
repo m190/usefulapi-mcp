@@ -39,8 +39,8 @@ On first connect you provide the **API client ID, client secret and multitenant 
 | `propertymeld_list_vendors` | read | List vendors |
 | `propertymeld_usage_status` | meta | Usage status (free-tier meter) |
 | `propertymeld_request_feature` | meta | Request a missing feature |
-| `propertymeld_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `propertymeld_cancel_subscription` | meta | Cancel the Pro subscription |
+| `propertymeld_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `propertymeld_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

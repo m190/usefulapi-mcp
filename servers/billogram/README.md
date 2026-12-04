@@ -47,8 +47,8 @@ On first connect you provide your **API User ID** and **API Password**, and choo
 | `billogram_create_invoice` | **write** | Create invoice |
 | `billogram_usage_status` | meta | Usage status (free-tier meter) |
 | `billogram_request_feature` | meta | Request a missing feature |
-| `billogram_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `billogram_cancel_subscription` | meta | Cancel the Pro subscription |
+| `billogram_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `billogram_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

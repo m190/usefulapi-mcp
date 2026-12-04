@@ -50,8 +50,8 @@ On first connect you provide a **ZapAssina API token** (starts with `zpa_`), cre
 | `zapassina_create_folder` | **write** | Create a folder |
 | `zapassina_usage_status` | meta | Usage status (free-tier meter) |
 | `zapassina_request_feature` | meta | Request a missing feature |
-| `zapassina_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `zapassina_cancel_subscription` | meta | Cancel the Pro subscription |
+| `zapassina_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zapassina_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

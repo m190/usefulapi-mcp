@@ -50,8 +50,8 @@ On first connect you provide a **school API key** (Settings → API → Create A
 | `teachable_update_user` | **write** | Update user name or source |
 | `teachable_usage_status` | meta | Usage status (free-tier meter) |
 | `teachable_request_feature` | meta | Request a missing feature |
-| `teachable_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `teachable_cancel_subscription` | meta | Cancel the Pro subscription |
+| `teachable_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `teachable_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

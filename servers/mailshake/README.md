@@ -55,8 +55,8 @@ On first connect you provide your **Mailshake API key**, created in Mailshake un
 | `mailshake_reopen_lead` | **write** | Reopen lead |
 | `mailshake_usage_status` | meta | Usage status (free-tier meter) |
 | `mailshake_request_feature` | meta | Request a missing feature |
-| `mailshake_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mailshake_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mailshake_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mailshake_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

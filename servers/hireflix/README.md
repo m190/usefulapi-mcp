@@ -41,8 +41,8 @@ On first connect you provide your **Hireflix API key** (My Account → API Keys)
 | `hireflix_archive_interview` | **write** | Archive (discard) an interview |
 | `hireflix_usage_status` | meta | Usage status (free-tier meter) |
 | `hireflix_request_feature` | meta | Request a missing feature |
-| `hireflix_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `hireflix_cancel_subscription` | meta | Cancel the Pro subscription |
+| `hireflix_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hireflix_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

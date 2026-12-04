@@ -41,8 +41,8 @@ On first connect you provide a **JobTread grant key** (JobTread → Profile → 
 | `jobtread_list_custom_fields` | read | List custom fields |
 | `jobtread_usage_status` | meta | Usage status (free-tier meter) |
 | `jobtread_request_feature` | meta | Request a missing feature |
-| `jobtread_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `jobtread_cancel_subscription` | meta | Cancel the Pro subscription |
+| `jobtread_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `jobtread_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

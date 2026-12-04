@@ -60,8 +60,8 @@ On first connect you provide your **Site ID**, **Client ID** and **Client secret
 | `sparklayer_get_sync_status` | read | Get a sync status |
 | `sparklayer_usage_status` | meta | Usage status (free-tier meter) |
 | `sparklayer_request_feature` | meta | Request a missing feature |
-| `sparklayer_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sparklayer_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sparklayer_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sparklayer_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

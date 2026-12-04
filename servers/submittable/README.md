@@ -46,8 +46,8 @@ On first connect you provide your organization **API key**. An organization admi
 | `submittable_list_team_members` | read | List team members |
 | `submittable_usage_status` | meta | Usage status (free-tier meter) |
 | `submittable_request_feature` | meta | Request a missing feature |
-| `submittable_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `submittable_cancel_subscription` | meta | Cancel the Pro subscription |
+| `submittable_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `submittable_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

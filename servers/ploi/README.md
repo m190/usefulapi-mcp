@@ -50,8 +50,8 @@ On first connect you provide a **Ploi API token** (Profile → API tokens in Plo
 | `ploi_deploy_site` | **write** | Deploy a site |
 | `ploi_usage_status` | meta | Usage status (free-tier meter) |
 | `ploi_request_feature` | meta | Request a missing feature |
-| `ploi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ploi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ploi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ploi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

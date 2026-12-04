@@ -51,8 +51,8 @@ On first connect you'll paste a Method **API key** (blue circle icon → Integra
 | `method_update_record` | **write** | Update a record |
 | `method_usage_status` | meta | Usage status (free-tier meter) |
 | `method_request_feature` | meta | Request a missing feature |
-| `method_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `method_cancel_subscription` | meta | Cancel the Pro subscription |
+| `method_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `method_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

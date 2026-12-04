@@ -49,8 +49,8 @@ On first connect you provide your **portal name**, **OAuth client ID** and **OAu
 | `uspacy_update_crm_entity` | **write** | Update a CRM record |
 | `uspacy_usage_status` | meta | Usage status (free-tier meter) |
 | `uspacy_request_feature` | meta | Request a missing feature |
-| `uspacy_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `uspacy_cancel_subscription` | meta | Cancel the Pro subscription |
+| `uspacy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `uspacy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

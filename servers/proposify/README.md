@@ -52,8 +52,8 @@ On first connect you sign in to Proposify and approve access. An account admin m
 | `proposify_unarchive_document` | **write** | Unarchive a document |
 | `proposify_usage_status` | meta | Usage status (free-tier meter) |
 | `proposify_request_feature` | meta | Request a missing feature |
-| `proposify_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `proposify_cancel_subscription` | meta | Cancel the Pro subscription |
+| `proposify_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `proposify_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

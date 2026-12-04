@@ -45,8 +45,8 @@ On first connect you provide a **Peecho Merchant API key** (Peecho dashboard →
 | `peecho_set_order_files` | **write** | Set an order's print files |
 | `peecho_usage_status` | meta | Usage status (free-tier meter) |
 | `peecho_request_feature` | meta | Request a missing feature |
-| `peecho_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `peecho_cancel_subscription` | meta | Cancel the Pro subscription |
+| `peecho_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `peecho_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

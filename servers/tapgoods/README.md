@@ -42,8 +42,8 @@ On first connect you provide a **TapGoods PRO API key**. Generate it in TapGoods
 | `tapgoods_find_locations_with_availability` | read | Find locations with available inventory |
 | `tapgoods_usage_status` | meta | Usage status (free-tier meter) |
 | `tapgoods_request_feature` | meta | Request a missing feature |
-| `tapgoods_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tapgoods_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tapgoods_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tapgoods_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

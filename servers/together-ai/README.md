@@ -60,8 +60,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `together_stop_endpoint` | **write** | Stop a dedicated endpoint |
 | `together_ai_usage_status` | meta | Usage status (free-tier meter) |
 | `together_ai_request_feature` | meta | Request a missing feature |
-| `together_ai_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `together_ai_cancel_subscription` | meta | Cancel the Pro subscription |
+| `together_ai_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `together_ai_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

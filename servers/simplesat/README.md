@@ -45,8 +45,8 @@ On first connect you provide your **Simplesat API key**, created under Settings 
 | `simplesat_get_team_member` | read | Get team member |
 | `simplesat_usage_status` | meta | Usage status (free-tier meter) |
 | `simplesat_request_feature` | meta | Request a missing feature |
-| `simplesat_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `simplesat_cancel_subscription` | meta | Cancel the Pro subscription |
+| `simplesat_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `simplesat_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

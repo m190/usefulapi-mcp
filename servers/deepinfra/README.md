@@ -54,8 +54,8 @@ per-user, and scoped to you — no keys in config files.
 | `deepinfra_stop_deployment` | **write** | Stop deployment |
 | `deepinfra_usage_status` | meta | Usage status (free-tier meter) |
 | `deepinfra_request_feature` | meta | Request a missing feature |
-| `deepinfra_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `deepinfra_cancel_subscription` | meta | Cancel the Pro subscription |
+| `deepinfra_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `deepinfra_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

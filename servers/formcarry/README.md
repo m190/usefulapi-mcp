@@ -50,8 +50,8 @@ On first connect you provide a **Formcarry team API key** (starts with fc_live_;
 | `formcarry_restore_submission` | **write** | Restore a submission from spam |
 | `formcarry_usage_status` | meta | Usage status (free-tier meter) |
 | `formcarry_request_feature` | meta | Request a missing feature |
-| `formcarry_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `formcarry_cancel_subscription` | meta | Cancel the Pro subscription |
+| `formcarry_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `formcarry_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

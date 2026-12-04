@@ -40,8 +40,8 @@ On first connect you provide a **Systeme.io Public API key** (Profile settings â
 | `systeme_list_funnels` | read | List funnels |
 | `systeme_usage_status` | meta | Usage status (free-tier meter) |
 | `systeme_request_feature` | meta | Request a missing feature |
-| `systeme_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `systeme_cancel_subscription` | meta | Cancel the Pro subscription |
+| `systeme_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `systeme_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

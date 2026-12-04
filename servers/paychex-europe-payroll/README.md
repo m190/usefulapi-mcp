@@ -43,8 +43,8 @@ On first connect you provide a **Paychex Europe Payroll API key**, created in th
 | `paychex_list_employee_absences` | read | List employee absences |
 | `paychex_usage_status` | meta | Usage status (free-tier meter) |
 | `paychex_request_feature` | meta | Request a missing feature |
-| `paychex_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `paychex_cancel_subscription` | meta | Cancel the Pro subscription |
+| `paychex_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `paychex_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

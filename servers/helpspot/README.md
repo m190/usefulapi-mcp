@@ -47,8 +47,8 @@ On first connect you provide your **HelpSpot site** (the `yourname` part of `you
 | `helpspot_update_request` | **write** | Update a request |
 | `helpspot_usage_status` | meta | Usage status (free-tier meter) |
 | `helpspot_request_feature` | meta | Request a missing feature |
-| `helpspot_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `helpspot_cancel_subscription` | meta | Cancel the Pro subscription |
+| `helpspot_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `helpspot_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

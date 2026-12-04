@@ -53,8 +53,8 @@ On first connect you'll paste your Eventee event's **API token** (in the Eventee
 | `eventee_remove_registration` | **write** | Remove registration |
 | `eventee_usage_status` | meta | Usage status (free-tier meter) |
 | `eventee_request_feature` | meta | Request a missing feature |
-| `eventee_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `eventee_cancel_subscription` | meta | Cancel the Pro subscription |
+| `eventee_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `eventee_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

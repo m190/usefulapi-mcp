@@ -41,8 +41,8 @@ On first connect you provide a **Rechnio API key** (Rechnio â†’ Einstellungen â†
 | `rechnio_list_receipts` | read | List receipts |
 | `rechnio_usage_status` | meta | Usage status (free-tier meter) |
 | `rechnio_request_feature` | meta | Request a missing feature |
-| `rechnio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `rechnio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `rechnio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rechnio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

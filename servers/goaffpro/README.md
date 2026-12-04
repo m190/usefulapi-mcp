@@ -50,8 +50,8 @@ On first connect you provide your **GoAffPro API key**, created in the GoAffPro 
 | `goaffpro_add_affiliate_coupon` | **write** | Add a coupon to an affiliate |
 | `goaffpro_usage_status` | meta | Usage status (free-tier meter) |
 | `goaffpro_request_feature` | meta | Request a missing feature |
-| `goaffpro_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `goaffpro_cancel_subscription` | meta | Cancel the Pro subscription |
+| `goaffpro_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `goaffpro_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

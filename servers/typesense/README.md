@@ -51,8 +51,8 @@ On first connect you provide your **Typesense host name** (for example xyz-1.a1.
 | `typesense_delete_document` | **write** | Delete a document |
 | `typesense_usage_status` | meta | Usage status (free-tier meter) |
 | `typesense_request_feature` | meta | Request a missing feature |
-| `typesense_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `typesense_cancel_subscription` | meta | Cancel the Pro subscription |
+| `typesense_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `typesense_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

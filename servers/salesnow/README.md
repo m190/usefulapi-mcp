@@ -50,8 +50,8 @@ On first connect you provide a **SalesNOW user name**, **SalesNOW password** and
 | `salesnow_update_task` | **write** | Update a task |
 | `salesnow_usage_status` | meta | Usage status (free-tier meter) |
 | `salesnow_request_feature` | meta | Request a missing feature |
-| `salesnow_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `salesnow_cancel_subscription` | meta | Cancel the Pro subscription |
+| `salesnow_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `salesnow_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

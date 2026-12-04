@@ -45,8 +45,8 @@ On first connect you provide your **DeepL API key** and your **DeepL plan** (Pro
 | `deepl_delete_glossary` | **write** | Delete a glossary |
 | `deepl_usage_status` | meta | Usage status (free-tier meter) |
 | `deepl_request_feature` | meta | Request a missing feature |
-| `deepl_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `deepl_cancel_subscription` | meta | Cancel the Pro subscription |
+| `deepl_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `deepl_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

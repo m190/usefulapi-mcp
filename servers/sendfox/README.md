@@ -69,8 +69,8 @@ On first connect you provide a **SendFox personal access token** (SendFox → Se
 | `sendfox_send_campaign_test` | **write** | Send a campaign test |
 | `sendfox_usage_status` | meta | Usage status (free-tier meter) |
 | `sendfox_request_feature` | meta | Request a missing feature |
-| `sendfox_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sendfox_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sendfox_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sendfox_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

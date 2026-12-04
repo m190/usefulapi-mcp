@@ -48,8 +48,8 @@ On first connect you provide your **Zulu API key** (Settings → API keys; needs
 | `zulu_record_invoice_payment` | **write** | Record a payment |
 | `zulu_usage_status` | meta | Usage status (free-tier meter) |
 | `zulu_request_feature` | meta | Request a missing feature |
-| `zulu_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `zulu_cancel_subscription` | meta | Cancel the Pro subscription |
+| `zulu_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zulu_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

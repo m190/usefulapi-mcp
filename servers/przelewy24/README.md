@@ -43,8 +43,8 @@ On first connect you provide the **environment** (sandbox or production), your *
 | `przelewy24_refund_transaction` | **write** | Refund a transaction |
 | `przelewy24_usage_status` | meta | Usage status (free-tier meter) |
 | `przelewy24_request_feature` | meta | Request a missing feature |
-| `przelewy24_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `przelewy24_cancel_subscription` | meta | Cancel the Pro subscription |
+| `przelewy24_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `przelewy24_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

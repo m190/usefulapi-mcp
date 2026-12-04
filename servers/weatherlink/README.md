@@ -42,8 +42,8 @@ On first connect you provide a **WeatherLink API Key** and **WeatherLink API Sec
 | `weatherlink_get_et_report` | read | Get evapotranspiration report |
 | `weatherlink_usage_status` | meta | Usage status (free-tier meter) |
 | `weatherlink_request_feature` | meta | Request a missing feature |
-| `weatherlink_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `weatherlink_cancel_subscription` | meta | Cancel the Pro subscription |
+| `weatherlink_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `weatherlink_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

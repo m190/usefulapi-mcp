@@ -44,8 +44,8 @@ On first connect you provide your **AuftragsDesk company API key** (starts with 
 | `auftragsdesk_change_order_status` | **write** | Change an order's status |
 | `auftragsdesk_usage_status` | meta | Usage status (free-tier meter) |
 | `auftragsdesk_request_feature` | meta | Request a missing feature |
-| `auftragsdesk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `auftragsdesk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `auftragsdesk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `auftragsdesk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

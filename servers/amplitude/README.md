@@ -47,8 +47,8 @@ On first connect you provide the **API key** and **secret key** of one Amplitude
 | `amplitude_get_chart_results` | read | Get saved chart results |
 | `amplitude_usage_status` | meta | Usage status (free-tier meter) |
 | `amplitude_request_feature` | meta | Request a missing feature |
-| `amplitude_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `amplitude_cancel_subscription` | meta | Cancel the Pro subscription |
+| `amplitude_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `amplitude_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

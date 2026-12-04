@@ -44,8 +44,8 @@ On first connect you provide a **LastFolk API key** (created in your LastFolk da
 | `lastfolk_update_billing_profile` | **write** | Update billing profile |
 | `lastfolk_usage_status` | meta | Usage status (free-tier meter) |
 | `lastfolk_request_feature` | meta | Request a missing feature |
-| `lastfolk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `lastfolk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `lastfolk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `lastfolk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

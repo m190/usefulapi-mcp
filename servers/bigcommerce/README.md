@@ -47,8 +47,8 @@ On first connect you provide a **Store hash** (the code in your API path, `https
 | `bigcommerce_update_product_price` | **write** | Update a product price |
 | `bigcommerce_usage_status` | meta | Usage status (free-tier meter) |
 | `bigcommerce_request_feature` | meta | Request a missing feature |
-| `bigcommerce_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bigcommerce_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bigcommerce_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bigcommerce_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

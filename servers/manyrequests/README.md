@@ -54,8 +54,8 @@ On first connect you provide your **portal name** (the yourportal part of yourpo
 | `manyrequests_create_request_comment` | **write** | Add a comment to a request |
 | `manyrequests_usage_status` | meta | Usage status (free-tier meter) |
 | `manyrequests_request_feature` | meta | Request a missing feature |
-| `manyrequests_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `manyrequests_cancel_subscription` | meta | Cancel the Pro subscription |
+| `manyrequests_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `manyrequests_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

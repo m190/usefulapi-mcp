@@ -49,8 +49,8 @@ On first connect you provide a **Logz.io API token** (Settings → Tools → Man
 | `logzio_get_dashboard` | read | Get a dashboard |
 | `logzio_usage_status` | meta | Usage status (free-tier meter) |
 | `logzio_request_feature` | meta | Request a missing feature |
-| `logzio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `logzio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `logzio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `logzio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

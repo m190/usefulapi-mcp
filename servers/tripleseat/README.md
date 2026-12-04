@@ -51,8 +51,8 @@ On first connect you provide your Tripleseat app's **UID** and **Secret**, from 
 | `tripleseat_add_note` | **write** | Add note |
 | `tripleseat_usage_status` | meta | Usage status (free-tier meter) |
 | `tripleseat_request_feature` | meta | Request a missing feature |
-| `tripleseat_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tripleseat_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tripleseat_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tripleseat_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

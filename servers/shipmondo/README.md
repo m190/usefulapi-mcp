@@ -49,8 +49,8 @@ On first connect you provide an **API username** and an **API key** (create an A
 | `shipmondo_list_webhooks` | read | List webhooks |
 | `shipmondo_usage_status` | meta | Usage status (free-tier meter) |
 | `shipmondo_request_feature` | meta | Request a missing feature |
-| `shipmondo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shipmondo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shipmondo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shipmondo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

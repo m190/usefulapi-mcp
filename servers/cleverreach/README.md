@@ -53,8 +53,8 @@ On first connect you sign in to CleverReach and approve access. The server store
 | `cleverreach_get_report` | read | Get report |
 | `cleverreach_usage_status` | meta | Usage status (free-tier meter) |
 | `cleverreach_request_feature` | meta | Request a missing feature |
-| `cleverreach_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cleverreach_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cleverreach_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cleverreach_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

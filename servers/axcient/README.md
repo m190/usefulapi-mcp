@@ -53,8 +53,8 @@ On first connect you provide your **Axcient x360Recover API key** (a partner adm
 | `axcient_get_user` | read | Get user |
 | `axcient_usage_status` | meta | Usage status (free-tier meter) |
 | `axcient_request_feature` | meta | Request a missing feature |
-| `axcient_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `axcient_cancel_subscription` | meta | Cancel the Pro subscription |
+| `axcient_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `axcient_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

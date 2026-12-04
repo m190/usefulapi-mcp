@@ -39,8 +39,8 @@ On first connect you provide a **Jina API key** (create or copy it on the API ke
 | `jina_rerank_documents` | read | Rerank documents |
 | `jina_usage_status` | meta | Usage status (free-tier meter) |
 | `jina_request_feature` | meta | Request a missing feature |
-| `jina_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `jina_cancel_subscription` | meta | Cancel the Pro subscription |
+| `jina_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `jina_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

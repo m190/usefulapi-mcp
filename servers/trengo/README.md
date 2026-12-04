@@ -61,8 +61,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `trengo_update_board_card` | **write** | Update a board card |
 | `trengo_usage_status` | meta | Usage status (free-tier meter) |
 | `trengo_request_feature` | meta | Request a missing feature |
-| `trengo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `trengo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `trengo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `trengo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

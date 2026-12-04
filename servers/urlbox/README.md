@@ -38,8 +38,8 @@ On first connect you provide a **project secret key**, found in the Urlbox dashb
 | `urlbox_get_render` | read | Get render status |
 | `urlbox_usage_status` | meta | Usage status (free-tier meter) |
 | `urlbox_request_feature` | meta | Request a missing feature |
-| `urlbox_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `urlbox_cancel_subscription` | meta | Cancel the Pro subscription |
+| `urlbox_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `urlbox_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

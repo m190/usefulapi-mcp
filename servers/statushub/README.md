@@ -49,8 +49,8 @@ On first connect you provide your **StatusHub account subdomain** (the `acme` in
 | `statushub_create_incident_update` | **write** | Post an incident update |
 | `statushub_usage_status` | meta | Usage status (free-tier meter) |
 | `statushub_request_feature` | meta | Request a missing feature |
-| `statushub_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `statushub_cancel_subscription` | meta | Cancel the Pro subscription |
+| `statushub_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `statushub_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

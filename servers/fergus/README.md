@@ -61,8 +61,8 @@ On first connect you provide a **Fergus Personal Access Token** (Fergus product 
 | `fergus_create_note` | **write** | Create note |
 | `fergus_usage_status` | meta | Usage status (free-tier meter) |
 | `fergus_request_feature` | meta | Request a missing feature |
-| `fergus_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `fergus_cancel_subscription` | meta | Cancel the Pro subscription |
+| `fergus_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fergus_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

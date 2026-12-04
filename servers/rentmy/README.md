@@ -52,8 +52,8 @@ On first connect you provide your **RentMy API key**, your **RentMy API secret**
 | `rentmy_apply_coupon` | **write** | Apply coupon |
 | `rentmy_usage_status` | meta | Usage status (free-tier meter) |
 | `rentmy_request_feature` | meta | Request a missing feature |
-| `rentmy_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `rentmy_cancel_subscription` | meta | Cancel the Pro subscription |
+| `rentmy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rentmy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

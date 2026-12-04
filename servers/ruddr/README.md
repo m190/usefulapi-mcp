@@ -51,8 +51,8 @@ On first connect you provide a **Ruddr API key** (create it in Ruddr under Setti
 | `ruddr_get_project_role` | read | Get a project role |
 | `ruddr_usage_status` | meta | Usage status (free-tier meter) |
 | `ruddr_request_feature` | meta | Request a missing feature |
-| `ruddr_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ruddr_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ruddr_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ruddr_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

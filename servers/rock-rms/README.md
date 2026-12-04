@@ -44,8 +44,8 @@ On first connect you provide your **Rock instance host** (for example rock.yourc
 | `rockrms_get_financial_transaction` | read | Get a financial transaction |
 | `rockrms_usage_status` | meta | Usage status (free-tier meter) |
 | `rockrms_request_feature` | meta | Request a missing feature |
-| `rockrms_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `rockrms_cancel_subscription` | meta | Cancel the Pro subscription |
+| `rockrms_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rockrms_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

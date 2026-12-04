@@ -49,8 +49,8 @@ On first connect you provide your **API Secret ID** and **API Secret Key** (Heym
 | `heymarket_send_message` | **write** | Send SMS or MMS |
 | `heymarket_usage_status` | meta | Usage status (free-tier meter) |
 | `heymarket_request_feature` | meta | Request a missing feature |
-| `heymarket_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `heymarket_cancel_subscription` | meta | Cancel the Pro subscription |
+| `heymarket_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `heymarket_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

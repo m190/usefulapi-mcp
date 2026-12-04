@@ -46,8 +46,8 @@ On first connect you provide your **Privy app ID** and a **read-only app secret*
 | `privy_get_policy` | read | Get a policy |
 | `privy_usage_status` | meta | Usage status (free-tier meter) |
 | `privy_request_feature` | meta | Request a missing feature |
-| `privy_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `privy_cancel_subscription` | meta | Cancel the Pro subscription |
+| `privy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `privy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

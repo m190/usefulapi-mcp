@@ -49,8 +49,8 @@ On first connect you provide your **ePoslovanje API key**, from your ePoslovanje
 | `eposlovanje_change_document_status` | **write** | Change document status (buyer) |
 | `eposlovanje_usage_status` | meta | Usage status (free-tier meter) |
 | `eposlovanje_request_feature` | meta | Request a missing feature |
-| `eposlovanje_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `eposlovanje_cancel_subscription` | meta | Cancel the Pro subscription |
+| `eposlovanje_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `eposlovanje_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

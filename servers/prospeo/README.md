@@ -43,8 +43,8 @@ On first connect you provide your **Prospeo API key** (Prospeo dashboard → API
 | `prospeo_bulk_enrich_company` | **write** | Enrich up to 50 companies |
 | `prospeo_usage_status` | meta | Usage status (free-tier meter) |
 | `prospeo_request_feature` | meta | Request a missing feature |
-| `prospeo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `prospeo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `prospeo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `prospeo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

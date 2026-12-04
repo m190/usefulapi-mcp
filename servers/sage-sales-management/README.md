@@ -48,8 +48,8 @@ On first connect you provide your **public API key** and **private API key** (Sa
 | `sagesales_update_opportunity` | **write** | Update an opportunity |
 | `sagesales_usage_status` | meta | Usage status (free-tier meter) |
 | `sagesales_request_feature` | meta | Request a missing feature |
-| `sagesales_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sagesales_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sagesales_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sagesales_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -45,8 +45,8 @@ and your plan stay yours.
 | `clinicaltrialsgov_get_api_version` | read | Get the ClinicalTrials.gov API version |
 | `clinicaltrialsgov_usage_status` | meta | Usage status (free-tier meter) |
 | `clinicaltrialsgov_request_feature` | meta | Request a missing feature |
-| `clinicaltrialsgov_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `clinicaltrialsgov_cancel_subscription` | meta | Cancel the Pro subscription |
+| `clinicaltrialsgov_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `clinicaltrialsgov_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

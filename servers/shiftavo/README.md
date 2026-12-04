@@ -49,8 +49,8 @@ On first connect you provide the **client ID and client secret** that Shiftavo s
 | `shiftavo_list_swaps` | read | List shift swaps |
 | `shiftavo_usage_status` | meta | Usage status (free-tier meter) |
 | `shiftavo_request_feature` | meta | Request a missing feature |
-| `shiftavo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shiftavo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shiftavo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shiftavo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -39,8 +39,8 @@ On first connect you provide your **Dropcontact API key** (Integrations → API 
 | `dropcontact_get_webhook` | read | Get default webhook URL |
 | `dropcontact_usage_status` | meta | Usage status (free-tier meter) |
 | `dropcontact_request_feature` | meta | Request a missing feature |
-| `dropcontact_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `dropcontact_cancel_subscription` | meta | Cancel the Pro subscription |
+| `dropcontact_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dropcontact_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

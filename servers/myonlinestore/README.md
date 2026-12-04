@@ -55,8 +55,8 @@ On first connect you provide your **MyOnlineStore store token** (in your shop ba
 | `myonlinestore_count_newsletter_subscribers` | read | Count newsletter subscribers |
 | `myonlinestore_usage_status` | meta | Usage status (free-tier meter) |
 | `myonlinestore_request_feature` | meta | Request a missing feature |
-| `myonlinestore_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `myonlinestore_cancel_subscription` | meta | Cancel the Pro subscription |
+| `myonlinestore_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `myonlinestore_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

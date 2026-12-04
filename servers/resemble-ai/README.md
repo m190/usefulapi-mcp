@@ -53,8 +53,8 @@ On first connect you provide a **Resemble AI API token** (Resemble AI → Accoun
 | `resemble_get_detection` | read | Get deepfake detection |
 | `resemble_usage_status` | meta | Usage status (free-tier meter) |
 | `resemble_request_feature` | meta | Request a missing feature |
-| `resemble_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `resemble_cancel_subscription` | meta | Cancel the Pro subscription |
+| `resemble_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `resemble_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

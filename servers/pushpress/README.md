@@ -53,8 +53,8 @@ On first connect you provide a **PushPress API key** (in your PushPress account 
 | `pushpress_get_plan` | read | Get plan |
 | `pushpress_usage_status` | meta | Usage status (free-tier meter) |
 | `pushpress_request_feature` | meta | Request a missing feature |
-| `pushpress_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `pushpress_cancel_subscription` | meta | Cancel the Pro subscription |
+| `pushpress_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pushpress_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

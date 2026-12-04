@@ -62,8 +62,8 @@ On first connect you provide a **Chili Piper API key** (Chili Piper Command Cent
 | `chilipiper_list_data_fields` | read | List data fields |
 | `chilipiper_usage_status` | meta | Usage status (free-tier meter) |
 | `chilipiper_request_feature` | meta | Request a missing feature |
-| `chilipiper_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `chilipiper_cancel_subscription` | meta | Cancel the Pro subscription |
+| `chilipiper_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `chilipiper_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

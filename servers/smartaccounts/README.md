@@ -52,8 +52,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `smartaccounts_create_ledger_entry` | **write** | Create a manual ledger entry |
 | `smartaccounts_usage_status` | meta | Usage status (free-tier meter) |
 | `smartaccounts_request_feature` | meta | Request a missing feature |
-| `smartaccounts_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `smartaccounts_cancel_subscription` | meta | Cancel the Pro subscription |
+| `smartaccounts_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `smartaccounts_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

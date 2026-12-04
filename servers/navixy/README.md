@@ -46,8 +46,8 @@ On first connect you provide a **Navixy API key** (starts with nvx_, from Navixy
 | `navixy_get_asset_timeline` | read | Get the trips and stops of an asset |
 | `navixy_usage_status` | meta | Usage status (free-tier meter) |
 | `navixy_request_feature` | meta | Request a missing feature |
-| `navixy_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `navixy_cancel_subscription` | meta | Cancel the Pro subscription |
+| `navixy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `navixy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

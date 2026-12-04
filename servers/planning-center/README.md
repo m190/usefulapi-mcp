@@ -60,8 +60,8 @@ On first connect you provide the **Client ID** and **Secret** of a Planning Cent
 | `planningcenter_list_event_attendances` | read | List meeting attendance |
 | `planningcenter_usage_status` | meta | Usage status (free-tier meter) |
 | `planningcenter_request_feature` | meta | Request a missing feature |
-| `planningcenter_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `planningcenter_cancel_subscription` | meta | Cancel the Pro subscription |
+| `planningcenter_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `planningcenter_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

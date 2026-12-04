@@ -52,8 +52,8 @@ On first connect you provide **Public API identity** and **Public API secret** (
 | `configcat_create_tag` | **write** | Create a tag |
 | `configcat_usage_status` | meta | Usage status (free-tier meter) |
 | `configcat_request_feature` | meta | Request a missing feature |
-| `configcat_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `configcat_cancel_subscription` | meta | Cancel the Pro subscription |
+| `configcat_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `configcat_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

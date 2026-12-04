@@ -50,8 +50,8 @@ On first connect you provide a **Leat Personal Access Token** (Leat Business Das
 | `piggy_reverse_direct_points` | **write** | Reverse points transaction |
 | `piggy_usage_status` | meta | Usage status (free-tier meter) |
 | `piggy_request_feature` | meta | Request a missing feature |
-| `piggy_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `piggy_cancel_subscription` | meta | Cancel the Pro subscription |
+| `piggy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `piggy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

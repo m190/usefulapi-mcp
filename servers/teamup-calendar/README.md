@@ -49,8 +49,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `teamup_update_subcalendar` | **write** | Update sub-calendar |
 | `teamup_usage_status` | meta | Usage status (free-tier meter) |
 | `teamup_request_feature` | meta | Request a missing feature |
-| `teamup_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `teamup_cancel_subscription` | meta | Cancel the Pro subscription |
+| `teamup_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `teamup_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

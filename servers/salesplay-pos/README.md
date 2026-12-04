@@ -61,8 +61,8 @@ On first connect you provide a **SalesPlay personal access token** (Back Office 
 | `salesplay_update_inventory` | **write** | Set inventory levels |
 | `salesplay_usage_status` | meta | Usage status (free-tier meter) |
 | `salesplay_request_feature` | meta | Request a missing feature |
-| `salesplay_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `salesplay_cancel_subscription` | meta | Cancel the Pro subscription |
+| `salesplay_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `salesplay_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

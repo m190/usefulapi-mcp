@@ -53,8 +53,8 @@ On first connect you provide a **Lodgix API key** (Lodgix → Account → API Ke
 | `lodgix_list_rental_expenses` | read | List rental expenses |
 | `lodgix_usage_status` | meta | Usage status (free-tier meter) |
 | `lodgix_request_feature` | meta | Request a missing feature |
-| `lodgix_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `lodgix_cancel_subscription` | meta | Cancel the Pro subscription |
+| `lodgix_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `lodgix_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -54,8 +54,8 @@ On first connect you provide a **Datadog API key** and an **application key** (O
 | `datadog_unmute_host` | **write** | Unmute a host |
 | `datadog_usage_status` | meta | Usage status (free-tier meter) |
 | `datadog_request_feature` | meta | Request a missing feature |
-| `datadog_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `datadog_cancel_subscription` | meta | Cancel the Pro subscription |
+| `datadog_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `datadog_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

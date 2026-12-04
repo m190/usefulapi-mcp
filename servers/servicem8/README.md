@@ -51,8 +51,8 @@ On first connect you provide a **ServiceM8 API key** (Settings → API Keys in S
 | `servicem8_update_job` | **write** | Update a job |
 | `servicem8_usage_status` | meta | Usage status (free-tier meter) |
 | `servicem8_request_feature` | meta | Request a missing feature |
-| `servicem8_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `servicem8_cancel_subscription` | meta | Cancel the Pro subscription |
+| `servicem8_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `servicem8_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

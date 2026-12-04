@@ -57,8 +57,8 @@ On first connect you provide a **Retently API key** (created in your account set
 | `retently_add_suppressed_domain` | **write** | Suppress a domain |
 | `retently_usage_status` | meta | Usage status (free-tier meter) |
 | `retently_request_feature` | meta | Request a missing feature |
-| `retently_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `retently_cancel_subscription` | meta | Cancel the Pro subscription |
+| `retently_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `retently_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

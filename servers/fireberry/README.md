@@ -42,8 +42,8 @@ On first connect you provide a **Fireberry API token (TokenID)** (Fireberry → 
 | `fireberry_update_record` | **write** | Update a record |
 | `fireberry_usage_status` | meta | Usage status (free-tier meter) |
 | `fireberry_request_feature` | meta | Request a missing feature |
-| `fireberry_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `fireberry_cancel_subscription` | meta | Cancel the Pro subscription |
+| `fireberry_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fireberry_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

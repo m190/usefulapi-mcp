@@ -43,8 +43,8 @@ On first connect you provide a **Basin API key** (Account Settings → API Setti
 | `basin_list_domains` | read | List sending domains |
 | `basin_usage_status` | meta | Usage status (free-tier meter) |
 | `basin_request_feature` | meta | Request a missing feature |
-| `basin_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `basin_cancel_subscription` | meta | Cancel the Pro subscription |
+| `basin_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `basin_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

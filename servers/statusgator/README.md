@@ -53,8 +53,8 @@ On first connect you provide a **StatusGator organization API token** (the API m
 | `statusgator_list_users` | read | List users |
 | `statusgator_usage_status` | meta | Usage status (free-tier meter) |
 | `statusgator_request_feature` | meta | Request a missing feature |
-| `statusgator_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `statusgator_cancel_subscription` | meta | Cancel the Pro subscription |
+| `statusgator_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `statusgator_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

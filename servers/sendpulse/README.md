@@ -58,8 +58,8 @@ On first connect you provide your **SendPulse API key** (Settings → API → AP
 | `sendpulse_add_to_blacklist` | **write** | Add to blacklist |
 | `sendpulse_usage_status` | meta | Usage status (free-tier meter) |
 | `sendpulse_request_feature` | meta | Request a missing feature |
-| `sendpulse_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sendpulse_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sendpulse_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sendpulse_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

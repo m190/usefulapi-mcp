@@ -52,8 +52,8 @@ On first connect you provide your **Humaans API access token** (API access token
 | `humaans_create_time_away` | **write** | Book time away |
 | `humaans_usage_status` | meta | Usage status (free-tier meter) |
 | `humaans_request_feature` | meta | Request a missing feature |
-| `humaans_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `humaans_cancel_subscription` | meta | Cancel the Pro subscription |
+| `humaans_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `humaans_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -47,8 +47,8 @@ On first connect you provide your **data region** (US or Germany) and a **person
 | `sentry_update_issue` | **write** | Update an issue |
 | `sentry_usage_status` | meta | Usage status (free-tier meter) |
 | `sentry_request_feature` | meta | Request a missing feature |
-| `sentry_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sentry_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sentry_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sentry_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -54,8 +54,8 @@ On first connect you provide an **Agendor API token** (Menu → Integrações). 
 | `agendor_list_users` | read | List users |
 | `agendor_usage_status` | meta | Usage status (free-tier meter) |
 | `agendor_request_feature` | meta | Request a missing feature |
-| `agendor_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `agendor_cancel_subscription` | meta | Cancel the Pro subscription |
+| `agendor_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `agendor_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

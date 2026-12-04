@@ -44,8 +44,8 @@ On first connect you provide a **Helicone API key** (Helicone → Settings → A
 | `helicone_set_request_property` | **write** | Set request property |
 | `helicone_usage_status` | meta | Usage status (free-tier meter) |
 | `helicone_request_feature` | meta | Request a missing feature |
-| `helicone_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `helicone_cancel_subscription` | meta | Cancel the Pro subscription |
+| `helicone_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `helicone_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

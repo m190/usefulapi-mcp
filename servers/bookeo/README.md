@@ -58,8 +58,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `bookeo_update_customer` | **write** | Update a customer |
 | `bookeo_usage_status` | meta | Usage status (free-tier meter) |
 | `bookeo_request_feature` | meta | Request a missing feature |
-| `bookeo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bookeo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bookeo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bookeo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

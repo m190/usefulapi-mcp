@@ -57,8 +57,8 @@ On first connect you provide a **Maqplan API key**. Create it in the ERP on the 
 | `maqplan_list_chart_of_accounts` | read | List chart of accounts |
 | `maqplan_usage_status` | meta | Usage status (free-tier meter) |
 | `maqplan_request_feature` | meta | Request a missing feature |
-| `maqplan_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `maqplan_cancel_subscription` | meta | Cancel the Pro subscription |
+| `maqplan_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `maqplan_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -42,8 +42,8 @@ On first connect you provide your **Smstools API client ID** and **API client se
 | `smstools_send_sms` | **write** | Send an SMS |
 | `smstools_usage_status` | meta | Usage status (free-tier meter) |
 | `smstools_request_feature` | meta | Request a missing feature |
-| `smstools_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `smstools_cancel_subscription` | meta | Cancel the Pro subscription |
+| `smstools_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `smstools_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

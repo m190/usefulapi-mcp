@@ -44,8 +44,8 @@ On first connect you provide three values: the **API key**, the **database ID** 
 | `perfectview_get_relation_fields` | read | Get relation field definitions |
 | `perfectview_usage_status` | meta | Usage status (free-tier meter) |
 | `perfectview_request_feature` | meta | Request a missing feature |
-| `perfectview_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `perfectview_cancel_subscription` | meta | Cancel the Pro subscription |
+| `perfectview_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `perfectview_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

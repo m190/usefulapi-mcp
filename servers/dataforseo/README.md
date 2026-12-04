@@ -52,8 +52,8 @@ On first connect you provide your **DataForSEO API login** and **API password** 
 | `dataforseo_on_page_instant_pages` | read | Page audit (instant) |
 | `dataforseo_usage_status` | meta | Usage status (free-tier meter) |
 | `dataforseo_request_feature` | meta | Request a missing feature |
-| `dataforseo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `dataforseo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `dataforseo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dataforseo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -59,8 +59,8 @@ On first connect you provide a **Weel API key** (created in Weel under Settings 
 | `weel_get_tax_rate` | read | Get a tax rate |
 | `weel_usage_status` | meta | Usage status (free-tier meter) |
 | `weel_request_feature` | meta | Request a missing feature |
-| `weel_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `weel_cancel_subscription` | meta | Cancel the Pro subscription |
+| `weel_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `weel_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -48,8 +48,8 @@ Add only the URL. Do not add an `Authorization` header or an API key to the clie
 | `ticketspice_delete_coupon` | **write** | Delete coupon |
 | `ticketspice_usage_status` | meta | Usage status (free-tier meter) |
 | `ticketspice_request_feature` | meta | Request a missing feature |
-| `ticketspice_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ticketspice_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ticketspice_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ticketspice_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -61,8 +61,8 @@ On first connect you provide a **Wheelhouse RM API key** (Wheelhouse → Api Key
 | `wheelhouse_delete_custom_rates` | **write** | Delete custom rates |
 | `wheelhouse_usage_status` | meta | Usage status (free-tier meter) |
 | `wheelhouse_request_feature` | meta | Request a missing feature |
-| `wheelhouse_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `wheelhouse_cancel_subscription` | meta | Cancel the Pro subscription |
+| `wheelhouse_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `wheelhouse_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

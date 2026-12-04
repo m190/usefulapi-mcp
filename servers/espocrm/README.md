@@ -42,8 +42,8 @@ On first connect you provide your **EspoCRM address** (the https address you ope
 | `espocrm_update_record` | **write** | Update a record |
 | `espocrm_usage_status` | meta | Usage status (free-tier meter) |
 | `espocrm_request_feature` | meta | Request a missing feature |
-| `espocrm_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `espocrm_cancel_subscription` | meta | Cancel the Pro subscription |
+| `espocrm_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `espocrm_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

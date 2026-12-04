@@ -46,8 +46,8 @@ On first connect you provide a **UPOS Cloud POS Developer API key** (back office
 | `uposcloudpos_transaction_report` | read | Transaction report |
 | `uposcloudpos_usage_status` | meta | Usage status (free-tier meter) |
 | `uposcloudpos_request_feature` | meta | Request a missing feature |
-| `uposcloudpos_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `uposcloudpos_cancel_subscription` | meta | Cancel the Pro subscription |
+| `uposcloudpos_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `uposcloudpos_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

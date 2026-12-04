@@ -60,8 +60,8 @@ On first connect you provide your **Flowlu account code** (the part before `.flo
 | `flowlu_list_custom_fields` | read | List custom fields |
 | `flowlu_usage_status` | meta | Usage status (free-tier meter) |
 | `flowlu_request_feature` | meta | Request a missing feature |
-| `flowlu_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `flowlu_cancel_subscription` | meta | Cancel the Pro subscription |
+| `flowlu_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `flowlu_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

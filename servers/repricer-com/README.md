@@ -42,8 +42,8 @@ On first connect you provide the **admin username** and **admin password** of yo
 | `repricer_upload_repricer_file` | **write** | Upload a repricer file |
 | `repricer_usage_status` | meta | Usage status (free-tier meter) |
 | `repricer_request_feature` | meta | Request a missing feature |
-| `repricer_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `repricer_cancel_subscription` | meta | Cancel the Pro subscription |
+| `repricer_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `repricer_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

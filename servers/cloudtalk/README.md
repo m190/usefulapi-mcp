@@ -56,8 +56,8 @@ On first connect you provide the **CloudTalk API Access Key ID** and **Secret** 
 | `cloudtalk_get_dialer_campaign_statistics` | read | Get campaign statistics |
 | `cloudtalk_usage_status` | meta | Usage status (free-tier meter) |
 | `cloudtalk_request_feature` | meta | Request a missing feature |
-| `cloudtalk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cloudtalk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cloudtalk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cloudtalk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

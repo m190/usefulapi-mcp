@@ -41,8 +41,8 @@ On first connect you provide a **Buk.ng API key** (it starts with `buk_sk_`, or 
 | `buk_get_website_insights` | read | Get website insights |
 | `buk_usage_status` | meta | Usage status (free-tier meter) |
 | `buk_request_feature` | meta | Request a missing feature |
-| `buk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `buk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `buk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `buk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -60,8 +60,8 @@ On first connect you provide a **Tapfiliate API key** (in Tapfiliate under **Pro
 | `tapfiliate_disapprove_commission` | **write** | Disapprove commission |
 | `tapfiliate_usage_status` | meta | Usage status (free-tier meter) |
 | `tapfiliate_request_feature` | meta | Request a missing feature |
-| `tapfiliate_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tapfiliate_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tapfiliate_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tapfiliate_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

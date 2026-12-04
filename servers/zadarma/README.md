@@ -51,8 +51,8 @@ On first connect you provide your **Zadarma API key** and **secret key** (my.zad
 | `zadarma_request_callback` | **write** | Start callback call |
 | `zadarma_usage_status` | meta | Usage status (free-tier meter) |
 | `zadarma_request_feature` | meta | Request a missing feature |
-| `zadarma_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `zadarma_cancel_subscription` | meta | Cancel the Pro subscription |
+| `zadarma_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zadarma_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -48,8 +48,8 @@ On first connect you provide your **Taxmo API key** (create it under API Access 
 | `taxmo_log_hours` | **write** | Log hours (urencriterium) |
 | `taxmo_usage_status` | meta | Usage status (free-tier meter) |
 | `taxmo_request_feature` | meta | Request a missing feature |
-| `taxmo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `taxmo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `taxmo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `taxmo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

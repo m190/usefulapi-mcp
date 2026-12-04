@@ -65,8 +65,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `eventbrite_update_discount` | **write** | Update a discount |
 | `eventbrite_usage_status` | meta | Usage status (free-tier meter) |
 | `eventbrite_request_feature` | meta | Request a missing feature |
-| `eventbrite_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `eventbrite_cancel_subscription` | meta | Cancel the Pro subscription |
+| `eventbrite_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `eventbrite_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -49,8 +49,8 @@ On first connect you provide your **Zenventory API Key and API Secret**, created
 | `zenventory_create_purchase_order` | **write** | Create a purchase order |
 | `zenventory_usage_status` | meta | Usage status (free-tier meter) |
 | `zenventory_request_feature` | meta | Request a missing feature |
-| `zenventory_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `zenventory_cancel_subscription` | meta | Cancel the Pro subscription |
+| `zenventory_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zenventory_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

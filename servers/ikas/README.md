@@ -39,8 +39,8 @@ On first connect you provide your **store name** (the part before .myikas.com) a
 | `ikas_list_customers` | read | List customers |
 | `ikas_usage_status` | meta | Usage status (free-tier meter) |
 | `ikas_request_feature` | meta | Request a missing feature |
-| `ikas_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ikas_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ikas_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ikas_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

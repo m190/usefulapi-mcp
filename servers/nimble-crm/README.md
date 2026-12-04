@@ -47,8 +47,8 @@ On first connect you provide a **Nimble API key** (an account admin creates it u
 | `nimble_create_task` | **write** | Create task |
 | `nimble_usage_status` | meta | Usage status (free-tier meter) |
 | `nimble_request_feature` | meta | Request a missing feature |
-| `nimble_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `nimble_cancel_subscription` | meta | Cancel the Pro subscription |
+| `nimble_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nimble_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

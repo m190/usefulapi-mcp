@@ -39,8 +39,8 @@ On first connect you provide your **OCR.space API key**. Request it at ocr.space
 | `ocrspace_list_languages` | read | List OCR languages, engines and limits |
 | `ocrspace_usage_status` | meta | Usage status (free-tier meter) |
 | `ocrspace_request_feature` | meta | Request a missing feature |
-| `ocrspace_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ocrspace_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ocrspace_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ocrspace_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

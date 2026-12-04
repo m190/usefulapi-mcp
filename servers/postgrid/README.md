@@ -45,8 +45,8 @@ On first connect you provide a **PostGrid API key** (in PostGrid under **Setting
 | `postgrid_verify_address` | read | Verify an address |
 | `postgrid_usage_status` | meta | Usage status (free-tier meter) |
 | `postgrid_request_feature` | meta | Request a missing feature |
-| `postgrid_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `postgrid_cancel_subscription` | meta | Cancel the Pro subscription |
+| `postgrid_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `postgrid_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

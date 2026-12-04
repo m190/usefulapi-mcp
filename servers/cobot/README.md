@@ -64,8 +64,8 @@ On first connect you sign in to Cobot and approve access. The server validates i
 | `cobot_create_issue` | **write** | Create a help desk issue |
 | `cobot_usage_status` | meta | Usage status (free-tier meter) |
 | `cobot_request_feature` | meta | Request a missing feature |
-| `cobot_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cobot_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cobot_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cobot_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -43,8 +43,8 @@ On first connect you provide the **instance URL** (https, reachable from the int
 | `surrealdb_delete_record` | **write** | Delete a record |
 | `surrealdb_usage_status` | meta | Usage status (free-tier meter) |
 | `surrealdb_request_feature` | meta | Request a missing feature |
-| `surrealdb_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `surrealdb_cancel_subscription` | meta | Cancel the Pro subscription |
+| `surrealdb_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `surrealdb_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

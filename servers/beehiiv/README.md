@@ -57,8 +57,8 @@ On first connect you provide a **beehiiv API key** (Settings → Workspace Setti
 | `beehiiv_create_draft_post` | **write** | Create a draft post |
 | `beehiiv_usage_status` | meta | Usage status (free-tier meter) |
 | `beehiiv_request_feature` | meta | Request a missing feature |
-| `beehiiv_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `beehiiv_cancel_subscription` | meta | Cancel the Pro subscription |
+| `beehiiv_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `beehiiv_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

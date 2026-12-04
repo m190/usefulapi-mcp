@@ -48,8 +48,8 @@ On first connect you provide an **X Bearer Token** (create an app in the X Devel
 | `twitterx_delete_post` | **write** | Delete a post |
 | `twitterx_usage_status` | meta | Usage status (free-tier meter) |
 | `twitterx_request_feature` | meta | Request a missing feature |
-| `twitterx_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `twitterx_cancel_subscription` | meta | Cancel the Pro subscription |
+| `twitterx_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `twitterx_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

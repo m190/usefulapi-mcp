@@ -43,8 +43,8 @@ On first connect you provide your **MiniCRM System ID** (the code in your MiniCR
 | `minicrm_update_task` | **write** | Update a task |
 | `minicrm_usage_status` | meta | Usage status (free-tier meter) |
 | `minicrm_request_feature` | meta | Request a missing feature |
-| `minicrm_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `minicrm_cancel_subscription` | meta | Cancel the Pro subscription |
+| `minicrm_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `minicrm_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -46,8 +46,8 @@ On first connect you provide a **Simple Inventory API key** (Settings → Integr
 | `simpleinventory_unsubscribe_webhook` | **write** | Remove an API subscription |
 | `simpleinventory_usage_status` | meta | Usage status (free-tier meter) |
 | `simpleinventory_request_feature` | meta | Request a missing feature |
-| `simpleinventory_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `simpleinventory_cancel_subscription` | meta | Cancel the Pro subscription |
+| `simpleinventory_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `simpleinventory_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

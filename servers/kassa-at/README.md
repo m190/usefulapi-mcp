@@ -47,8 +47,8 @@ On first connect you provide your **KASSA.AT company subdomain** (the part befor
 | `kassa_record_stock_movement` | **write** | Record a stock movement |
 | `kassa_usage_status` | meta | Usage status (free-tier meter) |
 | `kassa_request_feature` | meta | Request a missing feature |
-| `kassa_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `kassa_cancel_subscription` | meta | Cancel the Pro subscription |
+| `kassa_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `kassa_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

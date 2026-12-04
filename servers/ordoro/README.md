@@ -55,8 +55,8 @@ Your credentials are validated, stored per-user, and scoped to you — no keys i
 | `ordoro_remove_order_tag` | **write** | Remove a tag from an order |
 | `ordoro_usage_status` | meta | Usage status (free-tier meter) |
 | `ordoro_request_feature` | meta | Request a missing feature |
-| `ordoro_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ordoro_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ordoro_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ordoro_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

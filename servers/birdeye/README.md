@@ -44,8 +44,8 @@ On first connect you provide your **Birdeye API key** (Birdeye dashboard, Securi
 | `birdeye_reply_to_review` | **write** | Reply to a review |
 | `birdeye_usage_status` | meta | Usage status (free-tier meter) |
 | `birdeye_request_feature` | meta | Request a missing feature |
-| `birdeye_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `birdeye_cancel_subscription` | meta | Cancel the Pro subscription |
+| `birdeye_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `birdeye_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

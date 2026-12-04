@@ -48,8 +48,8 @@ On first connect you provide a **Molzait API key**, which Molzait issues on requ
 | `molzait_update_reservation` | **write** | Update a reservation |
 | `molzait_usage_status` | meta | Usage status (free-tier meter) |
 | `molzait_request_feature` | meta | Request a missing feature |
-| `molzait_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `molzait_cancel_subscription` | meta | Cancel the Pro subscription |
+| `molzait_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `molzait_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

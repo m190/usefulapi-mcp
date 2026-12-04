@@ -44,8 +44,8 @@ On first connect you provide a **DynaPictures API key** (dynapictures.com/app/ac
 | `dynapictures_upload_media_from_url` | **write** | Upload media from a URL |
 | `dynapictures_usage_status` | meta | Usage status (free-tier meter) |
 | `dynapictures_request_feature` | meta | Request a missing feature |
-| `dynapictures_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `dynapictures_cancel_subscription` | meta | Cancel the Pro subscription |
+| `dynapictures_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dynapictures_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

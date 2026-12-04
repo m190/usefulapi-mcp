@@ -49,8 +49,8 @@ On first connect you provide your **Environment address** (the part before .care
 | `carelinelive_update_carer` | **write** | Update carer payroll details |
 | `carelinelive_usage_status` | meta | Usage status (free-tier meter) |
 | `carelinelive_request_feature` | meta | Request a missing feature |
-| `carelinelive_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `carelinelive_cancel_subscription` | meta | Cancel the Pro subscription |
+| `carelinelive_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `carelinelive_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

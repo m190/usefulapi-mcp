@@ -51,8 +51,8 @@ On first connect you provide a **Mailgun primary account API key** (Mailgun → 
 | `mailgun_verify_domain` | **write** | Re-check domain DNS |
 | `mailgun_usage_status` | meta | Usage status (free-tier meter) |
 | `mailgun_request_feature` | meta | Request a missing feature |
-| `mailgun_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mailgun_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mailgun_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mailgun_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

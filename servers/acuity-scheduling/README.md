@@ -59,8 +59,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `acuity_create_certificate` | **write** | Create package or coupon code |
 | `acuity_usage_status` | meta | Usage status (free-tier meter) |
 | `acuity_request_feature` | meta | Request a missing feature |
-| `acuity_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `acuity_cancel_subscription` | meta | Cancel the Pro subscription |
+| `acuity_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `acuity_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -43,8 +43,8 @@ On first connect you provide your **SmartrMail API token**, found under API in S
 | `smartrmail_resubscribe_subscriber` | **write** | Resubscribe a subscriber |
 | `smartrmail_usage_status` | meta | Usage status (free-tier meter) |
 | `smartrmail_request_feature` | meta | Request a missing feature |
-| `smartrmail_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `smartrmail_cancel_subscription` | meta | Cancel the Pro subscription |
+| `smartrmail_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `smartrmail_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

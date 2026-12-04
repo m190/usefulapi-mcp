@@ -43,8 +43,8 @@ On first connect you provide your **theMarketer Customer ID** and **REST API key
 | `themarketer_update_tags` | **write** | Update contact tags |
 | `themarketer_usage_status` | meta | Usage status (free-tier meter) |
 | `themarketer_request_feature` | meta | Request a missing feature |
-| `themarketer_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `themarketer_cancel_subscription` | meta | Cancel the Pro subscription |
+| `themarketer_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `themarketer_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

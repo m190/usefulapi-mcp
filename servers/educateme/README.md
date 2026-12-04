@@ -59,8 +59,8 @@ On first connect you provide your **EducateMe workspace API key**, found in Educ
 | `educateme_submit_assignment` | **write** | Submit an assignment for a learner |
 | `educateme_usage_status` | meta | Usage status (free-tier meter) |
 | `educateme_request_feature` | meta | Request a missing feature |
-| `educateme_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `educateme_cancel_subscription` | meta | Cancel the Pro subscription |
+| `educateme_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `educateme_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

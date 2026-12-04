@@ -53,8 +53,8 @@ On first connect you provide **Store name** (the `mystore` part of `mystore.myca
 | `mycashflow_update_stock_balance` | **write** | Change a stock balance |
 | `mycashflow_usage_status` | meta | Usage status (free-tier meter) |
 | `mycashflow_request_feature` | meta | Request a missing feature |
-| `mycashflow_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mycashflow_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mycashflow_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mycashflow_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

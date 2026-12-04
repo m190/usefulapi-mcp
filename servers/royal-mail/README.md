@@ -38,8 +38,8 @@ On first connect you provide a **Click & Drop API key** for your own customer ac
 | `royalmail_list_carriers` | read | List carriers |
 | `royalmail_usage_status` | meta | Usage status (free-tier meter) |
 | `royalmail_request_feature` | meta | Request a missing feature |
-| `royalmail_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `royalmail_cancel_subscription` | meta | Cancel the Pro subscription |
+| `royalmail_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `royalmail_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -60,8 +60,8 @@ On first connect you provide your **Outseta account name** (the part before `.ou
 | `outseta_list_activities` | read | List activities |
 | `outseta_usage_status` | meta | Usage status (free-tier meter) |
 | `outseta_request_feature` | meta | Request a missing feature |
-| `outseta_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `outseta_cancel_subscription` | meta | Cancel the Pro subscription |
+| `outseta_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `outseta_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

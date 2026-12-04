@@ -55,8 +55,8 @@ On first connect you provide an **Abacus POS API key**, generated for your Abacu
 | `abacuspos_add_customer_points` | **write** | Add reward points |
 | `abacuspos_usage_status` | meta | Usage status (free-tier meter) |
 | `abacuspos_request_feature` | meta | Request a missing feature |
-| `abacuspos_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `abacuspos_cancel_subscription` | meta | Cancel the Pro subscription |
+| `abacuspos_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `abacuspos_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

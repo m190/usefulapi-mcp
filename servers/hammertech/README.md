@@ -45,8 +45,8 @@ On first connect you provide your **HammerTech tenant** (the part before .hammer
 | `hammertech_list_site_sign_ins` | read | List site sign-ins |
 | `hammertech_usage_status` | meta | Usage status (free-tier meter) |
 | `hammertech_request_feature` | meta | Request a missing feature |
-| `hammertech_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `hammertech_cancel_subscription` | meta | Cancel the Pro subscription |
+| `hammertech_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hammertech_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

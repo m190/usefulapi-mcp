@@ -51,8 +51,8 @@ On first connect you provide a **HelpDocs API key** (Settings → API; read perm
 | `helpdocs_publish_article` | **write** | Publish an article |
 | `helpdocs_usage_status` | meta | Usage status (free-tier meter) |
 | `helpdocs_request_feature` | meta | Request a missing feature |
-| `helpdocs_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `helpdocs_cancel_subscription` | meta | Cancel the Pro subscription |
+| `helpdocs_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `helpdocs_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

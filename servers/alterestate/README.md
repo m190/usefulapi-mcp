@@ -54,8 +54,8 @@ On first connect you provide your **AlterEstate account token** (the token that 
 | `alterestate_list_sectors` | read | List sectors |
 | `alterestate_usage_status` | meta | Usage status (free-tier meter) |
 | `alterestate_request_feature` | meta | Request a missing feature |
-| `alterestate_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `alterestate_cancel_subscription` | meta | Cancel the Pro subscription |
+| `alterestate_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `alterestate_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

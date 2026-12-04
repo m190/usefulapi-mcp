@@ -43,8 +43,8 @@ On first connect you provide a **Papaya Open API key** (Papaya merchant dashboar
 | `papaya_list_goods_receipts` | read | List goods receipts by date range |
 | `papaya_usage_status` | meta | Usage status (free-tier meter) |
 | `papaya_request_feature` | meta | Request a missing feature |
-| `papaya_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `papaya_cancel_subscription` | meta | Cancel the Pro subscription |
+| `papaya_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `papaya_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

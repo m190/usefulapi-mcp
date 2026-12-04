@@ -48,8 +48,8 @@ On first connect you provide your **LeadDyno private API key** (Account → Prof
 | `leaddyno_reject_affiliate` | **write** | Reject affiliate |
 | `leaddyno_usage_status` | meta | Usage status (free-tier meter) |
 | `leaddyno_request_feature` | meta | Request a missing feature |
-| `leaddyno_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `leaddyno_cancel_subscription` | meta | Cancel the Pro subscription |
+| `leaddyno_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `leaddyno_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

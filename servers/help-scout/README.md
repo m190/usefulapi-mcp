@@ -52,8 +52,8 @@ On first connect you provide your **Application ID** and **Application Secret** 
 | `helpscout_update_conversation` | **write** | Change a conversation |
 | `helpscout_usage_status` | meta | Usage status (free-tier meter) |
 | `helpscout_request_feature` | meta | Request a missing feature |
-| `helpscout_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `helpscout_cancel_subscription` | meta | Cancel the Pro subscription |
+| `helpscout_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `helpscout_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

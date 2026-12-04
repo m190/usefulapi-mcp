@@ -38,8 +38,8 @@ On first connect you provide your **Fiix subdomain** (the part before `.macmms.c
 | `fiix_count_objects` | read | Count objects |
 | `fiix_usage_status` | meta | Usage status (free-tier meter) |
 | `fiix_request_feature` | meta | Request a missing feature |
-| `fiix_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `fiix_cancel_subscription` | meta | Cancel the Pro subscription |
+| `fiix_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fiix_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -51,8 +51,8 @@ On first connect you provide your **Pulseway Token ID** and **Token Secret** (an
 | `pulseway_list_audit_logs` | read | List audit log entries |
 | `pulseway_usage_status` | meta | Usage status (free-tier meter) |
 | `pulseway_request_feature` | meta | Request a missing feature |
-| `pulseway_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `pulseway_cancel_subscription` | meta | Cancel the Pro subscription |
+| `pulseway_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pulseway_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

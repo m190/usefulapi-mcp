@@ -54,8 +54,8 @@ On first connect you provide your **Omise secret key** (`skey_test_…` or `skey
 | `omise_create_refund` | **write** | Create a refund |
 | `omise_usage_status` | meta | Usage status (free-tier meter) |
 | `omise_request_feature` | meta | Request a missing feature |
-| `omise_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `omise_cancel_subscription` | meta | Cancel the Pro subscription |
+| `omise_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `omise_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

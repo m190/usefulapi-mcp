@@ -53,8 +53,8 @@ On first connect you'll paste your Increase API key. It's validated, stored per-
 | `increase_create_external_account` | **write** | Create external account |
 | `increase_usage_status` | meta | Usage status (free-tier meter) |
 | `increase_request_feature` | meta | Request a missing feature |
-| `increase_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `increase_cancel_subscription` | meta | Cancel the Pro subscription |
+| `increase_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `increase_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

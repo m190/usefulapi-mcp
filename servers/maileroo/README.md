@@ -40,8 +40,8 @@ On first connect you provide a **sending key** (Maileroo → Domains → your do
 | `maileroo_get_account` | read | Get account, plan and usage |
 | `maileroo_usage_status` | meta | Usage status (free-tier meter) |
 | `maileroo_request_feature` | meta | Request a missing feature |
-| `maileroo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `maileroo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `maileroo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `maileroo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

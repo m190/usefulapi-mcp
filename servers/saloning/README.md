@@ -37,8 +37,8 @@ On first connect you provide the **Saloning integration API key** that the salon
 | `saloning_update_booking` | **write** | Update a booking |
 | `saloning_usage_status` | meta | Usage status (free-tier meter) |
 | `saloning_request_feature` | meta | Request a missing feature |
-| `saloning_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `saloning_cancel_subscription` | meta | Cancel the Pro subscription |
+| `saloning_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `saloning_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

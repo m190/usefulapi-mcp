@@ -53,8 +53,8 @@ On first connect you provide **Crelate API key** (Crelate → Settings → My Se
 | `crelate_create_task` | **write** | Create a task |
 | `crelate_usage_status` | meta | Usage status (free-tier meter) |
 | `crelate_request_feature` | meta | Request a missing feature |
-| `crelate_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `crelate_cancel_subscription` | meta | Cancel the Pro subscription |
+| `crelate_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `crelate_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

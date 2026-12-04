@@ -49,8 +49,8 @@ On first connect you provide your **forum address** (the public https address, e
 | `discourse_mark_notifications_read` | **write** | Mark notifications read |
 | `discourse_usage_status` | meta | Usage status (free-tier meter) |
 | `discourse_request_feature` | meta | Request a missing feature |
-| `discourse_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `discourse_cancel_subscription` | meta | Cancel the Pro subscription |
+| `discourse_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `discourse_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

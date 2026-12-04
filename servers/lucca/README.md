@@ -47,8 +47,8 @@ On first connect you provide your **Lucca account name** (the part before .ilucc
 | `lucca_update_department` | **write** | Update department |
 | `lucca_usage_status` | meta | Usage status (free-tier meter) |
 | `lucca_request_feature` | meta | Request a missing feature |
-| `lucca_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `lucca_cancel_subscription` | meta | Cancel the Pro subscription |
+| `lucca_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `lucca_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

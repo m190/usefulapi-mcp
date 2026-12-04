@@ -56,8 +56,8 @@ On first connect you provide a **secret API key** (sk_test_… or sk_live_…, f
 | `workos_revoke_invitation` | **write** | Revoke an invitation |
 | `workos_usage_status` | meta | Usage status (free-tier meter) |
 | `workos_request_feature` | meta | Request a missing feature |
-| `workos_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `workos_cancel_subscription` | meta | Cancel the Pro subscription |
+| `workos_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `workos_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

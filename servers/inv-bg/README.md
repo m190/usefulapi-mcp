@@ -62,8 +62,8 @@ On first connect you'll enter your **inv.bg API token** (Settings > About the Co
 | `invbg_record_invoice_payment` | **write** | Record invoice payment |
 | `invbg_usage_status` | meta | Usage status (free-tier meter) |
 | `invbg_request_feature` | meta | Request a missing feature |
-| `invbg_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `invbg_cancel_subscription` | meta | Cancel the Pro subscription |
+| `invbg_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `invbg_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

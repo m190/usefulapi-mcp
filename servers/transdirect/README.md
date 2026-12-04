@@ -46,8 +46,8 @@ On first connect you provide a **Transdirect Custom API key** (Transdirect → *
 | `transdirect_cancel_booking` | **write** | Cancel a booking |
 | `transdirect_usage_status` | meta | Usage status (free-tier meter) |
 | `transdirect_request_feature` | meta | Request a missing feature |
-| `transdirect_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `transdirect_cancel_subscription` | meta | Cancel the Pro subscription |
+| `transdirect_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `transdirect_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

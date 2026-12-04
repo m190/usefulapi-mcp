@@ -43,8 +43,8 @@ On first connect you provide a **service account client ID** and **service accou
 | `mongodb_add_ip_access_entry` | **write** | Add IP access entry |
 | `mongodb_usage_status` | meta | Usage status (free-tier meter) |
 | `mongodb_request_feature` | meta | Request a missing feature |
-| `mongodb_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mongodb_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mongodb_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mongodb_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -50,8 +50,8 @@ On first connect you provide an **AlexisHR access token** (create it in Simploye
 | `alexishr_list_timesheet_entries` | read | List timesheet entries |
 | `alexishr_usage_status` | meta | Usage status (free-tier meter) |
 | `alexishr_request_feature` | meta | Request a missing feature |
-| `alexishr_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `alexishr_cancel_subscription` | meta | Cancel the Pro subscription |
+| `alexishr_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `alexishr_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

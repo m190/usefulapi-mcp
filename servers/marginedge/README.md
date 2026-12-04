@@ -61,8 +61,8 @@ On first connect you provide a **MarginEdge API key** (MarginEdge â†’ Settings â
 | `marginedge_get_new_item_review` | read | Get new item review |
 | `marginedge_usage_status` | meta | Usage status (free-tier meter) |
 | `marginedge_request_feature` | meta | Request a missing feature |
-| `marginedge_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `marginedge_cancel_subscription` | meta | Cancel the Pro subscription |
+| `marginedge_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `marginedge_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

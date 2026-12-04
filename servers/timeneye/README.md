@@ -47,8 +47,8 @@ On first connect you provide a **Timeneye personal access token** (side menu Sup
 | `timeneye_create_entry` | **write** | Create a time entry |
 | `timeneye_usage_status` | meta | Usage status (free-tier meter) |
 | `timeneye_request_feature` | meta | Request a missing feature |
-| `timeneye_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `timeneye_cancel_subscription` | meta | Cancel the Pro subscription |
+| `timeneye_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `timeneye_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

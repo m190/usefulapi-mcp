@@ -52,8 +52,8 @@ On first connect you provide an **Intruder API access token** (Intruder → Prof
 | `intruder_list_tags` | read | List tags |
 | `intruder_usage_status` | meta | Usage status (free-tier meter) |
 | `intruder_request_feature` | meta | Request a missing feature |
-| `intruder_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `intruder_cancel_subscription` | meta | Cancel the Pro subscription |
+| `intruder_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `intruder_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

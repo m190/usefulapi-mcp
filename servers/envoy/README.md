@@ -47,8 +47,8 @@ On first connect you provide your **Envoy Client API Key**, created by a Global 
 | `envoy_get_work_schedule` | read | Get a work schedule |
 | `envoy_usage_status` | meta | Usage status (free-tier meter) |
 | `envoy_request_feature` | meta | Request a missing feature |
-| `envoy_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `envoy_cancel_subscription` | meta | Cancel the Pro subscription |
+| `envoy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `envoy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

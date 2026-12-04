@@ -57,8 +57,8 @@ On first connect you provide a **Domotz API key** (Settings → API Keys in the 
 | `domotz_set_device_inventory_field` | **write** | Set a device inventory field |
 | `domotz_usage_status` | meta | Usage status (free-tier meter) |
 | `domotz_request_feature` | meta | Request a missing feature |
-| `domotz_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `domotz_cancel_subscription` | meta | Cancel the Pro subscription |
+| `domotz_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `domotz_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

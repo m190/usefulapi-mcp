@@ -60,8 +60,8 @@ On first connect you provide a **SureLC API key**. Your admin creates it under *
 | `surelc_list_lookup` | read | List a reference list |
 | `surelc_usage_status` | meta | Usage status (free-tier meter) |
 | `surelc_request_feature` | meta | Request a missing feature |
-| `surelc_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `surelc_cancel_subscription` | meta | Cancel the Pro subscription |
+| `surelc_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `surelc_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

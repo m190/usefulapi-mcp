@@ -46,8 +46,8 @@ On first connect you provide your **shop subdomain** (the part before `.salescrm
 | `imkersalescrm_get_sales_report` | read | Get sales report |
 | `imkersalescrm_usage_status` | meta | Usage status (free-tier meter) |
 | `imkersalescrm_request_feature` | meta | Request a missing feature |
-| `imkersalescrm_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `imkersalescrm_cancel_subscription` | meta | Cancel the Pro subscription |
+| `imkersalescrm_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `imkersalescrm_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

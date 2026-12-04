@@ -40,8 +40,8 @@ On first connect you provide your **OneHash site name** (the part before `.oneha
 | `onehash_update_document` | **write** | Update document |
 | `onehash_usage_status` | meta | Usage status (free-tier meter) |
 | `onehash_request_feature` | meta | Request a missing feature |
-| `onehash_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `onehash_cancel_subscription` | meta | Cancel the Pro subscription |
+| `onehash_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `onehash_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -42,8 +42,8 @@ On first connect you provide your **Plivo Auth ID** and **Plivo Auth Token** fro
 | `plivo_make_call` | **write** | Make an outbound call |
 | `plivo_usage_status` | meta | Usage status (free-tier meter) |
 | `plivo_request_feature` | meta | Request a missing feature |
-| `plivo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `plivo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `plivo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `plivo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -68,8 +68,8 @@ On first connect you provide your **Qvoo workspace ID** (Qvoo CRM → Settings) 
 | `qvoo_reopen_task` | **write** | Reopen a task |
 | `qvoo_usage_status` | meta | Usage status (free-tier meter) |
 | `qvoo_request_feature` | meta | Request a missing feature |
-| `qvoo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `qvoo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `qvoo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `qvoo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -39,8 +39,8 @@ Connect with your ConstructionOnline credentials using the hosted authorization 
 | `constructiononline_get_schedule` | read | Get schedule |
 | `constructiononline_usage_status` | meta | Usage status (free-tier meter) |
 | `constructiononline_request_feature` | meta | Request a missing feature |
-| `constructiononline_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `constructiononline_cancel_subscription` | meta | Cancel the Pro subscription |
+| `constructiononline_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `constructiononline_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -61,8 +61,8 @@ On first connect you provide a **Clinked application client ID** and **client se
 | `clinked_list_audit_entries` | read | List audit entries |
 | `clinked_usage_status` | meta | Usage status (free-tier meter) |
 | `clinked_request_feature` | meta | Request a missing feature |
-| `clinked_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `clinked_cancel_subscription` | meta | Cancel the Pro subscription |
+| `clinked_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `clinked_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

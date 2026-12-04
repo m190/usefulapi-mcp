@@ -43,8 +43,8 @@ On first connect you provide a **Fly.io access token** (create it in a terminal 
 | `flyio_stop_machine` | **write** | Stop a machine |
 | `flyio_usage_status` | meta | Usage status (free-tier meter) |
 | `flyio_request_feature` | meta | Request a missing feature |
-| `flyio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `flyio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `flyio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `flyio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

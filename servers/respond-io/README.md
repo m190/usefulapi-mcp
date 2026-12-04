@@ -57,8 +57,8 @@ On first connect you provide a **respond.io Developer API access token** (Worksp
 | `respondio_create_custom_field` | **write** | Create a custom field |
 | `respondio_usage_status` | meta | Usage status (free-tier meter) |
 | `respondio_request_feature` | meta | Request a missing feature |
-| `respondio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `respondio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `respondio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `respondio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

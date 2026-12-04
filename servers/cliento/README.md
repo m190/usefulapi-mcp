@@ -51,8 +51,8 @@ Use a scoped Cliento API key created on your account page. Grant read access onl
 | `cliento_get_colour_bar_item` | read | Get colour bar item |
 | `cliento_usage_status` | meta | Usage status (free-tier meter) |
 | `cliento_request_feature` | meta | Request a missing feature |
-| `cliento_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cliento_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cliento_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cliento_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

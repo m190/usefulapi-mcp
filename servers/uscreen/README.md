@@ -55,8 +55,8 @@ On first connect you provide your store's **private API key** (Settings → Publ
 | `uscreen_get_total_watch_time` | read | Get total watch time |
 | `uscreen_usage_status` | meta | Usage status (free-tier meter) |
 | `uscreen_request_feature` | meta | Request a missing feature |
-| `uscreen_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `uscreen_cancel_subscription` | meta | Cancel the Pro subscription |
+| `uscreen_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `uscreen_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

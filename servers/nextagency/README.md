@@ -57,8 +57,8 @@ On first connect you provide your **NextAgency address** (the part before `.next
 | `nextagency_create_case_task` | **write** | Add a case task |
 | `nextagency_usage_status` | meta | Usage status (free-tier meter) |
 | `nextagency_request_feature` | meta | Request a missing feature |
-| `nextagency_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `nextagency_cancel_subscription` | meta | Cancel the Pro subscription |
+| `nextagency_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nextagency_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

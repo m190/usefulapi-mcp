@@ -63,8 +63,8 @@ On first connect you provide a **Raygun personal access token** (My Settings →
 | `raygun_list_plans` | read | List plans |
 | `raygun_usage_status` | meta | Usage status (free-tier meter) |
 | `raygun_request_feature` | meta | Request a missing feature |
-| `raygun_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `raygun_cancel_subscription` | meta | Cancel the Pro subscription |
+| `raygun_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `raygun_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

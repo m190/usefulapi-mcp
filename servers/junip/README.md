@@ -42,8 +42,8 @@ On first connect you provide a **Junip private-app access token** (Junip Admin â
 | `junip_reply_store_review` | **write** | Reply to a store review |
 | `junip_usage_status` | meta | Usage status (free-tier meter) |
 | `junip_request_feature` | meta | Request a missing feature |
-| `junip_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `junip_cancel_subscription` | meta | Cancel the Pro subscription |
+| `junip_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `junip_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

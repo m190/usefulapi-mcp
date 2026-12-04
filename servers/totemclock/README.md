@@ -45,8 +45,8 @@ On first connect you provide a **TotemClock company API key** (TotemClock → AP
 | `totemclock_get_timesheet` | read | Get a monthly timesheet |
 | `totemclock_usage_status` | meta | Usage status (free-tier meter) |
 | `totemclock_request_feature` | meta | Request a missing feature |
-| `totemclock_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `totemclock_cancel_subscription` | meta | Cancel the Pro subscription |
+| `totemclock_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `totemclock_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

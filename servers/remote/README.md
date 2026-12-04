@@ -44,8 +44,8 @@ On first connect you provide a **Remote Customer API token**. A company admin or
 | `remote_get_country_holidays` | read | Get country holidays |
 | `remote_usage_status` | meta | Usage status (free-tier meter) |
 | `remote_request_feature` | meta | Request a missing feature |
-| `remote_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `remote_cancel_subscription` | meta | Cancel the Pro subscription |
+| `remote_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `remote_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

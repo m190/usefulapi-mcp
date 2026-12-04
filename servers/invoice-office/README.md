@@ -47,8 +47,8 @@ On first connect you provide your **Invoice Office API secret** (Security Center
 | `invoiceoffice_create_customer` | **write** | Create a customer |
 | `invoiceoffice_usage_status` | meta | Usage status (free-tier meter) |
 | `invoiceoffice_request_feature` | meta | Request a missing feature |
-| `invoiceoffice_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `invoiceoffice_cancel_subscription` | meta | Cancel the Pro subscription |
+| `invoiceoffice_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `invoiceoffice_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

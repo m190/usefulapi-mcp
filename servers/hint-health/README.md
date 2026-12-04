@@ -53,8 +53,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `hinthealth_list_invoice_payments` | read | List invoice payments |
 | `hinthealth_usage_status` | meta | Usage status (free-tier meter) |
 | `hinthealth_request_feature` | meta | Request a missing feature |
-| `hinthealth_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `hinthealth_cancel_subscription` | meta | Cancel the Pro subscription |
+| `hinthealth_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hinthealth_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -56,8 +56,8 @@ On first connect you provide a **Luma calendar API key** (create it at luma.com/
 | `luma_update_guest_status` | **write** | Update a guest's status |
 | `luma_usage_status` | meta | Usage status (free-tier meter) |
 | `luma_request_feature` | meta | Request a missing feature |
-| `luma_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `luma_cancel_subscription` | meta | Cancel the Pro subscription |
+| `luma_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `luma_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

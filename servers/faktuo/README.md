@@ -37,8 +37,8 @@ On first connect you provide a **Faktuo API key** (Faktuo → Settings → API k
 | `faktuo_create_credit_note_pdf` | read | Create a credit note PDF |
 | `faktuo_usage_status` | meta | Usage status (free-tier meter) |
 | `faktuo_request_feature` | meta | Request a missing feature |
-| `faktuo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `faktuo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `faktuo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `faktuo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

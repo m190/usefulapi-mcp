@@ -51,8 +51,8 @@ On first connect you provide a **Moneybird personal API token** (Settings → Ex
 | `moneybird_list_tax_rates` | read | List tax rates |
 | `moneybird_usage_status` | meta | Usage status (free-tier meter) |
 | `moneybird_request_feature` | meta | Request a missing feature |
-| `moneybird_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `moneybird_cancel_subscription` | meta | Cancel the Pro subscription |
+| `moneybird_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `moneybird_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

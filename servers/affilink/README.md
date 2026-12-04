@@ -38,8 +38,8 @@ On first connect you provide a **Growth plan API key** for your own organization
 | `affilink_list_conversions` | read | List conversions |
 | `affilink_usage_status` | meta | Usage status (free-tier meter) |
 | `affilink_request_feature` | meta | Request a missing feature |
-| `affilink_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `affilink_cancel_subscription` | meta | Cancel the Pro subscription |
+| `affilink_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `affilink_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

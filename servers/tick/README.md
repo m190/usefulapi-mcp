@@ -48,8 +48,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `tick_create_task` | **write** | Create task |
 | `tick_usage_status` | meta | Usage status (free-tier meter) |
 | `tick_request_feature` | meta | Request a missing feature |
-| `tick_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tick_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tick_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tick_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

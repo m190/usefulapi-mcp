@@ -38,8 +38,8 @@ On first connect you provide your **Photoroom API key** (app.photoroom.com/api-d
 | `photoroom_edit_image` | **write** | Edit product image |
 | `photoroom_usage_status` | meta | Usage status (free-tier meter) |
 | `photoroom_request_feature` | meta | Request a missing feature |
-| `photoroom_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `photoroom_cancel_subscription` | meta | Cancel the Pro subscription |
+| `photoroom_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `photoroom_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

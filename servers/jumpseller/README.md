@@ -53,8 +53,8 @@ On first connect you provide your **Store login key** and **Store auth token** (
 | `jumpseller_add_order_note` | **write** | Add a note to an order history |
 | `jumpseller_usage_status` | meta | Usage status (free-tier meter) |
 | `jumpseller_request_feature` | meta | Request a missing feature |
-| `jumpseller_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `jumpseller_cancel_subscription` | meta | Cancel the Pro subscription |
+| `jumpseller_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `jumpseller_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

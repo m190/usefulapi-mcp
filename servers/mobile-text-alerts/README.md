@@ -51,8 +51,8 @@ On first connect you provide your **Mobile Text Alerts API key**, created in the
 | `mobiletextalerts_remove_subscriber_from_group` | **write** | Remove a subscriber from a group |
 | `mobiletextalerts_usage_status` | meta | Usage status (free-tier meter) |
 | `mobiletextalerts_request_feature` | meta | Request a missing feature |
-| `mobiletextalerts_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mobiletextalerts_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mobiletextalerts_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mobiletextalerts_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

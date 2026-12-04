@@ -38,8 +38,8 @@ On first connect you provide an **SMSBlast API key** (Settings → Integrations 
 | `smsblast_opt_out_contact` | **write** | Opt out contact |
 | `smsblast_usage_status` | meta | Usage status (free-tier meter) |
 | `smsblast_request_feature` | meta | Request a missing feature |
-| `smsblast_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `smsblast_cancel_subscription` | meta | Cancel the Pro subscription |
+| `smsblast_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `smsblast_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

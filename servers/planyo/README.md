@@ -42,8 +42,8 @@ On first connect you provide your **Planyo API key** (Settings → API - Planyo 
 | `planyo_make_reservation` | **write** | Make a reservation |
 | `planyo_usage_status` | meta | Usage status (free-tier meter) |
 | `planyo_request_feature` | meta | Request a missing feature |
-| `planyo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `planyo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `planyo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `planyo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

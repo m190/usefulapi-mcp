@@ -49,8 +49,8 @@ On first connect you provide your **Quoter client ID** and **client secret**, wh
 | `quoter_list_quote_templates` | read | List quote templates |
 | `quoter_usage_status` | meta | Usage status (free-tier meter) |
 | `quoter_request_feature` | meta | Request a missing feature |
-| `quoter_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `quoter_cancel_subscription` | meta | Cancel the Pro subscription |
+| `quoter_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `quoter_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

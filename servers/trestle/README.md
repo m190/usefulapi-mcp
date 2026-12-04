@@ -37,8 +37,8 @@ On first connect you provide a **Trestle API key** (copy it from the Trestle por
 | `trestle_check_tcpa_litigator` | read | Check a US number for TCPA litigator risk |
 | `trestle_usage_status` | meta | Usage status (free-tier meter) |
 | `trestle_request_feature` | meta | Request a missing feature |
-| `trestle_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `trestle_cancel_subscription` | meta | Cancel the Pro subscription |
+| `trestle_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `trestle_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

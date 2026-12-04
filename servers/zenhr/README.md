@@ -45,8 +45,8 @@ On first connect you provide your **ZenHR address** (for example `app.zenhr.com`
 | `zenhr_list_attendance_records` | read | List attendance records |
 | `zenhr_usage_status` | meta | Usage status (free-tier meter) |
 | `zenhr_request_feature` | meta | Request a missing feature |
-| `zenhr_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `zenhr_cancel_subscription` | meta | Cancel the Pro subscription |
+| `zenhr_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zenhr_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

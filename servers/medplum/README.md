@@ -45,8 +45,8 @@ On first connect you provide the **ClientApplication ID** and **ClientApplicatio
 | `medplum_get_resource` | read | Get a resource |
 | `medplum_usage_status` | meta | Usage status (free-tier meter) |
 | `medplum_request_feature` | meta | Request a missing feature |
-| `medplum_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `medplum_cancel_subscription` | meta | Cancel the Pro subscription |
+| `medplum_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `medplum_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -58,8 +58,8 @@ On first connect you provide a **Capmo API key** (your personal account settings
 | `capmo_list_room_listings` | read | List room listings |
 | `capmo_usage_status` | meta | Usage status (free-tier meter) |
 | `capmo_request_feature` | meta | Request a missing feature |
-| `capmo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `capmo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `capmo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `capmo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

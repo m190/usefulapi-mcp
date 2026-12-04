@@ -46,8 +46,8 @@ On first connect you provide your **Payhawk account id** (the account value in y
 | `payhawk_get_fund_account_bank_statement` | read | Get a fund account bank statement |
 | `payhawk_usage_status` | meta | Usage status (free-tier meter) |
 | `payhawk_request_feature` | meta | Request a missing feature |
-| `payhawk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `payhawk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `payhawk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `payhawk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

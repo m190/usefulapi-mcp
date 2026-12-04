@@ -46,8 +46,8 @@ On first connect you provide a **Hobok API key** (it starts with `hbk_`), create
 | `hobok_create_product` | **write** | Add a product |
 | `hobok_usage_status` | meta | Usage status (free-tier meter) |
 | `hobok_request_feature` | meta | Request a missing feature |
-| `hobok_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `hobok_cancel_subscription` | meta | Cancel the Pro subscription |
+| `hobok_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hobok_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

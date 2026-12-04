@@ -51,8 +51,8 @@ On first connect you provide your **HMAC public key** and **HMAC private key** (
 | `fieldclimate_get_crop_zone` | read | Get crop zone |
 | `fieldclimate_usage_status` | meta | Usage status (free-tier meter) |
 | `fieldclimate_request_feature` | meta | Request a missing feature |
-| `fieldclimate_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `fieldclimate_cancel_subscription` | meta | Cancel the Pro subscription |
+| `fieldclimate_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fieldclimate_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

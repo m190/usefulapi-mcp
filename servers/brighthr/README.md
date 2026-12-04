@@ -39,8 +39,8 @@ On first connect you provide **Client ID** and **Client secret**, which a Bright
 | `brighthr_list_absences` | read | List approved absences |
 | `brighthr_usage_status` | meta | Usage status (free-tier meter) |
 | `brighthr_request_feature` | meta | Request a missing feature |
-| `brighthr_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `brighthr_cancel_subscription` | meta | Cancel the Pro subscription |
+| `brighthr_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `brighthr_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

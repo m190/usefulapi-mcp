@@ -44,8 +44,8 @@ On first connect you'll paste **two** credentials — your **Application ID** an
 | `knack_delete_record` | **write** | Delete a record |
 | `knack_usage_status` | meta | Usage status (free-tier meter) |
 | `knack_request_feature` | meta | Request a missing feature |
-| `knack_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `knack_cancel_subscription` | meta | Cancel the Pro subscription |
+| `knack_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `knack_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

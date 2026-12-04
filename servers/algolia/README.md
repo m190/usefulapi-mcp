@@ -52,8 +52,8 @@ On first connect you provide your **Algolia Application ID** and an **API key** 
 | `algolia_delete_object` | **write** | Delete a record |
 | `algolia_usage_status` | meta | Usage status (free-tier meter) |
 | `algolia_request_feature` | meta | Request a missing feature |
-| `algolia_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `algolia_cancel_subscription` | meta | Cancel the Pro subscription |
+| `algolia_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `algolia_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

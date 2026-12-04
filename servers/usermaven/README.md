@@ -38,8 +38,8 @@ On first connect you provide a **Usermaven API key** (Account Settings → API C
 | `usermaven_update_event_attributes` | **write** | Update event attributes |
 | `usermaven_usage_status` | meta | Usage status (free-tier meter) |
 | `usermaven_request_feature` | meta | Request a missing feature |
-| `usermaven_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `usermaven_cancel_subscription` | meta | Cancel the Pro subscription |
+| `usermaven_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `usermaven_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

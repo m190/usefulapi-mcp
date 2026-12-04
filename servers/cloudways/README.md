@@ -57,8 +57,8 @@ On first connect you provide a Cloudways **Access Token** (Platform, API Integra
 | `cloudways_update_server_label` | **write** | Rename server |
 | `cloudways_usage_status` | meta | Usage status (free-tier meter) |
 | `cloudways_request_feature` | meta | Request a missing feature |
-| `cloudways_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cloudways_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cloudways_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cloudways_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

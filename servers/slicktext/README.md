@@ -61,8 +61,8 @@ Your credentials are validated, stored per-user, and scoped to you — no keys i
 | `slicktext_add_contact_to_lists` | **write** | Add a contact to lists |
 | `slicktext_usage_status` | meta | Usage status (free-tier meter) |
 | `slicktext_request_feature` | meta | Request a missing feature |
-| `slicktext_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `slicktext_cancel_subscription` | meta | Cancel the Pro subscription |
+| `slicktext_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `slicktext_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

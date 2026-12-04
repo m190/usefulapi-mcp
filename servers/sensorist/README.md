@@ -40,8 +40,8 @@ On first connect you provide the **e-mail address** and **password** of your Sen
 | `sensorist_list_alarm_history` | read | List alarm history |
 | `sensorist_usage_status` | meta | Usage status (free-tier meter) |
 | `sensorist_request_feature` | meta | Request a missing feature |
-| `sensorist_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sensorist_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sensorist_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sensorist_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -59,8 +59,8 @@ On first connect you provide a **BigTime API token** and your **BigTime firm id*
 | `bigtime_create_time_entry` | **write** | Create a time entry |
 | `bigtime_usage_status` | meta | Usage status (free-tier meter) |
 | `bigtime_request_feature` | meta | Request a missing feature |
-| `bigtime_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bigtime_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bigtime_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bigtime_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

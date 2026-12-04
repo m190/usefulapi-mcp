@@ -47,8 +47,8 @@ On first connect you provide a **Mathpix app_id** and **Mathpix app_key** (conso
 | `mathpix_delete_conversion` | **write** | Delete a Markdown conversion |
 | `mathpix_usage_status` | meta | Usage status (free-tier meter) |
 | `mathpix_request_feature` | meta | Request a missing feature |
-| `mathpix_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mathpix_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mathpix_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mathpix_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

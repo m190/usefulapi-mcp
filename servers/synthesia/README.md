@@ -39,8 +39,8 @@ On first connect you provide a **Synthesia Legacy (v2) API key** (Synthesia Stud
 | `synthesia_create_video` | **write** | Create a video |
 | `synthesia_usage_status` | meta | Usage status (free-tier meter) |
 | `synthesia_request_feature` | meta | Request a missing feature |
-| `synthesia_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `synthesia_cancel_subscription` | meta | Cancel the Pro subscription |
+| `synthesia_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `synthesia_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

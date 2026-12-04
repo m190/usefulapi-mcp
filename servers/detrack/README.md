@@ -45,8 +45,8 @@ On first connect you provide a **Detrack API key** (Detrack → Settings → API
 | `detrack_delete_job` | **write** | Delete a job |
 | `detrack_usage_status` | meta | Usage status (free-tier meter) |
 | `detrack_request_feature` | meta | Request a missing feature |
-| `detrack_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `detrack_cancel_subscription` | meta | Cancel the Pro subscription |
+| `detrack_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `detrack_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

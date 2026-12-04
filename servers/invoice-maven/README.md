@@ -36,8 +36,8 @@ On first connect you provide an **API key** from your own Invoice Maven account.
 | `invoicemaven_search_documents` | read | Search documents |
 | `invoicemaven_usage_status` | meta | Usage status (free-tier meter) |
 | `invoicemaven_request_feature` | meta | Request a missing feature |
-| `invoicemaven_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `invoicemaven_cancel_subscription` | meta | Cancel the Pro subscription |
+| `invoicemaven_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `invoicemaven_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

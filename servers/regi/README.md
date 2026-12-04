@@ -38,8 +38,8 @@ On first connect you provide a **Regi API key** (starts with `regi_live_`; Admin
 | `regi_send_template` | **write** | Send a WhatsApp template |
 | `regi_usage_status` | meta | Usage status (free-tier meter) |
 | `regi_request_feature` | meta | Request a missing feature |
-| `regi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `regi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `regi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `regi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

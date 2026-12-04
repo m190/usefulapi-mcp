@@ -38,8 +38,8 @@ On first connect you provide the **API URL**, **OAuth URL**, **client ID** and *
 | `cegidbusiness_get_sales_document` | read | Get sales document |
 | `cegidbusiness_usage_status` | meta | Usage status (free-tier meter) |
 | `cegidbusiness_request_feature` | meta | Request a missing feature |
-| `cegidbusiness_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cegidbusiness_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cegidbusiness_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cegidbusiness_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

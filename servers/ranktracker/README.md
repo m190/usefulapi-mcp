@@ -47,8 +47,8 @@ On first connect you provide a **Ranktracker API key** (starts with `tkn_usr_`; 
 | `ranktracker_list_languages` | read | List languages |
 | `ranktracker_usage_status` | meta | Usage status (free-tier meter) |
 | `ranktracker_request_feature` | meta | Request a missing feature |
-| `ranktracker_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ranktracker_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ranktracker_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ranktracker_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

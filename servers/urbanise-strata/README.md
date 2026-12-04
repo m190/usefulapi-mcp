@@ -49,8 +49,8 @@ On first connect you provide your **Urbanise region** (au, mena or sa), your num
 | `urbanise_get_work_order_instructions` | read | Get work order instructions |
 | `urbanise_usage_status` | meta | Usage status (free-tier meter) |
 | `urbanise_request_feature` | meta | Request a missing feature |
-| `urbanise_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `urbanise_cancel_subscription` | meta | Cancel the Pro subscription |
+| `urbanise_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `urbanise_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

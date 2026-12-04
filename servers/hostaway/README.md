@@ -62,8 +62,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `hostaway_update_task` | **write** | Update a task |
 | `hostaway_usage_status` | meta | Usage status (free-tier meter) |
 | `hostaway_request_feature` | meta | Request a missing feature |
-| `hostaway_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `hostaway_cancel_subscription` | meta | Cancel the Pro subscription |
+| `hostaway_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hostaway_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -41,8 +41,8 @@ On first connect you provide your **Lime CRM server address** (for example https
 | `limecrm_create_limeobject` | **write** | Create an object |
 | `limecrm_usage_status` | meta | Usage status (free-tier meter) |
 | `limecrm_request_feature` | meta | Request a missing feature |
-| `limecrm_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `limecrm_cancel_subscription` | meta | Cancel the Pro subscription |
+| `limecrm_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `limecrm_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

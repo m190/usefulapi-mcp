@@ -47,8 +47,8 @@ On first connect you provide a **Shotstack API key** (app.shotstack.io → API k
 | `shotstack_quote_generation` | read | Quote an AI generation |
 | `shotstack_usage_status` | meta | Usage status (free-tier meter) |
 | `shotstack_request_feature` | meta | Request a missing feature |
-| `shotstack_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shotstack_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shotstack_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shotstack_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

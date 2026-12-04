@@ -46,8 +46,8 @@ On first connect you provide a **flespi access token** (flespi panel → Setting
 | `flespi_update_device` | **write** | Update devices |
 | `flespi_usage_status` | meta | Usage status (free-tier meter) |
 | `flespi_request_feature` | meta | Request a missing feature |
-| `flespi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `flespi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `flespi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `flespi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

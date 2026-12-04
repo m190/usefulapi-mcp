@@ -42,8 +42,8 @@ On first connect you provide a **Handoff client ID** and a **Handoff client secr
 | `handoff_get_preset_version` | read | Get an AI preset version |
 | `handoff_usage_status` | meta | Usage status (free-tier meter) |
 | `handoff_request_feature` | meta | Request a missing feature |
-| `handoff_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `handoff_cancel_subscription` | meta | Cancel the Pro subscription |
+| `handoff_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `handoff_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

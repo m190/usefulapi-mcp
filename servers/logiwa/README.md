@@ -38,8 +38,8 @@ On first connect you provide the **email and password of your Logiwa API user**,
 | `logiwa_fulfillment_summary` | read | Summarise fulfillment counts |
 | `logiwa_usage_status` | meta | Usage status (free-tier meter) |
 | `logiwa_request_feature` | meta | Request a missing feature |
-| `logiwa_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `logiwa_cancel_subscription` | meta | Cancel the Pro subscription |
+| `logiwa_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `logiwa_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

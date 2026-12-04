@@ -45,8 +45,8 @@ On first connect you provide your **Webfleet account name**, your **WEBFLEET.con
 | `webfleet_create_address` | **write** | Create address |
 | `webfleet_usage_status` | meta | Usage status (free-tier meter) |
 | `webfleet_request_feature` | meta | Request a missing feature |
-| `webfleet_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `webfleet_cancel_subscription` | meta | Cancel the Pro subscription |
+| `webfleet_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `webfleet_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

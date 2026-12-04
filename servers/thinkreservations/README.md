@@ -46,8 +46,8 @@ On first connect you provide a **Hotel ID** and a **Restricted API key** (ThinkR
 | `thinkreservations_get_availability` | read | Get availability and prices |
 | `thinkreservations_usage_status` | meta | Usage status (free-tier meter) |
 | `thinkreservations_request_feature` | meta | Request a missing feature |
-| `thinkreservations_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `thinkreservations_cancel_subscription` | meta | Cancel the Pro subscription |
+| `thinkreservations_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `thinkreservations_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

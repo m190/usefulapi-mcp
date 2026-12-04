@@ -53,8 +53,8 @@ On first connect you provide a **15Five Public API key** (Settings → Integrati
 | `15five_list_cycle_reviews` | read | List review cycle reviews |
 | `15five_usage_status` | meta | Usage status (free-tier meter) |
 | `15five_request_feature` | meta | Request a missing feature |
-| `15five_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `15five_cancel_subscription` | meta | Cancel the Pro subscription |
+| `15five_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `15five_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

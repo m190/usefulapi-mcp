@@ -39,8 +39,8 @@ On first connect you provide a **Tempika API key**, created in Tempika at app.te
 | `tempika_get_workday_report` | read | Get workday report |
 | `tempika_usage_status` | meta | Usage status (free-tier meter) |
 | `tempika_request_feature` | meta | Request a missing feature |
-| `tempika_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tempika_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tempika_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tempika_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

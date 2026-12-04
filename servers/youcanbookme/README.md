@@ -54,8 +54,8 @@ On first connect you'll paste **two** values — your **Account ID** and **API k
 | `youcanbookme_create_one_time_link` | **write** | Create a one-time booking link |
 | `youcanbookme_usage_status` | meta | Usage status (free-tier meter) |
 | `youcanbookme_request_feature` | meta | Request a missing feature |
-| `youcanbookme_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `youcanbookme_cancel_subscription` | meta | Cancel the Pro subscription |
+| `youcanbookme_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `youcanbookme_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -36,8 +36,8 @@ On first connect you provide an **IP2Location.io API key** (copy it from your IP
 | `ip2location_lookup_ip` | read | Look up an IP address |
 | `ip2location_usage_status` | meta | Usage status (free-tier meter) |
 | `ip2location_request_feature` | meta | Request a missing feature |
-| `ip2location_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ip2location_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ip2location_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ip2location_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -57,8 +57,8 @@ On first connect you provide your **Raklet Organisation ID** and **Raklet API to
 | `raklet_list_action_logs` | read | List action logs |
 | `raklet_usage_status` | meta | Usage status (free-tier meter) |
 | `raklet_request_feature` | meta | Request a missing feature |
-| `raklet_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `raklet_cancel_subscription` | meta | Cancel the Pro subscription |
+| `raklet_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `raklet_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

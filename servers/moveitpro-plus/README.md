@@ -62,8 +62,8 @@ On first connect you provide a **MoveitPro+ API key** (`mip_live_…`) and, for 
 | `moveitpro_update_task` | **write** | Update a task |
 | `moveitpro_usage_status` | meta | Usage status (free-tier meter) |
 | `moveitpro_request_feature` | meta | Request a missing feature |
-| `moveitpro_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `moveitpro_cancel_subscription` | meta | Cancel the Pro subscription |
+| `moveitpro_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `moveitpro_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

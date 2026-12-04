@@ -44,8 +44,8 @@ On first connect you provide a **Particle access token** (run `particle token cr
 | `particle_rename_device` | **write** | Rename device |
 | `particle_usage_status` | meta | Usage status (free-tier meter) |
 | `particle_request_feature` | meta | Request a missing feature |
-| `particle_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `particle_cancel_subscription` | meta | Cancel the Pro subscription |
+| `particle_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `particle_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

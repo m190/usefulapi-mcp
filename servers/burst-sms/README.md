@@ -44,8 +44,8 @@ On first connect you provide a **Burst SMS API key** (Kudosity platform → Sett
 | `burstsms_delete_webhook` | **write** | Delete a webhook |
 | `burstsms_usage_status` | meta | Usage status (free-tier meter) |
 | `burstsms_request_feature` | meta | Request a missing feature |
-| `burstsms_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `burstsms_cancel_subscription` | meta | Cancel the Pro subscription |
+| `burstsms_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `burstsms_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

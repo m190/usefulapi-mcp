@@ -45,8 +45,8 @@ On first connect you provide the store's **Rebuy public API key** (Rebuy admin â
 | `rebuy_custom_ruleset_products` | read | Custom ruleset products |
 | `rebuy_usage_status` | meta | Usage status (free-tier meter) |
 | `rebuy_request_feature` | meta | Request a missing feature |
-| `rebuy_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `rebuy_cancel_subscription` | meta | Cancel the Pro subscription |
+| `rebuy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rebuy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

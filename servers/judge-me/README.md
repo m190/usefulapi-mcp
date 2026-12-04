@@ -43,8 +43,8 @@ On first connect you provide the **store's myshopify.com domain** and the **Judg
 | `judgeme_reply_to_review` | **write** | Reply to review |
 | `judgeme_usage_status` | meta | Usage status (free-tier meter) |
 | `judgeme_request_feature` | meta | Request a missing feature |
-| `judgeme_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `judgeme_cancel_subscription` | meta | Cancel the Pro subscription |
+| `judgeme_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `judgeme_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

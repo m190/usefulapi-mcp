@@ -42,8 +42,8 @@ On first connect you provide your **Focus NFe company token** (from the Focus NF
 | `focusnfe_get_cnpj` | read | Look up a CNPJ |
 | `focusnfe_usage_status` | meta | Usage status (free-tier meter) |
 | `focusnfe_request_feature` | meta | Request a missing feature |
-| `focusnfe_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `focusnfe_cancel_subscription` | meta | Cancel the Pro subscription |
+| `focusnfe_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `focusnfe_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

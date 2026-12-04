@@ -62,8 +62,8 @@ On first connect you'll paste your Rinkel **API key** (create it in My Rinkel > 
 | `rinkel_start_call` | **write** | Start an outgoing call |
 | `rinkel_usage_status` | meta | Usage status (free-tier meter) |
 | `rinkel_request_feature` | meta | Request a missing feature |
-| `rinkel_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `rinkel_cancel_subscription` | meta | Cancel the Pro subscription |
+| `rinkel_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rinkel_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

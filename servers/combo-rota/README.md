@@ -48,8 +48,8 @@ On first connect you provide a **Combo Partner API token** (Combo → Configurat
 | `combo_upsert_employee_id_mapping` | **write** | Set employee ID mapping |
 | `combo_usage_status` | meta | Usage status (free-tier meter) |
 | `combo_request_feature` | meta | Request a missing feature |
-| `combo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `combo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `combo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `combo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

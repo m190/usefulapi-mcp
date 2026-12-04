@@ -54,8 +54,8 @@ On first connect you provide a **Cloud 66 API token** (Cloud 66 → Your Account
 | `cloud66_list_database_users` | read | List database users |
 | `cloud66_usage_status` | meta | Usage status (free-tier meter) |
 | `cloud66_request_feature` | meta | Request a missing feature |
-| `cloud66_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cloud66_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cloud66_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cloud66_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

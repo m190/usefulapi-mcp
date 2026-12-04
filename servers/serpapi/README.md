@@ -39,8 +39,8 @@ On first connect you provide a **SerpApi API key** (serpapi.com → Manage API K
 | `serpapi_get_account` | read | Get account and quota |
 | `serpapi_usage_status` | meta | Usage status (free-tier meter) |
 | `serpapi_request_feature` | meta | Request a missing feature |
-| `serpapi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `serpapi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `serpapi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `serpapi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

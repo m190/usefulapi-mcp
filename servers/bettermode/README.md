@@ -46,8 +46,8 @@ It's validated, stored per-user, and scoped to you — no keys in config files.
 | `bettermode_search` | read | Search |
 | `bettermode_usage_status` | meta | Usage status (free-tier meter) |
 | `bettermode_request_feature` | meta | Request a missing feature |
-| `bettermode_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bettermode_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bettermode_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bettermode_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

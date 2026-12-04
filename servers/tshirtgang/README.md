@@ -41,8 +41,8 @@ On first connect you provide a **Tshirtgang API key** (seller control panel → 
 | `tshirtgang_create_order` | **write** | Create an order |
 | `tshirtgang_usage_status` | meta | Usage status (free-tier meter) |
 | `tshirtgang_request_feature` | meta | Request a missing feature |
-| `tshirtgang_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tshirtgang_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tshirtgang_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tshirtgang_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

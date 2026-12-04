@@ -60,8 +60,8 @@ On first connect you provide a **Point of Rental API key** (ask your Point of Re
 | `pointofrental_update_customer` | **write** | Update a customer |
 | `pointofrental_usage_status` | meta | Usage status (free-tier meter) |
 | `pointofrental_request_feature` | meta | Request a missing feature |
-| `pointofrental_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `pointofrental_cancel_subscription` | meta | Cancel the Pro subscription |
+| `pointofrental_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pointofrental_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

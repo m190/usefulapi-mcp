@@ -58,8 +58,8 @@ stored per-user, and scoped to you — no keys in config files.
 | `trigger_pause_queue` | **write** | Pause or resume a queue |
 | `trigger_dev_usage_status` | meta | Usage status (free-tier meter) |
 | `trigger_dev_request_feature` | meta | Request a missing feature |
-| `trigger_dev_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `trigger_dev_cancel_subscription` | meta | Cancel the Pro subscription |
+| `trigger_dev_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `trigger_dev_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

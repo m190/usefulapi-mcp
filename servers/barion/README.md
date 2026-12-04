@@ -38,8 +38,8 @@ On first connect you provide your **Barion wallet API key** (secure.barion.com â
 | `barion_get_history_item` | read | Get wallet transaction details |
 | `barion_usage_status` | meta | Usage status (free-tier meter) |
 | `barion_request_feature` | meta | Request a missing feature |
-| `barion_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `barion_cancel_subscription` | meta | Cancel the Pro subscription |
+| `barion_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `barion_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

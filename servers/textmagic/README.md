@@ -51,8 +51,8 @@ On first connect you provide your **Textmagic username** and **API key** (Settin
 | `textmagic_send_sms` | **write** | Send an SMS |
 | `textmagic_usage_status` | meta | Usage status (free-tier meter) |
 | `textmagic_request_feature` | meta | Request a missing feature |
-| `textmagic_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `textmagic_cancel_subscription` | meta | Cancel the Pro subscription |
+| `textmagic_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `textmagic_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -54,8 +54,8 @@ Your credentials are validated, stored per-user, and scoped to you — no keys i
 | `cin7core_get_stock_transfer` | read | Get stock transfer |
 | `cin7core_usage_status` | meta | Usage status (free-tier meter) |
 | `cin7core_request_feature` | meta | Request a missing feature |
-| `cin7core_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cin7core_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cin7core_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cin7core_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

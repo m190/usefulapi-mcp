@@ -42,8 +42,8 @@ On first connect you provide your **Juro API key**, made in Juro under **Setting
 | `juro_update_contract` | **write** | Update a contract |
 | `juro_usage_status` | meta | Usage status (free-tier meter) |
 | `juro_request_feature` | meta | Request a missing feature |
-| `juro_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `juro_cancel_subscription` | meta | Cancel the Pro subscription |
+| `juro_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `juro_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

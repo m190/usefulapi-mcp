@@ -44,8 +44,8 @@ On first connect you provide a **Short.io secret API key** (in Short.io under **
 | `shortio_unarchive_link` | **write** | Unarchive a link |
 | `shortio_usage_status` | meta | Usage status (free-tier meter) |
 | `shortio_request_feature` | meta | Request a missing feature |
-| `shortio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shortio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shortio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shortio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

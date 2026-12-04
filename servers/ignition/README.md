@@ -60,8 +60,8 @@ On first connect you provide an **Ignition practice API key** (a practice Admin 
 | `ignition_update_contact` | **write** | Update a client contact |
 | `ignition_usage_status` | meta | Usage status (free-tier meter) |
 | `ignition_request_feature` | meta | Request a missing feature |
-| `ignition_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ignition_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ignition_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ignition_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

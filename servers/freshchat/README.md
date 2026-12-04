@@ -45,8 +45,8 @@ On first connect you provide your **Freshchat account domain** (the part before 
 | `freshchat_list_channels` | read | List channels |
 | `freshchat_usage_status` | meta | Usage status (free-tier meter) |
 | `freshchat_request_feature` | meta | Request a missing feature |
-| `freshchat_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `freshchat_cancel_subscription` | meta | Cancel the Pro subscription |
+| `freshchat_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `freshchat_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

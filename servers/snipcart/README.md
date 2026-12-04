@@ -49,8 +49,8 @@ On first connect you provide a **Snipcart secret API key** from your merchant da
 | `snipcart_get_subscription` | read | Get a subscription |
 | `snipcart_usage_status` | meta | Usage status (free-tier meter) |
 | `snipcart_request_feature` | meta | Request a missing feature |
-| `snipcart_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `snipcart_cancel_subscription` | meta | Cancel the Pro subscription |
+| `snipcart_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `snipcart_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

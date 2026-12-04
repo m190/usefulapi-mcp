@@ -41,8 +41,8 @@ On first connect you provide your **Project Insight workspace** (the part before
 | `projectinsight_create_project` | **write** | Create a project |
 | `projectinsight_usage_status` | meta | Usage status (free-tier meter) |
 | `projectinsight_request_feature` | meta | Request a missing feature |
-| `projectinsight_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `projectinsight_cancel_subscription` | meta | Cancel the Pro subscription |
+| `projectinsight_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `projectinsight_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

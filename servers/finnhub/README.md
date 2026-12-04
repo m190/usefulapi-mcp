@@ -60,8 +60,8 @@ keys in config files.
 | `finnhub_economic_data` | read | Economic indicator data |
 | `finnhub_usage_status` | meta | Usage status (free-tier meter) |
 | `finnhub_request_feature` | meta | Request a missing feature |
-| `finnhub_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `finnhub_cancel_subscription` | meta | Cancel the Pro subscription |
+| `finnhub_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `finnhub_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

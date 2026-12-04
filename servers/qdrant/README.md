@@ -46,8 +46,8 @@ On first connect you provide a **Cluster URL** (on the Cluster Detail page) and 
 | `qdrant_set_payload` | **write** | Set payload |
 | `qdrant_usage_status` | meta | Usage status (free-tier meter) |
 | `qdrant_request_feature` | meta | Request a missing feature |
-| `qdrant_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `qdrant_cancel_subscription` | meta | Cancel the Pro subscription |
+| `qdrant_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `qdrant_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

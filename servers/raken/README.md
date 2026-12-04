@@ -59,8 +59,8 @@ On first connect you provide the **client ID** and **client secret** of your own
 | `raken_list_cost_codes` | read | List cost codes |
 | `raken_usage_status` | meta | Usage status (free-tier meter) |
 | `raken_request_feature` | meta | Request a missing feature |
-| `raken_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `raken_cancel_subscription` | meta | Cancel the Pro subscription |
+| `raken_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `raken_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

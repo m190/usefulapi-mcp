@@ -51,8 +51,8 @@ On first connect you provide your **Bugsnag dashboard** (app.bugsnag.com or app.
 | `bugsnag_add_error_comment` | **write** | Comment on an error |
 | `bugsnag_usage_status` | meta | Usage status (free-tier meter) |
 | `bugsnag_request_feature` | meta | Request a missing feature |
-| `bugsnag_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bugsnag_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bugsnag_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bugsnag_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

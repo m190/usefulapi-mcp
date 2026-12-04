@@ -37,8 +37,8 @@ On first connect you provide a **client ID** and **client secret** from your Ske
 | `skedway_check_in` | **write** | Check in a user |
 | `skedway_usage_status` | meta | Usage status (free-tier meter) |
 | `skedway_request_feature` | meta | Request a missing feature |
-| `skedway_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `skedway_cancel_subscription` | meta | Cancel the Pro subscription |
+| `skedway_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `skedway_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

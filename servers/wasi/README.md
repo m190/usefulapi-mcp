@@ -54,8 +54,8 @@ On first connect you provide your **id_company** (numeric company id) and **wasi
 | `wasi_delete_task` | **write** | Delete agenda task |
 | `wasi_usage_status` | meta | Usage status (free-tier meter) |
 | `wasi_request_feature` | meta | Request a missing feature |
-| `wasi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `wasi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `wasi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `wasi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

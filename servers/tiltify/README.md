@@ -40,8 +40,8 @@ On first connect you sign in to Tiltify and approve access. The server validates
 | `tiltify_list_campaign_fundraiser_leaderboard` | read | List top fundraisers of a campaign |
 | `tiltify_usage_status` | meta | Usage status (free-tier meter) |
 | `tiltify_request_feature` | meta | Request a missing feature |
-| `tiltify_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tiltify_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tiltify_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tiltify_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

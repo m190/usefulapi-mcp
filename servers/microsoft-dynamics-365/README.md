@@ -43,8 +43,8 @@ On first connect you provide your **environment URL**, the **directory (tenant) 
 | `dynamics365_update_record` | **write** | Update record |
 | `dynamics365_usage_status` | meta | Usage status (free-tier meter) |
 | `dynamics365_request_feature` | meta | Request a missing feature |
-| `dynamics365_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `dynamics365_cancel_subscription` | meta | Cancel the Pro subscription |
+| `dynamics365_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dynamics365_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

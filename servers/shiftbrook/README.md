@@ -49,8 +49,8 @@ On first connect you provide a **Shiftbrook API key** (Shiftbrook â†’ Settings â
 | `shiftbrook_list_absences` | read | List absences |
 | `shiftbrook_usage_status` | meta | Usage status (free-tier meter) |
 | `shiftbrook_request_feature` | meta | Request a missing feature |
-| `shiftbrook_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shiftbrook_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shiftbrook_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shiftbrook_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

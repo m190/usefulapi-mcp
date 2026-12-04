@@ -49,8 +49,8 @@ On first connect you provide the **client id**, the **client secret** and the **
 | `teamgantt_create_comment` | **write** | Add a comment |
 | `teamgantt_usage_status` | meta | Usage status (free-tier meter) |
 | `teamgantt_request_feature` | meta | Request a missing feature |
-| `teamgantt_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `teamgantt_cancel_subscription` | meta | Cancel the Pro subscription |
+| `teamgantt_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `teamgantt_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

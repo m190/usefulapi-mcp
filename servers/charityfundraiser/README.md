@@ -42,8 +42,8 @@ On first connect you provide your **CharityFundraiser API key** (`cf_live_...`, 
 | `charityfundraiser_update_contact` | **write** | Update a contact |
 | `charityfundraiser_usage_status` | meta | Usage status (free-tier meter) |
 | `charityfundraiser_request_feature` | meta | Request a missing feature |
-| `charityfundraiser_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `charityfundraiser_cancel_subscription` | meta | Cancel the Pro subscription |
+| `charityfundraiser_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `charityfundraiser_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

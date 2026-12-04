@@ -43,8 +43,8 @@ On first connect you provide your **Storeganise account** (the business code, fo
 | `storeganise_list_invoices` | read | List invoices |
 | `storeganise_usage_status` | meta | Usage status (free-tier meter) |
 | `storeganise_request_feature` | meta | Request a missing feature |
-| `storeganise_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `storeganise_cancel_subscription` | meta | Cancel the Pro subscription |
+| `storeganise_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `storeganise_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

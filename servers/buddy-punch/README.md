@@ -52,8 +52,8 @@ On first connect you provide a **Buddy Punch API key** (Settings → Integration
 | `buddypunch_create_time_off_request` | **write** | Create a time off request |
 | `buddypunch_usage_status` | meta | Usage status (free-tier meter) |
 | `buddypunch_request_feature` | meta | Request a missing feature |
-| `buddypunch_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `buddypunch_cancel_subscription` | meta | Cancel the Pro subscription |
+| `buddypunch_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `buddypunch_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

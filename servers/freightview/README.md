@@ -57,8 +57,8 @@ On first connect you provide a **Freightview client ID** and a **Freightview cli
 | `freightview_book_truckload_freight_collect` | **write** | Book truckload freight-collect shipment |
 | `freightview_usage_status` | meta | Usage status (free-tier meter) |
 | `freightview_request_feature` | meta | Request a missing feature |
-| `freightview_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `freightview_cancel_subscription` | meta | Cancel the Pro subscription |
+| `freightview_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `freightview_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

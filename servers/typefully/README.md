@@ -52,8 +52,8 @@ On first connect you provide a **Typefully API key** (Settings → API). The ser
 | `typefully_resolve_comment_thread` | **write** | Resolve a comment thread |
 | `typefully_usage_status` | meta | Usage status (free-tier meter) |
 | `typefully_request_feature` | meta | Request a missing feature |
-| `typefully_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `typefully_cancel_subscription` | meta | Cancel the Pro subscription |
+| `typefully_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `typefully_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

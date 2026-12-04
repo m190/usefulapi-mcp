@@ -50,8 +50,8 @@ On first connect you provide a **Chronicle API Client ID** and a **Chronicle API
 | `chronicleonline_list_leavers` | read | List leavers |
 | `chronicleonline_usage_status` | meta | Usage status (free-tier meter) |
 | `chronicleonline_request_feature` | meta | Request a missing feature |
-| `chronicleonline_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `chronicleonline_cancel_subscription` | meta | Cancel the Pro subscription |
+| `chronicleonline_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `chronicleonline_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

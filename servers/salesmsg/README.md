@@ -40,8 +40,8 @@ On first connect you provide a **Salesmsg Personal Access Token** (Settings → 
 | `salesmsg_list_conversation_messages` | read | List messages in a conversation |
 | `salesmsg_usage_status` | meta | Usage status (free-tier meter) |
 | `salesmsg_request_feature` | meta | Request a missing feature |
-| `salesmsg_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `salesmsg_cancel_subscription` | meta | Cancel the Pro subscription |
+| `salesmsg_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `salesmsg_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -44,8 +44,8 @@ On first connect you provide your **Track API key** (in Track, open Settings →
 | `sorted_update_shipment` | **write** | Update a shipment |
 | `sorted_usage_status` | meta | Usage status (free-tier meter) |
 | `sorted_request_feature` | meta | Request a missing feature |
-| `sorted_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sorted_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sorted_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sorted_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

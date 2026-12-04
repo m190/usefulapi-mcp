@@ -40,8 +40,8 @@ On first connect you provide an **Eden AI inference API key** that starts with s
 | `eden_ai_run_expert` | **write** | Run an expert model (billed) |
 | `eden_ai_usage_status` | meta | Usage status (free-tier meter) |
 | `eden_ai_request_feature` | meta | Request a missing feature |
-| `eden_ai_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `eden_ai_cancel_subscription` | meta | Cancel the Pro subscription |
+| `eden_ai_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `eden_ai_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

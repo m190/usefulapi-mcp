@@ -49,8 +49,8 @@ On first connect you provide your **API token** (Settings → API in SignWell).
 | `signwell_delete_document` | **write** | Delete a document |
 | `signwell_usage_status` | meta | Usage status (free-tier meter) |
 | `signwell_request_feature` | meta | Request a missing feature |
-| `signwell_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `signwell_cancel_subscription` | meta | Cancel the Pro subscription |
+| `signwell_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `signwell_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

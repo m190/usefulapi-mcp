@@ -77,8 +77,8 @@ On first connect you provide your **API client ID** and **API client secret**, c
 | `roller_report_reporting_categories` | read | Report reporting categories |
 | `roller_usage_status` | meta | Usage status (free-tier meter) |
 | `roller_request_feature` | meta | Request a missing feature |
-| `roller_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `roller_cancel_subscription` | meta | Cancel the Pro subscription |
+| `roller_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `roller_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

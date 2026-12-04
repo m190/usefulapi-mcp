@@ -48,8 +48,8 @@ On first connect you provide a **PushEngage site API key** (Site Settings → Si
 | `pushengage_delete_segment` | **write** | Delete a segment |
 | `pushengage_usage_status` | meta | Usage status (free-tier meter) |
 | `pushengage_request_feature` | meta | Request a missing feature |
-| `pushengage_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `pushengage_cancel_subscription` | meta | Cancel the Pro subscription |
+| `pushengage_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pushengage_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

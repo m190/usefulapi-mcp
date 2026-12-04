@@ -49,8 +49,8 @@ On first connect you provide a **Plain machine-user API key** (Settings → Mach
 | `plain_reopen_thread` | **write** | Reopen thread (mark todo) |
 | `plain_usage_status` | meta | Usage status (free-tier meter) |
 | `plain_request_feature` | meta | Request a missing feature |
-| `plain_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `plain_cancel_subscription` | meta | Cancel the Pro subscription |
+| `plain_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `plain_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

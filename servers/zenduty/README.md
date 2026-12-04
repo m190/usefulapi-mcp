@@ -49,8 +49,8 @@ On first connect you provide a **Zenduty API key** (in Zenduty under your accoun
 | `zenduty_add_incident_note` | **write** | Add a note to an incident |
 | `zenduty_usage_status` | meta | Usage status (free-tier meter) |
 | `zenduty_request_feature` | meta | Request a missing feature |
-| `zenduty_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `zenduty_cancel_subscription` | meta | Cancel the Pro subscription |
+| `zenduty_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zenduty_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

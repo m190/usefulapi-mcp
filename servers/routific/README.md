@@ -40,8 +40,8 @@ On first connect you provide your **Routific API token** (from the Routing Engin
 | `routific_get_job` | read | Get job |
 | `routific_usage_status` | meta | Usage status (free-tier meter) |
 | `routific_request_feature` | meta | Request a missing feature |
-| `routific_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `routific_cancel_subscription` | meta | Cancel the Pro subscription |
+| `routific_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `routific_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

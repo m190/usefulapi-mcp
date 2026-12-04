@@ -48,8 +48,8 @@ On first connect you provide your **Picqer subdomain** (the `yourcompany` part o
 | `picqer_list_warehouses` | read | List warehouses |
 | `picqer_usage_status` | meta | Usage status (free-tier meter) |
 | `picqer_request_feature` | meta | Request a missing feature |
-| `picqer_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `picqer_cancel_subscription` | meta | Cancel the Pro subscription |
+| `picqer_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `picqer_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

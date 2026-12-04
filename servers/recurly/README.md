@@ -43,8 +43,8 @@ On first connect you'll paste your Recurly API key. It's validated, stored per-u
 | `recurly_pause_subscription` | **write** | Pause subscription (WRITE — changes billing) |
 | `recurly_usage_status` | meta | Usage status (free-tier meter) |
 | `recurly_request_feature` | meta | Request a missing feature |
-| `recurly_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `recurly_cancel_subscription` | meta | Cancel the Pro subscription |
+| `recurly_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `recurly_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

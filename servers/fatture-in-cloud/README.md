@@ -59,8 +59,8 @@ On first connect you sign in to Fatture in Cloud and approve access. The server 
 | `fattureincloud_send_einvoice` | **write** | Send an e-invoice to the SDI |
 | `fattureincloud_usage_status` | meta | Usage status (free-tier meter) |
 | `fattureincloud_request_feature` | meta | Request a missing feature |
-| `fattureincloud_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `fattureincloud_cancel_subscription` | meta | Cancel the Pro subscription |
+| `fattureincloud_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fattureincloud_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

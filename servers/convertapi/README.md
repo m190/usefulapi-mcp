@@ -39,8 +39,8 @@ On first connect you provide a **ConvertAPI API token** (Account → API tokens,
 | `convertapi_convert_file` | **write** | Convert a file |
 | `convertapi_usage_status` | meta | Usage status (free-tier meter) |
 | `convertapi_request_feature` | meta | Request a missing feature |
-| `convertapi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `convertapi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `convertapi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `convertapi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

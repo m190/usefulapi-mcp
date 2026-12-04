@@ -42,8 +42,8 @@ On first connect you provide your **Workbooks API key**, created in the Workbook
 | `workbooks_list_record_types` | read | List record types |
 | `workbooks_usage_status` | meta | Usage status (free-tier meter) |
 | `workbooks_request_feature` | meta | Request a missing feature |
-| `workbooks_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `workbooks_cancel_subscription` | meta | Cancel the Pro subscription |
+| `workbooks_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `workbooks_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

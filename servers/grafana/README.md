@@ -48,8 +48,8 @@ On first connect you provide your **Grafana Cloud stack name** (the part before 
 | `grafana_list_alert_rules` | read | List alert rules |
 | `grafana_usage_status` | meta | Usage status (free-tier meter) |
 | `grafana_request_feature` | meta | Request a missing feature |
-| `grafana_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `grafana_cancel_subscription` | meta | Cancel the Pro subscription |
+| `grafana_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `grafana_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -50,8 +50,8 @@ On first connect you provide a **Robaws API access key** and **Robaws API secret
 | `robaws_search_suppliers` | read | Search suppliers |
 | `robaws_usage_status` | meta | Usage status (free-tier meter) |
 | `robaws_request_feature` | meta | Request a missing feature |
-| `robaws_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `robaws_cancel_subscription` | meta | Cancel the Pro subscription |
+| `robaws_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `robaws_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

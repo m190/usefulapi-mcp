@@ -49,8 +49,8 @@ On first connect you provide your **ClarityCRM API key**, which you create in yo
 | `claritysoft_update_activity` | **write** | Update activity |
 | `claritysoft_usage_status` | meta | Usage status (free-tier meter) |
 | `claritysoft_request_feature` | meta | Request a missing feature |
-| `claritysoft_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `claritysoft_cancel_subscription` | meta | Cancel the Pro subscription |
+| `claritysoft_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `claritysoft_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

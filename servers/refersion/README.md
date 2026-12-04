@@ -42,8 +42,8 @@ On first connect you provide an **OAuth client ID** and **OAuth client secret**,
 | `refersion_resend_welcome_email` | **write** | Resend affiliate welcome email |
 | `refersion_usage_status` | meta | Usage status (free-tier meter) |
 | `refersion_request_feature` | meta | Request a missing feature |
-| `refersion_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `refersion_cancel_subscription` | meta | Cancel the Pro subscription |
+| `refersion_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `refersion_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

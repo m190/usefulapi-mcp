@@ -47,8 +47,8 @@ On first connect you provide a **Signable API key** (Company Settings → API & 
 | `signable_cancel_envelope` | **write** | Cancel an envelope |
 | `signable_usage_status` | meta | Usage status (free-tier meter) |
 | `signable_request_feature` | meta | Request a missing feature |
-| `signable_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `signable_cancel_subscription` | meta | Cancel the Pro subscription |
+| `signable_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `signable_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

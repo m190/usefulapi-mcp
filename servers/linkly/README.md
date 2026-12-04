@@ -45,8 +45,8 @@ On first connect you provide a **Linkly API key** (workspace settings under API)
 | `linkly_create_or_update_link` | **write** | Create or update link |
 | `linkly_usage_status` | meta | Usage status (free-tier meter) |
 | `linkly_request_feature` | meta | Request a missing feature |
-| `linkly_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `linkly_cancel_subscription` | meta | Cancel the Pro subscription |
+| `linkly_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `linkly_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

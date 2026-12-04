@@ -39,8 +39,8 @@ On first connect you provide your **Sensible API key** (Sensible app → Account
 | `sensible_extract_document_from_url` | **write** | Start a document extraction from a URL |
 | `sensible_usage_status` | meta | Usage status (free-tier meter) |
 | `sensible_request_feature` | meta | Request a missing feature |
-| `sensible_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sensible_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sensible_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sensible_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

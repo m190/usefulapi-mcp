@@ -47,8 +47,8 @@ On first connect you provide a **Nuclino API key** from Nuclino under profile se
 | `nuclino_delete_item` | **write** | Move an item to trash |
 | `nuclino_usage_status` | meta | Usage status (free-tier meter) |
 | `nuclino_request_feature` | meta | Request a missing feature |
-| `nuclino_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `nuclino_cancel_subscription` | meta | Cancel the Pro subscription |
+| `nuclino_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nuclino_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

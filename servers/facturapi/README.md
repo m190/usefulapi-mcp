@@ -50,8 +50,8 @@ On first connect you provide a **Facturapi secret key** (sk_test_ or sk_live_; o
 | `facturapi_create_draft_invoice` | **write** | Create a draft invoice |
 | `facturapi_usage_status` | meta | Usage status (free-tier meter) |
 | `facturapi_request_feature` | meta | Request a missing feature |
-| `facturapi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `facturapi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `facturapi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `facturapi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

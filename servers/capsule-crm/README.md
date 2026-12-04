@@ -52,8 +52,8 @@ On first connect you provide a **Capsule personal API token** (My Preferences â†
 | `capsule_add_party_note` | **write** | Add a note to a party |
 | `capsule_usage_status` | meta | Usage status (free-tier meter) |
 | `capsule_request_feature` | meta | Request a missing feature |
-| `capsule_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `capsule_cancel_subscription` | meta | Cancel the Pro subscription |
+| `capsule_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `capsule_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -65,8 +65,8 @@ revoke access any time in FreeAgent (Settings → Approved apps).
 | `freeagent_explain_bank_transaction` | **write** | Explain a bank transaction |
 | `freeagent_usage_status` | meta | Usage status (free-tier meter) |
 | `freeagent_request_feature` | meta | Request a missing feature |
-| `freeagent_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `freeagent_cancel_subscription` | meta | Cancel the Pro subscription |
+| `freeagent_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `freeagent_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

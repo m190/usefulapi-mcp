@@ -56,8 +56,8 @@ On first connect you provide a **SERPHouse API key** (from the SERPHouse dashboa
 | `serphouse_yahoo_image` | read | Yahoo image search |
 | `serphouse_usage_status` | meta | Usage status (free-tier meter) |
 | `serphouse_request_feature` | meta | Request a missing feature |
-| `serphouse_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `serphouse_cancel_subscription` | meta | Cancel the Pro subscription |
+| `serphouse_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `serphouse_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

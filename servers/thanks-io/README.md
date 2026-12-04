@@ -53,8 +53,8 @@ On first connect you provide a **Thanks.io API key** (Settings â†’ API Access â†
 | `thanksio_cancel_order` | **write** | Cancel order |
 | `thanksio_usage_status` | meta | Usage status (free-tier meter) |
 | `thanksio_request_feature` | meta | Request a missing feature |
-| `thanksio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `thanksio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `thanksio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `thanksio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

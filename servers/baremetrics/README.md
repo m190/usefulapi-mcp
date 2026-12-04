@@ -55,8 +55,8 @@ On first connect you provide a **Baremetrics API key** (Settings → API in Bare
 | `baremetrics_create_annotation` | **write** | Create annotation |
 | `baremetrics_usage_status` | meta | Usage status (free-tier meter) |
 | `baremetrics_request_feature` | meta | Request a missing feature |
-| `baremetrics_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `baremetrics_cancel_subscription` | meta | Cancel the Pro subscription |
+| `baremetrics_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `baremetrics_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

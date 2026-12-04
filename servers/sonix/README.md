@@ -54,8 +54,8 @@ On first connect you provide your **Sonix API key** (from my.sonix.ai/api; the A
 | `sonix_create_summarization` | **write** | Summarize or ask about a transcript |
 | `sonix_usage_status` | meta | Usage status (free-tier meter) |
 | `sonix_request_feature` | meta | Request a missing feature |
-| `sonix_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sonix_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sonix_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sonix_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

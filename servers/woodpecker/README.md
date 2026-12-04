@@ -52,8 +52,8 @@ On first connect you provide your **Woodpecker API key** (Woodpecker → Add-ons
 | `woodpecker_add_prospects_to_campaign` | **write** | Add prospects to a campaign |
 | `woodpecker_usage_status` | meta | Usage status (free-tier meter) |
 | `woodpecker_request_feature` | meta | Request a missing feature |
-| `woodpecker_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `woodpecker_cancel_subscription` | meta | Cancel the Pro subscription |
+| `woodpecker_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `woodpecker_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

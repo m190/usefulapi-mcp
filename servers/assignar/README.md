@@ -58,8 +58,8 @@ On first connect you provide your **Assignar region**, **client ID** and **clien
 | `assignar_create_order` | **write** | Create order |
 | `assignar_usage_status` | meta | Usage status (free-tier meter) |
 | `assignar_request_feature` | meta | Request a missing feature |
-| `assignar_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `assignar_cancel_subscription` | meta | Cancel the Pro subscription |
+| `assignar_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `assignar_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

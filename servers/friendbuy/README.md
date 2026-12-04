@@ -61,8 +61,8 @@ On first connect you provide your **Friendbuy access key** and **secret key**, w
 | `friendbuy_send_share_email` | **write** | Send a referral share email |
 | `friendbuy_usage_status` | meta | Usage status (free-tier meter) |
 | `friendbuy_request_feature` | meta | Request a missing feature |
-| `friendbuy_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `friendbuy_cancel_subscription` | meta | Cancel the Pro subscription |
+| `friendbuy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `friendbuy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

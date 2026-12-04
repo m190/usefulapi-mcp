@@ -47,8 +47,8 @@ On first connect you provide a **Docsumo API key** (Settings → Webhook API). T
 | `docsumo_get_case` | read | Get case overview |
 | `docsumo_usage_status` | meta | Usage status (free-tier meter) |
 | `docsumo_request_feature` | meta | Request a missing feature |
-| `docsumo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `docsumo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `docsumo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `docsumo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

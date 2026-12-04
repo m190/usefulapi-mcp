@@ -53,8 +53,8 @@ On first connect you will paste your **Laposta credentials**. They are validated
 | `laposta_send_test_email` | **write** | Send a campaign test email |
 | `laposta_usage_status` | meta | Usage status (free-tier meter) |
 | `laposta_request_feature` | meta | Request a missing feature |
-| `laposta_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `laposta_cancel_subscription` | meta | Cancel the Pro subscription |
+| `laposta_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `laposta_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

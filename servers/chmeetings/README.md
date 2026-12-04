@@ -61,8 +61,8 @@ On first connect you provide a **ChMeetings API key** (Settings → Integrations
 | `chmeetings_list_organizations` | read | List organizations |
 | `chmeetings_usage_status` | meta | Usage status (free-tier meter) |
 | `chmeetings_request_feature` | meta | Request a missing feature |
-| `chmeetings_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `chmeetings_cancel_subscription` | meta | Cancel the Pro subscription |
+| `chmeetings_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `chmeetings_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

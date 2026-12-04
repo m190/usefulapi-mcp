@@ -54,8 +54,8 @@ On first connect you provide a **Runpod API key** (Settings → API Keys in Runp
 | `runpod_list_audit_logs` | read | List audit logs |
 | `runpod_usage_status` | meta | Usage status (free-tier meter) |
 | `runpod_request_feature` | meta | Request a missing feature |
-| `runpod_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `runpod_cancel_subscription` | meta | Cancel the Pro subscription |
+| `runpod_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `runpod_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

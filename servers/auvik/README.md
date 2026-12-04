@@ -46,8 +46,8 @@ On first connect you provide your **Auvik username** (your login email), an **Au
 | `auvik_get_client_usage` | read | Get client usage |
 | `auvik_usage_status` | meta | Usage status (free-tier meter) |
 | `auvik_request_feature` | meta | Request a missing feature |
-| `auvik_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `auvik_cancel_subscription` | meta | Cancel the Pro subscription |
+| `auvik_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `auvik_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

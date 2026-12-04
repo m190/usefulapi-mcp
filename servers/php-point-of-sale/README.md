@@ -63,8 +63,8 @@ On first connect you'll enter your PHP Point of Sale **store name** (acme for ac
 | `phppos_add_item_images` | **write** | Add images to an item |
 | `phppos_usage_status` | meta | Usage status (free-tier meter) |
 | `phppos_request_feature` | meta | Request a missing feature |
-| `phppos_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `phppos_cancel_subscription` | meta | Cancel the Pro subscription |
+| `phppos_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `phppos_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

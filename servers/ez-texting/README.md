@@ -49,8 +49,8 @@ On first connect you provide your **EZ Texting username** and **EZ Texting passw
 | `eztexting_upsert_contact` | **write** | Create or update a contact |
 | `eztexting_usage_status` | meta | Usage status (free-tier meter) |
 | `eztexting_request_feature` | meta | Request a missing feature |
-| `eztexting_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `eztexting_cancel_subscription` | meta | Cancel the Pro subscription |
+| `eztexting_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `eztexting_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

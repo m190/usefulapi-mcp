@@ -48,8 +48,8 @@ On first connect you provide your **Tatango login email** and a **Tatango API ke
 | `tatango_send_transactional_message` | **write** | Send transactional message |
 | `tatango_usage_status` | meta | Usage status (free-tier meter) |
 | `tatango_request_feature` | meta | Request a missing feature |
-| `tatango_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tatango_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tatango_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tatango_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

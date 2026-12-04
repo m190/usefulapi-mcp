@@ -39,8 +39,8 @@ On first connect you provide your **shop domain**, and the **Access key ID** and
 | `shopware_list_recent_orders` | read | List recent orders |
 | `shopware_usage_status` | meta | Usage status (free-tier meter) |
 | `shopware_request_feature` | meta | Request a missing feature |
-| `shopware_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shopware_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shopware_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shopware_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

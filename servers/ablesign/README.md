@@ -53,8 +53,8 @@ On first connect you provide your **AbleSign API key** (AbleSign CMS, Account > 
 | `ablesign_add_screen_playlist_items` | **write** | Add items to screen playlist |
 | `ablesign_usage_status` | meta | Usage status (free-tier meter) |
 | `ablesign_request_feature` | meta | Request a missing feature |
-| `ablesign_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ablesign_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ablesign_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ablesign_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

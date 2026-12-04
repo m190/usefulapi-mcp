@@ -52,8 +52,8 @@ On first connect you provide your **Agro API key** (API keys tab in your Agro AP
 | `agroapi_get_historical_uvi` | read | Get historical UV index |
 | `agroapi_usage_status` | meta | Usage status (free-tier meter) |
 | `agroapi_request_feature` | meta | Request a missing feature |
-| `agroapi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `agroapi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `agroapi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `agroapi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

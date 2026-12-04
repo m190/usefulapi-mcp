@@ -45,8 +45,8 @@ On first connect you provide your **store domain** (for example acme.myshopify.c
 | `shopify_set_inventory_quantity` | **write** | Set inventory quantity |
 | `shopify_usage_status` | meta | Usage status (free-tier meter) |
 | `shopify_request_feature` | meta | Request a missing feature |
-| `shopify_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shopify_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shopify_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shopify_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

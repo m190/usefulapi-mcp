@@ -48,8 +48,8 @@ On first connect you provide your **company tax ID** (8 digits) and the **amego 
 | `amego_check_mobile_barcode` | read | Check mobile barcode |
 | `amego_usage_status` | meta | Usage status (free-tier meter) |
 | `amego_request_feature` | meta | Request a missing feature |
-| `amego_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `amego_cancel_subscription` | meta | Cancel the Pro subscription |
+| `amego_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `amego_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

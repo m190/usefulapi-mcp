@@ -63,8 +63,8 @@ On first connect you provide a **Vendty API token**, which your Vendty represent
 | `vendty_get_report` | read | Get a report job |
 | `vendty_usage_status` | meta | Usage status (free-tier meter) |
 | `vendty_request_feature` | meta | Request a missing feature |
-| `vendty_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `vendty_cancel_subscription` | meta | Cancel the Pro subscription |
+| `vendty_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `vendty_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

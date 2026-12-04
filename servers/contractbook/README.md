@@ -42,8 +42,8 @@ On first connect you provide **Contractbook API key** (Contractbook → Settings
 | `contractbook_list_automations` | read | List automations |
 | `contractbook_usage_status` | meta | Usage status (free-tier meter) |
 | `contractbook_request_feature` | meta | Request a missing feature |
-| `contractbook_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `contractbook_cancel_subscription` | meta | Cancel the Pro subscription |
+| `contractbook_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `contractbook_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

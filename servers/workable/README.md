@@ -49,8 +49,8 @@ On first connect you provide your **Workable account subdomain** (the yourcompan
 | `workable_move_candidate` | **write** | Move a candidate to a stage |
 | `workable_usage_status` | meta | Usage status (free-tier meter) |
 | `workable_request_feature` | meta | Request a missing feature |
-| `workable_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `workable_cancel_subscription` | meta | Cancel the Pro subscription |
+| `workable_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `workable_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

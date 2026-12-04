@@ -45,8 +45,8 @@ On first connect you provide a **PowerHub API key** (Pomoc → API in PowerHub; 
 | `powerhub_list_invoices` | read | List invoices |
 | `powerhub_usage_status` | meta | Usage status (free-tier meter) |
 | `powerhub_request_feature` | meta | Request a missing feature |
-| `powerhub_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `powerhub_cancel_subscription` | meta | Cancel the Pro subscription |
+| `powerhub_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `powerhub_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

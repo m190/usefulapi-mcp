@@ -55,8 +55,8 @@ On first connect you provide an **Oh Dear API token** (Oh Dear → API access). 
 | `ohdear_stop_maintenance` | **write** | Stop maintenance |
 | `ohdear_usage_status` | meta | Usage status (free-tier meter) |
 | `ohdear_request_feature` | meta | Request a missing feature |
-| `ohdear_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ohdear_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ohdear_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ohdear_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

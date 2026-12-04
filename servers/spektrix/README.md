@@ -40,8 +40,8 @@ On first connect you provide your **Spektrix client name** (the part after syste
 | `spektrix_list_order_changes` | read | List order changes |
 | `spektrix_usage_status` | meta | Usage status (free-tier meter) |
 | `spektrix_request_feature` | meta | Request a missing feature |
-| `spektrix_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `spektrix_cancel_subscription` | meta | Cancel the Pro subscription |
+| `spektrix_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `spektrix_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

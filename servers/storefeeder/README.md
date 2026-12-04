@@ -52,8 +52,8 @@ On first connect you provide your **API key**, the **API user email** and the **
 | `storefeeder_add_order_note` | **write** | Add order note |
 | `storefeeder_usage_status` | meta | Usage status (free-tier meter) |
 | `storefeeder_request_feature` | meta | Request a missing feature |
-| `storefeeder_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `storefeeder_cancel_subscription` | meta | Cancel the Pro subscription |
+| `storefeeder_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `storefeeder_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

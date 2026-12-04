@@ -58,8 +58,8 @@ On first connect you provide your **academy subdomain** (the part before .though
 | `thoughtindustries_bulk_assign_content` | **write** | Enroll users in content |
 | `thoughtindustries_usage_status` | meta | Usage status (free-tier meter) |
 | `thoughtindustries_request_feature` | meta | Request a missing feature |
-| `thoughtindustries_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `thoughtindustries_cancel_subscription` | meta | Cancel the Pro subscription |
+| `thoughtindustries_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `thoughtindustries_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

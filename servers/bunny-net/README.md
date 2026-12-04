@@ -63,8 +63,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `bunny_create_stream_collection` | **write** | Create a Stream collection |
 | `bunny_usage_status` | meta | Usage status (free-tier meter) |
 | `bunny_request_feature` | meta | Request a missing feature |
-| `bunny_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bunny_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bunny_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bunny_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

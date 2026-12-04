@@ -46,8 +46,8 @@ On first connect you provide a **Scaleway secret key** (Identity and Access Mana
 | `scaleway_list_dns_records` | read | List DNS records |
 | `scaleway_usage_status` | meta | Usage status (free-tier meter) |
 | `scaleway_request_feature` | meta | Request a missing feature |
-| `scaleway_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `scaleway_cancel_subscription` | meta | Cancel the Pro subscription |
+| `scaleway_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `scaleway_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

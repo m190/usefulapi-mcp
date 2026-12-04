@@ -47,8 +47,8 @@ On first connect you provide the **App ID** and **secure token** of a Motivosity
 | `motivosity_give_award` | **write** | Give award |
 | `motivosity_usage_status` | meta | Usage status (free-tier meter) |
 | `motivosity_request_feature` | meta | Request a missing feature |
-| `motivosity_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `motivosity_cancel_subscription` | meta | Cancel the Pro subscription |
+| `motivosity_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `motivosity_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

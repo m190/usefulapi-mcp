@@ -48,8 +48,8 @@ On first connect you provide a **Nolt board API key** (board settings → APIs),
 | `nolt_vote_post` | **write** | Vote on post |
 | `nolt_usage_status` | meta | Usage status (free-tier meter) |
 | `nolt_request_feature` | meta | Request a missing feature |
-| `nolt_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `nolt_cancel_subscription` | meta | Cancel the Pro subscription |
+| `nolt_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nolt_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

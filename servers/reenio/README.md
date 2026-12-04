@@ -57,8 +57,8 @@ On first connect you provide a **reenio API key**, created in reenio under **Set
 | `reenio_redeem_coupon_code` | **write** | Redeem a coupon code |
 | `reenio_usage_status` | meta | Usage status (free-tier meter) |
 | `reenio_request_feature` | meta | Request a missing feature |
-| `reenio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `reenio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `reenio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `reenio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

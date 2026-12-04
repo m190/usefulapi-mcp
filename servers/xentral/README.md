@@ -42,8 +42,8 @@ On first connect you provide your **Xentral instance id** (the part before .xent
 | `xentral_get_product_stock` | read | Get product stock |
 | `xentral_usage_status` | meta | Usage status (free-tier meter) |
 | `xentral_request_feature` | meta | Request a missing feature |
-| `xentral_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `xentral_cancel_subscription` | meta | Cancel the Pro subscription |
+| `xentral_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `xentral_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

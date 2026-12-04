@@ -38,8 +38,8 @@ On first connect you provide a **workspace API access token** from Settings in y
 | `testlify_list_assessment_candidates` | read | List assessment candidates |
 | `testlify_usage_status` | meta | Usage status (free-tier meter) |
 | `testlify_request_feature` | meta | Request a missing feature |
-| `testlify_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `testlify_cancel_subscription` | meta | Cancel the Pro subscription |
+| `testlify_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `testlify_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

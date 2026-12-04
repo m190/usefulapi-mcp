@@ -55,8 +55,8 @@ On first connect you provide a **PropManagement API key** (Organization → API;
 | `propmanagement_update_tenant` | **write** | Update a tenant |
 | `propmanagement_usage_status` | meta | Usage status (free-tier meter) |
 | `propmanagement_request_feature` | meta | Request a missing feature |
-| `propmanagement_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `propmanagement_cancel_subscription` | meta | Cancel the Pro subscription |
+| `propmanagement_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `propmanagement_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

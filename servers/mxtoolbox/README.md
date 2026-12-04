@@ -39,8 +39,8 @@ On first connect you provide an **MxToolbox API key** (Settings → API in your 
 | `mxtoolbox_get_usage` | read | Get API usage |
 | `mxtoolbox_usage_status` | meta | Usage status (free-tier meter) |
 | `mxtoolbox_request_feature` | meta | Request a missing feature |
-| `mxtoolbox_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mxtoolbox_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mxtoolbox_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mxtoolbox_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

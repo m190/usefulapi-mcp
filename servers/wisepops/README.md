@@ -37,8 +37,8 @@ On first connect you provide your **WisePops API key** for one website. The serv
 | `wisepops_list_contacts` | read | List collected contacts |
 | `wisepops_usage_status` | meta | Usage status (free-tier meter) |
 | `wisepops_request_feature` | meta | Request a missing feature |
-| `wisepops_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `wisepops_cancel_subscription` | meta | Cancel the Pro subscription |
+| `wisepops_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `wisepops_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

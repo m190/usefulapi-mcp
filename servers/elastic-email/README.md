@@ -56,8 +56,8 @@ On first connect you provide an **Elastic Email API key** (Elastic Email → Set
 | `elasticemail_remove_contacts_from_list` | **write** | Remove contacts from a list |
 | `elasticemail_usage_status` | meta | Usage status (free-tier meter) |
 | `elasticemail_request_feature` | meta | Request a missing feature |
-| `elasticemail_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `elasticemail_cancel_subscription` | meta | Cancel the Pro subscription |
+| `elasticemail_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `elasticemail_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

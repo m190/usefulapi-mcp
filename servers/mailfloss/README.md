@@ -50,8 +50,8 @@ On first connect you provide a **mailfloss API key**, created under Developers â
 | `mailfloss_list_keywords` | read | List keyword rules |
 | `mailfloss_usage_status` | meta | Usage status (free-tier meter) |
 | `mailfloss_request_feature` | meta | Request a missing feature |
-| `mailfloss_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mailfloss_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mailfloss_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mailfloss_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

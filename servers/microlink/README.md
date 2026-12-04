@@ -48,8 +48,8 @@ On first connect you provide a **Microlink API key** from your dashboard at dash
 | `microlink_extract` | read | Extract custom fields |
 | `microlink_usage_status` | meta | Usage status (free-tier meter) |
 | `microlink_request_feature` | meta | Request a missing feature |
-| `microlink_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `microlink_cancel_subscription` | meta | Cancel the Pro subscription |
+| `microlink_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `microlink_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

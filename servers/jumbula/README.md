@@ -47,8 +47,8 @@ On first connect you provide your **client ID** and **client secret** from Jumbu
 | `jumbula_update_coupon` | **write** | Update a coupon |
 | `jumbula_usage_status` | meta | Usage status (free-tier meter) |
 | `jumbula_request_feature` | meta | Request a missing feature |
-| `jumbula_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `jumbula_cancel_subscription` | meta | Cancel the Pro subscription |
+| `jumbula_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `jumbula_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

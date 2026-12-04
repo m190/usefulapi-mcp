@@ -48,8 +48,8 @@ On first connect you provide your **Mailbox Power API key**, found under **Integ
 | `mailboxpower_enroll_contact_in_automation` | **write** | Enroll contact in automation |
 | `mailboxpower_usage_status` | meta | Usage status (free-tier meter) |
 | `mailboxpower_request_feature` | meta | Request a missing feature |
-| `mailboxpower_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mailboxpower_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mailboxpower_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mailboxpower_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

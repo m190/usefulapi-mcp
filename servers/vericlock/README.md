@@ -49,8 +49,8 @@ On first connect you provide your **VeriClock domain**, the **API public key** a
 | `vericlock_create_payroll_rule` | **write** | Create a payroll item rule |
 | `vericlock_usage_status` | meta | Usage status (free-tier meter) |
 | `vericlock_request_feature` | meta | Request a missing feature |
-| `vericlock_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `vericlock_cancel_subscription` | meta | Cancel the Pro subscription |
+| `vericlock_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `vericlock_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

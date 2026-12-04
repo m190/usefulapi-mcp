@@ -52,8 +52,8 @@ On first connect you provide your **PiggyVest Business secret key** (PiggyVest B
 | `piggyvest_set_schedule_payment_active` | **write** | Cancel or reactivate a scheduled payment |
 | `piggyvest_usage_status` | meta | Usage status (free-tier meter) |
 | `piggyvest_request_feature` | meta | Request a missing feature |
-| `piggyvest_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `piggyvest_cancel_subscription` | meta | Cancel the Pro subscription |
+| `piggyvest_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `piggyvest_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

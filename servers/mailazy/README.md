@@ -53,8 +53,8 @@ On first connect you provide your **product API key** and **product API secret**
 | `mailazy_create_list` | **write** | Create list |
 | `mailazy_usage_status` | meta | Usage status (free-tier meter) |
 | `mailazy_request_feature` | meta | Request a missing feature |
-| `mailazy_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mailazy_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mailazy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mailazy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -49,8 +49,8 @@ On first connect you provide an **Omnisend API key** (Integrations → API keys 
 | `omnisend_add_contact_tags` | **write** | Add tags to contacts |
 | `omnisend_usage_status` | meta | Usage status (free-tier meter) |
 | `omnisend_request_feature` | meta | Request a missing feature |
-| `omnisend_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `omnisend_cancel_subscription` | meta | Cancel the Pro subscription |
+| `omnisend_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `omnisend_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

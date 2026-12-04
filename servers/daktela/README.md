@@ -63,8 +63,8 @@ On first connect you provide your **Daktela instance name** (the part before .da
 | `daktela_list_templates` | read | List templates |
 | `daktela_usage_status` | meta | Usage status (free-tier meter) |
 | `daktela_request_feature` | meta | Request a missing feature |
-| `daktela_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `daktela_cancel_subscription` | meta | Cancel the Pro subscription |
+| `daktela_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `daktela_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

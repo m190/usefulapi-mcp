@@ -47,8 +47,8 @@ On first connect you provide your **Keyword.com API token**, found in Keyword.co
 | `keyword_add_keywords` | **write** | Add keywords to a project |
 | `keyword_usage_status` | meta | Usage status (free-tier meter) |
 | `keyword_request_feature` | meta | Request a missing feature |
-| `keyword_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `keyword_cancel_subscription` | meta | Cancel the Pro subscription |
+| `keyword_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `keyword_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

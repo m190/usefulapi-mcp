@@ -48,8 +48,8 @@ On first connect you provide a **Beyond personal access token** (it starts with 
 | `beyondpricing_set_listing_activation` | **write** | Turn price syncing on or off |
 | `beyondpricing_usage_status` | meta | Usage status (free-tier meter) |
 | `beyondpricing_request_feature` | meta | Request a missing feature |
-| `beyondpricing_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `beyondpricing_cancel_subscription` | meta | Cancel the Pro subscription |
+| `beyondpricing_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `beyondpricing_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

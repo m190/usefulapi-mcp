@@ -43,8 +43,8 @@ On first connect you provide a **Qwilr API access token** (Settings → API in Q
 | `qwilr_update_page` | **write** | Update a page |
 | `qwilr_usage_status` | meta | Usage status (free-tier meter) |
 | `qwilr_request_feature` | meta | Request a missing feature |
-| `qwilr_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `qwilr_cancel_subscription` | meta | Cancel the Pro subscription |
+| `qwilr_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `qwilr_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

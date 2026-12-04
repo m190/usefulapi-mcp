@@ -42,8 +42,8 @@ On first connect you provide your **Ragic server** (the host in your Ragic URL),
 | `ragic_set_record_lock` | **write** | Lock or unlock a record |
 | `ragic_usage_status` | meta | Usage status (free-tier meter) |
 | `ragic_request_feature` | meta | Request a missing feature |
-| `ragic_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ragic_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ragic_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ragic_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

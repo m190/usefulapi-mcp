@@ -45,8 +45,8 @@ On first connect you provide your **Pinpoint subdomain** (the `acme` part of `ac
 | `pinpoint_create_comment` | **write** | Add comment to application |
 | `pinpoint_usage_status` | meta | Usage status (free-tier meter) |
 | `pinpoint_request_feature` | meta | Request a missing feature |
-| `pinpoint_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `pinpoint_cancel_subscription` | meta | Cancel the Pro subscription |
+| `pinpoint_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pinpoint_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

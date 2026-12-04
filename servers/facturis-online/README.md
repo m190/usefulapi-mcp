@@ -41,8 +41,8 @@ On first connect you provide your **APIkey** from Facturis Online, the **user na
 | `facturisonline_create_invoice` | **write** | Create an invoice |
 | `facturisonline_usage_status` | meta | Usage status (free-tier meter) |
 | `facturisonline_request_feature` | meta | Request a missing feature |
-| `facturisonline_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `facturisonline_cancel_subscription` | meta | Cancel the Pro subscription |
+| `facturisonline_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `facturisonline_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

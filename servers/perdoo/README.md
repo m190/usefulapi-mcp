@@ -48,8 +48,8 @@ On first connect you provide a **Perdoo Personal API token** (64 hexadecimal cha
 | `perdoo_get_strategic_pillar` | read | Get strategic pillar |
 | `perdoo_usage_status` | meta | Usage status (free-tier meter) |
 | `perdoo_request_feature` | meta | Request a missing feature |
-| `perdoo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `perdoo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `perdoo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `perdoo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

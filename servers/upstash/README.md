@@ -46,8 +46,8 @@ On first connect you provide your **account email** and a **Developer API key** 
 | `upstash_disable_daily_backup` | **write** | Disable daily backups |
 | `upstash_usage_status` | meta | Usage status (free-tier meter) |
 | `upstash_request_feature` | meta | Request a missing feature |
-| `upstash_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `upstash_cancel_subscription` | meta | Cancel the Pro subscription |
+| `upstash_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `upstash_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

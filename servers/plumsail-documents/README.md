@@ -40,8 +40,8 @@ On first connect you provide your **data center region** and your **Plumsail API
 | `plumsail_convert_to_pdf` | **write** | Convert Office file to PDF |
 | `plumsail_usage_status` | meta | Usage status (free-tier meter) |
 | `plumsail_request_feature` | meta | Request a missing feature |
-| `plumsail_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `plumsail_cancel_subscription` | meta | Cancel the Pro subscription |
+| `plumsail_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `plumsail_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

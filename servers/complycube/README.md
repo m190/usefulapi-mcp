@@ -41,8 +41,8 @@ On first connect you provide your **ComplyCube API key** (a `test_` or `live_` k
 | `complycube_create_aml_check` | **write** | Run an AML screening check |
 | `complycube_usage_status` | meta | Usage status (free-tier meter) |
 | `complycube_request_feature` | meta | Request a missing feature |
-| `complycube_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `complycube_cancel_subscription` | meta | Cancel the Pro subscription |
+| `complycube_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `complycube_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

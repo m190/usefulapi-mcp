@@ -41,8 +41,8 @@ On first connect you provide the **Planerio address** (the part before `.planer.
 | `planerio_get_vacation_days` | read | Get vacation budget |
 | `planerio_usage_status` | meta | Usage status (free-tier meter) |
 | `planerio_request_feature` | meta | Request a missing feature |
-| `planerio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `planerio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `planerio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `planerio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

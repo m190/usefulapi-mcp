@@ -60,8 +60,8 @@ On first connect you provide a **Bonsai API key** (created in your Bonsai settin
 | `bonsai_create_note` | **write** | Create a note |
 | `bonsai_usage_status` | meta | Usage status (free-tier meter) |
 | `bonsai_request_feature` | meta | Request a missing feature |
-| `bonsai_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bonsai_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bonsai_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bonsai_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

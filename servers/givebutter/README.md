@@ -58,8 +58,8 @@ On first connect you provide a **Givebutter API key** (Givebutter â†’ Settings â
 | `givebutter_list_webhooks` | read | List webhooks |
 | `givebutter_usage_status` | meta | Usage status (free-tier meter) |
 | `givebutter_request_feature` | meta | Request a missing feature |
-| `givebutter_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `givebutter_cancel_subscription` | meta | Cancel the Pro subscription |
+| `givebutter_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `givebutter_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

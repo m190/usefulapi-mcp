@@ -63,8 +63,8 @@ On first connect you provide your **AgencyZoom e-mail** and **AgencyZoom passwor
 | `agencyzoom_create_service_ticket` | **write** | Create service ticket |
 | `agencyzoom_usage_status` | meta | Usage status (free-tier meter) |
 | `agencyzoom_request_feature` | meta | Request a missing feature |
-| `agencyzoom_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `agencyzoom_cancel_subscription` | meta | Cancel the Pro subscription |
+| `agencyzoom_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `agencyzoom_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

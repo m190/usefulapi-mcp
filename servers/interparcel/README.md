@@ -44,8 +44,8 @@ On first connect you provide your **Interparcel API key**, copied from your Inte
 | `interparcel_add_shipment` | **write** | Add a shipment to Shipping Manager |
 | `interparcel_usage_status` | meta | Usage status (free-tier meter) |
 | `interparcel_request_feature` | meta | Request a missing feature |
-| `interparcel_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `interparcel_cancel_subscription` | meta | Cancel the Pro subscription |
+| `interparcel_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `interparcel_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

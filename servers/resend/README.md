@@ -53,8 +53,8 @@ On first connect you provide a Resend **API key** with Full access (Resend dashb
 | `resend_create_contact` | **write** | Create a contact |
 | `resend_usage_status` | meta | Usage status (free-tier meter) |
 | `resend_request_feature` | meta | Request a missing feature |
-| `resend_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `resend_cancel_subscription` | meta | Cancel the Pro subscription |
+| `resend_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `resend_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

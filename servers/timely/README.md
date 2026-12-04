@@ -48,8 +48,8 @@ On first connect you provide the **workspace ID** (the number in the Timely web 
 | `timely_update_time_entry` | **write** | Update time entry |
 | `timely_usage_status` | meta | Usage status (free-tier meter) |
 | `timely_request_feature` | meta | Request a missing feature |
-| `timely_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `timely_cancel_subscription` | meta | Cancel the Pro subscription |
+| `timely_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `timely_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -58,8 +58,8 @@ On first connect you sign in to Resource Guru and approve access. The server val
 | `resourceguru_list_custom_fields` | read | List custom fields |
 | `resourceguru_usage_status` | meta | Usage status (free-tier meter) |
 | `resourceguru_request_feature` | meta | Request a missing feature |
-| `resourceguru_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `resourceguru_cancel_subscription` | meta | Cancel the Pro subscription |
+| `resourceguru_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `resourceguru_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

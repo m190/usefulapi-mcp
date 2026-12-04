@@ -48,8 +48,8 @@ On first connect you provide your **Teamwork site name** (the part before .teamw
 | `teamwork_create_timelog` | **write** | Log time on a task |
 | `teamwork_usage_status` | meta | Usage status (free-tier meter) |
 | `teamwork_request_feature` | meta | Request a missing feature |
-| `teamwork_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `teamwork_cancel_subscription` | meta | Cancel the Pro subscription |
+| `teamwork_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `teamwork_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

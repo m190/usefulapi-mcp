@@ -48,8 +48,8 @@ On first connect you sign in to Atlassian and approve access to a Confluence sit
 | `confluence_add_comment` | **write** | Add comment |
 | `confluence_usage_status` | meta | Usage status (free-tier meter) |
 | `confluence_request_feature` | meta | Request a missing feature |
-| `confluence_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `confluence_cancel_subscription` | meta | Cancel the Pro subscription |
+| `confluence_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `confluence_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

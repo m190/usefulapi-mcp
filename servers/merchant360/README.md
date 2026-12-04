@@ -77,8 +77,8 @@ On first connect you provide a **Merchant360 API key** (`m360_live_…` or `m360
 | `merchant360_update_appointment_status` | **write** | Update an appointment's status |
 | `merchant360_usage_status` | meta | Usage status (free-tier meter) |
 | `merchant360_request_feature` | meta | Request a missing feature |
-| `merchant360_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `merchant360_cancel_subscription` | meta | Cancel the Pro subscription |
+| `merchant360_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `merchant360_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

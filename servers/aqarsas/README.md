@@ -40,8 +40,8 @@ On first connect you provide an **Aqarsas API key**, which Aqarsas support issue
 | `aqarsas_find_nearby_transactions` | read | Find nearby transactions |
 | `aqarsas_usage_status` | meta | Usage status (free-tier meter) |
 | `aqarsas_request_feature` | meta | Request a missing feature |
-| `aqarsas_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `aqarsas_cancel_subscription` | meta | Cancel the Pro subscription |
+| `aqarsas_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `aqarsas_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

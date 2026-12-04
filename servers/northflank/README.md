@@ -59,8 +59,8 @@ On first connect you'll paste your Northflank API token. It's validated, stored 
 | `northflank_create_addon` | **write** | Create managed addon (incurs charges) |
 | `northflank_usage_status` | meta | Usage status (free-tier meter) |
 | `northflank_request_feature` | meta | Request a missing feature |
-| `northflank_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `northflank_cancel_subscription` | meta | Cancel the Pro subscription |
+| `northflank_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `northflank_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

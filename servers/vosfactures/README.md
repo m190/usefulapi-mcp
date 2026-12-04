@@ -49,8 +49,8 @@ On first connect you provide an **account subdomain** (the part before .vosfactu
 | `vosfactures_update_client` | **write** | Update a client |
 | `vosfactures_usage_status` | meta | Usage status (free-tier meter) |
 | `vosfactures_request_feature` | meta | Request a missing feature |
-| `vosfactures_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `vosfactures_cancel_subscription` | meta | Cancel the Pro subscription |
+| `vosfactures_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `vosfactures_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

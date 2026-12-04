@@ -46,8 +46,8 @@ On first connect you provide the **client_id** and **client_secret** of the Exel
 | `exely_get_daily_occupancy` | read | Get daily occupancy |
 | `exely_usage_status` | meta | Usage status (free-tier meter) |
 | `exely_request_feature` | meta | Request a missing feature |
-| `exely_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `exely_cancel_subscription` | meta | Cancel the Pro subscription |
+| `exely_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `exely_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

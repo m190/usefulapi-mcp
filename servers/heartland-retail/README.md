@@ -51,8 +51,8 @@ On first connect you provide a **store subdomain** (the part before `.retail.hea
 | `heartlandretail_get_gift_card` | read | Get gift card |
 | `heartlandretail_usage_status` | meta | Usage status (free-tier meter) |
 | `heartlandretail_request_feature` | meta | Request a missing feature |
-| `heartlandretail_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `heartlandretail_cancel_subscription` | meta | Cancel the Pro subscription |
+| `heartlandretail_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `heartlandretail_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

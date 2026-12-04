@@ -48,8 +48,8 @@ On first connect you provide an **A2X public API token** (User Settings → Publ
 | `a2xaccounting_run_subledger_query` | read | Run a subledger query |
 | `a2xaccounting_usage_status` | meta | Usage status (free-tier meter) |
 | `a2xaccounting_request_feature` | meta | Request a missing feature |
-| `a2xaccounting_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `a2xaccounting_cancel_subscription` | meta | Cancel the Pro subscription |
+| `a2xaccounting_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `a2xaccounting_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -44,8 +44,8 @@ On first connect you provide a **Maintainly personal access token** (Settings â†
 | `maintainly_create_work_request` | **write** | Report a work request |
 | `maintainly_usage_status` | meta | Usage status (free-tier meter) |
 | `maintainly_request_feature` | meta | Request a missing feature |
-| `maintainly_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `maintainly_cancel_subscription` | meta | Cancel the Pro subscription |
+| `maintainly_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `maintainly_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

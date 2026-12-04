@@ -71,8 +71,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `sevdesk_mark_invoice_sent` | **write** | Mark a draft invoice as sent |
 | `sevdesk_usage_status` | meta | Usage status (free-tier meter) |
 | `sevdesk_request_feature` | meta | Request a missing feature |
-| `sevdesk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sevdesk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sevdesk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sevdesk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

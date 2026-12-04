@@ -49,8 +49,8 @@ On first connect you provide your **D4Sign tokenAPI** and, only if your account 
 | `d4sign_cancel_document` | **write** | Cancel a document |
 | `d4sign_usage_status` | meta | Usage status (free-tier meter) |
 | `d4sign_request_feature` | meta | Request a missing feature |
-| `d4sign_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `d4sign_cancel_subscription` | meta | Cancel the Pro subscription |
+| `d4sign_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `d4sign_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

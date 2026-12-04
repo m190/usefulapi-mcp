@@ -52,8 +52,8 @@ On first connect you provide a **Nectar CRM Public Token** (Nectar CRM → Confi
 | `nectarcrm_upsert_contact` | **write** | Create or update a contact |
 | `nectarcrm_usage_status` | meta | Usage status (free-tier meter) |
 | `nectarcrm_request_feature` | meta | Request a missing feature |
-| `nectarcrm_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `nectarcrm_cancel_subscription` | meta | Cancel the Pro subscription |
+| `nectarcrm_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nectarcrm_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -40,8 +40,8 @@ On first connect you provide an **SMS.to API key** (API settings in your SMS.to 
 | `smsto_send_sms` | **write** | Send SMS |
 | `smsto_usage_status` | meta | Usage status (free-tier meter) |
 | `smsto_request_feature` | meta | Request a missing feature |
-| `smsto_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `smsto_cancel_subscription` | meta | Cancel the Pro subscription |
+| `smsto_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `smsto_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

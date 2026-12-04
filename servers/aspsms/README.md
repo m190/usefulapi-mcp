@@ -39,8 +39,8 @@ On first connect you provide your **ASPSMS Userkey** and **ASPSMS password** (th
 | `aspsms_unlock_originator` | **write** | Unlock originator |
 | `aspsms_usage_status` | meta | Usage status (free-tier meter) |
 | `aspsms_request_feature` | meta | Request a missing feature |
-| `aspsms_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `aspsms_cancel_subscription` | meta | Cancel the Pro subscription |
+| `aspsms_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `aspsms_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

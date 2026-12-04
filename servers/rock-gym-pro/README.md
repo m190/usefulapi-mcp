@@ -54,8 +54,8 @@ On first connect you provide your **API username**, **API key** (created by a Cl
 | `rockgympro_get_event_widget_events` | read | Get event widget events |
 | `rockgympro_usage_status` | meta | Usage status (free-tier meter) |
 | `rockgympro_request_feature` | meta | Request a missing feature |
-| `rockgympro_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `rockgympro_cancel_subscription` | meta | Cancel the Pro subscription |
+| `rockgympro_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rockgympro_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

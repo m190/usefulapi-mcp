@@ -44,8 +44,8 @@ On first connect you provide your **shop domain** (for example `myshop.com`), th
 | `merchantpro_set_order_status` | **write** | Change order status |
 | `merchantpro_usage_status` | meta | Usage status (free-tier meter) |
 | `merchantpro_request_feature` | meta | Request a missing feature |
-| `merchantpro_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `merchantpro_cancel_subscription` | meta | Cancel the Pro subscription |
+| `merchantpro_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `merchantpro_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

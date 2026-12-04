@@ -54,8 +54,8 @@ On first connect you provide a **PriceLabs Customer API key** from Account Setti
 | `pricelabs_accept_nudge` | **write** | Accept a nudge |
 | `pricelabs_usage_status` | meta | Usage status (free-tier meter) |
 | `pricelabs_request_feature` | meta | Request a missing feature |
-| `pricelabs_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `pricelabs_cancel_subscription` | meta | Cancel the Pro subscription |
+| `pricelabs_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pricelabs_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

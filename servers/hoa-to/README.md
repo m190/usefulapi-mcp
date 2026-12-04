@@ -59,8 +59,8 @@ On first connect you provide your **HOA.to API key** (create it under **Integrat
 | `hoato_list_announcements` | read | List announcements |
 | `hoato_usage_status` | meta | Usage status (free-tier meter) |
 | `hoato_request_feature` | meta | Request a missing feature |
-| `hoato_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `hoato_cancel_subscription` | meta | Cancel the Pro subscription |
+| `hoato_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hoato_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

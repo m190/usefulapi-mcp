@@ -48,8 +48,8 @@ On first connect you provide a **ShipsGo API token** (ShipsGo dashboard → **Sh
 | `shipsgo_delete_air_shipment` | **write** | Delete an air shipment |
 | `shipsgo_usage_status` | meta | Usage status (free-tier meter) |
 | `shipsgo_request_feature` | meta | Request a missing feature |
-| `shipsgo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shipsgo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shipsgo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shipsgo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

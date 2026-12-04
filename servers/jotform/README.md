@@ -52,8 +52,8 @@ On first connect you provide your **Jotform API key** (My Account → API) and y
 | `jotform_clone_form` | **write** | Clone a form |
 | `jotform_usage_status` | meta | Usage status (free-tier meter) |
 | `jotform_request_feature` | meta | Request a missing feature |
-| `jotform_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `jotform_cancel_subscription` | meta | Cancel the Pro subscription |
+| `jotform_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `jotform_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

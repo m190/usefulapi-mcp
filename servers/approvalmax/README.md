@@ -43,8 +43,8 @@ On first connect you sign in to ApprovalMax and approve access. The server valid
 | `approvalmax_submit_request` | **write** | Submit request for approval |
 | `approvalmax_usage_status` | meta | Usage status (free-tier meter) |
 | `approvalmax_request_feature` | meta | Request a missing feature |
-| `approvalmax_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `approvalmax_cancel_subscription` | meta | Cancel the Pro subscription |
+| `approvalmax_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `approvalmax_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

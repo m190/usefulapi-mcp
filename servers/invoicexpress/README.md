@@ -46,8 +46,8 @@ On first connect you provide your **InvoiceXpress account name** (the `acme` in 
 | `invoicexpress_get_client_balance` | read | Get a client balance |
 | `invoicexpress_usage_status` | meta | Usage status (free-tier meter) |
 | `invoicexpress_request_feature` | meta | Request a missing feature |
-| `invoicexpress_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `invoicexpress_cancel_subscription` | meta | Cancel the Pro subscription |
+| `invoicexpress_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `invoicexpress_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

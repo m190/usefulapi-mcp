@@ -42,8 +42,8 @@ On first connect you provide a **Jostle Tasks API token** (open Tasks in Jostle 
 | `jostle_add_task_comment` | **write** | Comment on a task |
 | `jostle_usage_status` | meta | Usage status (free-tier meter) |
 | `jostle_request_feature` | meta | Request a missing feature |
-| `jostle_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `jostle_cancel_subscription` | meta | Cancel the Pro subscription |
+| `jostle_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `jostle_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

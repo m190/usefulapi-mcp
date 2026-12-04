@@ -56,8 +56,8 @@ On first connect you provide your **Quentn system address** (the part before .qu
 | `quentn_move_opportunity` | **write** | Move, win or lose an opportunity |
 | `quentn_usage_status` | meta | Usage status (free-tier meter) |
 | `quentn_request_feature` | meta | Request a missing feature |
-| `quentn_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `quentn_cancel_subscription` | meta | Cancel the Pro subscription |
+| `quentn_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `quentn_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

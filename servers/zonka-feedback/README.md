@@ -56,8 +56,8 @@ On first connect you provide a **data centre** (US or EU) and a **Zonka Feedback
 | `zonka_list_distribution_logs` | read | List distribution logs |
 | `zonka_usage_status` | meta | Usage status (free-tier meter) |
 | `zonka_request_feature` | meta | Request a missing feature |
-| `zonka_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `zonka_cancel_subscription` | meta | Cancel the Pro subscription |
+| `zonka_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zonka_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -46,8 +46,8 @@ On first connect you enter your **BambooHR subdomain** (the part before .bambooh
 | `bamboohr_list_job_applications` | read | List job applications |
 | `bamboohr_usage_status` | meta | Usage status (free-tier meter) |
 | `bamboohr_request_feature` | meta | Request a missing feature |
-| `bamboohr_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bamboohr_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bamboohr_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bamboohr_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

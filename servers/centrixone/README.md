@@ -41,8 +41,8 @@ On first connect you provide your **CentrixOne account number and API key**, whi
 | `centrixone_upsert_contact` | **write** | Add or edit a contact |
 | `centrixone_usage_status` | meta | Usage status (free-tier meter) |
 | `centrixone_request_feature` | meta | Request a missing feature |
-| `centrixone_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `centrixone_cancel_subscription` | meta | Cancel the Pro subscription |
+| `centrixone_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `centrixone_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

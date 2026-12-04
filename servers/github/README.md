@@ -56,8 +56,8 @@ On first connect you provide a **GitHub personal access token** (Settings → De
 | `github_update_issue` | **write** | Update an issue |
 | `github_usage_status` | meta | Usage status (free-tier meter) |
 | `github_request_feature` | meta | Request a missing feature |
-| `github_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `github_cancel_subscription` | meta | Cancel the Pro subscription |
+| `github_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `github_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

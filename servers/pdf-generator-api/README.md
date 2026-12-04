@@ -44,8 +44,8 @@ On first connect you provide your **API key** and **API secret** (Settings → A
 | `pdfgeneratorapi_convert_url_to_pdf` | **write** | Convert web page to PDF |
 | `pdfgeneratorapi_usage_status` | meta | Usage status (free-tier meter) |
 | `pdfgeneratorapi_request_feature` | meta | Request a missing feature |
-| `pdfgeneratorapi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `pdfgeneratorapi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `pdfgeneratorapi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pdfgeneratorapi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

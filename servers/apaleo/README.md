@@ -49,8 +49,8 @@ On first connect you provide your **apaleo client id** and **client secret**, fr
 | `apaleo_get_invoice` | read | Get an invoice |
 | `apaleo_usage_status` | meta | Usage status (free-tier meter) |
 | `apaleo_request_feature` | meta | Request a missing feature |
-| `apaleo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `apaleo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `apaleo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `apaleo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

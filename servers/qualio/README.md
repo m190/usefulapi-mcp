@@ -62,8 +62,8 @@ On first connect you provide a **Qualio Developer API token** (Admin settings â†
 | `qualio_list_tags` | read | List tags |
 | `qualio_usage_status` | meta | Usage status (free-tier meter) |
 | `qualio_request_feature` | meta | Request a missing feature |
-| `qualio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `qualio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `qualio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `qualio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

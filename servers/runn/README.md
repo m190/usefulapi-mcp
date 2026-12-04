@@ -48,8 +48,8 @@ On first connect you provide your **Runn API token** (an account administrator c
 | `runn_log_time` | **write** | Log time |
 | `runn_usage_status` | meta | Usage status (free-tier meter) |
 | `runn_request_feature` | meta | Request a missing feature |
-| `runn_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `runn_cancel_subscription` | meta | Cancel the Pro subscription |
+| `runn_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `runn_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

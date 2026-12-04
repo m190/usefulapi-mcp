@@ -44,8 +44,8 @@ On first connect you provide a **Eurosender API key** and an **environment** (Pr
 | `eurosender_get_order_labels` | read | Get shipping labels |
 | `eurosender_usage_status` | meta | Usage status (free-tier meter) |
 | `eurosender_request_feature` | meta | Request a missing feature |
-| `eurosender_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `eurosender_cancel_subscription` | meta | Cancel the Pro subscription |
+| `eurosender_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `eurosender_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

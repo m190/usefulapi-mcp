@@ -49,8 +49,8 @@ On first connect you provide your **Humanforce tenant** (the part before `.human
 | `humanforce_list_leave_requests` | read | List leave requests |
 | `humanforce_usage_status` | meta | Usage status (free-tier meter) |
 | `humanforce_request_feature` | meta | Request a missing feature |
-| `humanforce_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `humanforce_cancel_subscription` | meta | Cancel the Pro subscription |
+| `humanforce_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `humanforce_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

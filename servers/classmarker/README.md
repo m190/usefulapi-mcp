@@ -49,8 +49,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `classmarker_update_question` | **write** | Update a question |
 | `classmarker_usage_status` | meta | Usage status (free-tier meter) |
 | `classmarker_request_feature` | meta | Request a missing feature |
-| `classmarker_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `classmarker_cancel_subscription` | meta | Cancel the Pro subscription |
+| `classmarker_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `classmarker_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

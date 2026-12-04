@@ -62,8 +62,8 @@ scoped to you — no keys in config files.
 | `parabol_graphql` | **write** | Run a GraphQL operation (query or mutation) |
 | `parabol_usage_status` | meta | Usage status (free-tier meter) |
 | `parabol_request_feature` | meta | Request a missing feature |
-| `parabol_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `parabol_cancel_subscription` | meta | Cancel the Pro subscription |
+| `parabol_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `parabol_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

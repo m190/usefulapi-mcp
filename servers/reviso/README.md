@@ -58,8 +58,8 @@ On first connect you provide an **Agreement Grant Token**: a Reviso Superuser op
 | `reviso_create_draft_invoice` | **write** | Create a draft sales invoice |
 | `reviso_usage_status` | meta | Usage status (free-tier meter) |
 | `reviso_request_feature` | meta | Request a missing feature |
-| `reviso_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `reviso_cancel_subscription` | meta | Cancel the Pro subscription |
+| `reviso_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `reviso_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

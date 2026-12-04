@@ -55,8 +55,8 @@ On first connect you provide your **Kobiyi API key** (Settings → API / ERP Int
 | `kobiyi_list_exchange_rates` | read | List exchange rates |
 | `kobiyi_usage_status` | meta | Usage status (free-tier meter) |
 | `kobiyi_request_feature` | meta | Request a missing feature |
-| `kobiyi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `kobiyi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `kobiyi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `kobiyi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

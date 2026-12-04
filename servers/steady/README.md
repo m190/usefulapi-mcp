@@ -40,8 +40,8 @@ On first connect you provide your **Steady API key** (found in the publication's
 | `steady_list_newsletter_subscribers` | read | List newsletter subscribers |
 | `steady_usage_status` | meta | Usage status (free-tier meter) |
 | `steady_request_feature` | meta | Request a missing feature |
-| `steady_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `steady_cancel_subscription` | meta | Cancel the Pro subscription |
+| `steady_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `steady_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

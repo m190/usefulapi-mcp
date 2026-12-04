@@ -62,8 +62,8 @@ On first connect you provide your **ShipStation API Key** and **API Secret** (Se
 | `shipstation_list_tags` | read | List tags |
 | `shipstation_usage_status` | meta | Usage status (free-tier meter) |
 | `shipstation_request_feature` | meta | Request a missing feature |
-| `shipstation_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shipstation_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shipstation_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shipstation_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

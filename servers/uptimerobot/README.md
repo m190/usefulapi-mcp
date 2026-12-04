@@ -50,8 +50,8 @@ On first connect you provide your **UptimeRobot API key** (Integrations & API â†
 | `uptimerobot_start_monitor` | **write** | Start monitor |
 | `uptimerobot_usage_status` | meta | Usage status (free-tier meter) |
 | `uptimerobot_request_feature` | meta | Request a missing feature |
-| `uptimerobot_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `uptimerobot_cancel_subscription` | meta | Cancel the Pro subscription |
+| `uptimerobot_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `uptimerobot_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

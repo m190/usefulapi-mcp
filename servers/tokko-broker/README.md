@@ -41,8 +41,8 @@ On first connect you provide an **agency API key** (MI EMPRESA → PERMISOS in T
 | `tokkobroker_get_contact` | read | Get contact |
 | `tokkobroker_usage_status` | meta | Usage status (free-tier meter) |
 | `tokkobroker_request_feature` | meta | Request a missing feature |
-| `tokkobroker_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tokkobroker_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tokkobroker_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tokkobroker_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

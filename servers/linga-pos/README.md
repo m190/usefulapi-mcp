@@ -43,8 +43,8 @@ On first connect you provide your **Linga POS Developer API key**, created in Li
 | `lingapos_get_sale` | read | Get a sale |
 | `lingapos_usage_status` | meta | Usage status (free-tier meter) |
 | `lingapos_request_feature` | meta | Request a missing feature |
-| `lingapos_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `lingapos_cancel_subscription` | meta | Cancel the Pro subscription |
+| `lingapos_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `lingapos_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

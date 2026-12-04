@@ -46,8 +46,8 @@ On first connect you provide a **Salsa Engage organization API token** (Salsa En
 | `salsa_upsert_supporters` | **write** | Create or update supporters |
 | `salsa_usage_status` | meta | Usage status (free-tier meter) |
 | `salsa_request_feature` | meta | Request a missing feature |
-| `salsa_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `salsa_cancel_subscription` | meta | Cancel the Pro subscription |
+| `salsa_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `salsa_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

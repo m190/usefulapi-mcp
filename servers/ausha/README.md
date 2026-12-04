@@ -52,8 +52,8 @@ On first connect you provide an Ausha **public API token** (Ausha manager → My
 | `ausha_remove_podcast_from_playlist` | **write** | Remove an episode from a playlist |
 | `ausha_usage_status` | meta | Usage status (free-tier meter) |
 | `ausha_request_feature` | meta | Request a missing feature |
-| `ausha_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ausha_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ausha_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ausha_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

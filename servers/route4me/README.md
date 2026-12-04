@@ -55,8 +55,8 @@ On first connect you provide a **Route4Me API key** (account settings). The serv
 | `route4me_create_address` | **write** | Create an address |
 | `route4me_usage_status` | meta | Usage status (free-tier meter) |
 | `route4me_request_feature` | meta | Request a missing feature |
-| `route4me_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `route4me_cancel_subscription` | meta | Cancel the Pro subscription |
+| `route4me_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `route4me_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

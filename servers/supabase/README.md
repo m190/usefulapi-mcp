@@ -54,8 +54,8 @@ On first connect you provide a **Supabase personal access token** (sbp_…) from
 | `supabase_restart_project` | **write** | Restart a project |
 | `supabase_usage_status` | meta | Usage status (free-tier meter) |
 | `supabase_request_feature` | meta | Request a missing feature |
-| `supabase_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `supabase_cancel_subscription` | meta | Cancel the Pro subscription |
+| `supabase_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `supabase_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

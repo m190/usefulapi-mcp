@@ -57,8 +57,8 @@ On first connect you provide the **instance name** (for empresa.chainlink.mx, en
 | `chainlinkwms_update_product` | **write** | Update a product |
 | `chainlinkwms_usage_status` | meta | Usage status (free-tier meter) |
 | `chainlinkwms_request_feature` | meta | Request a missing feature |
-| `chainlinkwms_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `chainlinkwms_cancel_subscription` | meta | Cancel the Pro subscription |
+| `chainlinkwms_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `chainlinkwms_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -47,8 +47,8 @@ On first connect you provide an **Axiom API token** (an Advanced token, created 
 | `axiom_create_annotation` | **write** | Create annotation |
 | `axiom_usage_status` | meta | Usage status (free-tier meter) |
 | `axiom_request_feature` | meta | Request a missing feature |
-| `axiom_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `axiom_cancel_subscription` | meta | Cancel the Pro subscription |
+| `axiom_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `axiom_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

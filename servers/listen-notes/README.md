@@ -61,8 +61,8 @@ On first connect you provide **Listen Notes API key** (Listen Notes API dashboar
 | `listennotes_add_playlist_item` | **write** | Add an item to a playlist |
 | `listennotes_usage_status` | meta | Usage status (free-tier meter) |
 | `listennotes_request_feature` | meta | Request a missing feature |
-| `listennotes_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `listennotes_cancel_subscription` | meta | Cancel the Pro subscription |
+| `listennotes_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `listennotes_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

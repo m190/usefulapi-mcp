@@ -43,8 +43,8 @@ per-user, and scoped to you — no keys in config files.
 | `falai_cancel_request` | **write** | Cancel request |
 | `falai_usage_status` | meta | Usage status (free-tier meter) |
 | `falai_request_feature` | meta | Request a missing feature |
-| `falai_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `falai_cancel_subscription` | meta | Cancel the Pro subscription |
+| `falai_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `falai_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

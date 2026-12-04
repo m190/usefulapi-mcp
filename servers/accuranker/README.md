@@ -45,8 +45,8 @@ On first connect you provide your **AccuRanker Read API token** (from your AccuR
 | `accuranker_list_filters` | read | List filter names |
 | `accuranker_usage_status` | meta | Usage status (free-tier meter) |
 | `accuranker_request_feature` | meta | Request a missing feature |
-| `accuranker_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `accuranker_cancel_subscription` | meta | Cancel the Pro subscription |
+| `accuranker_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `accuranker_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

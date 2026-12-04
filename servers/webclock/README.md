@@ -51,8 +51,8 @@ On first connect you provide your **WebClock Client ID**, **WebClock API usernam
 | `webclock_list_job_functions` | read | List job functions |
 | `webclock_usage_status` | meta | Usage status (free-tier meter) |
 | `webclock_request_feature` | meta | Request a missing feature |
-| `webclock_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `webclock_cancel_subscription` | meta | Cancel the Pro subscription |
+| `webclock_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `webclock_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

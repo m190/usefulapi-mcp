@@ -38,8 +38,8 @@ On first connect you provide the **instance name** (the part before `.ministrypl
 | `ministryplatform_list_events` | read | List events |
 | `ministryplatform_usage_status` | meta | Usage status (free-tier meter) |
 | `ministryplatform_request_feature` | meta | Request a missing feature |
-| `ministryplatform_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ministryplatform_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ministryplatform_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ministryplatform_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

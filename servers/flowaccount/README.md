@@ -58,8 +58,8 @@ On first connect you provide the **client ID** and **client secret** that FlowAc
 | `flowaccount_list_bank_accounts` | read | List bank accounts |
 | `flowaccount_usage_status` | meta | Usage status (free-tier meter) |
 | `flowaccount_request_feature` | meta | Request a missing feature |
-| `flowaccount_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `flowaccount_cancel_subscription` | meta | Cancel the Pro subscription |
+| `flowaccount_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `flowaccount_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

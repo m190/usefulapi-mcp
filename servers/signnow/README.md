@@ -49,8 +49,8 @@ On first connect you provide a **signNow API key** (signNow API dashboard → Ap
 | `signnow_list_template_copies` | read | List documents created from a template |
 | `signnow_usage_status` | meta | Usage status (free-tier meter) |
 | `signnow_request_feature` | meta | Request a missing feature |
-| `signnow_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `signnow_cancel_subscription` | meta | Cancel the Pro subscription |
+| `signnow_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `signnow_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

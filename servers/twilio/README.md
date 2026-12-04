@@ -47,8 +47,8 @@ On first connect you provide your **Account SID** (starts with AC) and **Auth To
 | `twilio_get_usage_records` | read | Get usage records |
 | `twilio_usage_status` | meta | Usage status (free-tier meter) |
 | `twilio_request_feature` | meta | Request a missing feature |
-| `twilio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `twilio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `twilio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `twilio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

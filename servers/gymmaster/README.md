@@ -43,8 +43,8 @@ On first connect you provide your **club name** (the `yourclub` part of yourclub
 | `gymmaster_get_dashboard` | read | Get a dashboard widget |
 | `gymmaster_usage_status` | meta | Usage status (free-tier meter) |
 | `gymmaster_request_feature` | meta | Request a missing feature |
-| `gymmaster_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `gymmaster_cancel_subscription` | meta | Cancel the Pro subscription |
+| `gymmaster_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `gymmaster_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

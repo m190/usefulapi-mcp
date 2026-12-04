@@ -52,8 +52,8 @@ On first connect you provide an **Invoicetronic API key** (Dashboard → **API k
 | `invoicetronic_list_webhook_history` | read | List webhook deliveries |
 | `invoicetronic_usage_status` | meta | Usage status (free-tier meter) |
 | `invoicetronic_request_feature` | meta | Request a missing feature |
-| `invoicetronic_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `invoicetronic_cancel_subscription` | meta | Cancel the Pro subscription |
+| `invoicetronic_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `invoicetronic_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

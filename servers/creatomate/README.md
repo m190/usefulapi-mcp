@@ -44,8 +44,8 @@ On first connect you provide a **Creatomate project API key** from Creatomate un
 | `creatomate_get_feed_sample` | read | Get feed sample rows |
 | `creatomate_usage_status` | meta | Usage status (free-tier meter) |
 | `creatomate_request_feature` | meta | Request a missing feature |
-| `creatomate_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `creatomate_cancel_subscription` | meta | Cancel the Pro subscription |
+| `creatomate_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `creatomate_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

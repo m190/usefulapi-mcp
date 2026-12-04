@@ -60,8 +60,8 @@ On first connect you provide a **Shippo API token** (Shippo → API settings; a 
 | `shippo_create_refund` | **write** | WRITE: request a postage refund |
 | `shippo_usage_status` | meta | Usage status (free-tier meter) |
 | `shippo_request_feature` | meta | Request a missing feature |
-| `shippo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shippo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shippo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shippo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

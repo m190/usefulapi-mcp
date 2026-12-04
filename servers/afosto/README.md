@@ -49,8 +49,8 @@ On first connect you provide an **Afosto API key** (Afosto → Settings → API)
 | `afosto_get_parcel` | read | Get parcel |
 | `afosto_usage_status` | meta | Usage status (free-tier meter) |
 | `afosto_request_feature` | meta | Request a missing feature |
-| `afosto_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `afosto_cancel_subscription` | meta | Cancel the Pro subscription |
+| `afosto_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `afosto_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

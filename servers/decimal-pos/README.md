@@ -57,8 +57,8 @@ On first connect you provide a **Decimal POS API key** from the back office, in 
 | `decimalpos_list_payment_terms` | read | List payment terms |
 | `decimalpos_usage_status` | meta | Usage status (free-tier meter) |
 | `decimalpos_request_feature` | meta | Request a missing feature |
-| `decimalpos_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `decimalpos_cancel_subscription` | meta | Cancel the Pro subscription |
+| `decimalpos_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `decimalpos_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

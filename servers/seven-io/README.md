@@ -55,8 +55,8 @@ On first connect you provide a **seven.io API key** (Developer area at dashboard
 | `sevenio_send_sms` | **write** | Send SMS |
 | `sevenio_usage_status` | meta | Usage status (free-tier meter) |
 | `sevenio_request_feature` | meta | Request a missing feature |
-| `sevenio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sevenio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sevenio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sevenio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

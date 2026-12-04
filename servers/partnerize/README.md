@@ -51,8 +51,8 @@ On first connect you provide a **User Application Key**, a **User API key** and 
 | `partnerize_update_tracking_link` | **write** | Update a tracking link |
 | `partnerize_usage_status` | meta | Usage status (free-tier meter) |
 | `partnerize_request_feature` | meta | Request a missing feature |
-| `partnerize_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `partnerize_cancel_subscription` | meta | Cancel the Pro subscription |
+| `partnerize_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `partnerize_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -60,8 +60,8 @@ On first connect you provide your **Content Snare personal access token** (it st
 | `contentsnare_run_integration_actions` | **write** | Run integration actions of a request |
 | `contentsnare_usage_status` | meta | Usage status (free-tier meter) |
 | `contentsnare_request_feature` | meta | Request a missing feature |
-| `contentsnare_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `contentsnare_cancel_subscription` | meta | Cancel the Pro subscription |
+| `contentsnare_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `contentsnare_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

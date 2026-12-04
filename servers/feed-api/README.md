@@ -47,8 +47,8 @@ On first connect you provide a **Feed API reseller API key**, which starts with 
 | `feedapi_list_order_cancellations` | read | List item cancellations |
 | `feedapi_usage_status` | meta | Usage status (free-tier meter) |
 | `feedapi_request_feature` | meta | Request a missing feature |
-| `feedapi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `feedapi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `feedapi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `feedapi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

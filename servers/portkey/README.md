@@ -54,8 +54,8 @@ validated, stored per-user, and scoped to you — no keys in config files.
 | `portkey_create_feedback` | **write** | Create feedback |
 | `portkey_usage_status` | meta | Usage status (free-tier meter) |
 | `portkey_request_feature` | meta | Request a missing feature |
-| `portkey_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `portkey_cancel_subscription` | meta | Cancel the Pro subscription |
+| `portkey_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `portkey_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

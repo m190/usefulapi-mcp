@@ -53,8 +53,8 @@ On first connect you provide a **GrowSurf REST API key** (Settings → API Keys;
 | `growsurf_update_participant` | **write** | Update participant |
 | `growsurf_usage_status` | meta | Usage status (free-tier meter) |
 | `growsurf_request_feature` | meta | Request a missing feature |
-| `growsurf_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `growsurf_cancel_subscription` | meta | Cancel the Pro subscription |
+| `growsurf_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `growsurf_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

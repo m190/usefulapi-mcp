@@ -54,8 +54,8 @@ On first connect you provide an **Upsales API key** (an admin user creates it in
 | `upsales_list_custom_fields` | read | List custom fields |
 | `upsales_usage_status` | meta | Usage status (free-tier meter) |
 | `upsales_request_feature` | meta | Request a missing feature |
-| `upsales_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `upsales_cancel_subscription` | meta | Cancel the Pro subscription |
+| `upsales_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `upsales_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

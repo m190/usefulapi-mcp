@@ -50,8 +50,8 @@ On first connect you provide **Podigee API key** (Podigee → My account → API
 | `podigee_get_production` | read | Get production |
 | `podigee_usage_status` | meta | Usage status (free-tier meter) |
 | `podigee_request_feature` | meta | Request a missing feature |
-| `podigee_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `podigee_cancel_subscription` | meta | Cancel the Pro subscription |
+| `podigee_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `podigee_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

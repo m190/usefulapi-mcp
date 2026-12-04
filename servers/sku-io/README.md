@@ -50,8 +50,8 @@ On first connect you provide your **SKU.io subdomain** (the app part of app.sku.
 | `sku_get_customer` | read | Get customer |
 | `sku_usage_status` | meta | Usage status (free-tier meter) |
 | `sku_request_feature` | meta | Request a missing feature |
-| `sku_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sku_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sku_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sku_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

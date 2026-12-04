@@ -50,8 +50,8 @@ On first connect you provide a **POEditor API token** (Account settings → API 
 | `poeditor_update_translations` | **write** | Update translations |
 | `poeditor_usage_status` | meta | Usage status (free-tier meter) |
 | `poeditor_request_feature` | meta | Request a missing feature |
-| `poeditor_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `poeditor_cancel_subscription` | meta | Cancel the Pro subscription |
+| `poeditor_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `poeditor_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

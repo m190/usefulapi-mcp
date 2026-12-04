@@ -63,8 +63,8 @@ On first connect you provide your **client ID** and **client secret**, which you
 | `pawoon_get_promo_report` | read | Get promo report |
 | `pawoon_usage_status` | meta | Usage status (free-tier meter) |
 | `pawoon_request_feature` | meta | Request a missing feature |
-| `pawoon_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `pawoon_cancel_subscription` | meta | Cancel the Pro subscription |
+| `pawoon_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pawoon_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

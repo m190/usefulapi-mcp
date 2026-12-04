@@ -55,8 +55,8 @@ On first connect you provide a **Qovery API token** (Qovery Console → Settings
 | `qovery_stop_application` | **write** | Stop an application |
 | `qovery_usage_status` | meta | Usage status (free-tier meter) |
 | `qovery_request_feature` | meta | Request a missing feature |
-| `qovery_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `qovery_cancel_subscription` | meta | Cancel the Pro subscription |
+| `qovery_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `qovery_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -49,8 +49,8 @@ On first connect you provide a **SmartRecruiters API key**, which an Administrat
 | `smartrecruiters_update_job` | **write** | Update job |
 | `smartrecruiters_usage_status` | meta | Usage status (free-tier meter) |
 | `smartrecruiters_request_feature` | meta | Request a missing feature |
-| `smartrecruiters_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `smartrecruiters_cancel_subscription` | meta | Cancel the Pro subscription |
+| `smartrecruiters_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `smartrecruiters_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

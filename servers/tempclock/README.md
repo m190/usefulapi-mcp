@@ -40,8 +40,8 @@ On first connect you provide a **TempClock API key** (it starts with `tc_live_`)
 | `tempclock_get_on_site_now` | read | Who is on site now |
 | `tempclock_usage_status` | meta | Usage status (free-tier meter) |
 | `tempclock_request_feature` | meta | Request a missing feature |
-| `tempclock_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tempclock_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tempclock_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tempclock_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

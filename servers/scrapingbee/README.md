@@ -48,8 +48,8 @@ On first connect you provide a **ScrapingBee API key** (ScrapingBee dashboard, u
 | `scrapingbee_vendor_credits` | read | ScrapingBee credits and concurrency |
 | `scrapingbee_usage_status` | meta | Usage status (free-tier meter) |
 | `scrapingbee_request_feature` | meta | Request a missing feature |
-| `scrapingbee_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `scrapingbee_cancel_subscription` | meta | Cancel the Pro subscription |
+| `scrapingbee_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `scrapingbee_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

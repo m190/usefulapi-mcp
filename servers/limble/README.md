@@ -54,8 +54,8 @@ On first connect you provide **Limble Client ID**, **Client Secret** and your ac
 | `limble_create_work_request` | **write** | Submit a work request |
 | `limble_usage_status` | meta | Usage status (free-tier meter) |
 | `limble_request_feature` | meta | Request a missing feature |
-| `limble_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `limble_cancel_subscription` | meta | Cancel the Pro subscription |
+| `limble_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `limble_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

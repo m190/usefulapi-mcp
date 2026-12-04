@@ -56,8 +56,8 @@ On first connect you provide an **UnderChat API token** (Integração → API p�
 | `underchat_update_contact` | **write** | Update a contact |
 | `underchat_usage_status` | meta | Usage status (free-tier meter) |
 | `underchat_request_feature` | meta | Request a missing feature |
-| `underchat_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `underchat_cancel_subscription` | meta | Cancel the Pro subscription |
+| `underchat_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `underchat_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

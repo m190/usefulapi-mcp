@@ -42,8 +42,8 @@ On first connect you provide your **Stytch project ID** and **project secret** (
 | `stytch_search_members` | read | Search B2B members |
 | `stytch_usage_status` | meta | Usage status (free-tier meter) |
 | `stytch_request_feature` | meta | Request a missing feature |
-| `stytch_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `stytch_cancel_subscription` | meta | Cancel the Pro subscription |
+| `stytch_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `stytch_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

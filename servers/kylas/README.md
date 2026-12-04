@@ -45,8 +45,8 @@ On first connect you provide a **Kylas API key** (Kylas → Settings → Integra
 | `kylas_update_lead` | **write** | Update lead |
 | `kylas_usage_status` | meta | Usage status (free-tier meter) |
 | `kylas_request_feature` | meta | Request a missing feature |
-| `kylas_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `kylas_cancel_subscription` | meta | Cancel the Pro subscription |
+| `kylas_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `kylas_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

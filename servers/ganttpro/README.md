@@ -53,8 +53,8 @@ On first connect you provide your **GanttPRO team API key**, which the team owne
 | `ganttpro_create_link` | **write** | Create a task link |
 | `ganttpro_usage_status` | meta | Usage status (free-tier meter) |
 | `ganttpro_request_feature` | meta | Request a missing feature |
-| `ganttpro_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ganttpro_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ganttpro_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ganttpro_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

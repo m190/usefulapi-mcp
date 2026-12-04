@@ -51,8 +51,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `akutehealth_get_practitioner` | read | Get practitioner |
 | `akutehealth_usage_status` | meta | Usage status (free-tier meter) |
 | `akutehealth_request_feature` | meta | Request a missing feature |
-| `akutehealth_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `akutehealth_cancel_subscription` | meta | Cancel the Pro subscription |
+| `akutehealth_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `akutehealth_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -52,8 +52,8 @@ On first connect you provide a **Yoco personal API key** (create a personal appl
 | `yoco_get_location` | read | Get a location |
 | `yoco_usage_status` | meta | Usage status (free-tier meter) |
 | `yoco_request_feature` | meta | Request a missing feature |
-| `yoco_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `yoco_cancel_subscription` | meta | Cancel the Pro subscription |
+| `yoco_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `yoco_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

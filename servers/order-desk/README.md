@@ -49,8 +49,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `orderdesk_update_inventory_item` | **write** | Update inventory item |
 | `orderdesk_usage_status` | meta | Usage status (free-tier meter) |
 | `orderdesk_request_feature` | meta | Request a missing feature |
-| `orderdesk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `orderdesk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `orderdesk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `orderdesk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

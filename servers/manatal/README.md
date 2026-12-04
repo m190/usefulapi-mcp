@@ -50,8 +50,8 @@ On first connect you provide a **Manatal Open API token** (Administration → Fe
 | `manatal_move_match_stage` | **write** | Move a match to a pipeline stage |
 | `manatal_usage_status` | meta | Usage status (free-tier meter) |
 | `manatal_request_feature` | meta | Request a missing feature |
-| `manatal_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `manatal_cancel_subscription` | meta | Cancel the Pro subscription |
+| `manatal_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `manatal_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

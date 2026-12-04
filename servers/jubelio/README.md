@@ -51,8 +51,8 @@ On first connect you provide your **Jubelio email** and **Jubelio password** (th
 | `jubelio_list_couriers` | read | List couriers |
 | `jubelio_usage_status` | meta | Usage status (free-tier meter) |
 | `jubelio_request_feature` | meta | Request a missing feature |
-| `jubelio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `jubelio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `jubelio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `jubelio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

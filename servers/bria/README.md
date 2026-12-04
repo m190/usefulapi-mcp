@@ -38,8 +38,8 @@ On first connect you provide a **Bria organization API token** (Organization man
 | `bria_remove_background` | **write** | Remove an image background |
 | `bria_usage_status` | meta | Usage status (free-tier meter) |
 | `bria_request_feature` | meta | Request a missing feature |
-| `bria_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bria_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bria_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bria_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

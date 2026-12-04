@@ -45,8 +45,8 @@ On first connect you provide a **SafetyCulture user API token** or **service use
 | `safetyculture_get_response_set` | read | Get response set |
 | `safetyculture_usage_status` | meta | Usage status (free-tier meter) |
 | `safetyculture_request_feature` | meta | Request a missing feature |
-| `safetyculture_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `safetyculture_cancel_subscription` | meta | Cancel the Pro subscription |
+| `safetyculture_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `safetyculture_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

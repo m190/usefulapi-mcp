@@ -42,8 +42,8 @@ On first connect you provide the **host name and port** of your server (the publ
 | `clickhouse_explain_query` | read | Explain a query |
 | `clickhouse_usage_status` | meta | Usage status (free-tier meter) |
 | `clickhouse_request_feature` | meta | Request a missing feature |
-| `clickhouse_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `clickhouse_cancel_subscription` | meta | Cancel the Pro subscription |
+| `clickhouse_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `clickhouse_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

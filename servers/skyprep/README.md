@@ -49,8 +49,8 @@ On first connect you provide your **SkyPrep account key** (your login domain, su
 | `skyprep_enroll_user_in_user_group` | **write** | Add a user to a user group |
 | `skyprep_usage_status` | meta | Usage status (free-tier meter) |
 | `skyprep_request_feature` | meta | Request a missing feature |
-| `skyprep_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `skyprep_cancel_subscription` | meta | Cancel the Pro subscription |
+| `skyprep_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `skyprep_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

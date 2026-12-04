@@ -57,8 +57,8 @@ On first connect you provide your company **API key** (CargoRomania â†’ Profil â
 | `cargoromania_reject_offer` | **write** | Reject or withdraw an offer |
 | `cargoromania_usage_status` | meta | Usage status (free-tier meter) |
 | `cargoromania_request_feature` | meta | Request a missing feature |
-| `cargoromania_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cargoromania_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cargoromania_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cargoromania_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -58,8 +58,8 @@ On first connect you provide a **Dialpad API key** from Admin Settings → My Co
 | `dialpad_get_number` | read | Get a Dialpad number |
 | `dialpad_usage_status` | meta | Usage status (free-tier meter) |
 | `dialpad_request_feature` | meta | Request a missing feature |
-| `dialpad_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `dialpad_cancel_subscription` | meta | Cancel the Pro subscription |
+| `dialpad_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dialpad_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

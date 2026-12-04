@@ -54,8 +54,8 @@ On first connect you provide a **Store ID** (Redo Dashboard → Settings → Dev
 | `redo_upsert_customer` | **write** | Create or update a customer |
 | `redo_usage_status` | meta | Usage status (free-tier meter) |
 | `redo_request_feature` | meta | Request a missing feature |
-| `redo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `redo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `redo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `redo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -45,8 +45,8 @@ On first connect you provide the **Region** your knowledge base is hosted in (Eu
 | `document360_publish_article` | **write** | Publish an article |
 | `document360_usage_status` | meta | Usage status (free-tier meter) |
 | `document360_request_feature` | meta | Request a missing feature |
-| `document360_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `document360_cancel_subscription` | meta | Cancel the Pro subscription |
+| `document360_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `document360_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

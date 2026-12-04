@@ -42,8 +42,8 @@ On first connect you provide a **Tenant ID** (Association Key: MemberSuite Conso
 | `membersuite_update_individual` | **write** | Update an individual |
 | `membersuite_usage_status` | meta | Usage status (free-tier meter) |
 | `membersuite_request_feature` | meta | Request a missing feature |
-| `membersuite_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `membersuite_cancel_subscription` | meta | Cancel the Pro subscription |
+| `membersuite_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `membersuite_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

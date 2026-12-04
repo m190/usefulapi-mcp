@@ -61,8 +61,8 @@ Add only the URL. Do not add an `Authorization` header or an API key to the clie
 | `clockify_set_time_off_request_status` | **write** | Approve or reject a time-off request |
 | `clockify_usage_status` | meta | Usage status (free-tier meter) |
 | `clockify_request_feature` | meta | Request a missing feature |
-| `clockify_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `clockify_cancel_subscription` | meta | Cancel the Pro subscription |
+| `clockify_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `clockify_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -45,8 +45,8 @@ On first connect you provide your **Rentlio API key**, from **Account settings â
 | `rentlio_add_reservation_note` | **write** | Add a reservation note |
 | `rentlio_usage_status` | meta | Usage status (free-tier meter) |
 | `rentlio_request_feature` | meta | Request a missing feature |
-| `rentlio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `rentlio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `rentlio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rentlio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

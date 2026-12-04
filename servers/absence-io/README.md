@@ -39,8 +39,8 @@ On first connect you provide the **key identifier (id)** and the **API key**. Cr
 | `absenceio_get_user` | read | Get user |
 | `absenceio_usage_status` | meta | Usage status (free-tier meter) |
 | `absenceio_request_feature` | meta | Request a missing feature |
-| `absenceio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `absenceio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `absenceio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `absenceio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

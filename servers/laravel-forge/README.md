@@ -60,8 +60,8 @@ On first connect you'll paste your Laravel Forge API token. It's validated, stor
 | `forge_run_certificate_action` | **write** | Enable or disable certificate |
 | `laravel_forge_usage_status` | meta | Usage status (free-tier meter) |
 | `laravel_forge_request_feature` | meta | Request a missing feature |
-| `laravel_forge_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `laravel_forge_cancel_subscription` | meta | Cancel the Pro subscription |
+| `laravel_forge_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `laravel_forge_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

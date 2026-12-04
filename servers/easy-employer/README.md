@@ -47,8 +47,8 @@ On first connect you provide your **API token and API password**, which Easy Emp
 | `easyemployer_create_leave_request` | **write** | Create a leave request |
 | `easyemployer_usage_status` | meta | Usage status (free-tier meter) |
 | `easyemployer_request_feature` | meta | Request a missing feature |
-| `easyemployer_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `easyemployer_cancel_subscription` | meta | Cancel the Pro subscription |
+| `easyemployer_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `easyemployer_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

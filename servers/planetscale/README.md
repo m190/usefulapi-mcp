@@ -48,8 +48,8 @@ On first connect you provide a **PlanetScale service token** (pscale_tkn_…) fr
 | `planetscale_create_deploy_request` | **write** | Create a deploy request |
 | `planetscale_usage_status` | meta | Usage status (free-tier meter) |
 | `planetscale_request_feature` | meta | Request a missing feature |
-| `planetscale_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `planetscale_cancel_subscription` | meta | Cancel the Pro subscription |
+| `planetscale_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `planetscale_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

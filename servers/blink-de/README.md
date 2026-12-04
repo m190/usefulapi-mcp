@@ -41,8 +41,8 @@ On first connect you provide your **Blink system name** (the first part of your 
 | `blinkde_list_planning_entries` | read | List planning entries |
 | `blinkde_usage_status` | meta | Usage status (free-tier meter) |
 | `blinkde_request_feature` | meta | Request a missing feature |
-| `blinkde_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `blinkde_cancel_subscription` | meta | Cancel the Pro subscription |
+| `blinkde_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `blinkde_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

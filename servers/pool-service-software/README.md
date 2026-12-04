@@ -67,8 +67,8 @@ On first connect you provide a **Pool Service Software API key** (PSS → Settin
 | `pss_update_catalog_item` | **write** | Update a catalog item |
 | `pss_usage_status` | meta | Usage status (free-tier meter) |
 | `pss_request_feature` | meta | Request a missing feature |
-| `pss_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `pss_cancel_subscription` | meta | Cancel the Pro subscription |
+| `pss_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pss_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -60,8 +60,8 @@ On first connect you provide a **Campaigner API key** (your Campaigner account, 
 | `campaigner_get_workflow_stats` | read | Get workflow stats |
 | `campaigner_usage_status` | meta | Usage status (free-tier meter) |
 | `campaigner_request_feature` | meta | Request a missing feature |
-| `campaigner_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `campaigner_cancel_subscription` | meta | Cancel the Pro subscription |
+| `campaigner_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `campaigner_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

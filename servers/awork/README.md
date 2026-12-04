@@ -50,8 +50,8 @@ On first connect you provide an **awork API key** (Settings → Integrations →
 | `awork_create_time_entry` | **write** | Create a time entry |
 | `awork_usage_status` | meta | Usage status (free-tier meter) |
 | `awork_request_feature` | meta | Request a missing feature |
-| `awork_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `awork_cancel_subscription` | meta | Cancel the Pro subscription |
+| `awork_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `awork_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

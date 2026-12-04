@@ -46,8 +46,8 @@ On first connect you provide your **Addressfinder API key** and **API secret** (
 | `addressfinder_au_location_metadata` | read | AU location metadata |
 | `addressfinder_usage_status` | meta | Usage status (free-tier meter) |
 | `addressfinder_request_feature` | meta | Request a missing feature |
-| `addressfinder_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `addressfinder_cancel_subscription` | meta | Cancel the Pro subscription |
+| `addressfinder_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `addressfinder_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

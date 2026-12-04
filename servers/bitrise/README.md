@@ -54,8 +54,8 @@ On first connect you provide a **Bitrise personal access token** (in your Bitris
 | `bitrise_abort_build` | **write** | Abort a build |
 | `bitrise_usage_status` | meta | Usage status (free-tier meter) |
 | `bitrise_request_feature` | meta | Request a missing feature |
-| `bitrise_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bitrise_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bitrise_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bitrise_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

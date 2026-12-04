@@ -50,8 +50,8 @@ On first connect you provide the **client ID** and **client secret** of your yAp
 | `yappointment_update_customer` | **write** | Update a customer |
 | `yappointment_usage_status` | meta | Usage status (free-tier meter) |
 | `yappointment_request_feature` | meta | Request a missing feature |
-| `yappointment_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `yappointment_cancel_subscription` | meta | Cancel the Pro subscription |
+| `yappointment_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `yappointment_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

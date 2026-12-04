@@ -45,8 +45,8 @@ On first connect you provide **Signeasy app client ID** and **Signeasy app clien
 | `signeasy_cancel_envelope` | **write** | Cancel a signature request |
 | `signeasy_usage_status` | meta | Usage status (free-tier meter) |
 | `signeasy_request_feature` | meta | Request a missing feature |
-| `signeasy_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `signeasy_cancel_subscription` | meta | Cancel the Pro subscription |
+| `signeasy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `signeasy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

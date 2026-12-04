@@ -62,8 +62,8 @@ On first connect you provide your **bsport API key**, your **Client ID**, and a 
 | `bsport_set_client_class_pass_enabled` | **write** | Enable or disable a client pass |
 | `bsport_usage_status` | meta | Usage status (free-tier meter) |
 | `bsport_request_feature` | meta | Request a missing feature |
-| `bsport_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bsport_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bsport_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bsport_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

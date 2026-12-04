@@ -50,8 +50,8 @@ On first connect you provide a **Financial Cents personal access token** (Settin
 | `financialcents_create_project_from_template` | **write** | Create a project from a template |
 | `financialcents_usage_status` | meta | Usage status (free-tier meter) |
 | `financialcents_request_feature` | meta | Request a missing feature |
-| `financialcents_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `financialcents_cancel_subscription` | meta | Cancel the Pro subscription |
+| `financialcents_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `financialcents_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -45,8 +45,8 @@ On first connect you provide your **Reviewshake subdomain** (the yourname part o
 | `reviewshake_delete_review_sources` | **write** | Delete review sources |
 | `reviewshake_usage_status` | meta | Usage status (free-tier meter) |
 | `reviewshake_request_feature` | meta | Request a missing feature |
-| `reviewshake_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `reviewshake_cancel_subscription` | meta | Cancel the Pro subscription |
+| `reviewshake_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `reviewshake_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

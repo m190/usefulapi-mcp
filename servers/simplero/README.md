@@ -47,8 +47,8 @@ On first connect you provide a **Simplero API key** (Settings â†’ Integrations â
 | `simplero_remove_tag_from_contact` | **write** | Remove a tag from a contact |
 | `simplero_usage_status` | meta | Usage status (free-tier meter) |
 | `simplero_request_feature` | meta | Request a missing feature |
-| `simplero_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `simplero_cancel_subscription` | meta | Cancel the Pro subscription |
+| `simplero_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `simplero_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

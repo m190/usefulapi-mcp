@@ -57,8 +57,8 @@ On first connect you provide your **DaySchedule API key** (Settings → API keys
 | `dayschedule_confirm_booking` | **write** | Confirm a booking |
 | `dayschedule_usage_status` | meta | Usage status (free-tier meter) |
 | `dayschedule_request_feature` | meta | Request a missing feature |
-| `dayschedule_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `dayschedule_cancel_subscription` | meta | Cancel the Pro subscription |
+| `dayschedule_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dayschedule_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

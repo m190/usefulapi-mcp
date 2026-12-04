@@ -48,8 +48,8 @@ On first connect you provide a **Clever Cloud personal API token** (Clever Cloud
 | `clevercloud_list_instance_types` | read | List instance types |
 | `clevercloud_usage_status` | meta | Usage status (free-tier meter) |
 | `clevercloud_request_feature` | meta | Request a missing feature |
-| `clevercloud_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `clevercloud_cancel_subscription` | meta | Cancel the Pro subscription |
+| `clevercloud_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `clevercloud_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

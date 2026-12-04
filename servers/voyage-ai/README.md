@@ -42,8 +42,8 @@ On first connect you provide your **Voyage AI secret API key**, created in the V
 | `voyage_cancel_batch` | **write** | Cancel a batch |
 | `voyage_usage_status` | meta | Usage status (free-tier meter) |
 | `voyage_request_feature` | meta | Request a missing feature |
-| `voyage_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `voyage_cancel_subscription` | meta | Cancel the Pro subscription |
+| `voyage_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `voyage_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -51,8 +51,8 @@ On first connect you provide a **Kustomer API key** (Settings → Security → A
 | `kustomer_remove_conversation_tags` | **write** | Remove tags from a conversation |
 | `kustomer_usage_status` | meta | Usage status (free-tier meter) |
 | `kustomer_request_feature` | meta | Request a missing feature |
-| `kustomer_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `kustomer_cancel_subscription` | meta | Cancel the Pro subscription |
+| `kustomer_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `kustomer_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

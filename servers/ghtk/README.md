@@ -43,8 +43,8 @@ On first connect you provide your **GHTK API token** (Shop Information, account 
 | `ghtk_cancel_order` | **write** | Cancel a shipping order |
 | `ghtk_usage_status` | meta | Usage status (free-tier meter) |
 | `ghtk_request_feature` | meta | Request a missing feature |
-| `ghtk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ghtk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ghtk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ghtk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

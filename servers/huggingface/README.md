@@ -49,8 +49,8 @@ On first connect you provide a **Hugging Face User Access Token** (it starts wit
 | `huggingface_list_repo_files` | read | List repository files |
 | `huggingface_usage_status` | meta | Usage status (free-tier meter) |
 | `huggingface_request_feature` | meta | Request a missing feature |
-| `huggingface_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `huggingface_cancel_subscription` | meta | Cancel the Pro subscription |
+| `huggingface_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `huggingface_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

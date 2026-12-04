@@ -37,8 +37,8 @@ On first connect you provide your **Nivoda username** and **Nivoda password** fo
 | `nivoda_get_diamond` | read | Get a diamond |
 | `nivoda_usage_status` | meta | Usage status (free-tier meter) |
 | `nivoda_request_feature` | meta | Request a missing feature |
-| `nivoda_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `nivoda_cancel_subscription` | meta | Cancel the Pro subscription |
+| `nivoda_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nivoda_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -58,8 +58,8 @@ On first connect you provide your **Flodesk API key** (My Account → Integratio
 | `flodesk_delete_webhook` | **write** | Delete webhook |
 | `flodesk_usage_status` | meta | Usage status (free-tier meter) |
 | `flodesk_request_feature` | meta | Request a missing feature |
-| `flodesk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `flodesk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `flodesk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `flodesk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

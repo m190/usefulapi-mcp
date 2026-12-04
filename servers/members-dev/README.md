@@ -58,8 +58,8 @@ On first connect you provide a **Members.dev API key** (Members.dev dashboard â†
 | `membersdev_update_member` | **write** | Update member |
 | `membersdev_usage_status` | meta | Usage status (free-tier meter) |
 | `membersdev_request_feature` | meta | Request a missing feature |
-| `membersdev_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `membersdev_cancel_subscription` | meta | Cancel the Pro subscription |
+| `membersdev_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `membersdev_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

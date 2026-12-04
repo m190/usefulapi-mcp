@@ -48,8 +48,8 @@ On first connect you provide a **Porkbun API key** (starts with pk1_) and a **Po
 | `porkbun_delete_dns_record` | **write** | Delete DNS record |
 | `porkbun_usage_status` | meta | Usage status (free-tier meter) |
 | `porkbun_request_feature` | meta | Request a missing feature |
-| `porkbun_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `porkbun_cancel_subscription` | meta | Cancel the Pro subscription |
+| `porkbun_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `porkbun_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

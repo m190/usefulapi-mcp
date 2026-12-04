@@ -46,8 +46,8 @@ On first connect you provide at least one **NFe.io key** from the NFe.io dashboa
 | `nfeio_cancel_service_invoice` | **write** | Cancel a service invoice (NFS-e) |
 | `nfeio_usage_status` | meta | Usage status (free-tier meter) |
 | `nfeio_request_feature` | meta | Request a missing feature |
-| `nfeio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `nfeio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `nfeio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nfeio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

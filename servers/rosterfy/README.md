@@ -50,8 +50,8 @@ On first connect you provide the **account name** (`acme` for acme.rosterfy.com)
 | `rosterfy_remove_user_from_shift` | **write** | Remove a user from a shift |
 | `rosterfy_usage_status` | meta | Usage status (free-tier meter) |
 | `rosterfy_request_feature` | meta | Request a missing feature |
-| `rosterfy_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `rosterfy_cancel_subscription` | meta | Cancel the Pro subscription |
+| `rosterfy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rosterfy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

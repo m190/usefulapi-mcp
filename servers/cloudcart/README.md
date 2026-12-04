@@ -47,8 +47,8 @@ On first connect you provide your **store name** (the mystore part of mystore.cl
 | `cloudcart_update_product` | **write** | Update a product |
 | `cloudcart_usage_status` | meta | Usage status (free-tier meter) |
 | `cloudcart_request_feature` | meta | Request a missing feature |
-| `cloudcart_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cloudcart_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cloudcart_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cloudcart_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

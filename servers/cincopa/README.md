@@ -50,8 +50,8 @@ On first connect you provide a **Cincopa api_token** (Cincopa account → **API 
 | `cincopa_delete_gallery` | **write** | Delete gallery |
 | `cincopa_usage_status` | meta | Usage status (free-tier meter) |
 | `cincopa_request_feature` | meta | Request a missing feature |
-| `cincopa_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cincopa_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cincopa_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cincopa_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

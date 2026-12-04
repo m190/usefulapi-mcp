@@ -39,8 +39,8 @@ On first connect you provide your **Viva.com Client ID** and **Client Secret** (
 | `viva_create_payment_order` | **write** | Create a payment order |
 | `viva_usage_status` | meta | Usage status (free-tier meter) |
 | `viva_request_feature` | meta | Request a missing feature |
-| `viva_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `viva_cancel_subscription` | meta | Cancel the Pro subscription |
+| `viva_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `viva_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -48,8 +48,8 @@ Connect with your Shop Boss credentials using the hosted authorization flow.
 | `shopboss_list_sources` | read | List customer sources |
 | `shopboss_usage_status` | meta | Usage status (free-tier meter) |
 | `shopboss_request_feature` | meta | Request a missing feature |
-| `shopboss_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shopboss_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shopboss_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shopboss_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

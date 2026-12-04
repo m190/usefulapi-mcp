@@ -53,8 +53,8 @@ On first connect you provide a **SproutVideo API key** (Account → API in Sprou
 | `sproutvideo_update_video` | **write** | Update a video |
 | `sproutvideo_usage_status` | meta | Usage status (free-tier meter) |
 | `sproutvideo_request_feature` | meta | Request a missing feature |
-| `sproutvideo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sproutvideo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sproutvideo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sproutvideo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

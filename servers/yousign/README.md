@@ -49,8 +49,8 @@ On first connect you provide a **Yousign API key** and choose **sandbox** or **p
 | `yousign_cancel_signature_request` | **write** | Cancel signature request |
 | `yousign_usage_status` | meta | Usage status (free-tier meter) |
 | `yousign_request_feature` | meta | Request a missing feature |
-| `yousign_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `yousign_cancel_subscription` | meta | Cancel the Pro subscription |
+| `yousign_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `yousign_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -47,8 +47,8 @@ On first connect you provide an **Ordergroove API key** (from RC3 in the Ordergr
 | `ordergroove_skip_subscription_order` | **write** | Skip a subscription order |
 | `ordergroove_usage_status` | meta | Usage status (free-tier meter) |
 | `ordergroove_request_feature` | meta | Request a missing feature |
-| `ordergroove_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ordergroove_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ordergroove_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ordergroove_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

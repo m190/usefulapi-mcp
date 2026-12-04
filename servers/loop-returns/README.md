@@ -47,8 +47,8 @@ On first connect you provide a **Loop Returns API key** (Loop Admin → Returns 
 | `loopreturns_flag_return` | **write** | Flag a return for review |
 | `loopreturns_usage_status` | meta | Usage status (free-tier meter) |
 | `loopreturns_request_feature` | meta | Request a missing feature |
-| `loopreturns_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `loopreturns_cancel_subscription` | meta | Cancel the Pro subscription |
+| `loopreturns_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `loopreturns_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -53,8 +53,8 @@ On first connect you provide a **Quendoo Connect API token** (starts with `qc_`,
 | `quendoo_ack_booking_revision` | **write** | Acknowledge a booking change |
 | `quendoo_usage_status` | meta | Usage status (free-tier meter) |
 | `quendoo_request_feature` | meta | Request a missing feature |
-| `quendoo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `quendoo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `quendoo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `quendoo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

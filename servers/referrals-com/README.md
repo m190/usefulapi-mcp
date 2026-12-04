@@ -50,8 +50,8 @@ On first connect you provide your **Referrals.com API key** (in the Referrals.co
 | `referrals_com_get_lander` | read | Get lander settings |
 | `referrals_com_usage_status` | meta | Usage status (free-tier meter) |
 | `referrals_com_request_feature` | meta | Request a missing feature |
-| `referrals_com_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `referrals_com_cancel_subscription` | meta | Cancel the Pro subscription |
+| `referrals_com_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `referrals_com_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

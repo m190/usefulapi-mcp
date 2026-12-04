@@ -53,8 +53,8 @@ On first connect you provide a **Sleekplan API key** (Settings → Developer). T
 | `sleekplan_create_update` | **write** | Create a changelog update |
 | `sleekplan_usage_status` | meta | Usage status (free-tier meter) |
 | `sleekplan_request_feature` | meta | Request a missing feature |
-| `sleekplan_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sleekplan_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sleekplan_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sleekplan_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

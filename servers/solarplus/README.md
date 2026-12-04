@@ -40,8 +40,8 @@ On first connect you provide a **SolarPlus API token**, which you create at go.s
 | `solarplus_update_contact` | **write** | Update a contact |
 | `solarplus_usage_status` | meta | Usage status (free-tier meter) |
 | `solarplus_request_feature` | meta | Request a missing feature |
-| `solarplus_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `solarplus_cancel_subscription` | meta | Cancel the Pro subscription |
+| `solarplus_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `solarplus_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -57,8 +57,8 @@ On first connect you provide the **client ID** and **client secret** of an appli
 | `apicbase_global_search` | read | Search the library |
 | `apicbase_usage_status` | meta | Usage status (free-tier meter) |
 | `apicbase_request_feature` | meta | Request a missing feature |
-| `apicbase_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `apicbase_cancel_subscription` | meta | Cancel the Pro subscription |
+| `apicbase_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `apicbase_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

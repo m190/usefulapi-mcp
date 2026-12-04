@@ -53,8 +53,8 @@ On first connect you provide an **Addigy API v2 key** (Account → Integrations 
 | `addigy_add_ticket_note` | **write** | Add a note to a ticket |
 | `addigy_usage_status` | meta | Usage status (free-tier meter) |
 | `addigy_request_feature` | meta | Request a missing feature |
-| `addigy_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `addigy_cancel_subscription` | meta | Cancel the Pro subscription |
+| `addigy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `addigy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

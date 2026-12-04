@@ -44,8 +44,8 @@ On first connect you provide your **API key id** (`key_…`) and your **API key 
 | `recommand_mark_document_read` | **write** | Mark a document as read |
 | `recommand_usage_status` | meta | Usage status (free-tier meter) |
 | `recommand_request_feature` | meta | Request a missing feature |
-| `recommand_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `recommand_cancel_subscription` | meta | Cancel the Pro subscription |
+| `recommand_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `recommand_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

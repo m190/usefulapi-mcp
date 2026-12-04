@@ -53,8 +53,8 @@ On first connect you provide a **Billingo API key** (app.billingo.hu/api-key). Y
 | `billingo_update_product` | **write** | Update a product |
 | `billingo_usage_status` | meta | Usage status (free-tier meter) |
 | `billingo_request_feature` | meta | Request a missing feature |
-| `billingo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `billingo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `billingo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `billingo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

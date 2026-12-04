@@ -48,8 +48,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `abstractapi_convert_time` | read | Convert time between locations |
 | `abstractapi_usage_status` | meta | Usage status (free-tier meter) |
 | `abstractapi_request_feature` | meta | Request a missing feature |
-| `abstractapi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `abstractapi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `abstractapi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `abstractapi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

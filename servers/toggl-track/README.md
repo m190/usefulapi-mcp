@@ -49,8 +49,8 @@ On first connect you provide a **Toggl Track API token** (Profile settings in To
 | `toggl_create_tag` | **write** | Create a tag |
 | `toggl_usage_status` | meta | Usage status (free-tier meter) |
 | `toggl_request_feature` | meta | Request a missing feature |
-| `toggl_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `toggl_cancel_subscription` | meta | Cancel the Pro subscription |
+| `toggl_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `toggl_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

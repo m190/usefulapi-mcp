@@ -40,8 +40,8 @@ On first connect you provide your **CompanyId** (the Woffu company number) and a
 | `woffu_list_offices` | read | List offices |
 | `woffu_usage_status` | meta | Usage status (free-tier meter) |
 | `woffu_request_feature` | meta | Request a missing feature |
-| `woffu_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `woffu_cancel_subscription` | meta | Cancel the Pro subscription |
+| `woffu_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `woffu_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

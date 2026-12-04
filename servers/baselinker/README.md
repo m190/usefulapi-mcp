@@ -50,8 +50,8 @@ On first connect you provide a **BaseLinker API token** (BaseLinker panel: My ac
 | `baselinker_update_inventory_stock` | **write** | Set catalog stock |
 | `baselinker_usage_status` | meta | Usage status (free-tier meter) |
 | `baselinker_request_feature` | meta | Request a missing feature |
-| `baselinker_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `baselinker_cancel_subscription` | meta | Cancel the Pro subscription |
+| `baselinker_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `baselinker_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

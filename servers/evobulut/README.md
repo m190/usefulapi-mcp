@@ -50,8 +50,8 @@ On first connect you provide the **Evobulut user code** and **Evobulut password*
 | `evobulut_list_leads` | read | List leads |
 | `evobulut_usage_status` | meta | Usage status (free-tier meter) |
 | `evobulut_request_feature` | meta | Request a missing feature |
-| `evobulut_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `evobulut_cancel_subscription` | meta | Cancel the Pro subscription |
+| `evobulut_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `evobulut_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

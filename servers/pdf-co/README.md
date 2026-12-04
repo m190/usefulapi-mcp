@@ -53,8 +53,8 @@ On first connect you provide your **PDF.co API key** (PDF.co dashboard → API K
 | `pdfco_rotate_pages` | **write** | Rotate PDF pages |
 | `pdfco_usage_status` | meta | Usage status (free-tier meter) |
 | `pdfco_request_feature` | meta | Request a missing feature |
-| `pdfco_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `pdfco_cancel_subscription` | meta | Cancel the Pro subscription |
+| `pdfco_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pdfco_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

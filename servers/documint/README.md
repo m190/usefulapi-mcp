@@ -38,8 +38,8 @@ On first connect you provide a **Documint API key** (Documint → Settings → A
 | `documint_merge_template` | **write** | Merge template into a PDF |
 | `documint_usage_status` | meta | Usage status (free-tier meter) |
 | `documint_request_feature` | meta | Request a missing feature |
-| `documint_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `documint_cancel_subscription` | meta | Cancel the Pro subscription |
+| `documint_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `documint_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

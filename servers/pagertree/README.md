@@ -53,8 +53,8 @@ On first connect you provide a **PagerTree API key** (create it on your PagerTre
 | `pagertree_add_alert_comment` | **write** | Add a comment to an alert |
 | `pagertree_usage_status` | meta | Usage status (free-tier meter) |
 | `pagertree_request_feature` | meta | Request a missing feature |
-| `pagertree_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `pagertree_cancel_subscription` | meta | Cancel the Pro subscription |
+| `pagertree_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pagertree_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

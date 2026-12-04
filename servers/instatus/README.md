@@ -50,8 +50,8 @@ It's validated, stored per-user, and scoped to you — no keys in config files.
 | `instatus_delete_maintenance` | **write** | Delete maintenance |
 | `instatus_usage_status` | meta | Usage status (free-tier meter) |
 | `instatus_request_feature` | meta | Request a missing feature |
-| `instatus_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `instatus_cancel_subscription` | meta | Cancel the Pro subscription |
+| `instatus_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `instatus_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

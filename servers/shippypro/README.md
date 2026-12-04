@@ -57,8 +57,8 @@ On first connect you provide a **ShippyPro API key** (ShippyPro → Settings →
 | `shippypro_cancel_pickup` | **write** | Cancel pickup |
 | `shippypro_usage_status` | meta | Usage status (free-tier meter) |
 | `shippypro_request_feature` | meta | Request a missing feature |
-| `shippypro_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shippypro_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shippypro_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shippypro_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

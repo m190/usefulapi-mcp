@@ -39,8 +39,8 @@ On first connect you provide the **Route (RUTA) URL** and the **Token**, both un
 | `nubefact_get_void_status` | read | Get a voiding status |
 | `nubefact_usage_status` | meta | Usage status (free-tier meter) |
 | `nubefact_request_feature` | meta | Request a missing feature |
-| `nubefact_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `nubefact_cancel_subscription` | meta | Cancel the Pro subscription |
+| `nubefact_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nubefact_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

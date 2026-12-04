@@ -49,8 +49,8 @@ On first connect you provide a **Timetaag API key** with the **read** scope, cre
 | `timetaag_list_setup` | read | List setup items |
 | `timetaag_usage_status` | meta | Usage status (free-tier meter) |
 | `timetaag_request_feature` | meta | Request a missing feature |
-| `timetaag_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `timetaag_cancel_subscription` | meta | Cancel the Pro subscription |
+| `timetaag_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `timetaag_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

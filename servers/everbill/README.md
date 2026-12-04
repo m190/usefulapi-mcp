@@ -48,8 +48,8 @@ On first connect you provide your **everbill API key**, copied from your everbil
 | `everbill_create_article` | **write** | Create an article |
 | `everbill_usage_status` | meta | Usage status (free-tier meter) |
 | `everbill_request_feature` | meta | Request a missing feature |
-| `everbill_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `everbill_cancel_subscription` | meta | Cancel the Pro subscription |
+| `everbill_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `everbill_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

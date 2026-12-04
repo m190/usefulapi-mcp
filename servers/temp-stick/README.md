@@ -39,8 +39,8 @@ On first connect you provide your **Temp Stick API key** (Account Page, Develope
 | `tempstick_list_alerts` | read | List alert notifications |
 | `tempstick_usage_status` | meta | Usage status (free-tier meter) |
 | `tempstick_request_feature` | meta | Request a missing feature |
-| `tempstick_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tempstick_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tempstick_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tempstick_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

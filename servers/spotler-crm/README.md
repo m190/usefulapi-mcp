@@ -41,8 +41,8 @@ On first connect you provide a **Spotler CRM API V4 access token**. Create it in
 | `spotler_update_record` | **write** | Update a record |
 | `spotler_usage_status` | meta | Usage status (free-tier meter) |
 | `spotler_request_feature` | meta | Request a missing feature |
-| `spotler_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `spotler_cancel_subscription` | meta | Cancel the Pro subscription |
+| `spotler_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `spotler_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

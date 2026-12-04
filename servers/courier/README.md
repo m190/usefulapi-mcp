@@ -59,8 +59,8 @@ On first connect you provide your **Courier API key** (Platform → API Keys in 
 | `courier_track_event` | **write** | Track an event |
 | `courier_usage_status` | meta | Usage status (free-tier meter) |
 | `courier_request_feature` | meta | Request a missing feature |
-| `courier_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `courier_cancel_subscription` | meta | Cancel the Pro subscription |
+| `courier_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `courier_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

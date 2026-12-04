@@ -53,8 +53,8 @@ On first connect you provide a **MailReach project API key** (Settings in your M
 | `mailreach_list_tags` | read | List tags |
 | `mailreach_usage_status` | meta | Usage status (free-tier meter) |
 | `mailreach_request_feature` | meta | Request a missing feature |
-| `mailreach_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mailreach_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mailreach_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mailreach_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

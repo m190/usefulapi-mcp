@@ -41,8 +41,8 @@ On first connect you provide the **HR WORKS access key** and **secret access key
 | `hrworks_list_job_applications` | read | List job applications |
 | `hrworks_usage_status` | meta | Usage status (free-tier meter) |
 | `hrworks_request_feature` | meta | Request a missing feature |
-| `hrworks_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `hrworks_cancel_subscription` | meta | Cancel the Pro subscription |
+| `hrworks_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hrworks_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

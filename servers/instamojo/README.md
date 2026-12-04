@@ -44,8 +44,8 @@ On first connect you'll paste your Instamojo **Private API Key** and **Private A
 | `instamojo_create_refund` | **write** | Create refund |
 | `instamojo_usage_status` | meta | Usage status (free-tier meter) |
 | `instamojo_request_feature` | meta | Request a missing feature |
-| `instamojo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `instamojo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `instamojo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `instamojo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

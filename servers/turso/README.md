@@ -51,8 +51,8 @@ On first connect you provide your **organization slug** (the name in the dashboa
 | `turso_create_database_token` | **write** | Create a database token |
 | `turso_usage_status` | meta | Usage status (free-tier meter) |
 | `turso_request_feature` | meta | Request a missing feature |
-| `turso_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `turso_cancel_subscription` | meta | Cancel the Pro subscription |
+| `turso_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `turso_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

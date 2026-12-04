@@ -45,8 +45,8 @@ On first connect you provide your **LearnUpon portal name** (the part before .le
 | `learnupon_enroll_user` | **write** | Enroll a user in a course |
 | `learnupon_usage_status` | meta | Usage status (free-tier meter) |
 | `learnupon_request_feature` | meta | Request a missing feature |
-| `learnupon_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `learnupon_cancel_subscription` | meta | Cancel the Pro subscription |
+| `learnupon_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `learnupon_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

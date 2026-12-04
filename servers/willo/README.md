@@ -38,8 +38,8 @@ On first connect you provide an **integration API key** for a customer covered b
 | `willo_list_departments` | read | List departments |
 | `willo_usage_status` | meta | Usage status (free-tier meter) |
 | `willo_request_feature` | meta | Request a missing feature |
-| `willo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `willo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `willo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `willo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -39,8 +39,8 @@ On first connect you provide a **Tavzio API key** (Tavzio → Settings → API &
 | `tavzio_update_order_status` | **write** | Set order status |
 | `tavzio_usage_status` | meta | Usage status (free-tier meter) |
 | `tavzio_request_feature` | meta | Request a missing feature |
-| `tavzio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tavzio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tavzio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tavzio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

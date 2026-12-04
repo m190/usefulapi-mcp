@@ -60,8 +60,8 @@ On first connect you provide the **Open API user name** and **Open API password*
 | `fourthwall_get_streaming_status` | read | Get streaming status |
 | `fourthwall_usage_status` | meta | Usage status (free-tier meter) |
 | `fourthwall_request_feature` | meta | Request a missing feature |
-| `fourthwall_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `fourthwall_cancel_subscription` | meta | Cancel the Pro subscription |
+| `fourthwall_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fourthwall_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

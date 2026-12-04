@@ -40,8 +40,8 @@ On first connect you provide a **Cobalt Intelligence API key** (the **x-api-key*
 | `cobaltintelligence_get_search_result` | read | Check a slow search |
 | `cobaltintelligence_usage_status` | meta | Usage status (free-tier meter) |
 | `cobaltintelligence_request_feature` | meta | Request a missing feature |
-| `cobaltintelligence_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cobaltintelligence_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cobaltintelligence_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cobaltintelligence_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

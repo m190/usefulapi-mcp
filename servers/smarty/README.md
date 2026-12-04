@@ -42,8 +42,8 @@ On first connect you provide your **Smarty Auth ID** and **Smarty Auth Token** (
 | `smarty_us_address_secondary_units` | read | List units at a US address |
 | `smarty_usage_status` | meta | Usage status (free-tier meter) |
 | `smarty_request_feature` | meta | Request a missing feature |
-| `smarty_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `smarty_cancel_subscription` | meta | Cancel the Pro subscription |
+| `smarty_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `smarty_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

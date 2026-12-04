@@ -42,8 +42,8 @@ On first connect you provide a **PrintPoss seller API token** (Account settings 
 | `printposs_create_order` | **write** | Create a fulfillment order |
 | `printposs_usage_status` | meta | Usage status (free-tier meter) |
 | `printposs_request_feature` | meta | Request a missing feature |
-| `printposs_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `printposs_cancel_subscription` | meta | Cancel the Pro subscription |
+| `printposs_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `printposs_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

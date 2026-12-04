@@ -47,8 +47,8 @@ Connect with your Smartplan credentials using the hosted authorization flow.
 | `smartplan_get_absence` | read | Get absence |
 | `smartplan_usage_status` | meta | Usage status (free-tier meter) |
 | `smartplan_request_feature` | meta | Request a missing feature |
-| `smartplan_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `smartplan_cancel_subscription` | meta | Cancel the Pro subscription |
+| `smartplan_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `smartplan_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

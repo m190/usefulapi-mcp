@@ -45,8 +45,8 @@ On first connect you provide your **company subdomain** (for example `acme` for 
 | `keka_list_attendance_records` | read | List attendance records |
 | `keka_usage_status` | meta | Usage status (free-tier meter) |
 | `keka_request_feature` | meta | Request a missing feature |
-| `keka_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `keka_cancel_subscription` | meta | Cancel the Pro subscription |
+| `keka_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `keka_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

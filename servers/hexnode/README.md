@@ -54,8 +54,8 @@ On first connect you provide your **portal name** (the part before .hexnodemdm.c
 | `hexnode_lock_device` | **write** | Lock devices |
 | `hexnode_usage_status` | meta | Usage status (free-tier meter) |
 | `hexnode_request_feature` | meta | Request a missing feature |
-| `hexnode_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `hexnode_cancel_subscription` | meta | Cancel the Pro subscription |
+| `hexnode_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hexnode_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

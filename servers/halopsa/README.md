@@ -49,8 +49,8 @@ On first connect you provide your **Halo tenant name** (the first part of your H
 | `halopsa_add_ticket_note` | **write** | Add ticket note |
 | `halopsa_usage_status` | meta | Usage status (free-tier meter) |
 | `halopsa_request_feature` | meta | Request a missing feature |
-| `halopsa_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `halopsa_cancel_subscription` | meta | Cancel the Pro subscription |
+| `halopsa_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `halopsa_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -55,8 +55,8 @@ On first connect you provide your **SleekTech Open API key**, which an admin iss
 | `sleektech_list_supplier_invoices` | read | List supplier invoices |
 | `sleektech_usage_status` | meta | Usage status (free-tier meter) |
 | `sleektech_request_feature` | meta | Request a missing feature |
-| `sleektech_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sleektech_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sleektech_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sleektech_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

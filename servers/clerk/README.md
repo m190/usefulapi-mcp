@@ -53,8 +53,8 @@ On first connect you provide a **Clerk secret key** (Clerk Dashboard → API Key
 | `clerk_revoke_session` | **write** | Revoke a session |
 | `clerk_usage_status` | meta | Usage status (free-tier meter) |
 | `clerk_request_feature` | meta | Request a missing feature |
-| `clerk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `clerk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `clerk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `clerk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

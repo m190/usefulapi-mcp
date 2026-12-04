@@ -48,8 +48,8 @@ On first connect you sign in to Quire and approve access. The server validates i
 | `quire_list_reminders` | read | List task reminders |
 | `quire_usage_status` | meta | Usage status (free-tier meter) |
 | `quire_request_feature` | meta | Request a missing feature |
-| `quire_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `quire_cancel_subscription` | meta | Cancel the Pro subscription |
+| `quire_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `quire_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

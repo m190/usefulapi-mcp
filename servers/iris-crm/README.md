@@ -41,8 +41,8 @@ On first connect you provide your **IRIS CRM account subdomain** (the part befor
 | `iriscrm_list_users` | read | List users |
 | `iriscrm_usage_status` | meta | Usage status (free-tier meter) |
 | `iriscrm_request_feature` | meta | Request a missing feature |
-| `iriscrm_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `iriscrm_cancel_subscription` | meta | Cancel the Pro subscription |
+| `iriscrm_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `iriscrm_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

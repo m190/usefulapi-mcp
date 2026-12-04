@@ -59,8 +59,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `benchmark_get_signup_form_link` | read | Get signup form link |
 | `benchmark_usage_status` | meta | Usage status (free-tier meter) |
 | `benchmark_request_feature` | meta | Request a missing feature |
-| `benchmark_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `benchmark_cancel_subscription` | meta | Cancel the Pro subscription |
+| `benchmark_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `benchmark_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

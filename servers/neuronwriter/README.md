@@ -42,8 +42,8 @@ On first connect you provide your **Neuron API key** (NEURONwriter → your prof
 | `neuronwriter_import_content` | **write** | Save draft content |
 | `neuronwriter_usage_status` | meta | Usage status (free-tier meter) |
 | `neuronwriter_request_feature` | meta | Request a missing feature |
-| `neuronwriter_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `neuronwriter_cancel_subscription` | meta | Cancel the Pro subscription |
+| `neuronwriter_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `neuronwriter_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

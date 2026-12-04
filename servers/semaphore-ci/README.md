@@ -66,8 +66,8 @@ On first connect you provide your **organization name** (the `acme` part of acme
 | `semaphore_terminate_workflow` | **write** | Terminate a workflow |
 | `semaphore_usage_status` | meta | Usage status (free-tier meter) |
 | `semaphore_request_feature` | meta | Request a missing feature |
-| `semaphore_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `semaphore_cancel_subscription` | meta | Cancel the Pro subscription |
+| `semaphore_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `semaphore_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

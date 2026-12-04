@@ -59,8 +59,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `formstack_create_webhook` | **write** | Create a webhook |
 | `formstack_usage_status` | meta | Usage status (free-tier meter) |
 | `formstack_request_feature` | meta | Request a missing feature |
-| `formstack_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `formstack_cancel_subscription` | meta | Cancel the Pro subscription |
+| `formstack_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `formstack_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -46,8 +46,8 @@ On first connect you provide your **DeployHQ account** (the first part of `https
 | `deployhq_list_undeployed_changes` | read | List undeployed commits |
 | `deployhq_usage_status` | meta | Usage status (free-tier meter) |
 | `deployhq_request_feature` | meta | Request a missing feature |
-| `deployhq_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `deployhq_cancel_subscription` | meta | Cancel the Pro subscription |
+| `deployhq_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `deployhq_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

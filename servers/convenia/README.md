@@ -55,8 +55,8 @@ On first connect you provide your **Convenia integration token**, created under 
 | `convenia_list_cities` | read | List cities |
 | `convenia_usage_status` | meta | Usage status (free-tier meter) |
 | `convenia_request_feature` | meta | Request a missing feature |
-| `convenia_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `convenia_cancel_subscription` | meta | Cancel the Pro subscription |
+| `convenia_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `convenia_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

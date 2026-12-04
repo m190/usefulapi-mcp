@@ -40,8 +40,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `formsonfire_get_data_source` | read | Get data source |
 | `formsonfire_usage_status` | meta | Usage status (free-tier meter) |
 | `formsonfire_request_feature` | meta | Request a missing feature |
-| `formsonfire_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `formsonfire_cancel_subscription` | meta | Cancel the Pro subscription |
+| `formsonfire_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `formsonfire_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

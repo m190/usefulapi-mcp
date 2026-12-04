@@ -38,8 +38,8 @@ On first connect you provide your **API client ID** and **API client secret** (c
 | `parcel2go_create_order` | **write** | Create an unpaid order |
 | `parcel2go_usage_status` | meta | Usage status (free-tier meter) |
 | `parcel2go_request_feature` | meta | Request a missing feature |
-| `parcel2go_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `parcel2go_cancel_subscription` | meta | Cancel the Pro subscription |
+| `parcel2go_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `parcel2go_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

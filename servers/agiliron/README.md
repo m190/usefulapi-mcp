@@ -61,8 +61,8 @@ On first connect you provide your **Agiliron company name** (the part before `.a
 | `agiliron_add_note` | **write** | Add note |
 | `agiliron_usage_status` | meta | Usage status (free-tier meter) |
 | `agiliron_request_feature` | meta | Request a missing feature |
-| `agiliron_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `agiliron_cancel_subscription` | meta | Cancel the Pro subscription |
+| `agiliron_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `agiliron_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

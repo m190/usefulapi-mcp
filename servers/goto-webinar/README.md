@@ -47,8 +47,8 @@ On first connect you sign in to GoTo Webinar and approve access.
 | `goto_webinar_create_webinar` | **write** | Schedule a webinar |
 | `goto_webinar_usage_status` | meta | Usage status (free-tier meter) |
 | `goto_webinar_request_feature` | meta | Request a missing feature |
-| `goto_webinar_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `goto_webinar_cancel_subscription` | meta | Cancel the Pro subscription |
+| `goto_webinar_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `goto_webinar_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

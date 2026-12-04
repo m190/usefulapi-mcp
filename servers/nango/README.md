@@ -45,8 +45,8 @@ On first connect you provide a Nango **Environment API key** (Environment Settin
 | `nango_call_tool` | **write** | Call a tool |
 | `nango_usage_status` | meta | Usage status (free-tier meter) |
 | `nango_request_feature` | meta | Request a missing feature |
-| `nango_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `nango_cancel_subscription` | meta | Cancel the Pro subscription |
+| `nango_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nango_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

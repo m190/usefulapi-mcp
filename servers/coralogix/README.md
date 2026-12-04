@@ -40,8 +40,8 @@ On first connect you provide your **Coralogix region** and a **personal or team 
 | `coralogix_get_insights` | read | Get error insights |
 | `coralogix_usage_status` | meta | Usage status (free-tier meter) |
 | `coralogix_request_feature` | meta | Request a missing feature |
-| `coralogix_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `coralogix_cancel_subscription` | meta | Cancel the Pro subscription |
+| `coralogix_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `coralogix_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

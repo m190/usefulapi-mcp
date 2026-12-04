@@ -39,8 +39,8 @@ On first connect you provide your **MemberVault account name** (the part before 
 | `membervault_delete_user` | **write** | Delete a user (IRREVERSIBLE) |
 | `membervault_usage_status` | meta | Usage status (free-tier meter) |
 | `membervault_request_feature` | meta | Request a missing feature |
-| `membervault_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `membervault_cancel_subscription` | meta | Cancel the Pro subscription |
+| `membervault_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `membervault_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

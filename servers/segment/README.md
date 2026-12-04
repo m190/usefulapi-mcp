@@ -46,8 +46,8 @@ On first connect you provide a **Workspace region** (US or EU) and a **Public AP
 | `segment_list_warehouse_sources` | read | List sources synced to a warehouse |
 | `segment_usage_status` | meta | Usage status (free-tier meter) |
 | `segment_request_feature` | meta | Request a missing feature |
-| `segment_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `segment_cancel_subscription` | meta | Cancel the Pro subscription |
+| `segment_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `segment_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -46,8 +46,8 @@ On first connect you provide your **SportMember username** and **SportMember pas
 | `holdsport_set_activity_status` | **write** | Set my status on an activity |
 | `holdsport_usage_status` | meta | Usage status (free-tier meter) |
 | `holdsport_request_feature` | meta | Request a missing feature |
-| `holdsport_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `holdsport_cancel_subscription` | meta | Cancel the Pro subscription |
+| `holdsport_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `holdsport_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

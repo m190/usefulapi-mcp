@@ -40,8 +40,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `taggun_export_reference_data` | read | Export account reference data (CSV) |
 | `taggun_usage_status` | meta | Usage status (free-tier meter) |
 | `taggun_request_feature` | meta | Request a missing feature |
-| `taggun_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `taggun_cancel_subscription` | meta | Cancel the Pro subscription |
+| `taggun_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `taggun_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

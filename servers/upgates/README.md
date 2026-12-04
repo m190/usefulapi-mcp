@@ -46,8 +46,8 @@ On first connect you provide **Shop** and **Server** (the two parts of your API 
 | `upgates_get_stock` | read | Get a warehouse |
 | `upgates_usage_status` | meta | Usage status (free-tier meter) |
 | `upgates_request_feature` | meta | Request a missing feature |
-| `upgates_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `upgates_cancel_subscription` | meta | Cancel the Pro subscription |
+| `upgates_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `upgates_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

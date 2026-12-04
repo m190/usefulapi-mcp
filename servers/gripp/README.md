@@ -49,8 +49,8 @@ On first connect you provide a **Gripp API key** (Gripp → Settings → API key
 | `gripp_create_contact` | **write** | Create a contact |
 | `gripp_usage_status` | meta | Usage status (free-tier meter) |
 | `gripp_request_feature` | meta | Request a missing feature |
-| `gripp_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `gripp_cancel_subscription` | meta | Cancel the Pro subscription |
+| `gripp_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `gripp_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

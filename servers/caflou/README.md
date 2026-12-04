@@ -54,8 +54,8 @@ On first connect you provide a **Caflou API token**, created under Settings → 
 | `caflou_create_task` | **write** | Create task |
 | `caflou_usage_status` | meta | Usage status (free-tier meter) |
 | `caflou_request_feature` | meta | Request a missing feature |
-| `caflou_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `caflou_cancel_subscription` | meta | Cancel the Pro subscription |
+| `caflou_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `caflou_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

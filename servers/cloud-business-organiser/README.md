@@ -65,8 +65,8 @@ On first connect you provide your **CBO API token** (created on your CBO Profile
 | `cbo_list_tax_offices` | read | List tax offices |
 | `cbo_usage_status` | meta | Usage status (free-tier meter) |
 | `cbo_request_feature` | meta | Request a missing feature |
-| `cbo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cbo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cbo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cbo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

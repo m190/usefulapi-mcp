@@ -53,8 +53,8 @@ On first connect you provide your **Region** (USA or Australia), **Company ID**,
 | `tenantinc_get_occupancy_report` | read | Get the occupancy report |
 | `tenantinc_usage_status` | meta | Usage status (free-tier meter) |
 | `tenantinc_request_feature` | meta | Request a missing feature |
-| `tenantinc_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tenantinc_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tenantinc_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tenantinc_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

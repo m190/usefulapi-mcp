@@ -42,8 +42,8 @@ On first connect you provide your **Cafe24 mall ID** (the part before .cafe24api
 | `cafe24_find_customer` | read | Find customer |
 | `cafe24_usage_status` | meta | Usage status (free-tier meter) |
 | `cafe24_request_feature` | meta | Request a missing feature |
-| `cafe24_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cafe24_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cafe24_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cafe24_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

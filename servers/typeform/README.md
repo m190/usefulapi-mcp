@@ -49,8 +49,8 @@ On first connect you provide a **Typeform personal access token** (tfp_…, from
 | `typeform_set_webhook` | **write** | Create or update webhook |
 | `typeform_usage_status` | meta | Usage status (free-tier meter) |
 | `typeform_request_feature` | meta | Request a missing feature |
-| `typeform_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `typeform_cancel_subscription` | meta | Cancel the Pro subscription |
+| `typeform_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `typeform_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

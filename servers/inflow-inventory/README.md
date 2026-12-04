@@ -56,8 +56,8 @@ On first connect you provide your **inFlow API key**, created on the inFlow Inte
 | `inflow_list_manufacturing_orders` | read | List manufacturing orders |
 | `inflow_usage_status` | meta | Usage status (free-tier meter) |
 | `inflow_request_feature` | meta | Request a missing feature |
-| `inflow_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `inflow_cancel_subscription` | meta | Cancel the Pro subscription |
+| `inflow_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `inflow_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -61,8 +61,8 @@ Add only the URL. Do not add an `Authorization` header or an API key to the clie
 | `breathehr_reject_leave_request` | **write** | Reject leave request |
 | `breathehr_usage_status` | meta | Usage status (free-tier meter) |
 | `breathehr_request_feature` | meta | Request a missing feature |
-| `breathehr_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `breathehr_cancel_subscription` | meta | Cancel the Pro subscription |
+| `breathehr_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `breathehr_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

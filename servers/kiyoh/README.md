@@ -37,8 +37,8 @@ On first connect you provide the **review platform** (Kiyoh or Klantenvertellen)
 | `kiyoh_list_reviews` | read | List reviews of a location |
 | `kiyoh_usage_status` | meta | Usage status (free-tier meter) |
 | `kiyoh_request_feature` | meta | Request a missing feature |
-| `kiyoh_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `kiyoh_cancel_subscription` | meta | Cancel the Pro subscription |
+| `kiyoh_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `kiyoh_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

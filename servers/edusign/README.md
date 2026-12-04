@@ -59,8 +59,8 @@ On first connect you provide your **Edusign school API key**, created under **Se
 | `edusign_set_student_attendance_comment` | **write** | Set student attendance comment |
 | `edusign_usage_status` | meta | Usage status (free-tier meter) |
 | `edusign_request_feature` | meta | Request a missing feature |
-| `edusign_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `edusign_cancel_subscription` | meta | Cancel the Pro subscription |
+| `edusign_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `edusign_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

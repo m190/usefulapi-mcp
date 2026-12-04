@@ -56,8 +56,8 @@ On first connect you provide a **Circle Admin API token** (Circle â†’ Settings â
 | `circle_list_course_lessons` | read | List course lessons |
 | `circle_usage_status` | meta | Usage status (free-tier meter) |
 | `circle_request_feature` | meta | Request a missing feature |
-| `circle_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `circle_cancel_subscription` | meta | Cancel the Pro subscription |
+| `circle_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `circle_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

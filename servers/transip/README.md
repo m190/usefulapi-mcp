@@ -45,8 +45,8 @@ On first connect you provide **TransIP login name** and **TransIP private key** 
 | `transip_get_invoice` | read | Get invoice |
 | `transip_usage_status` | meta | Usage status (free-tier meter) |
 | `transip_request_feature` | meta | Request a missing feature |
-| `transip_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `transip_cancel_subscription` | meta | Cancel the Pro subscription |
+| `transip_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `transip_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

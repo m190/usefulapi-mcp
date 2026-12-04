@@ -54,8 +54,8 @@ On first connect you provide a **Gem team API key** (a team admin creates it in 
 | `gem_list_ats_users` | read | List ATS users |
 | `gem_usage_status` | meta | Usage status (free-tier meter) |
 | `gem_request_feature` | meta | Request a missing feature |
-| `gem_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `gem_cancel_subscription` | meta | Cancel the Pro subscription |
+| `gem_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `gem_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

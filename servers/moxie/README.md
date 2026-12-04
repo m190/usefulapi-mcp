@@ -51,8 +51,8 @@ On first connect you provide your **Moxie workspace API key** (Settings → Apps
 | `moxie_get_account` | read | Get the workspace account |
 | `moxie_usage_status` | meta | Usage status (free-tier meter) |
 | `moxie_request_feature` | meta | Request a missing feature |
-| `moxie_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `moxie_cancel_subscription` | meta | Cancel the Pro subscription |
+| `moxie_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `moxie_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

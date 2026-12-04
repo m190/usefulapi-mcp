@@ -46,8 +46,8 @@ On first connect you provide a **Geocodio API key** (dash.geocod.io/apikey). The
 | `geocodio_delete_list` | **write** | Delete a list |
 | `geocodio_usage_status` | meta | Usage status (free-tier meter) |
 | `geocodio_request_feature` | meta | Request a missing feature |
-| `geocodio_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `geocodio_cancel_subscription` | meta | Cancel the Pro subscription |
+| `geocodio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `geocodio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

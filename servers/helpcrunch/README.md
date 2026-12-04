@@ -48,8 +48,8 @@ per-user, and scoped to you — no keys in config files.
 | `helpcrunch_assign_chat` | **write** | Assign chat |
 | `helpcrunch_usage_status` | meta | Usage status (free-tier meter) |
 | `helpcrunch_request_feature` | meta | Request a missing feature |
-| `helpcrunch_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `helpcrunch_cancel_subscription` | meta | Cancel the Pro subscription |
+| `helpcrunch_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `helpcrunch_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

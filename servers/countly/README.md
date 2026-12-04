@@ -44,8 +44,8 @@ On first connect you provide your **API key** (Management → API Key in your Co
 | `countly_get_loyalty` | read | User loyalty |
 | `countly_usage_status` | meta | Usage status (free-tier meter) |
 | `countly_request_feature` | meta | Request a missing feature |
-| `countly_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `countly_cancel_subscription` | meta | Cancel the Pro subscription |
+| `countly_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `countly_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

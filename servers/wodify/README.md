@@ -56,8 +56,8 @@ On first connect you provide a **Wodify API key** (Wodify Core â†’ Automations â
 | `wodify_list_employees` | read | List employees |
 | `wodify_usage_status` | meta | Usage status (free-tier meter) |
 | `wodify_request_feature` | meta | Request a missing feature |
-| `wodify_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `wodify_cancel_subscription` | meta | Cancel the Pro subscription |
+| `wodify_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `wodify_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

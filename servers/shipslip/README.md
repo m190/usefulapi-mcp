@@ -38,8 +38,8 @@ On first connect you provide a **ShipSlip API key** (ShipSlip Dashboard → **Se
 | `shipslip_file_claim` | **write** | File an insurance claim |
 | `shipslip_usage_status` | meta | Usage status (free-tier meter) |
 | `shipslip_request_feature` | meta | Request a missing feature |
-| `shipslip_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shipslip_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shipslip_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shipslip_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

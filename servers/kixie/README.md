@@ -45,8 +45,8 @@ On first connect you provide a **Kixie API key** and your **Kixie Business ID** 
 | `kixie_remove_from_powerlist` | **write** | Remove from powerlist |
 | `kixie_usage_status` | meta | Usage status (free-tier meter) |
 | `kixie_request_feature` | meta | Request a missing feature |
-| `kixie_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `kixie_cancel_subscription` | meta | Cancel the Pro subscription |
+| `kixie_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `kixie_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

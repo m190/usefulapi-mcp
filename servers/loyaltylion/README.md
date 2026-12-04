@@ -48,8 +48,8 @@ On first connect you provide a **LoyaltyLion Program API key** (LoyaltyLion → 
 | `loyaltylion_remove_points` | **write** | Remove points from a customer |
 | `loyaltylion_usage_status` | meta | Usage status (free-tier meter) |
 | `loyaltylion_request_feature` | meta | Request a missing feature |
-| `loyaltylion_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `loyaltylion_cancel_subscription` | meta | Cancel the Pro subscription |
+| `loyaltylion_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `loyaltylion_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

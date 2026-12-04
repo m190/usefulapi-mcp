@@ -61,8 +61,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `booqable_remove_order_line` | **write** | Remove an order line |
 | `booqable_usage_status` | meta | Usage status (free-tier meter) |
 | `booqable_request_feature` | meta | Request a missing feature |
-| `booqable_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `booqable_cancel_subscription` | meta | Cancel the Pro subscription |
+| `booqable_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `booqable_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

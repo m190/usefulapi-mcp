@@ -42,8 +42,8 @@ and your plan stay yours.
 | `nppes_search` | read | Search the NPI registry (all criteria) |
 | `nppes_npi_registry_usage_status` | meta | Usage status (free-tier meter) |
 | `nppes_npi_registry_request_feature` | meta | Request a missing feature |
-| `nppes_npi_registry_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `nppes_npi_registry_cancel_subscription` | meta | Cancel the Pro subscription |
+| `nppes_npi_registry_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nppes_npi_registry_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

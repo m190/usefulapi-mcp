@@ -44,8 +44,8 @@ On first connect you provide a **company API token** (Recruitis → **API settin
 | `recruitis_get_answer_offer` | read | Get hiring proposal (offer) |
 | `recruitis_usage_status` | meta | Usage status (free-tier meter) |
 | `recruitis_request_feature` | meta | Request a missing feature |
-| `recruitis_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `recruitis_cancel_subscription` | meta | Cancel the Pro subscription |
+| `recruitis_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `recruitis_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

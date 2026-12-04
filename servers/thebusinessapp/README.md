@@ -65,8 +65,8 @@ On first connect you provide a **TheBusinessApp API key**, which starts with `tb
 | `thebusinessapp_get_accounting_export` | read | Get an accounting export |
 | `thebusinessapp_usage_status` | meta | Usage status (free-tier meter) |
 | `thebusinessapp_request_feature` | meta | Request a missing feature |
-| `thebusinessapp_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `thebusinessapp_cancel_subscription` | meta | Cancel the Pro subscription |
+| `thebusinessapp_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `thebusinessapp_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -61,8 +61,8 @@ On first connect you provide your **workspace name** (the part before .wayfront.
 | `wayfront_create_ticket` | **write** | Create a ticket |
 | `wayfront_usage_status` | meta | Usage status (free-tier meter) |
 | `wayfront_request_feature` | meta | Request a missing feature |
-| `wayfront_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `wayfront_cancel_subscription` | meta | Cancel the Pro subscription |
+| `wayfront_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `wayfront_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

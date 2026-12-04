@@ -43,8 +43,8 @@ On first connect you provide your **KnoCommerce client ID** and **client secret*
 | `knocommerce_delete_webhook` | **write** | Delete a webhook |
 | `knocommerce_usage_status` | meta | Usage status (free-tier meter) |
 | `knocommerce_request_feature` | meta | Request a missing feature |
-| `knocommerce_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `knocommerce_cancel_subscription` | meta | Cancel the Pro subscription |
+| `knocommerce_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `knocommerce_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -44,8 +44,8 @@ On first connect you sign in to Xodo Sign and approve access. The server stores 
 | `eversign_trash_document` | **write** | Move document to trash |
 | `eversign_usage_status` | meta | Usage status (free-tier meter) |
 | `eversign_request_feature` | meta | Request a missing feature |
-| `eversign_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `eversign_cancel_subscription` | meta | Cancel the Pro subscription |
+| `eversign_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `eversign_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

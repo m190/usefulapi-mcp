@@ -48,8 +48,8 @@ On first connect you provide a **Bitly access token** (Settings → Developer se
 | `bitly_shorten_link` | **write** | Shorten a link |
 | `bitly_usage_status` | meta | Usage status (free-tier meter) |
 | `bitly_request_feature` | meta | Request a missing feature |
-| `bitly_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bitly_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bitly_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bitly_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

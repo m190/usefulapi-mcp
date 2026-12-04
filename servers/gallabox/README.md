@@ -47,8 +47,8 @@ On first connect you provide the **Gallabox API key**, **API secret** and **acco
 | `gallabox_resolve_conversation` | **write** | Resolve a conversation |
 | `gallabox_usage_status` | meta | Usage status (free-tier meter) |
 | `gallabox_request_feature` | meta | Request a missing feature |
-| `gallabox_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `gallabox_cancel_subscription` | meta | Cancel the Pro subscription |
+| `gallabox_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `gallabox_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -60,8 +60,8 @@ On first connect you provide the **environment** (sandbox or production) that ma
 | `dwolla_list_business_classifications` | read | List business classifications |
 | `dwolla_usage_status` | meta | Usage status (free-tier meter) |
 | `dwolla_request_feature` | meta | Request a missing feature |
-| `dwolla_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `dwolla_cancel_subscription` | meta | Cancel the Pro subscription |
+| `dwolla_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dwolla_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

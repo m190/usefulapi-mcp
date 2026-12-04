@@ -55,8 +55,8 @@ On first connect you provide a **Publer API key** (Settings â†’ API & Webhooks â
 | `publer_schedule_posts` | **write** | Schedule posts |
 | `publer_usage_status` | meta | Usage status (free-tier meter) |
 | `publer_request_feature` | meta | Request a missing feature |
-| `publer_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `publer_cancel_subscription` | meta | Cancel the Pro subscription |
+| `publer_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `publer_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

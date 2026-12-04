@@ -48,8 +48,8 @@ On first connect you provide your **WATI API token** (Connectors → API Tokens)
 | `wati_update_conversation_status` | **write** | Update conversation status |
 | `wati_usage_status` | meta | Usage status (free-tier meter) |
 | `wati_request_feature` | meta | Request a missing feature |
-| `wati_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `wati_cancel_subscription` | meta | Cancel the Pro subscription |
+| `wati_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `wati_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

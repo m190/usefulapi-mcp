@@ -52,8 +52,8 @@ stored per-user, and scoped to you — no keys in config files.
 | `documenso_create_folder` | **write** | Create a folder |
 | `documenso_usage_status` | meta | Usage status (free-tier meter) |
 | `documenso_request_feature` | meta | Request a missing feature |
-| `documenso_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `documenso_cancel_subscription` | meta | Cancel the Pro subscription |
+| `documenso_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `documenso_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

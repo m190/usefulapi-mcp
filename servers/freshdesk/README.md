@@ -102,8 +102,8 @@ keys in config files.
 | `freshdesk_list_business_hours` | read | List business hours |
 | `freshdesk_usage_status` | meta | Usage status (free-tier meter) |
 | `freshdesk_request_feature` | meta | Request a missing feature |
-| `freshdesk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `freshdesk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `freshdesk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `freshdesk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

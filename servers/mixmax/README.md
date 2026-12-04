@@ -50,8 +50,8 @@ On first connect you provide your **Mixmax personal API token** (Settings → In
 | `mixmax_list_teams` | read | List teams |
 | `mixmax_usage_status` | meta | Usage status (free-tier meter) |
 | `mixmax_request_feature` | meta | Request a missing feature |
-| `mixmax_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mixmax_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mixmax_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mixmax_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

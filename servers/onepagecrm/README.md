@@ -51,8 +51,8 @@ On first connect you provide your **OnePageCRM user ID** and **API key** (Settin
 | `onepagecrm_mark_action_done` | **write** | Mark action done |
 | `onepagecrm_usage_status` | meta | Usage status (free-tier meter) |
 | `onepagecrm_request_feature` | meta | Request a missing feature |
-| `onepagecrm_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `onepagecrm_cancel_subscription` | meta | Cancel the Pro subscription |
+| `onepagecrm_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `onepagecrm_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

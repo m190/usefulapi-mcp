@@ -54,8 +54,8 @@ On first connect you provide a **Sender API token** (Account settings → auth t
 | `sendernet_create_campaign` | **write** | Create a draft campaign |
 | `sendernet_usage_status` | meta | Usage status (free-tier meter) |
 | `sendernet_request_feature` | meta | Request a missing feature |
-| `sendernet_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sendernet_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sendernet_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sendernet_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

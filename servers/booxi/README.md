@@ -45,8 +45,8 @@ On first connect you provide a **Booxi Merchant API key** (Booxi Back Office →
 | `booxi_search_availability` | read | Search availability for several services |
 | `booxi_usage_status` | meta | Usage status (free-tier meter) |
 | `booxi_request_feature` | meta | Request a missing feature |
-| `booxi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `booxi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `booxi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `booxi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

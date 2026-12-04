@@ -53,8 +53,8 @@ On first connect you provide your **EchtPost API key** (EchtPost → Mein Konto 
 | `echtpost_cancel_card` | **write** | Cancel a card |
 | `echtpost_usage_status` | meta | Usage status (free-tier meter) |
 | `echtpost_request_feature` | meta | Request a missing feature |
-| `echtpost_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `echtpost_cancel_subscription` | meta | Cancel the Pro subscription |
+| `echtpost_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `echtpost_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

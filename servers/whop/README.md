@@ -51,8 +51,8 @@ On first connect you sign in to Whop and approve access. The server stores the t
 | `whop_list_reviews` | read | List reviews |
 | `whop_usage_status` | meta | Usage status (free-tier meter) |
 | `whop_request_feature` | meta | Request a missing feature |
-| `whop_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `whop_cancel_subscription` | meta | Cancel the Pro subscription |
+| `whop_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `whop_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

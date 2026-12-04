@@ -40,8 +40,8 @@ On first connect you provide a **Chorus Pay live API key** (starts with `sk_live
 | `choruspay_cancel_order` | **write** | Cancel an order |
 | `choruspay_usage_status` | meta | Usage status (free-tier meter) |
 | `choruspay_request_feature` | meta | Request a missing feature |
-| `choruspay_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `choruspay_cancel_subscription` | meta | Cancel the Pro subscription |
+| `choruspay_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `choruspay_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -47,8 +47,8 @@ On first connect you provide a **SchoolBusTrack school key** (your school admini
 | `schoolbustrack_list_incidents` | read | List incidents |
 | `schoolbustrack_usage_status` | meta | Usage status (free-tier meter) |
 | `schoolbustrack_request_feature` | meta | Request a missing feature |
-| `schoolbustrack_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `schoolbustrack_cancel_subscription` | meta | Cancel the Pro subscription |
+| `schoolbustrack_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `schoolbustrack_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

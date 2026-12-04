@@ -52,8 +52,8 @@ On first connect you provide your **BlueCamroo company subdomain** (the `acme` p
 | `bluecamroo_add_task` | **write** | Add task |
 | `bluecamroo_usage_status` | meta | Usage status (free-tier meter) |
 | `bluecamroo_request_feature` | meta | Request a missing feature |
-| `bluecamroo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bluecamroo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bluecamroo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bluecamroo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

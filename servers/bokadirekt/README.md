@@ -43,8 +43,8 @@ On first connect you provide **Bokadirekt Merchant API key** (find it in Bokadir
 | `bokadirekt_list_products` | read | List products |
 | `bokadirekt_usage_status` | meta | Usage status (free-tier meter) |
 | `bokadirekt_request_feature` | meta | Request a missing feature |
-| `bokadirekt_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bokadirekt_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bokadirekt_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bokadirekt_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -53,8 +53,8 @@ On first connect you provide the **Faveo host** (for example support.yourcompany
 | `faveo_add_internal_note` | **write** | Add internal note |
 | `faveo_usage_status` | meta | Usage status (free-tier meter) |
 | `faveo_request_feature` | meta | Request a missing feature |
-| `faveo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `faveo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `faveo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `faveo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

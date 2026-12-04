@@ -50,8 +50,8 @@ On first connect you provide your **Brewfather User ID** and an **API key** (Set
 | `brewfather_get_yeast` | read | Get a yeast inventory item |
 | `brewfather_usage_status` | meta | Usage status (free-tier meter) |
 | `brewfather_request_feature` | meta | Request a missing feature |
-| `brewfather_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `brewfather_cancel_subscription` | meta | Cancel the Pro subscription |
+| `brewfather_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `brewfather_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

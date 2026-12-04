@@ -47,8 +47,8 @@ On first connect you provide a **CallRail API key** (CallRail → Settings → A
 | `callrail_create_tag` | **write** | Create tag |
 | `callrail_usage_status` | meta | Usage status (free-tier meter) |
 | `callrail_request_feature` | meta | Request a missing feature |
-| `callrail_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `callrail_cancel_subscription` | meta | Cancel the Pro subscription |
+| `callrail_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `callrail_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

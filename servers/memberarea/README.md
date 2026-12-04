@@ -53,8 +53,8 @@ On first connect you provide your **MemberArea API key** (starts with mak_; crea
 | `memberarea_enroll_member` | **write** | Enroll a member in a course |
 | `memberarea_usage_status` | meta | Usage status (free-tier meter) |
 | `memberarea_request_feature` | meta | Request a missing feature |
-| `memberarea_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `memberarea_cancel_subscription` | meta | Cancel the Pro subscription |
+| `memberarea_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `memberarea_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

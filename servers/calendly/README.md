@@ -47,8 +47,8 @@ On first connect you sign in to Calendly and approve access. The server stores t
 | `calendly_create_scheduling_link` | **write** | Create a single-use scheduling link |
 | `calendly_usage_status` | meta | Usage status (free-tier meter) |
 | `calendly_request_feature` | meta | Request a missing feature |
-| `calendly_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `calendly_cancel_subscription` | meta | Cancel the Pro subscription |
+| `calendly_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `calendly_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

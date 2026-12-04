@@ -50,8 +50,8 @@ On first connect you provide your **PestScan appCustomerId**, **API username** a
 | `pestscan_list_visit_types` | read | List visit types |
 | `pestscan_usage_status` | meta | Usage status (free-tier meter) |
 | `pestscan_request_feature` | meta | Request a missing feature |
-| `pestscan_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `pestscan_cancel_subscription` | meta | Cancel the Pro subscription |
+| `pestscan_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pestscan_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

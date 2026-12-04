@@ -52,8 +52,8 @@ On first connect you provide an **Everhour API key** (Everhour → your profile 
 | `everhour_delete_time_record` | **write** | Delete a time record |
 | `everhour_usage_status` | meta | Usage status (free-tier meter) |
 | `everhour_request_feature` | meta | Request a missing feature |
-| `everhour_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `everhour_cancel_subscription` | meta | Cancel the Pro subscription |
+| `everhour_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `everhour_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

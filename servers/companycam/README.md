@@ -51,8 +51,8 @@ On first connect you provide a **CompanyCam Personal Access Token** (Integration
 | `companycam_create_project_task` | **write** | Create project task |
 | `companycam_usage_status` | meta | Usage status (free-tier meter) |
 | `companycam_request_feature` | meta | Request a missing feature |
-| `companycam_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `companycam_cancel_subscription` | meta | Cancel the Pro subscription |
+| `companycam_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `companycam_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

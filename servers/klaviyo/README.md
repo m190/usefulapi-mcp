@@ -54,8 +54,8 @@ On first connect you provide a **Klaviyo private API key** (Settings → API key
 | `klaviyo_update_profile` | **write** | Update profile |
 | `klaviyo_usage_status` | meta | Usage status (free-tier meter) |
 | `klaviyo_request_feature` | meta | Request a missing feature |
-| `klaviyo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `klaviyo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `klaviyo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `klaviyo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

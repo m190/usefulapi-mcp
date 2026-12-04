@@ -44,8 +44,8 @@ On first connect you provide your **ReturnGO API key**, created in Settings → 
 | `returngo_update_transaction` | **write** | Update a transaction |
 | `returngo_usage_status` | meta | Usage status (free-tier meter) |
 | `returngo_request_feature` | meta | Request a missing feature |
-| `returngo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `returngo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `returngo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `returngo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

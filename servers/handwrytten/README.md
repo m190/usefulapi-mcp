@@ -56,8 +56,8 @@ On first connect you provide your **Handwrytten API key** (Handwrytten → Integ
 | `handwrytten_set_default_sender_address` | **write** | Set default sender address |
 | `handwrytten_usage_status` | meta | Usage status (free-tier meter) |
 | `handwrytten_request_feature` | meta | Request a missing feature |
-| `handwrytten_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `handwrytten_cancel_subscription` | meta | Cancel the Pro subscription |
+| `handwrytten_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `handwrytten_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

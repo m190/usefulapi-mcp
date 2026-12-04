@@ -52,8 +52,8 @@ On first connect you provide your **company login** (the account name in SimplyB
 | `simplybook_list_invoices` | read | List invoices |
 | `simplybook_usage_status` | meta | Usage status (free-tier meter) |
 | `simplybook_request_feature` | meta | Request a missing feature |
-| `simplybook_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `simplybook_cancel_subscription` | meta | Cancel the Pro subscription |
+| `simplybook_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `simplybook_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

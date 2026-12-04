@@ -42,8 +42,8 @@ On first connect you provide your **merchant ID** and **secret** (Comgate Client
 | `comgate_refund_payment` | **write** | Refund a paid payment |
 | `comgate_usage_status` | meta | Usage status (free-tier meter) |
 | `comgate_request_feature` | meta | Request a missing feature |
-| `comgate_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `comgate_cancel_subscription` | meta | Cancel the Pro subscription |
+| `comgate_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `comgate_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

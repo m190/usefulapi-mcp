@@ -47,8 +47,8 @@ On first connect you provide a **Synder Importer API token** (Synder Importer â†
 | `synder_preview_import` | **write** | Preview an import (dry run) |
 | `synder_usage_status` | meta | Usage status (free-tier meter) |
 | `synder_request_feature` | meta | Request a missing feature |
-| `synder_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `synder_cancel_subscription` | meta | Cancel the Pro subscription |
+| `synder_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `synder_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

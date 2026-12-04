@@ -60,8 +60,8 @@ On first connect you provide a **Zomentum API user refresh token**. In Grow, ope
 | `zomentum_add_comment` | **write** | Add comment |
 | `zomentum_usage_status` | meta | Usage status (free-tier meter) |
 | `zomentum_request_feature` | meta | Request a missing feature |
-| `zomentum_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `zomentum_cancel_subscription` | meta | Cancel the Pro subscription |
+| `zomentum_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zomentum_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

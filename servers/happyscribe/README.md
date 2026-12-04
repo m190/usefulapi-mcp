@@ -47,8 +47,8 @@ On first connect you provide your **HappyScribe API key** (Account page). The se
 | `happyscribe_create_export` | **write** | Create export |
 | `happyscribe_usage_status` | meta | Usage status (free-tier meter) |
 | `happyscribe_request_feature` | meta | Request a missing feature |
-| `happyscribe_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `happyscribe_cancel_subscription` | meta | Cancel the Pro subscription |
+| `happyscribe_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `happyscribe_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

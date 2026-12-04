@@ -51,8 +51,8 @@ On first connect you provide your **Action1 region**, a **Client ID** and a **Cl
 | `action1_get_report_rows` | read | Get report rows |
 | `action1_usage_status` | meta | Usage status (free-tier meter) |
 | `action1_request_feature` | meta | Request a missing feature |
-| `action1_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `action1_cancel_subscription` | meta | Cancel the Pro subscription |
+| `action1_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `action1_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

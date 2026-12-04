@@ -54,8 +54,8 @@ On first connect you provide a **Qminder API key** (an admin creates it under Or
 | `qminder_disable_line` | **write** | Disable a line |
 | `qminder_usage_status` | meta | Usage status (free-tier meter) |
 | `qminder_request_feature` | meta | Request a missing feature |
-| `qminder_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `qminder_cancel_subscription` | meta | Cancel the Pro subscription |
+| `qminder_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `qminder_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

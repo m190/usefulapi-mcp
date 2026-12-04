@@ -42,8 +42,8 @@ On first connect you provide a **MailPace organization API token** (Organization
 | `mailpace_verify_domain` | **write** | Verify a domain's DNS records |
 | `mailpace_usage_status` | meta | Usage status (free-tier meter) |
 | `mailpace_request_feature` | meta | Request a missing feature |
-| `mailpace_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mailpace_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mailpace_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mailpace_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

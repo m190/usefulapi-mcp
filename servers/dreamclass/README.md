@@ -52,8 +52,8 @@ On first connect you provide three values: the **DreamClass API key** (Settings 
 | `dreamclass_add_note` | **write** | Add a student note |
 | `dreamclass_usage_status` | meta | Usage status (free-tier meter) |
 | `dreamclass_request_feature` | meta | Request a missing feature |
-| `dreamclass_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `dreamclass_cancel_subscription` | meta | Cancel the Pro subscription |
+| `dreamclass_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dreamclass_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

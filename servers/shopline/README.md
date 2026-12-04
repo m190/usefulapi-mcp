@@ -38,8 +38,8 @@ On first connect you provide your **store handle** (the part before .myshopline.
 | `shopline_list_customers` | read | List customers |
 | `shopline_usage_status` | meta | Usage status (free-tier meter) |
 | `shopline_request_feature` | meta | Request a missing feature |
-| `shopline_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shopline_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shopline_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shopline_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

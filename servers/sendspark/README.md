@@ -47,8 +47,8 @@ On first connect you provide a **Sendspark API key** and **API secret** (API Cre
 | `sendspark_add_prospect` | **write** | Add a prospect and generate its video |
 | `sendspark_usage_status` | meta | Usage status (free-tier meter) |
 | `sendspark_request_feature` | meta | Request a missing feature |
-| `sendspark_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sendspark_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sendspark_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sendspark_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

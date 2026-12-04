@@ -58,8 +58,8 @@ On first connect you sign in to Dotypos and approve access. The server validates
 | `dotypos_update_product` | **write** | Update product |
 | `dotypos_usage_status` | meta | Usage status (free-tier meter) |
 | `dotypos_request_feature` | meta | Request a missing feature |
-| `dotypos_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `dotypos_cancel_subscription` | meta | Cancel the Pro subscription |
+| `dotypos_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dotypos_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

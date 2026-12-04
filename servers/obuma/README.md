@@ -57,8 +57,8 @@ On first connect you provide an **OBUMA APIKEY** (OBUMA → Licencias → API - 
 | `obuma_list_monedas` | read | List currencies |
 | `obuma_usage_status` | meta | Usage status (free-tier meter) |
 | `obuma_request_feature` | meta | Request a missing feature |
-| `obuma_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `obuma_cancel_subscription` | meta | Cancel the Pro subscription |
+| `obuma_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `obuma_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

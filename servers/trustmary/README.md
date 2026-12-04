@@ -58,8 +58,8 @@ On first connect you provide your **Trustmary API key** from your Trustmary acco
 | `trustmary_get_custom_field` | read | Get a custom field |
 | `trustmary_usage_status` | meta | Usage status (free-tier meter) |
 | `trustmary_request_feature` | meta | Request a missing feature |
-| `trustmary_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `trustmary_cancel_subscription` | meta | Cancel the Pro subscription |
+| `trustmary_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `trustmary_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -52,8 +52,8 @@ On first connect you provide a **CallHub API key** and your **region** (both in 
 | `callhub_list_dnc_lists` | read | List do-not-call lists |
 | `callhub_usage_status` | meta | Usage status (free-tier meter) |
 | `callhub_request_feature` | meta | Request a missing feature |
-| `callhub_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `callhub_cancel_subscription` | meta | Cancel the Pro subscription |
+| `callhub_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `callhub_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

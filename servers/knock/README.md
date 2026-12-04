@@ -48,8 +48,8 @@ On first connect you provide a **Knock secret API key** (`sk_...`, from Develope
 | `knock_cancel_workflow` | **write** | Cancel queued workflow runs |
 | `knock_usage_status` | meta | Usage status (free-tier meter) |
 | `knock_request_feature` | meta | Request a missing feature |
-| `knock_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `knock_cancel_subscription` | meta | Cancel the Pro subscription |
+| `knock_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `knock_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -42,8 +42,8 @@ On first connect you provide a **Spaceship API key** and a **Spaceship API secre
 | `spaceship_get_async_operation` | read | Get async operation status |
 | `spaceship_usage_status` | meta | Usage status (free-tier meter) |
 | `spaceship_request_feature` | meta | Request a missing feature |
-| `spaceship_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `spaceship_cancel_subscription` | meta | Cancel the Pro subscription |
+| `spaceship_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `spaceship_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

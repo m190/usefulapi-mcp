@@ -47,8 +47,8 @@ On first connect you provide a **Peek Pro OCTO API key** (in Peek Pro under Conf
 | `peekpro_extend_booking` | **write** | Extend a hold |
 | `peekpro_usage_status` | meta | Usage status (free-tier meter) |
 | `peekpro_request_feature` | meta | Request a missing feature |
-| `peekpro_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `peekpro_cancel_subscription` | meta | Cancel the Pro subscription |
+| `peekpro_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `peekpro_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

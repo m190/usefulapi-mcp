@@ -52,8 +52,8 @@ On first connect you provide your **LiveAgent account name** (the part before .l
 | `liveagent_update_ticket` | **write** | Update a ticket |
 | `liveagent_usage_status` | meta | Usage status (free-tier meter) |
 | `liveagent_request_feature` | meta | Request a missing feature |
-| `liveagent_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `liveagent_cancel_subscription` | meta | Cancel the Pro subscription |
+| `liveagent_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `liveagent_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

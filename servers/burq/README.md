@@ -48,8 +48,8 @@ On first connect you provide a **Burq API key** (Burq Dashboard → **Developers
 | `burq_cancel_route` | **write** | Cancel a route |
 | `burq_usage_status` | meta | Usage status (free-tier meter) |
 | `burq_request_feature` | meta | Request a missing feature |
-| `burq_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `burq_cancel_subscription` | meta | Cancel the Pro subscription |
+| `burq_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `burq_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

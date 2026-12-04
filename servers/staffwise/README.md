@@ -36,8 +36,8 @@ On first connect you provide your **Staffwise account** (the yoursystem part of 
 | `staffwise_get_shifts` | read | Get shifts for a job |
 | `staffwise_usage_status` | meta | Usage status (free-tier meter) |
 | `staffwise_request_feature` | meta | Request a missing feature |
-| `staffwise_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `staffwise_cancel_subscription` | meta | Cancel the Pro subscription |
+| `staffwise_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `staffwise_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

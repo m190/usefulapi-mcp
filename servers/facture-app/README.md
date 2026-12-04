@@ -45,8 +45,8 @@ On first connect you provide **the client ID and client secret** of your own Fac
 | `facture_cancel_invoice` | **write** | Cancel an invoice |
 | `facture_usage_status` | meta | Usage status (free-tier meter) |
 | `facture_request_feature` | meta | Request a missing feature |
-| `facture_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `facture_cancel_subscription` | meta | Cancel the Pro subscription |
+| `facture_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `facture_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

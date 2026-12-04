@@ -63,8 +63,8 @@ On first connect you provide your **RSS.com API key** (RSS.com → API Access). 
 | `rsscom_create_presigned_upload` | **write** | Create an upload URL |
 | `rsscom_usage_status` | meta | Usage status (free-tier meter) |
 | `rsscom_request_feature` | meta | Request a missing feature |
-| `rsscom_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `rsscom_cancel_subscription` | meta | Cancel the Pro subscription |
+| `rsscom_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rsscom_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

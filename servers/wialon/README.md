@@ -41,8 +41,8 @@ On first connect you provide a **Wialon access token** (Wialon Hosting → your 
 | `wialon_get_unit_messages` | read | Get unit messages |
 | `wialon_usage_status` | meta | Usage status (free-tier meter) |
 | `wialon_request_feature` | meta | Request a missing feature |
-| `wialon_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `wialon_cancel_subscription` | meta | Cancel the Pro subscription |
+| `wialon_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `wialon_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

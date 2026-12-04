@@ -52,8 +52,8 @@ On first connect you provide a **customer API key** (UsefulAPI sends it for your
 | `opendental_list_recalls_due` | read | List recalls due |
 | `opendental_usage_status` | meta | Usage status (free-tier meter) |
 | `opendental_request_feature` | meta | Request a missing feature |
-| `opendental_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `opendental_cancel_subscription` | meta | Cancel the Pro subscription |
+| `opendental_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `opendental_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

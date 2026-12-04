@@ -49,8 +49,8 @@ On first connect you provide your **Oxygen Pelatologio API key**, found in the O
 | `oxygen_create_invoice` | **write** | Create an invoice |
 | `oxygen_usage_status` | meta | Usage status (free-tier meter) |
 | `oxygen_request_feature` | meta | Request a missing feature |
-| `oxygen_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `oxygen_cancel_subscription` | meta | Cancel the Pro subscription |
+| `oxygen_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `oxygen_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

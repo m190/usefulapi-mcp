@@ -58,8 +58,8 @@ On first connect you provide an **MRPeasy API key** and an **MRPeasy API secret*
 | `mrpeasy_get_shipment` | read | Get a shipment |
 | `mrpeasy_usage_status` | meta | Usage status (free-tier meter) |
 | `mrpeasy_request_feature` | meta | Request a missing feature |
-| `mrpeasy_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mrpeasy_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mrpeasy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mrpeasy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

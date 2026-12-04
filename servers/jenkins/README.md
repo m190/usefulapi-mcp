@@ -44,8 +44,8 @@ On first connect you provide your **Jenkins address** (the public https root you
 | `jenkins_trigger_build` | **write** | Start a build |
 | `jenkins_usage_status` | meta | Usage status (free-tier meter) |
 | `jenkins_request_feature` | meta | Request a missing feature |
-| `jenkins_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `jenkins_cancel_subscription` | meta | Cancel the Pro subscription |
+| `jenkins_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `jenkins_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

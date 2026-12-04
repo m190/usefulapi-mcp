@@ -66,8 +66,8 @@ On first connect you provide a **Dixa API token** (created in the Dixa admin int
 | `dixa_untag_conversation` | **write** | Untag conversation |
 | `dixa_usage_status` | meta | Usage status (free-tier meter) |
 | `dixa_request_feature` | meta | Request a missing feature |
-| `dixa_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `dixa_cancel_subscription` | meta | Cancel the Pro subscription |
+| `dixa_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dixa_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

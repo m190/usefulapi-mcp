@@ -50,8 +50,8 @@ On first connect you provide a **7shifts access token**, created in 7shifts unde
 | `7shifts_get_time_punch` | read | Get a time punch |
 | `7shifts_usage_status` | meta | Usage status (free-tier meter) |
 | `7shifts_request_feature` | meta | Request a missing feature |
-| `7shifts_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `7shifts_cancel_subscription` | meta | Cancel the Pro subscription |
+| `7shifts_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `7shifts_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

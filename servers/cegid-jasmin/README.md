@@ -60,8 +60,8 @@ On first connect you sign in to Cegid and approve access. Then you provide your 
 | `jasmin_get_receipt` | read | Get a receipt |
 | `jasmin_usage_status` | meta | Usage status (free-tier meter) |
 | `jasmin_request_feature` | meta | Request a missing feature |
-| `jasmin_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `jasmin_cancel_subscription` | meta | Cancel the Pro subscription |
+| `jasmin_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `jasmin_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

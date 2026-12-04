@@ -60,8 +60,8 @@ On first connect you provide your **Hubflo API key**, generated in Hubflo under 
 | `hubflo_list_tags` | read | List tags |
 | `hubflo_usage_status` | meta | Usage status (free-tier meter) |
 | `hubflo_request_feature` | meta | Request a missing feature |
-| `hubflo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `hubflo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `hubflo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hubflo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -42,8 +42,8 @@ On first connect you provide your **PDFMonkey secret API key** (API Key page in 
 | `pdfmonkey_generate_document` | **write** | Generate a document |
 | `pdfmonkey_usage_status` | meta | Usage status (free-tier meter) |
 | `pdfmonkey_request_feature` | meta | Request a missing feature |
-| `pdfmonkey_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `pdfmonkey_cancel_subscription` | meta | Cancel the Pro subscription |
+| `pdfmonkey_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pdfmonkey_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

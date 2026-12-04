@@ -50,8 +50,8 @@ On first connect you provide a **Rollbar access token** (Project Settings → Pr
 | `rollbar_update_item` | **write** | Update an item |
 | `rollbar_usage_status` | meta | Usage status (free-tier meter) |
 | `rollbar_request_feature` | meta | Request a missing feature |
-| `rollbar_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `rollbar_cancel_subscription` | meta | Cancel the Pro subscription |
+| `rollbar_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rollbar_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

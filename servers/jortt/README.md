@@ -53,8 +53,8 @@ On first connect you provide a **client ID** and a **client secret** of an OAuth
 | `jortt_list_customer_vat_percentages` | read | List customer VAT percentages |
 | `jortt_usage_status` | meta | Usage status (free-tier meter) |
 | `jortt_request_feature` | meta | Request a missing feature |
-| `jortt_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `jortt_cancel_subscription` | meta | Cancel the Pro subscription |
+| `jortt_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `jortt_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

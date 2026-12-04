@@ -44,8 +44,8 @@ On first connect you sign in to TeamSnap and approve access. The server validate
 | `teamsnap_set_rsvp` | **write** | Set event RSVP |
 | `teamsnap_usage_status` | meta | Usage status (free-tier meter) |
 | `teamsnap_request_feature` | meta | Request a missing feature |
-| `teamsnap_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `teamsnap_cancel_subscription` | meta | Cancel the Pro subscription |
+| `teamsnap_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `teamsnap_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

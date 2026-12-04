@@ -48,8 +48,8 @@ On first connect you provide your **Store Secure URL** (for example my-store.3dc
 | `shift4shop_get_store_settings` | read | Get store settings |
 | `shift4shop_usage_status` | meta | Usage status (free-tier meter) |
 | `shift4shop_request_feature` | meta | Request a missing feature |
-| `shift4shop_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `shift4shop_cancel_subscription` | meta | Cancel the Pro subscription |
+| `shift4shop_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shift4shop_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

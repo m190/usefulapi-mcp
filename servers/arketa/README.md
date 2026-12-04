@@ -46,8 +46,8 @@ On first connect you provide your **Arketa Partner ID** and **API key** (Setting
 | `arketa_check_in_reservation` | **write** | Check a client in |
 | `arketa_usage_status` | meta | Usage status (free-tier meter) |
 | `arketa_request_feature` | meta | Request a missing feature |
-| `arketa_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `arketa_cancel_subscription` | meta | Cancel the Pro subscription |
+| `arketa_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `arketa_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

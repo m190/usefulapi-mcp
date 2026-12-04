@@ -51,8 +51,8 @@ On first connect you provide a **Channel Talk access key** and **access secret**
 | `channeltalk_close_user_chat` | **write** | Close a user chat |
 | `channeltalk_usage_status` | meta | Usage status (free-tier meter) |
 | `channeltalk_request_feature` | meta | Request a missing feature |
-| `channeltalk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `channeltalk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `channeltalk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `channeltalk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

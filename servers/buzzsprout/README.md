@@ -44,8 +44,8 @@ On first connect you provide **Buzzsprout API token** (Buzzsprout â†’ Profile â†
 | `buzzsprout_update_episode` | **write** | Update an episode |
 | `buzzsprout_usage_status` | meta | Usage status (free-tier meter) |
 | `buzzsprout_request_feature` | meta | Request a missing feature |
-| `buzzsprout_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `buzzsprout_cancel_subscription` | meta | Cancel the Pro subscription |
+| `buzzsprout_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `buzzsprout_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

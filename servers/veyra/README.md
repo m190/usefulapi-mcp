@@ -42,8 +42,8 @@ On first connect you provide a **Veyra endpoint credential** (it starts with `ve
 | `veyra_cancel_payment` | **write** | Cancel a payment |
 | `veyra_usage_status` | meta | Usage status (free-tier meter) |
 | `veyra_request_feature` | meta | Request a missing feature |
-| `veyra_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `veyra_cancel_subscription` | meta | Cancel the Pro subscription |
+| `veyra_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `veyra_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

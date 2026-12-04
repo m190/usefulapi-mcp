@@ -53,8 +53,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `accredible_issue_credential` | **write** | Issue a credential to ONE recipient |
 | `accredible_usage_status` | meta | Usage status (free-tier meter) |
 | `accredible_request_feature` | meta | Request a missing feature |
-| `accredible_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `accredible_cancel_subscription` | meta | Cancel the Pro subscription |
+| `accredible_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `accredible_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

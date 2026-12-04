@@ -52,8 +52,8 @@ On first connect you provide your **RD Station CRM user token** (your CRM profil
 | `rdstation_list_custom_fields` | read | List custom fields |
 | `rdstation_usage_status` | meta | Usage status (free-tier meter) |
 | `rdstation_request_feature` | meta | Request a missing feature |
-| `rdstation_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `rdstation_cancel_subscription` | meta | Cancel the Pro subscription |
+| `rdstation_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rdstation_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

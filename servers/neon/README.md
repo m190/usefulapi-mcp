@@ -49,8 +49,8 @@ On first connect you provide a **Neon API key** (Account settings → API keys i
 | `neon_get_consumption` | read | Get consumption metrics |
 | `neon_usage_status` | meta | Usage status (free-tier meter) |
 | `neon_request_feature` | meta | Request a missing feature |
-| `neon_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `neon_cancel_subscription` | meta | Cancel the Pro subscription |
+| `neon_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `neon_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

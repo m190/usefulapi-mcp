@@ -55,8 +55,8 @@ On first connect you provide a **Findymail API key** (Findymail → **API** page
 | `findymail_add_excluded_domains` | **write** | Add excluded domains |
 | `findymail_usage_status` | meta | Usage status (free-tier meter) |
 | `findymail_request_feature` | meta | Request a missing feature |
-| `findymail_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `findymail_cancel_subscription` | meta | Cancel the Pro subscription |
+| `findymail_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `findymail_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -48,8 +48,8 @@ On first connect you provide your **Onfleet API key** (Settings → API & Webhoo
 | `onfleet_update_webhook` | **write** | Update webhook |
 | `onfleet_usage_status` | meta | Usage status (free-tier meter) |
 | `onfleet_request_feature` | meta | Request a missing feature |
-| `onfleet_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `onfleet_cancel_subscription` | meta | Cancel the Pro subscription |
+| `onfleet_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `onfleet_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

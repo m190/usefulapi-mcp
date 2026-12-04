@@ -51,8 +51,8 @@ On first connect you provide your **AgencyAnalytics API key** (Settings → API 
 | `agencyanalytics_create_tag` | **write** | Create a tag |
 | `agencyanalytics_usage_status` | meta | Usage status (free-tier meter) |
 | `agencyanalytics_request_feature` | meta | Request a missing feature |
-| `agencyanalytics_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `agencyanalytics_cancel_subscription` | meta | Cancel the Pro subscription |
+| `agencyanalytics_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `agencyanalytics_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

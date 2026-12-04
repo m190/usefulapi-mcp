@@ -57,8 +57,8 @@ On first connect you provide a **Daras merchant API key** (Daras admin → Devel
 | `daras_set_warehouse_stock` | **write** | Set warehouse stock |
 | `daras_usage_status` | meta | Usage status (free-tier meter) |
 | `daras_request_feature` | meta | Request a missing feature |
-| `daras_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `daras_cancel_subscription` | meta | Cancel the Pro subscription |
+| `daras_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `daras_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

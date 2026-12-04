@@ -44,8 +44,8 @@ On first connect you provide the **service account key ID**, the **service accou
 | `disruptivetechnologies_update_device_labels` | **write** | Update device labels |
 | `disruptivetechnologies_usage_status` | meta | Usage status (free-tier meter) |
 | `disruptivetechnologies_request_feature` | meta | Request a missing feature |
-| `disruptivetechnologies_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `disruptivetechnologies_cancel_subscription` | meta | Cancel the Pro subscription |
+| `disruptivetechnologies_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `disruptivetechnologies_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

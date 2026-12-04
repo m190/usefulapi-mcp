@@ -52,8 +52,8 @@ On first connect you provide a **Bonusly Personal Access Token** (Settings → A
 | `bonusly_update_bonus` | **write** | Edit a bonus reason (only within the edit window) |
 | `bonusly_usage_status` | meta | Usage status (free-tier meter) |
 | `bonusly_request_feature` | meta | Request a missing feature |
-| `bonusly_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bonusly_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bonusly_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bonusly_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

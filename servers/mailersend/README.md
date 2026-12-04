@@ -53,8 +53,8 @@ On first connect you provide a **MailerSend API token** (create or copy it in yo
 | `mailersend_send_email` | **write** | Send an email |
 | `mailersend_usage_status` | meta | Usage status (free-tier meter) |
 | `mailersend_request_feature` | meta | Request a missing feature |
-| `mailersend_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mailersend_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mailersend_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mailersend_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

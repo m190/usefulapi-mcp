@@ -56,8 +56,8 @@ On first connect you provide a **Trainual API token** (My settings → Integrati
 | `trainual_unassign_responsibility` | **write** | Remove a responsibility from a user |
 | `trainual_usage_status` | meta | Usage status (free-tier meter) |
 | `trainual_request_feature` | meta | Request a missing feature |
-| `trainual_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `trainual_cancel_subscription` | meta | Cancel the Pro subscription |
+| `trainual_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `trainual_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -56,8 +56,8 @@ On first connect you provide a **PeopleForce Company API key**, found in PeopleF
 | `peopleforce_list_recruitment_candidates` | read | List candidates |
 | `peopleforce_usage_status` | meta | Usage status (free-tier meter) |
 | `peopleforce_request_feature` | meta | Request a missing feature |
-| `peopleforce_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `peopleforce_cancel_subscription` | meta | Cancel the Pro subscription |
+| `peopleforce_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `peopleforce_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

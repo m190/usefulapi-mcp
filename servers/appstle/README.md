@@ -49,8 +49,8 @@ On first connect you provide an **Appstle Admin API key** (in Appstle, go to Mor
 | `appstle_cancel_contract` | **write** | Cancel a subscription |
 | `appstle_usage_status` | meta | Usage status (free-tier meter) |
 | `appstle_request_feature` | meta | Request a missing feature |
-| `appstle_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `appstle_cancel_subscription` | meta | Cancel the Pro subscription |
+| `appstle_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `appstle_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

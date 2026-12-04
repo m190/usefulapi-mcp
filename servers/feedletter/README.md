@@ -39,8 +39,8 @@ On first connect you provide a **FeedLetter API key** (FeedLetter â†’ Account â†
 | `feedletter_create_survey` | **write** | Create a survey |
 | `feedletter_usage_status` | meta | Usage status (free-tier meter) |
 | `feedletter_request_feature` | meta | Request a missing feature |
-| `feedletter_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `feedletter_cancel_subscription` | meta | Cancel the Pro subscription |
+| `feedletter_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `feedletter_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

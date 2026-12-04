@@ -54,8 +54,8 @@ On first connect you provide a **Stripe restricted or secret key** (Stripe Dashb
 | `stripe_list_balance_transactions` | read | List balance transactions |
 | `stripe_usage_status` | meta | Usage status (free-tier meter) |
 | `stripe_request_feature` | meta | Request a missing feature |
-| `stripe_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `stripe_cancel_subscription` | meta | Cancel the Pro subscription |
+| `stripe_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `stripe_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

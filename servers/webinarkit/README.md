@@ -40,8 +40,8 @@ On first connect you provide your **WebinarKit API key** (WebinarKit → Setting
 | `webinarkit_get_account` | read | Get a white-label sub-account |
 | `webinarkit_usage_status` | meta | Usage status (free-tier meter) |
 | `webinarkit_request_feature` | meta | Request a missing feature |
-| `webinarkit_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `webinarkit_cancel_subscription` | meta | Cancel the Pro subscription |
+| `webinarkit_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `webinarkit_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

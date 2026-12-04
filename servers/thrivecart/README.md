@@ -50,8 +50,8 @@ On first connect you provide your **ThriveCart API token** (Settings → API & w
 | `thrivecart_resume_subscription` | **write** | Resume a subscription |
 | `thrivecart_usage_status` | meta | Usage status (free-tier meter) |
 | `thrivecart_request_feature` | meta | Request a missing feature |
-| `thrivecart_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `thrivecart_cancel_subscription` | meta | Cancel the Pro subscription |
+| `thrivecart_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `thrivecart_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

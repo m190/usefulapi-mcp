@@ -46,8 +46,8 @@ On first connect you provide a **ParkPow API token** (from the ParkPow API token
 | `parkpow_add_vehicle_comment` | **write** | Add a vehicle comment |
 | `parkpow_usage_status` | meta | Usage status (free-tier meter) |
 | `parkpow_request_feature` | meta | Request a missing feature |
-| `parkpow_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `parkpow_cancel_subscription` | meta | Cancel the Pro subscription |
+| `parkpow_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `parkpow_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

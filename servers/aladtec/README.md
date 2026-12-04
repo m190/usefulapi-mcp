@@ -59,8 +59,8 @@ On first connect you provide **your Aladtec server name** (the `secureN` part of
 | `aladtec_get_payroll_report` | read | Get payroll report |
 | `aladtec_usage_status` | meta | Usage status (free-tier meter) |
 | `aladtec_request_feature` | meta | Request a missing feature |
-| `aladtec_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `aladtec_cancel_subscription` | meta | Cancel the Pro subscription |
+| `aladtec_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `aladtec_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

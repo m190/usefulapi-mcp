@@ -42,8 +42,8 @@ On first connect you provide your **Exotel API Key** and **Exotel API Token** (E
 | `exotel_connect_call` | **write** | Connect two numbers |
 | `exotel_usage_status` | meta | Usage status (free-tier meter) |
 | `exotel_request_feature` | meta | Request a missing feature |
-| `exotel_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `exotel_cancel_subscription` | meta | Cancel the Pro subscription |
+| `exotel_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `exotel_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

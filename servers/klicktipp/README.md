@@ -50,8 +50,8 @@ On first connect you provide a **KlickTipp API user name** and **API user passwo
 | `klicktipp_untag_contact` | **write** | Remove a tag from a contact |
 | `klicktipp_usage_status` | meta | Usage status (free-tier meter) |
 | `klicktipp_request_feature` | meta | Request a missing feature |
-| `klicktipp_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `klicktipp_cancel_subscription` | meta | Cancel the Pro subscription |
+| `klicktipp_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `klicktipp_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

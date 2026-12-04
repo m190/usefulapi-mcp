@@ -46,8 +46,8 @@ On first connect you provide your **INWX username** and **INWX password**, and t
 | `inwx_nameserver_update_record` | **write** | Change a DNS record |
 | `inwx_usage_status` | meta | Usage status (free-tier meter) |
 | `inwx_request_feature` | meta | Request a missing feature |
-| `inwx_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `inwx_cancel_subscription` | meta | Cancel the Pro subscription |
+| `inwx_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `inwx_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

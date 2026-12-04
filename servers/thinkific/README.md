@@ -45,8 +45,8 @@ On first connect you provide your site's **Thinkific API Access Token** (Thinkif
 | `thinkific_get_order` | read | Get an order |
 | `thinkific_usage_status` | meta | Usage status (free-tier meter) |
 | `thinkific_request_feature` | meta | Request a missing feature |
-| `thinkific_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `thinkific_cancel_subscription` | meta | Cancel the Pro subscription |
+| `thinkific_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `thinkific_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

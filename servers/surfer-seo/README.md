@@ -61,8 +61,8 @@ On first connect you provide a **Surfer API key** (Surfer → Settings → API, 
 | `surfer_create_ai_article` | **write** | Generate an AI article |
 | `surfer_usage_status` | meta | Usage status (free-tier meter) |
 | `surfer_request_feature` | meta | Request a missing feature |
-| `surfer_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `surfer_cancel_subscription` | meta | Cancel the Pro subscription |
+| `surfer_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `surfer_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

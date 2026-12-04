@@ -42,8 +42,8 @@ On first connect you provide your **AssemblyAI API key**, copied from the Assemb
 | `assemblyai_submit_transcript` | **write** | Start a transcription |
 | `assemblyai_usage_status` | meta | Usage status (free-tier meter) |
 | `assemblyai_request_feature` | meta | Request a missing feature |
-| `assemblyai_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `assemblyai_cancel_subscription` | meta | Cancel the Pro subscription |
+| `assemblyai_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `assemblyai_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

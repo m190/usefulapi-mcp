@@ -56,8 +56,8 @@ On first connect you provide a **Gumlet API key** (the API Keys page on the Guml
 | `gumlet_add_assets_to_playlist` | **write** | Add assets to a playlist |
 | `gumlet_usage_status` | meta | Usage status (free-tier meter) |
 | `gumlet_request_feature` | meta | Request a missing feature |
-| `gumlet_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `gumlet_cancel_subscription` | meta | Cancel the Pro subscription |
+| `gumlet_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `gumlet_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -39,8 +39,8 @@ On first connect you provide your **Vero Track API key** (Settings → Track API
 | `vero_edit_user_tags` | **write** | Add or remove Vero tags |
 | `vero_usage_status` | meta | Usage status (free-tier meter) |
 | `vero_request_feature` | meta | Request a missing feature |
-| `vero_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `vero_cancel_subscription` | meta | Cancel the Pro subscription |
+| `vero_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `vero_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

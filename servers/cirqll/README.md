@@ -46,8 +46,8 @@ On first connect you sign in to Cirqll and approve access. No keys go in config 
 | `cirqll_create_note` | **write** | Create a note |
 | `cirqll_usage_status` | meta | Usage status (free-tier meter) |
 | `cirqll_request_feature` | meta | Request a missing feature |
-| `cirqll_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `cirqll_cancel_subscription` | meta | Cancel the Pro subscription |
+| `cirqll_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cirqll_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

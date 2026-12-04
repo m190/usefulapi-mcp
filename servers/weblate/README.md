@@ -57,8 +57,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `weblate_autotranslate` | **write** | Run automatic translation |
 | `weblate_usage_status` | meta | Usage status (free-tier meter) |
 | `weblate_request_feature` | meta | Request a missing feature |
-| `weblate_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `weblate_cancel_subscription` | meta | Cancel the Pro subscription |
+| `weblate_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `weblate_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

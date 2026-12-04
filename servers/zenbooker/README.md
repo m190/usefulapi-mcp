@@ -55,8 +55,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `zenbooker_get_timeslots` | read | Get available time slots |
 | `zenbooker_usage_status` | meta | Usage status (free-tier meter) |
 | `zenbooker_request_feature` | meta | Request a missing feature |
-| `zenbooker_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `zenbooker_cancel_subscription` | meta | Cancel the Pro subscription |
+| `zenbooker_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zenbooker_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

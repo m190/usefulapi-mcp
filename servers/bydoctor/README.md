@@ -50,8 +50,8 @@ On first connect you provide a **ByDoctor API key** (starts with `bd_live_`; Min
 | `bydoctor_update_patient` | **write** | Update a patient |
 | `bydoctor_usage_status` | meta | Usage status (free-tier meter) |
 | `bydoctor_request_feature` | meta | Request a missing feature |
-| `bydoctor_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bydoctor_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bydoctor_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bydoctor_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

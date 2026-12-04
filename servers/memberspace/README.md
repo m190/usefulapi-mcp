@@ -45,8 +45,8 @@ On first connect you provide a **MemberSpace Admin API key** (starts with ms_adm
 | `memberspace_list_content_views` | read | List content views |
 | `memberspace_usage_status` | meta | Usage status (free-tier meter) |
 | `memberspace_request_feature` | meta | Request a missing feature |
-| `memberspace_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `memberspace_cancel_subscription` | meta | Cancel the Pro subscription |
+| `memberspace_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `memberspace_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

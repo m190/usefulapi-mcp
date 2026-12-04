@@ -48,8 +48,8 @@ On first connect you'll paste your MagicBell API key (and secret). It's validate
 | `magicbell_update_user` | **write** | Update a user |
 | `magicbell_usage_status` | meta | Usage status (free-tier meter) |
 | `magicbell_request_feature` | meta | Request a missing feature |
-| `magicbell_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `magicbell_cancel_subscription` | meta | Cancel the Pro subscription |
+| `magicbell_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `magicbell_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

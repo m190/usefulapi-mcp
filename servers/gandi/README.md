@@ -43,8 +43,8 @@ On first connect you provide a **Gandi personal access token** (created in Gandi
 | `gandi_update_zone_record` | **write** | Update a zone record |
 | `gandi_usage_status` | meta | Usage status (free-tier meter) |
 | `gandi_request_feature` | meta | Request a missing feature |
-| `gandi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `gandi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `gandi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `gandi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -55,8 +55,8 @@ On first connect you provide a **Ticket Tailor API key**, found in box office se
 | `tickettailor_list_stores` | read | List stores |
 | `tickettailor_usage_status` | meta | Usage status (free-tier meter) |
 | `tickettailor_request_feature` | meta | Request a missing feature |
-| `tickettailor_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `tickettailor_cancel_subscription` | meta | Cancel the Pro subscription |
+| `tickettailor_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tickettailor_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

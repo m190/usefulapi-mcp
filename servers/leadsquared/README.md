@@ -44,8 +44,8 @@ On first connect you provide the **access key** and **secret key** (My Account â
 | `leadsquared_post_lead_activity` | **write** | Post activity on lead |
 | `leadsquared_usage_status` | meta | Usage status (free-tier meter) |
 | `leadsquared_request_feature` | meta | Request a missing feature |
-| `leadsquared_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `leadsquared_cancel_subscription` | meta | Cancel the Pro subscription |
+| `leadsquared_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `leadsquared_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

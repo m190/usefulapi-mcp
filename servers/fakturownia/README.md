@@ -46,8 +46,8 @@ On first connect you provide your **account name** (the part before .fakturownia
 | `fakturownia_list_departments` | read | List departments |
 | `fakturownia_usage_status` | meta | Usage status (free-tier meter) |
 | `fakturownia_request_feature` | meta | Request a missing feature |
-| `fakturownia_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `fakturownia_cancel_subscription` | meta | Cancel the Pro subscription |
+| `fakturownia_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fakturownia_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

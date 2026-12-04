@@ -55,8 +55,8 @@ On first connect you provide your **Brother POS store name** (the part before .b
 | `brotherpos_get_customer_available_rewards` | read | Get a customer's available rewards |
 | `brotherpos_usage_status` | meta | Usage status (free-tier meter) |
 | `brotherpos_request_feature` | meta | Request a missing feature |
-| `brotherpos_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `brotherpos_cancel_subscription` | meta | Cancel the Pro subscription |
+| `brotherpos_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `brotherpos_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

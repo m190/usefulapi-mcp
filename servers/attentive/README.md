@@ -47,8 +47,8 @@ On first connect you provide your **Attentive custom app API key** (Integrations
 | `attentive_archive_segment` | **write** | Archive a segment |
 | `attentive_usage_status` | meta | Usage status (free-tier meter) |
 | `attentive_request_feature` | meta | Request a missing feature |
-| `attentive_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `attentive_cancel_subscription` | meta | Cancel the Pro subscription |
+| `attentive_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `attentive_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

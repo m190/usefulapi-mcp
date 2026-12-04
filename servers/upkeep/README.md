@@ -64,8 +64,8 @@ On first connect you'll paste an UpKeep **organization API token** (Settings →
 | `upkeep_list_preventive_maintenance` | read | List preventive maintenance plans |
 | `upkeep_usage_status` | meta | Usage status (free-tier meter) |
 | `upkeep_request_feature` | meta | Request a missing feature |
-| `upkeep_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `upkeep_cancel_subscription` | meta | Cancel the Pro subscription |
+| `upkeep_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `upkeep_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

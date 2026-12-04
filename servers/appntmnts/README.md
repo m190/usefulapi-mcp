@@ -44,8 +44,8 @@ On first connect you provide an **Appntmnts API key**, which starts with `ak_` (
 | `appntmnts_cancel_booking` | **write** | Cancel a booking |
 | `appntmnts_usage_status` | meta | Usage status (free-tier meter) |
 | `appntmnts_request_feature` | meta | Request a missing feature |
-| `appntmnts_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `appntmnts_cancel_subscription` | meta | Cancel the Pro subscription |
+| `appntmnts_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `appntmnts_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

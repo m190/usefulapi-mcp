@@ -48,8 +48,8 @@ On first connect you provide the site's **API Key** and **Secret Key** (환경�
 | `imweb_list_coupons` | read | List coupons |
 | `imweb_usage_status` | meta | Usage status (free-tier meter) |
 | `imweb_request_feature` | meta | Request a missing feature |
-| `imweb_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `imweb_cancel_subscription` | meta | Cancel the Pro subscription |
+| `imweb_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `imweb_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

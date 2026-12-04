@@ -52,8 +52,8 @@ On first connect you provide a **Hive API key** (My profile → API info). The s
 | `hive_create_action_comment` | **write** | Comment on an action |
 | `hive_usage_status` | meta | Usage status (free-tier meter) |
 | `hive_request_feature` | meta | Request a missing feature |
-| `hive_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `hive_cancel_subscription` | meta | Cancel the Pro subscription |
+| `hive_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hive_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

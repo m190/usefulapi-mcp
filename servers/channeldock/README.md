@@ -56,8 +56,8 @@ On first connect you provide a **ChannelDock API key** and **API secret** (Chann
 | `channeldock_add_order_log` | **write** | Add order log entry |
 | `channeldock_usage_status` | meta | Usage status (free-tier meter) |
 | `channeldock_request_feature` | meta | Request a missing feature |
-| `channeldock_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `channeldock_cancel_subscription` | meta | Cancel the Pro subscription |
+| `channeldock_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `channeldock_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

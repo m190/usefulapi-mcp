@@ -46,8 +46,8 @@ On first connect you provide your **Templated API key** (API Key in the Template
 | `templated_delete_template` | **write** | Delete a template |
 | `templated_usage_status` | meta | Usage status (free-tier meter) |
 | `templated_request_feature` | meta | Request a missing feature |
-| `templated_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `templated_cancel_subscription` | meta | Cancel the Pro subscription |
+| `templated_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `templated_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

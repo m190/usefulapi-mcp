@@ -39,8 +39,8 @@ On first connect you provide your **Typless API key** (the Token value under Set
 | `typless_extract_data_async` | **write** | Start an extraction |
 | `typless_usage_status` | meta | Usage status (free-tier meter) |
 | `typless_request_feature` | meta | Request a missing feature |
-| `typless_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `typless_cancel_subscription` | meta | Cancel the Pro subscription |
+| `typless_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `typless_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

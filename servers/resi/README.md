@@ -54,8 +54,8 @@ On first connect you provide a **Resi API token** (Resi → Account Settings →
 | `resi_list_users` | read | List users |
 | `resi_usage_status` | meta | Usage status (free-tier meter) |
 | `resi_request_feature` | meta | Request a missing feature |
-| `resi_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `resi_cancel_subscription` | meta | Cancel the Pro subscription |
+| `resi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `resi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -60,8 +60,8 @@ On first connect you provide your **SleekFlow Platform API key**, found under Ch
 | `sleekflow_create_labels` | **write** | Create labels |
 | `sleekflow_usage_status` | meta | Usage status (free-tier meter) |
 | `sleekflow_request_feature` | meta | Request a missing feature |
-| `sleekflow_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `sleekflow_cancel_subscription` | meta | Cancel the Pro subscription |
+| `sleekflow_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sleekflow_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

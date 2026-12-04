@@ -50,8 +50,8 @@ On first connect you'll paste your api.video API key. It's validated, stored per
 | `apivideo_create_live_stream` | **write** | Create live stream (write) |
 | `apivideo_usage_status` | meta | Usage status (free-tier meter) |
 | `apivideo_request_feature` | meta | Request a missing feature |
-| `apivideo_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `apivideo_cancel_subscription` | meta | Cancel the Pro subscription |
+| `apivideo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `apivideo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -37,8 +37,8 @@ On first connect you provide a **Dokun API key**, which starts with `dk_` (API s
 | `dokun_add_stamp` | **write** | Add stamps to a card |
 | `dokun_usage_status` | meta | Usage status (free-tier meter) |
 | `dokun_request_feature` | meta | Request a missing feature |
-| `dokun_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `dokun_cancel_subscription` | meta | Cancel the Pro subscription |
+| `dokun_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dokun_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

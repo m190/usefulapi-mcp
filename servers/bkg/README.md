@@ -50,8 +50,8 @@ On first connect you provide a **BKG API key** (Integrations → API & webhooks 
 | `bkg_create_client` | **write** | Create a client |
 | `bkg_usage_status` | meta | Usage status (free-tier meter) |
 | `bkg_request_feature` | meta | Request a missing feature |
-| `bkg_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `bkg_cancel_subscription` | meta | Cancel the Pro subscription |
+| `bkg_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bkg_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

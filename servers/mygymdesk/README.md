@@ -43,8 +43,8 @@ On first connect you provide a **MyGymDesk Website API key** (MyGymDesk dashboar
 | `mygymdesk_capture_lead` | **write** | Capture a lead |
 | `mygymdesk_usage_status` | meta | Usage status (free-tier meter) |
 | `mygymdesk_request_feature` | meta | Request a missing feature |
-| `mygymdesk_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mygymdesk_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mygymdesk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mygymdesk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

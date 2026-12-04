@@ -60,8 +60,8 @@ On first connect you provide a **Streamtime API key** (Streamtime â†’ Settings â
 | `streamtime_run_report` | read | Run report |
 | `streamtime_usage_status` | meta | Usage status (free-tier meter) |
 | `streamtime_request_feature` | meta | Request a missing feature |
-| `streamtime_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `streamtime_cancel_subscription` | meta | Cancel the Pro subscription |
+| `streamtime_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `streamtime_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -42,8 +42,8 @@ On first connect you'll paste your Speechmatics API key. It's validated, stored 
 | `speechmatics_delete_job` | **write** | Delete job |
 | `speechmatics_usage_status` | meta | Usage status (free-tier meter) |
 | `speechmatics_request_feature` | meta | Request a missing feature |
-| `speechmatics_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `speechmatics_cancel_subscription` | meta | Cancel the Pro subscription |
+| `speechmatics_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `speechmatics_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

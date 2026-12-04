@@ -45,8 +45,8 @@ On first connect you provide a **Ship24 API key** (Ship24 dashboard → Integrat
 | `ship24_update_tracker` | **write** | Update a tracker |
 | `ship24_usage_status` | meta | Usage status (free-tier meter) |
 | `ship24_request_feature` | meta | Request a missing feature |
-| `ship24_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `ship24_cancel_subscription` | meta | Cancel the Pro subscription |
+| `ship24_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ship24_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

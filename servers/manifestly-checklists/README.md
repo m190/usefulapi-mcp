@@ -54,8 +54,8 @@ On first connect you provide your **Manifestly AI agent API key** (shown once wh
 | `manifestlychecklists_add_run_step_comment` | **write** | Add a comment to a run step |
 | `manifestlychecklists_usage_status` | meta | Usage status (free-tier meter) |
 | `manifestlychecklists_request_feature` | meta | Request a missing feature |
-| `manifestlychecklists_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `manifestlychecklists_cancel_subscription` | meta | Cancel the Pro subscription |
+| `manifestlychecklists_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `manifestlychecklists_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 

@@ -55,8 +55,8 @@ On first connect you provide your **Mailcoach team** (the yourteam part of yourt
 | `mailcoach_send_transactional_email` | **write** | Send a transactional email |
 | `mailcoach_usage_status` | meta | Usage status (free-tier meter) |
 | `mailcoach_request_feature` | meta | Request a missing feature |
-| `mailcoach_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `mailcoach_cancel_subscription` | meta | Cancel the Pro subscription |
+| `mailcoach_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mailcoach_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
 
