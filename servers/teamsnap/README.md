@@ -41,6 +41,7 @@ On first connect you sign in to TeamSnap and approve access. The server validate
 | `teamsnap_list_division_events` | read | List division events |
 | `teamsnap_list_locations` | read | List locations |
 | `teamsnap_create_event` | **write** | Create team event |
+| `teamsnap_set_rsvp` | **write** | Set event RSVP |
 | `teamsnap_usage_status` | meta | Usage status (free-tier meter) |
 | `teamsnap_request_feature` | meta | Request a missing feature |
 | `teamsnap_upgrade` | meta | Upgrade to Pro or Pro+ |
