@@ -36975,6 +36975,18 @@
           "description": "Stop a running FreeAgent timer. FreeAgent adds the timed hours to the timeslip and keeps it. Without timeslip, the server stops the one running timer of the signed-in user (it refuses when none or several run, and lists them). FreeAgent: DELETE /v2/timeslips/:id/timer."
         },
         {
+          "name": "freeagent_write_off_invoice",
+          "type": "write",
+          "title": "Write off an overdue invoice",
+          "description": "WRITE: preview, then write off the remaining balance of a sent, overdue sales invoice (FreeAgent's mark_as_cancelled: the invoice becomes Written-off or Part written-off). First call without confirm: it returns the plan and a preview_hash; show it to the user. After approval call again with confirm:true, that preview_hash and the same operation_id. One operation_id writes off at most once; a changed invoice refuses the write. FreeAgent's API has no category or reason for a write-off, and a sent invoice that is not yet due cannot be cancelled through the API. PUT /v2/invoices/:id/transitions/mark_as_cancelled."
+        },
+        {
+          "name": "freeagent_explain_bank_transaction",
+          "type": "write",
+          "title": "Explain a bank transaction",
+          "description": "WRITE: preview, then explain (reconcile) part or all of a bank transaction as a sales invoice receipt, a bill payment, or a booking to an accounting category (with description and optional VAT rate). Checks the unexplained amount, the sign (money in / out), the invoice or bill balance and the currency before anything is written. First call without confirm: it returns the plan and a preview_hash; show it to the user. After approval call again with confirm:true, that preview_hash and the same operation_id. One operation_id creates at most one explanation. POST /v2/bank_transaction_explanations."
+        },
+        {
           "name": "freeagent_usage_status",
           "type": "meta",
           "title": "Usage status (free-tier meter)",
@@ -36999,11 +37011,11 @@
           "description": "Cancel the caller's FreeAgent Pro subscription at the end of the paid period (no refund for the current period; Pro continues until then, then the free tier applies). Requires confirm: true. Run freeagent_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.38.1",
+      "version": "1.39.0",
       "login": {
         "kind": "upstream",
         "fields": [],
-        "hint": "This server reads your contacts, invoices, bills, expenses, bank accounts and transactions, projects, timeslips and reports. It can create and update contacts, create draft invoices (never sent) and log timeslips when you ask it to; it never deletes anything. It can do only what your FreeAgent user is allowed to do. You can revoke access any time in FreeAgent (Settings → Approved apps)."
+        "hint": "This server reads your contacts, invoices, bills, expenses, bank accounts and transactions, projects, timeslips and reports. It can create and update contacts, create draft invoices (never sent) and log timeslips when you ask it to. It can also write off an overdue invoice or explain a bank transaction, always in two steps: a preview first, then a separate confirmed write. It never deletes anything. It can do only what your FreeAgent user is allowed to do. You can revoke access any time in FreeAgent (Settings → Approved apps)."
       },
       "examples": [
         "Which sales invoices are overdue and who owes me?",
@@ -79735,7 +79747,7 @@
         "Show the properties that went under offer this month in my main branch.",
         "Add a note to this vendor: asked for a revaluation in March."
       ],
-      "version": "1.19.1",
+      "version": "1.20.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -80041,7 +80053,7 @@
           "name": "street_create_enquiry",
           "type": "write",
           "title": "Create enquiry",
-          "description": "WRITE: record a new inbound enquiry (a lead) in Street. Street matches the email address to an existing person or creates one, and the agency's own automations may then email or assign the lead. Street requires the enquiry to be tied to exactly one record: pass property_id, or sales_applicant_id, or lettings_applicant_id. Pass the same enquiry_identifier on a retry: Street then returns the existing enquiry instead of creating a duplicate. POST /enquiries."
+          "description": "WRITE: record a new inbound enquiry (a lead) in Street. Street matches the email address to an existing person or creates one, and the agency's own automations may then email or assign the lead. This tool ties the enquiry to exactly one record: pass property_id, or sales_applicant_id, or lettings_applicant_id (for a prospective landlord without a property in Street, use street_create_landlord_lead). Pass the same enquiry_identifier on a retry: Street then returns the existing enquiry instead of creating a duplicate. POST /enquiries."
         },
         {
           "name": "street_create_note",
@@ -80053,7 +80065,7 @@
           "name": "street_create_task",
           "type": "write",
           "title": "Create task",
-          "description": "WRITE: create a task (to-do) in Street, optionally assigned to a user and given a task type. Not idempotent: calling it twice creates two tasks. POST /todos."
+          "description": "WRITE: create a task (to-do) in Street, optionally assigned to a user, given a task type and linked to one record (about_type + about_id, e.g. a person or an enquiry). Not idempotent: calling it twice creates two tasks. POST /todos."
         },
         {
           "name": "street_create_follow_up",
@@ -80066,6 +80078,12 @@
           "type": "write",
           "title": "Create maintenance request",
           "description": "WRITE: log a maintenance request against a property (a request, not a job: Street staff turn it into a job). Not idempotent: calling it twice logs two requests. POST /maintenance-requests."
+        },
+        {
+          "name": "street_create_landlord_lead",
+          "type": "write",
+          "title": "Create landlord lead",
+          "description": "WRITE: record a prospective landlord (someone with a property to let who wants a lettings valuation) as a new enquiry in Street, optionally with a dated reminder task. Street matches the email address or phone to an existing person or creates one; the agency's own automations may then email or assign the lead. The Street Open API cannot create a landlord record, a property or a valuation directly: the agency converts the lead in Street. Retry-safe: the enquiry gets a stable enquiry_identifier (same contact and property address) unless you pass your own, and Street then returns the existing enquiry; the reminder is created only with a NEW enquiry. The reminder is a task (POST /todos) due on reminder_date and linked to the person (or to the enquiry if Street returns no person). POST /enquiries."
         },
         {
           "name": "street_update_person",

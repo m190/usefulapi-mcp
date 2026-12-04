@@ -82,6 +82,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `street_create_task` | **write** | Create task |
 | `street_create_follow_up` | **write** | Create follow-up |
 | `street_create_maintenance_request` | **write** | Create maintenance request |
+| `street_create_landlord_lead` | **write** | Create landlord lead |
 | `street_update_person` | **write** | Update person |
 | `street_usage_status` | meta | Usage status (free-tier meter) |
 | `street_request_feature` | meta | Request a missing feature |

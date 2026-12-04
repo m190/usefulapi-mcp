@@ -61,6 +61,8 @@ revoke access any time in FreeAgent (Settings → Approved apps).
 | `freeagent_create_timeslip` | **write** | Log a timeslip |
 | `freeagent_start_timer` | **write** | Start a timeslip timer |
 | `freeagent_stop_timer` | **write** | Stop a timeslip timer |
+| `freeagent_write_off_invoice` | **write** | Write off an overdue invoice |
+| `freeagent_explain_bank_transaction` | **write** | Explain a bank transaction |
 | `freeagent_usage_status` | meta | Usage status (free-tier meter) |
 | `freeagent_request_feature` | meta | Request a missing feature |
 | `freeagent_upgrade` | meta | Upgrade to Pro or Pro+ |
