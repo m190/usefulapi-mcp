@@ -97,6 +97,13 @@ vendor account can lower a setting or turn on the stop switch, which stops every
 also on Full access connections. Actions that move money, unlock doors or change account access are never
 offered. If your plan drops below Max, Unattended permissions end and the actions need Confirm each.
 
+**Pro+ actions.** A tool that changes many records in one call, or that sends a message to your customers (for
+example a reply, an email or an SMS), can be a Pro+ action. Its description says so. A Pro+ action needs an active
+Pro+ or Max plan on every connection: on a Full access connection a person confirms each call on a UsefulAPI page;
+on an Autonomous access connection the action settings above apply. Each record that one call changes counts
+against the daily limit. On Free and Pro the tool is listed, but a call does not run it. Tools that existed before
+4 December 2026 keep their plan.
+
 **Your responsibility.** You choose which actions to allow, their limits and, in free text mode, that your AI
 client writes the text. Actions sent in Unattended mode are not checked by a person before they run. The server
 checks the conditions it states before each action, but it cannot judge whether the content is right for your
