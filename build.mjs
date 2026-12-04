@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } fro
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { loadContent } from "./content.mjs";
-import { sharedPlans } from "./pricing.mjs";
+import { sharedPlans, withPrices } from "./pricing.mjs";
 import { pageHash, readLastmod, w3cTime } from "./lastmod.mjs";
 import { loadBlog, BLOG_LOCALES } from "./blog.mjs";
 import { blogPath, blogIndexPath, alternates } from "./locales.mjs";
@@ -141,6 +141,7 @@ const render = (mdName, title) => SHELL(title, mdToHtml(readFileSync(new URL(`le
 
 // ---- per-product pages (generated from manifest.json — the single source of truth) ----
 const manifest = JSON.parse(readFileSync(new URL("manifest.json", ROOT), "utf8"));
+withPrices(manifest.servers); // amounts from prices.json, the one copy (manifest rows carry none)
 const SITE = manifest.portal.domain.replace(/\/$/, "");
 // Portal-owned page text (content/<slug>.json: audience + use cases), checked against each product's real tools.
 const { content: CONTENT, errors: contentErrors } = loadContent(manifest);
@@ -962,7 +963,7 @@ writeFileSync(`${outDir}/catalog-model.mjs`, MODEL_JS);
 for (const f of ["icon.svg", "favicon-16.png", "favicon-32.png", "apple-touch-icon.png", "icon-256.png", "icon-512.png", "og.png"]) {
   copyFileSync(new URL(`portal/${f}`, ROOT), `${outDir}/${f}`);
 }
-copyFileSync(new URL("manifest.json", ROOT), `${outDir}/manifest.json`); // retained for machine clients; browsing uses search-index.json
+writeFileSync(`${outDir}/manifest.json`, JSON.stringify(manifest, null, 2) + "\n"); // for machine clients, with the prices.json amounts; browsing uses search-index.json
 // IndexNow ownership key (public by design): scripts/indexnow-ping.mjs submits changed URLs to Bing and others.
 for (const f of readdirSync(new URL("portal/", ROOT))) if (/^indexnow-[0-9a-f]{32}\.txt$/.test(f)) copyFileSync(new URL(`portal/${f}`, ROOT), `${outDir}/${f}`);
 // _probe/<slug>.json: static discovery replies for crawler redirect tests (zone redirect rules; no Worker runs).

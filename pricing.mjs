@@ -1,3 +1,27 @@
+import { readFileSync } from "node:fs";
+
+// The prices sold now (prices.json, US cents): the one copy for the site. manifest.json rows give only each plan's
+// name, limit and billing unit (`scope`); since 2026-12-04 they carry no amounts, so a price change edits one file.
+export const PRICES = JSON.parse(readFileSync(new URL("./prices.json", import.meta.url), "utf8"));
+for (const k of ["pro_monthly", "pro_yearly", "plus_monthly", "plus_yearly"])
+  if (!Number.isSafeInteger(PRICES[k]) || PRICES[k] <= 0) throw new Error(`prices.json: ${k} must be a whole number of cents above 0`);
+const dollars = (cents) => `$${cents % 100 ? (cents / 100).toFixed(2) : cents / 100}`;
+
+// Puts the amounts into every server's Pro and Pro+ rows (monthly/yearly as "$15"); Free stays "$0". The key order
+// (plan, limit, monthly, yearly, scope) is the one the rows had, so page hashes (lastmod.mjs) stay the same.
+// build.mjs and codegen.mjs both call it: the pages and their sitemap dates see the same rows.
+export function withPrices(servers, prices = PRICES) {
+  for (const s of servers) {
+    s.pricing = (s.pricing || []).map((row) => {
+      const key = /^pro$/i.test(row.plan) ? "pro" : /^pro\+$/i.test(row.plan) ? "plus" : null;
+      if (!key) return row;
+      const { plan, limit, monthly: _m, yearly: _y, ...rest } = row; // an old amount in a row never wins over prices.json
+      return { plan, limit, monthly: dollars(prices[`${key}_monthly`]), yearly: dollars(prices[`${key}_yearly`]), ...rest };
+    });
+  }
+  return servers;
+}
+
 // The plans that every server shares (the /pricing/ page). Throws if the servers' plans differ in name, price or
 // limit; the billing unit (`scope`) may differ, because each product page states its own.
 export function sharedPlans(servers) {

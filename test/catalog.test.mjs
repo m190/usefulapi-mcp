@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadBlog } from "../blog.mjs";
-import { sharedPlans } from "../pricing.mjs";
+import { sharedPlans, withPrices } from "../pricing.mjs";
 import { PAGE_SIZE, cardsHtml, directoryHref, paginate, paginationHtml, selectServers, staticPagePath } from "../portal/catalog-model.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -324,11 +324,11 @@ test("every server has its static v1 server card and AI Catalog, with the media 
 
 test("/pricing/ shows the shared plans from the manifest and is linked from every footer, the sitemap and llms.txt", () => {
   const html = read("pricing/index.html");
-  const plans = manifest.servers[0].pricing;
+  const plans = withPrices(structuredClone([manifest.servers[0]]))[0].pricing; // the amounts come from prices.json
   for (const p of plans) {
     assert.ok(html.includes(`<h2>${p.plan.replace(/&/g, "&amp;")}</h2>`), p.plan);
     assert.ok(html.includes(p.limit.replace(/\s*\/\s*month$/i, " a month")), p.limit);
-    if (p.yearly) assert.ok(html.includes(`${p.monthly}/mo or ${p.yearly}/yr`), p.plan);
+    if (!/free/i.test(p.plan)) assert.ok(html.includes(`${p.monthly}/mo or ${p.yearly}/yr`), p.plan);
   }
   assert.ok(html.includes('<link rel="canonical" href="https://usefulapi.io/pricing/">'));
   assert.ok(html.includes("<code>pipedrive_upgrade</code>") && html.includes("<code>pipedrive_cancel_subscription</code>"));
@@ -351,3 +351,10 @@ test("sharedPlans: one plan list for every server; only the billing unit may dif
   assert.throws(() => sharedPlans([{ pricing: plans("per user") }, { pricing: plans("per user", "$12") }]), /one shared plan list/);
   assert.throws(() => sharedPlans([{ pricing: plans().slice(0, 2) }]), /Free, Pro and Pro\+/);
 });
+
+test("prices come from prices.json only: manifest rows carry no amounts, and withPrices fills every Pro and Pro+ row", () => {
+  const m = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
+  assert.ok(m.servers.every((s) => (s.pricing || []).every((p) => /free/i.test(p.plan) || (p.monthly === undefined && p.yearly === undefined))), "no amounts in the manifest");
+  const servers = withPrices(structuredClone(m.servers.slice(0, 3)), { pro_monthly: 1250, pro_yearly: 15010, plus_monthly: 4500, plus_yearly: 39000 });
+  const { pt, plus, ft } = sharedPlans(servers);
+  assert.deepEqual([pt.monthly, pt.yearly, plus.monthly, plus.yearly, ft.monthly], ["$12.50", "$150.10", "$45", "$390", "$0"]);});

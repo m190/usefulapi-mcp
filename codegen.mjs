@@ -20,6 +20,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlink
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { LASTMOD_FILE, lastmodText, nextLastmod, readLastmod } from "./lastmod.mjs";
+import { withPrices } from "./pricing.mjs";
 
 const ROOT = new URL("./", import.meta.url);
 const CHECK = process.argv.includes("--check");
@@ -96,8 +97,8 @@ for (const s of fresh) {
   s.examples = catalog[s.slug].examples; // the fleet is the only source
 }
 emit("manifest.json", JSON.stringify(manifest, null, 2) + "\n");
-// portal/lastmod.json: the sitemap date of each product page (lastmod.mjs), from the manifest exactly as written.
-emit(LASTMOD_FILE, lastmodText(nextLastmod(JSON.parse(out.get("manifest.json")).servers, readLastmod(ROOT), ROOT)));
+// portal/lastmod.json: the sitemap date of each product page (lastmod.mjs), from the rows the page shows (with prices).
+emit(LASTMOD_FILE, lastmodText(nextLastmod(withPrices(JSON.parse(out.get("manifest.json")).servers), readLastmod(ROOT), ROOT)));
 const SCHEMA = "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json";
 const SITE = manifest.portal.domain.replace(/\/$/, "");
 // The brand mark (portal/), served by the portal. Vendor logos are never used (trademarks).
@@ -138,15 +139,10 @@ function toolsSection(s) {
     "`meta` tools report usage, manage your subscription or send a feature request.\n"
   );
 }
-function priceCell(p) {
-  if (!p.monthly || p.monthly === "$0") return "$0";
-  const mo = `**${p.monthly}/mo**`;
-  return p.yearly ? `${mo} or **${p.yearly}/yr** (2 months free)` : mo;
-}
 const isUnlimitedPro = (p) => /pro/i.test(p.plan) && /^unlimited$/i.test(p.limit);
 function pricingSection(s) {
   const rows = s.pricing
-    .map((p) => `| **${p.plan}**${p.scope ? ` (${p.scope})` : ""} | ${priceCell(p)} | ${p.limit}${isUnlimitedPro(p) ? "*" : ""} |`)
+    .map((p) => `| **${p.plan}**${p.scope ? ` (${p.scope})` : ""} | ${p.limit}${isUnlimitedPro(p) ? "*" : ""} |`)
     .join("\n");
   // Compatibility for older manifest entries that still describe Pro as "Unlimited".
   const fairUse = s.pricing.some(isUnlimitedPro)
@@ -161,7 +157,9 @@ function pricingSection(s) {
       `Cancel any time with \`${cancel.name}\`: your paid plan continues to the end of the paid period, with no refund ` +
       `for the current period, and asking to resume the same plan with \`${up.name}\` before then undoes the cancel. Or write to support@usefulapi.io.\n`
     : "";
-  return `## Pricing\n\n| Plan | Price | Limit |\n|------|-------|-------|\n${rows}\n${fairUse}${note}`;
+  // No amounts here (since 2026-12-04): this file is a static copy that directories keep; the site shows the prices.
+  const prices = `\nFree has no charge. Pro and Pro+ are billed monthly or yearly; the prices are on [the server's page](https://usefulapi.io/${s.slug}/#pricing) and on [usefulapi.io/pricing](https://usefulapi.io/pricing/).\n`;
+  return `## Pricing\n\n| Plan | Limit |\n|------|-------|\n${rows}\n${prices}${fairUse}${note}`;
 }
 
 // Replace a "## <Heading>" section (including the blank line up to the next "## "
