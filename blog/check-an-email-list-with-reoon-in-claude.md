@@ -1,7 +1,7 @@
 ---
 title: Check an email list with Reoon before a campaign in Claude
 description: Ask Claude, ChatGPT or Cursor to check a list of email addresses with Reoon after your approval, then see which ones Reoon marks as safe to send to.
-date: 2026-12-04
+date: 2026-11-07
 products: reoon-email-verifier
 ---
 You can ask Claude, ChatGPT or Cursor to check a list of email addresses with Reoon Email Verifier before you send a campaign. For 10 to 1,000 addresses, the AI starts a Reoon bulk verification job, waits for it to finish, and groups the addresses by the status that Reoon gives: safe, invalid, disposable, catch-all and others. Add `https://reoon-email-verifier.usefulapi.io/mcp` as an MCP server, then ask in plain words.
