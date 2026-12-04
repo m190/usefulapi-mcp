@@ -348,7 +348,15 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
     for (const p of plans) if (monthsOf(p) >= 1) assert.ok(read("pipedrive/index.html").includes(`<span class="save">yearly: ${label(monthsOf(p))}</span>`), p.plan);
   }
   assert.ok(read("pipedrive/index.html").includes('href="/pricing/">Compare all plans'));
-  if (max) assert.ok(read("pipedrive/index.html").includes(`<tr><td>Max</td><td>${max.monthly}/mo · ${max.yearly}/yr`), "pipedrive Max row");
+  if (max) {
+    // Max everywhere a server lists its plans (2026-12-04): table, FAQ, JSON-LD, the server's llms.txt and the site llms.txt.
+    const page = read("pipedrive/index.html"), md = read("pipedrive/llms.txt");
+    assert.ok(page.includes(`<tr><td>Max</td><td>${max.monthly}/mo · ${max.yearly}/yr`), "pipedrive Max row");
+    assert.ok(page.includes(`Max costs ${max.monthly}/mo or ${max.yearly}/yr`) && page.includes("(or ask for Max)"), "FAQ");
+    assert.ok(page.includes(`"@type":"Offer","name":"Max"`), "JSON-LD");
+    assert.ok(md.includes(`- Max: ${max.monthly}/mo · ${max.yearly}/yr`) && md.includes(`Max costs ${max.monthly}/mo or ${max.yearly}/yr`), "server llms.txt");
+    assert.ok(read("llms.txt").includes(`Max: ${max.monthly}/mo · ${max.yearly}/yr`), "site llms.txt");
+  }
   assert.ok(html.includes('<link rel="canonical" href="https://usefulapi.io/pricing/">'));
   assert.ok(html.includes("<code>pipedrive_upgrade</code>") && html.includes("<code>pipedrive_cancel_subscription</code>"));
   // The billing facts must match Terms §3: renewal, trial charge and its Pro+ exception, email from the payer, refunds, VAT.

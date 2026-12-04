@@ -199,6 +199,13 @@ const freeMonths = (p) => { const m = cents(p.monthly), y = cents(p.yearly); ret
 const monthsText = (n) => `${n} month${n === 1 ? "" : "s"} free`;
 const proTier = (s) => (s.pricing || []).find((p) => /^pro$/i.test(p.plan));
 const plusTier = (s) => (s.pricing || []).find((p) => /^pro\+$/i.test(p.plan));
+// Max (2026-12-04) is sold on every server (_upgrade plan "max") but is not in the servers' manifest rows: every
+// per-server list (price table, FAQ, JSON-LD, llms.txt) adds it after Pro+, with Pro+'s billing unit.
+const planRows = (s) => {
+  const plus = plusTier(s), max = maxPlan();
+  return [...(s.pricing || []), ...(plus && max ? [{ ...max, ...(plus.scope ? { scope: plus.scope } : {}) }] : [])];
+};
+const maxTier = (s) => planRows(s).find((p) => /^max$/i.test(p.plan));
 const freeTier = (s) => (s.pricing || []).find((p) => /free/i.test(p.plan));
 // Short free-tier label for cards and the product header, e.g. "50 free tool calls a month".
 const freeShort = (s) => {
@@ -408,7 +415,7 @@ function faqFor(s) {
   const reads = tools.filter((t) => t.type === "read").length, writes = tools.filter((t) => t.type === "write").length;
   const metaTool = (suffix) => tools.find((t) => t.type === "meta" && t.name.endsWith(suffix));
   const up = metaTool("_upgrade"), cancel = metaTool("_cancel_subscription"), usage = metaTool("_usage_status"), feature = metaTool("_request_feature");
-  const ft = freeTier(s), pt = proTier(s), plus = plusTier(s);
+  const ft = freeTier(s), pt = proTier(s), plus = plusTier(s), mx = maxTier(s);
   const faq = [];
   const c = CONTENT.get(s.slug);
   if (c) faq.push({ q: `What can I do with ${n} in Claude or ChatGPT?`, a:
@@ -448,13 +455,14 @@ function faqFor(s) {
   if (ft && pt) faq.push({ q: `What does it cost?`, a:
     `The Free plan gives ${esc(ft.limit)}. Pro costs ${esc(priceText(pt).replace(" · ", " or "))}, with ${esc(limitText(pt))}. ` +
     (plus ? `Pro+ costs ${esc(priceText(plus).replace(" · ", " or "))}, with ${esc(limitText(plus))}. ` : "") +
+    (mx ? `Max costs ${esc(priceText(mx).replace(" · ", " or "))}, with ${esc(limitText(mx))}. ` : "") +
     // Keep the two quotas apart: an AI answer gave our free plan as 100 calls (2026-12-02).
     `These limits count tool calls to this UsefulAPI server${usage ? ` (<code>${esc(usage.name)}</code> is free)` : ""}. They do not change the limits of the ${n} API, which still apply. ` +
     `Each subscription covers this ${n} server only. Cancel any time: your paid plan then runs to the end of the paid period.` +
     (usage ? ` Run <code>${esc(usage.name)}</code> to see how many calls you used.` : "") });
   if (up && cancel) faq.push({ q: `How do I subscribe or cancel?`, a:
-    `Ask the AI to run <code>${esc(up.name)}</code> and choose Pro or Pro+, billed monthly or yearly: it returns a Stripe Checkout link. ` +
-    (plus ? `If you already have Pro, ask to change it to Pro+. After you confirm, your existing subscription changes in place, keeps its billing interval and charges the price difference for the rest of the period immediately. ` : "") +
+    `Ask the AI to run <code>${esc(up.name)}</code> and choose Pro or Pro+${mx ? " (or ask for Max)" : ""}, billed monthly or yearly: it returns a Stripe Checkout link. ` +
+    (plus ? `If you already have Pro, ask to change it to Pro+${mx ? " or Max" : ""}. After you confirm, your existing subscription changes in place, keeps its billing interval and charges the price difference for the rest of the period immediately. ` : "") +
     `To cancel, run <code>${esc(cancel.name)}</code>. Your paid plan continues to the end of the paid period.` });
   if (feature) faq.push({ q: `What if a ${n} tool that I need is missing?`, a:
     `Tell the AI what you wanted to do. It can send the request with <code>${esc(feature.name)}</code>. We store the text with the server name, the type of AI client and the tool you tried, not with your account, and read every request when we plan new tools. You can send up to 5 requests per day.` });
@@ -579,9 +587,7 @@ ${TOOL_GROUPS.map(([type, label]) => {
       return list.length ? `<div class="tgroup"><h3>${label} · ${list.length}</h3><ul class="tlist">${list.map(toolItem).join("")}</ul></div>` : "";
     }).join("")}</details>`
     : "";
-  // Max is sold on every server (_upgrade plan "max") but is not in the servers' manifest rows: add it after Pro+.
-  const maxRow = maxPlan() && plusTier(s) ? { ...maxPlan(), ...(plusTier(s).scope ? { scope: plusTier(s).scope } : {}) } : null;
-  const priceRows = [...(s.pricing || []), ...(maxRow ? [maxRow] : [])];
+  const maxRow = maxTier(s), priceRows = planRows(s);
   const priceRow = (p) =>
     `<tr><td>${esc(p.plan)}${p.scope ? `<span class="scope">${esc(p.scope)}</span>` : ""}</td>` +
     `<td>${esc(priceText(p))}${freeMonths(p) ? ` <span class="save">yearly: ${monthsText(freeMonths(p))}</span>` : ""}</td><td>${esc(p.limit)}${isUnlimitedPro(p) ? "*" : ""}</td></tr>`;
@@ -634,7 +640,7 @@ ${FOOTER}`;
   // "connector" too: Claude and ChatGPT call these integrations connectors, and Search Console shows "<vendor> connector" queries.
   const title = `${s.name} MCP server & connector for Claude, ChatGPT | UsefulAPI`;
   const desc = `${s.description.replace(/\.?$/, ".")} Hosted remote MCP server (connector) for Claude, ChatGPT, Cursor & any MCP client — ${n} tools${ft ? `, free plan: ${ft.limit}` : ""}.`;
-  const offers = (s.pricing || []).map((p) => ({
+  const offers = planRows(s).map((p) => ({
     "@type": "Offer", name: p.plan, priceCurrency: "USD",
     price: String(p.monthly || "$0").replace(/[^0-9.]/g, "") || "0", description: limitText(p)
   }));
@@ -1134,7 +1140,7 @@ writeFileSync(`${outDir}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${bas
 
 // llms.txt (llmstxt.org): the catalog in plain Markdown for AI answer engines, which are how most users
 // find a server. One line per server: the page, what it does, and the URL to add to an MCP client.
-const ft0 = freeTier(manifest.servers[0]), pt0 = proTier(manifest.servers[0]), plus0 = plusTier(manifest.servers[0]);
+const ft0 = freeTier(manifest.servers[0]), pt0 = proTier(manifest.servers[0]), plus0 = plusTier(manifest.servers[0]), max0 = maxTier(manifest.servers[0]);
 writeFileSync(`${outDir}/llms.txt`,
   `# usefulapi.io\n\n` +
   `> ${manifest.servers.length} hosted MCP servers that connect AI assistants (Claude, ChatGPT, Codex, Cursor and other MCP clients) to business APIs. ` +
@@ -1142,6 +1148,7 @@ writeFileSync(`${outDir}/llms.txt`,
   `with your vendor account or API key (a few public-data servers ask only for an email code). ` +
   (ft0 && pt0 ? `Free: ${ft0.limit}. Pro: ${priceText(pt0)}, ${limitText(pt0)}. ` +
     (plus0 ? `Pro+: ${priceText(plus0)}, ${limitText(plus0)}. ` : "") +
+    (max0 ? `Max: ${priceText(max0)}, ${limitText(max0)}. ` : "") +
     `Paid plans are per server; each server's page states its billing unit (for example per user or per account). All plans: ${base}${PRICING_PATH}` : "") + `\n\n` +
   groupsPresent.map((g) => `## ${g}\n\n` + manifest.servers.filter((x) => groupOf(x) === g).sort((x, y) => x.name.localeCompare(y.name))
     .map((x) => `- [${x.name} MCP server](${base}${pagePath(x)}): ${x.description.replace(/^MCP server for [^—]+— */, "").replace(/^./, (c) => c.toUpperCase())} Server URL: ${x.endpoint}`).join("\n")).join("\n\n") +
@@ -1211,7 +1218,7 @@ function serverLlms(s) {
   // A server that is not live gets no connection steps, the same as its product page.
   if (s.status !== "live") return `# ${s.name} MCP server\n\n> ${mdText(what)} A hosted remote MCP server by usefulapi.io, an independent service (not affiliated with or endorsed by ${s.name}).\n\n` +
     `This server is not live yet. Check back later: ${pageUrl}\n\n` + links;
-  const pricing = (s.pricing || []).map((p) => `- ${p.plan}: ${priceText(p)}${p.scope ? ` ${p.scope}` : ""}, ${limitText(p)}`).join("\n");
+  const pricing = planRows(s).map((p) => `- ${p.plan}: ${priceText(p)}${p.scope ? ` ${p.scope}` : ""}, ${limitText(p)}`).join("\n");
   return `# ${s.name} MCP server\n\n` +
     `> ${mdText(what)} A hosted remote MCP server by usefulapi.io, an independent service (not affiliated with or endorsed by ${s.name}).\n\n` +
     `- Server URL: ${s.endpoint}\n- Transport: Streamable HTTP, OAuth sign-in\n- Status: ${s.status === "live" ? "live" : "launching soon"}\n- Page: ${pageUrl}\n\n` +
