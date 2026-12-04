@@ -151141,11 +151141,11 @@
           "scope": "per user"
         }
       ],
-      "version": "1.10.1",
+      "version": "1.11.0",
       "login": {
         "kind": "upstream",
         "fields": [],
-        "hint": "This server reads your clients, suppliers, products, issued and received documents, cashbook and settings. It can create clients, products and documents (invoices, quotes, proformas, receipts, delivery notes, credit notes, orders), and, only when you ask, e-mail a document to a customer or send an e-invoice to the SDI (both cannot be undone). It can mark an existing document's installment as paid (paid date and account); it has no other tools that edit, and none that delete, existing records; a send can update the sending status of a document. The records you ask for go to your AI client and its model provider. You can revoke access any time in Fatture in Cloud: Impostazioni, Applicazioni collegate."
+        "hint": "This server reads your clients, suppliers, products, issued and received documents, cashbook and settings. It can create clients, products and documents (invoices, quotes, proformas, receipts, delivery notes, credit notes, orders), and, only when you ask, e-mail a document to a customer or send an e-invoice to the SDI (both cannot be undone). It can mark an existing document's installment as paid (paid date and account), and change the fiscal fields (withholdings, stamp duty, order reference, e-invoice payment method, notes) of a document that was not sent to the SDI, only after you approve a preview; it has no other tools that edit, and none that delete, existing records; a send can update the sending status of a document. The records you ask for go to your AI client and its model provider. You can revoke access any time in Fatture in Cloud: Impostazioni, Applicazioni collegate."
       },
       "tools": [
         {
@@ -151279,6 +151279,12 @@
           "type": "write",
           "title": "Record a payment on an issued document",
           "description": "Mark an existing invoice, proforma, receipt or credit note as paid (saldata), in full or in part: one unpaid installment gets status paid, the paid date and the payment account (conto di saldo). A part payment splits that installment into a paid part and an unpaid rest with the same due date. Items, totals and the other installments stay as they are. payment_account_id comes from fattureincloud_list_settings kind payment_accounts (Fatture in Cloud refuses a paid installment without one). Not idempotent: after an uncertain result, read the document with fattureincloud_get_issued_document before you call again. The API has no lock: a change made to the same document's payments in the same second elsewhere can be overwritten; the reply compares the saved installments with the intended ones. PUT /c/{company_id}/issued_documents/{document_id}."
+        },
+        {
+          "name": "fattureincloud_update_issued_document",
+          "type": "write",
+          "title": "Update an unsent document's fiscal fields",
+          "description": "Change the fiscal fields of an issued document that was NOT sent to the SDI (ei_status empty or not_sent): withholding, a second withholding (for example FPLS / ex ENPALS: other_withholding_tax_type RT06, causal ZO, rate and taxable base), stamp duty, the order / contract reference, the e-invoice payment method, notes and the printed subject. Lines, client and every other field stay as they are. Two steps: call without confirm to get a preview (current and new values) and its preview_hash; show it to the user; after the user approves, call again with the same input, confirm: true and that preview_hash. The confirmed call refuses if the document changed since the preview. For an e-invoice the reply includes Fatture in Cloud's XML check and a check of the generated XML. It sends nothing (no e-mail, no SDI). This tool does not copy documents. fattureincloud_create_issued_document carries withholdings, stamp duty, the order reference, payment and bank data, but not cassa, rivalsa, split payment or ei_raw: a copy made with it can lose those settings. PUT /c/{company_id}/issued_documents/{document_id}."
         },
         {
           "name": "fattureincloud_send_document_email",
