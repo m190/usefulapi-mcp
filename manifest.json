@@ -106002,136 +106002,140 @@
           "scope": "per user"
         }
       ],
-      "version": "1.11.0",
+      "version": "1.12.0",
       "login": {
         "kind": "key",
         "fields": [
           {
-            "label": "TWICE Commerce API key"
+            "label": "API key, Authorization header (Basic …) or API key ID"
+          },
+          {
+            "label": "API key secret (only with a key ID)",
+            "optional": true
           }
         ],
-        "hint": "Create it in the TWICE admin under **Settings → Integrations & API → Create key**. Pick **Limited access** and give **Read** to the areas you want to ask about (Orders, Customers, Catalog, Inventory, Locations). Add **Write** on Order details only if you want to add order comments. The key is used only to call the API for you and to derive a private account id."
+        "hint": "Create it in the TWICE admin under **Settings → Integrations & API → Create key**. Pick **Limited access** and give **Read** to the areas you want to ask about (Orders, Customers, Catalog/Products, Inventory, Locations/Stores). If TWICE shows an **API key ID**, an **API key secret** and an **Authorization header (Basic)**, paste the whole Authorization header (Basic …) into the first field, or the key ID into the first field and the secret into the second. If TWICE shows one API key, paste it into the first field and leave the second empty. The key is used only to call the API for you and to derive a private account id."
       },
       "tools": [
         {
           "name": "twicecommerce_get_merchant",
           "type": "read",
           "title": "Get merchant profile",
-          "description": "Get the merchant account: name, country, currency, timezone, languages, plan and enabled features. Good first call. Admin API: GET /v1/admin/merchant."
+          "description": "Get the merchant account: name, country, currency, timezone, languages, plan and enabled features. Good first call. With an older key ID + secret it also shows the key's scopes and rate limit. Admin API: GET /v1/admin/merchant (older API: GET /merchant and /key)."
         },
         {
           "name": "twicecommerce_list_service_locations",
           "type": "read",
           "title": "List locations",
-          "description": "List pickup and return locations (service locations). Use the ids to filter orders and stock items. Admin API: GET /v1/admin/service-locations/."
+          "description": "List pickup and return locations (service locations; stores in the older API). Use the ids to filter orders and stock items. Admin API: GET /v1/admin/service-locations/ (older API: GET /stores, all stores; scope is not used)."
         },
         {
           "name": "twicecommerce_list_taxes",
           "type": "read",
           "title": "List taxes",
-          "description": "List the tax rates set up for the merchant. Admin API: GET /v1/admin/taxes/."
+          "description": "List the tax rates set up for the merchant. Admin API: GET /v1/admin/taxes/. Not available with an older key ID + secret."
         },
         {
           "name": "twicecommerce_list_tags",
           "type": "read",
           "title": "List tags",
-          "description": "List tags used on inventory, catalog, customers or orders. Admin API: GET /v1/admin/tags."
+          "description": "List tags used on inventory, catalog, customers or orders. Admin API: GET /v1/admin/tags. Not available with an older key ID + secret."
         },
         {
           "name": "twicecommerce_list_orders",
           "type": "read",
           "title": "List orders",
-          "description": "List orders with status, customers, line items, totals and dates. The API does not paginate this list, so the result is cut to `limit` rows (newest as returned by the API); the full count is in totalCount. Narrow it with location_ids. Admin API: GET /v1/admin/orders."
+          "description": "List orders with status, customers, line items, totals and dates. Current API key: the API does not paginate this list, so the result is cut to `limit` rows (newest as returned by the API); the full count is in totalCount. Older key ID + secret: pages of up to 100 orders (follow nextPageToken with page_token), filter by creation time with created_after / created_before; each order has startDate, endDate, state (booked, active, cancelled, completed) and items. Narrow either one with location_ids. Admin API: GET /v1/admin/orders (older API: GET /orders)."
         },
         {
           "name": "twicecommerce_get_order",
           "type": "read",
           "title": "Get an order",
-          "description": "Get one order by id: status, customers, line items, stock items, comments, totals and pricing. Admin API: GET /v1/admin/orders/{orderId}."
+          "description": "Get one order by id: status, customers, line items, stock items, comments, totals and pricing (older API: also the payment and deposit totals). Admin API: GET /v1/admin/orders/{orderId} (older API: GET /orders/{id})."
         },
         {
           "name": "twicecommerce_get_order_payments",
           "type": "read",
           "title": "Get order payments",
-          "description": "List the payment transactions of one order (needs a key with the Payments area). Admin API: GET /v1/admin/orders/{orderId}/payments."
+          "description": "List the payment transactions of one order (needs a key with the Payments area). Admin API: GET /v1/admin/orders/{orderId}/payments. Not available with an older key ID + secret."
         },
         {
           "name": "twicecommerce_get_order_invoices",
           "type": "read",
           "title": "Get order invoices",
-          "description": "List the invoices of one order, optionally with the upcoming scheduled subscription invoices (needs a key with the Payments area). Admin API: GET /v1/admin/orders/{orderId}/invoices."
+          "description": "List the invoices of one order, optionally with the upcoming scheduled subscription invoices (needs a key with the Payments area). Admin API: GET /v1/admin/orders/{orderId}/invoices. Not available with an older key ID + secret."
         },
         {
           "name": "twicecommerce_list_customers",
           "type": "read",
           "title": "List customers",
-          "description": "List customers, with an optional text search over name and email and paging. Admin API: GET /v1/admin/customers."
+          "description": "List customers, with an optional text search over name and email and paging. With an older key ID + secret: search is a free-text query, sort and page are not used, and pages follow nextPageToken (page_token). Admin API: GET /v1/admin/customers (older API: GET /customers, /customers/search)."
         },
         {
           "name": "twicecommerce_get_customer",
           "type": "read",
           "title": "Get a customer",
-          "description": "Get one customer by id: contact details, addresses and type. Admin API: GET /v1/admin/customers/{customerId}."
+          "description": "Get one customer by id: contact details, addresses and type. Admin API: GET /v1/admin/customers/{customerId} (older API: GET /customers/{id})."
         },
         {
           "name": "twicecommerce_get_customer_orders",
           "type": "read",
           "title": "Get customer orders",
-          "description": "List the orders of one customer. Admin API: GET /v1/admin/customers/{customerId}/orders."
+          "description": "List the orders of one customer. Admin API: GET /v1/admin/customers/{customerId}/orders. Not available with an older key ID + secret."
         },
         {
           "name": "twicecommerce_list_catalog_items",
           "type": "read",
           "title": "List catalog items",
-          "description": "List catalog items (the listings customers rent, buy or subscribe to), with an optional name search and paging. Admin API: GET /v1/admin/catalog/."
+          "description": "List catalog items (the listings customers rent, buy or subscribe to; products in the older API), with an optional name search and paging. With an older key ID + secret: each product shows limitations.visibleInListing, limitations.storeIds (visible stores), rentals and variants; name searches 500 products per call (all matches, size is not used; continue with page_token = nextPageToken), sort and page are not used, and pages follow nextPageToken (page_token). Admin API: GET /v1/admin/catalog/ (older API: GET /products)."
         },
         {
           "name": "twicecommerce_get_catalog_item",
           "type": "read",
           "title": "Get a catalog item",
-          "description": "Get one catalog item by id: name, status, variants, rules and pricing links. Admin API: GET /v1/admin/catalog/{id}."
+          "description": "Get one catalog item by id: name, status, variants, rules and pricing links (older API: visibility, rental settings and prices, variants with their SKU links). Admin API: GET /v1/admin/catalog/{id} (older API: GET /products/{id})."
         },
         {
           "name": "twicecommerce_check_availability",
           "type": "read",
           "title": "Check availability for a period",
-          "description": "Check whether one catalog item can be booked for a date-time window (before you create an order). Dates are ISO 8601 date-times in UTC, for example 2026-11-05T09:00:00Z. Admin API: GET /v1/admin/availability/{catalogItemId}/period."
+          "description": "Check whether one catalog item can be booked for a date-time window (before you create an order). Dates are ISO 8601 date-times in UTC, for example 2026-11-05T09:00:00Z. Admin API: GET /v1/admin/availability/{catalogItemId}/period. With an older key ID + secret the API has no availability call: the result is an ESTIMATE per store and variant (rental stock minus overlapping rental orders), without opening hours, start-time limits or buffers; say so to the user. One check reads up to 21 pages and the key allows bursts of 50 requests, then 1 per second: check products one after another, not in parallel."
         },
         {
           "name": "twicecommerce_list_discount_codes",
           "type": "read",
           "title": "List discount codes",
-          "description": "List discount codes with usage and validity, with paging. Admin API: GET /v1/admin/discount-codes."
+          "description": "List discount codes with usage and validity, with paging. With an older key ID + secret: search matches the code in 500 codes per call (all matches, size is not used; continue with page_token = nextPageToken), and pages follow nextPageToken (page_token). Admin API: GET /v1/admin/discount-codes (older API: GET /discount-codes)."
         },
         {
           "name": "twicecommerce_list_stock_items",
           "type": "read",
           "title": "List stock items",
-          "description": "List stock items (the physical units, called articles in the API), with paging. Narrow by location ids. Admin API: GET /v1/admin/articles/."
+          "description": "List stock items (the physical units, called articles in the API), with paging. Narrow by location ids (one location with an older key ID + secret, where each article shows stockStatus and allocation, and pages follow nextPageToken). Admin API: GET /v1/admin/articles/ (older API: GET /inventory-articles)."
         },
         {
           "name": "twicecommerce_get_stock_item",
           "type": "read",
           "title": "Get a stock item",
-          "description": "Get one stock item by id: SKU, condition, quantity, location and status. Admin API: GET /v1/admin/articles/{id}."
+          "description": "Get one stock item by id: SKU, condition, quantity, location and status. Admin API: GET /v1/admin/articles/{id} (older API: GET /inventory-articles/{id})."
         },
         {
           "name": "twicecommerce_list_skus",
           "type": "read",
           "title": "List SKUs",
-          "description": "List SKUs (the product definitions that stock items belong to), with paging. Admin API: GET /v1/admin/skus."
+          "description": "List SKUs (the product definitions that stock items belong to), with paging (pages follow nextPageToken with an older key ID + secret). Admin API: GET /v1/admin/skus (older API: GET /inventory-skus)."
         },
         {
           "name": "twicecommerce_get_sku",
           "type": "read",
           "title": "Get a SKU",
-          "description": "Get one SKU by id. Admin API: GET /v1/admin/skus/{skuId}."
+          "description": "Get one SKU by id. Admin API: GET /v1/admin/skus/{skuId} (older API: GET /inventory-skus/{id})."
         },
         {
           "name": "twicecommerce_add_order_comment",
           "type": "write",
           "title": "Add a comment to an order",
-          "description": "WRITE: add a comment to an order (needs a key with Write access to Order details). Each call adds a new comment; do not repeat a call that succeeded. Admin API: POST /v1/admin/orders/{orderId}/comments."
+          "description": "WRITE: add a comment to an order (needs a key with Write access to Order details). Each call adds a new comment; do not repeat a call that succeeded. Not available with an older key ID + secret. Admin API: POST /v1/admin/orders/{orderId}/comments."
         },
         {
           "name": "twicecommerce_usage_status",
