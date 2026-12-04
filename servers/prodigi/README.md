@@ -48,11 +48,13 @@ Choose sandbox or live and use the matching Prodigi Print API v4 key from your d
 
 ## Pricing
 
-| Plan | Price | Limit |
-|------|-------|-------|
-| **Free** | $0 | 50 tool calls / month |
-| **Pro** (per environment and API key) | **$15/mo** or **$150/yr** (2 months free) | 10,000 tool calls / month |
-| **Pro+** (per environment and API key) | **$45/mo** or **$450/yr** (2 months free) | 100,000 tool calls / month |
+| Plan | Limit |
+|------|-------|
+| **Free** | 50 tool calls / month |
+| **Pro** (per environment and API key) | 10,000 tool calls / month |
+| **Pro+** (per environment and API key) | 100,000 tool calls / month |
+
+Free has no charge. Pro and Pro+ are billed monthly or yearly; the prices are on [the server's page](https://usefulapi.io/prodigi/#pricing) and on [usefulapi.io/pricing](https://usefulapi.io/pricing/).
 
 Each paid plan covers this server only. Ask your AI to run `prodigi_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `prodigi_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `prodigi_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
 

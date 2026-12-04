@@ -49,11 +49,13 @@ On first connect you provide your **Cafe24 mall ID** (the part before .cafe24api
 
 ## Pricing
 
-| Plan | Price | Limit |
-|------|-------|-------|
-| **Free** | $0 | 50 tool calls / month |
-| **Pro** (per user) | **$15/mo** or **$150/yr** (2 months free) | 10,000 tool calls / month |
-| **Pro+** (per user) | **$45/mo** or **$450/yr** (2 months free) | 100,000 tool calls / month |
+| Plan | Limit |
+|------|-------|
+| **Free** | 50 tool calls / month |
+| **Pro** (per user) | 10,000 tool calls / month |
+| **Pro+** (per user) | 100,000 tool calls / month |
+
+Free has no charge. Pro and Pro+ are billed monthly or yearly; the prices are on [the server's page](https://usefulapi.io/cafe24/#pricing) and on [usefulapi.io/pricing](https://usefulapi.io/pricing/).
 
 Each paid plan covers this server only. Ask your AI to run `cafe24_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `cafe24_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `cafe24_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
 

@@ -41,11 +41,13 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 
 ## Pricing
 
-| Plan | Price | Limit |
-|------|-------|-------|
-| **Free** (per DecoNetwork site) | $0 | 50 tool calls / month |
-| **Pro** (per DecoNetwork site) | **$15/mo** or **$150/yr** (2 months free) | 10,000 tool calls / month |
-| **Pro+** (per DecoNetwork site) | **$45/mo** or **$450/yr** (2 months free) | 100,000 tool calls / month |
+| Plan | Limit |
+|------|-------|
+| **Free** (per DecoNetwork site) | 50 tool calls / month |
+| **Pro** (per DecoNetwork site) | 10,000 tool calls / month |
+| **Pro+** (per DecoNetwork site) | 100,000 tool calls / month |
+
+Free has no charge. Pro and Pro+ are billed monthly or yearly; the prices are on [the server's page](https://usefulapi.io/deconetwork/#pricing) and on [usefulapi.io/pricing](https://usefulapi.io/pricing/).
 
 Each paid plan covers this server only. Ask your AI to run `deconetwork_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `deconetwork_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `deconetwork_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
 

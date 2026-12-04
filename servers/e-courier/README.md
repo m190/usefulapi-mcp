@@ -53,11 +53,13 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 
 ## Pricing
 
-| Plan | Price | Limit |
-|------|-------|-------|
-| **Free** (per e-Courier database/user) | $0 | 50 tool calls / month |
-| **Pro** (per e-Courier database/user) | **$15/mo** or **$150/yr** (2 months free) | 10,000 tool calls / month |
-| **Pro+** (per e-Courier database/user) | **$45/mo** or **$450/yr** (2 months free) | 100,000 tool calls / month |
+| Plan | Limit |
+|------|-------|
+| **Free** (per e-Courier database/user) | 50 tool calls / month |
+| **Pro** (per e-Courier database/user) | 10,000 tool calls / month |
+| **Pro+** (per e-Courier database/user) | 100,000 tool calls / month |
+
+Free has no charge. Pro and Pro+ are billed monthly or yearly; the prices are on [the server's page](https://usefulapi.io/e-courier/#pricing) and on [usefulapi.io/pricing](https://usefulapi.io/pricing/).
 
 Each paid plan covers this server only. Ask your AI to run `ecourier_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `ecourier_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `ecourier_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
 

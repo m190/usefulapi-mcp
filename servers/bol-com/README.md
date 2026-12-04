@@ -58,11 +58,13 @@ Create a dedicated client ID and secret for UsefulAPI in your bol Seller Dashboa
 
 ## Pricing
 
-| Plan | Price | Limit |
-|------|-------|-------|
-| **Free** | $0 | 50 tool calls / month |
-| **Pro** (per API client ID) | **$15/mo** or **$150/yr** (2 months free) | 10,000 tool calls / month |
-| **Pro+** (per API client ID) | **$45/mo** or **$450/yr** (2 months free) | 100,000 tool calls / month |
+| Plan | Limit |
+|------|-------|
+| **Free** | 50 tool calls / month |
+| **Pro** (per API client ID) | 10,000 tool calls / month |
+| **Pro+** (per API client ID) | 100,000 tool calls / month |
+
+Free has no charge. Pro and Pro+ are billed monthly or yearly; the prices are on [the server's page](https://usefulapi.io/bol-com/#pricing) and on [usefulapi.io/pricing](https://usefulapi.io/pricing/).
 
 Each paid plan covers this server only. Ask your AI to run `bol_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `bol_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `bol_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
 
