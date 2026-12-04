@@ -193,6 +193,10 @@ const priceText = (p) => {
   if (!p.monthly || p.monthly === "$0") return "$0";
   return [p.monthly && `${p.monthly}/mo`, p.yearly && `${p.yearly}/yr`].filter(Boolean).join(" · ");
 };
+// Whole months that a year saves against 12 monthly payments (the runtime's yearlySaving uses the same rule).
+const cents = (v) => Math.round(Number(String(v || "").replace(/[$,]/g, "")) * 100) || 0;
+const freeMonths = (p) => { const m = cents(p.monthly), y = cents(p.yearly); return m && y ? Math.max(0, Math.floor((12 * m - y) / m + 1e-9)) : 0; };
+const monthsText = (n) => `${n} month${n === 1 ? "" : "s"} free`;
 const proTier = (s) => (s.pricing || []).find((p) => /^pro$/i.test(p.plan));
 const plusTier = (s) => (s.pricing || []).find((p) => /^pro\+$/i.test(p.plan));
 const freeTier = (s) => (s.pricing || []).find((p) => /free/i.test(p.plan));
@@ -242,6 +246,7 @@ table tr:last-child td{border-bottom:0}
 .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em;background:var(--chip);color:var(--muted)}
 .tag.write{color:#b4530a;background:#fbeae0}.tag.read{color:#12873f;background:#e7f5ec}.tag.meta{color:var(--accent);background:var(--chip)}
 @media (prefers-color-scheme:dark){.tag.write{color:#f0a978;background:#2a1a10}.tag.read{color:#5fd68a;background:#12241a}}
+.pricing .save{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .pricing td:first-child{font-weight:600}.pricing .scope{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
 .uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .use h3{font-size:15px;margin:0 0 6px}.use p{margin:0;font-size:14px}.use .via{color:var(--muted);font-size:12px;margin-top:8px}
@@ -576,7 +581,7 @@ ${TOOL_GROUPS.map(([type, label]) => {
     : "";
   const priceRow = (p) =>
     `<tr><td>${esc(p.plan)}${p.scope ? `<span class="scope">${esc(p.scope)}</span>` : ""}</td>` +
-    `<td>${esc(priceText(p))}</td><td>${esc(p.limit)}${isUnlimitedPro(p) ? "*" : ""}</td></tr>`;
+    `<td>${esc(priceText(p))}${freeMonths(p) ? ` <span class="save">yearly: ${monthsText(freeMonths(p))}</span>` : ""}</td><td>${esc(p.limit)}${isUnlimitedPro(p) ? "*" : ""}</td></tr>`;
   // Billing is per product: say so, and name this server's subscribe/cancel tools.
   const metaTool = (suffix) => (s.tools || []).find((t) => t.type === "meta" && t.name.endsWith(suffix));
   const upTool = metaTool("_upgrade"), cancelTool = metaTool("_cancel_subscription");
@@ -591,6 +596,7 @@ ${TOOL_GROUPS.map(([type, label]) => {
     ? `<h2 class="sec">Pricing</h2>
 <table class="pricing"><thead><tr><th>Plan</th><th>Price</th><th>Limit</th></tr></thead>
 <tbody>${s.pricing.map(priceRow).join("")}</tbody></table>
+<p class="hint"><a href="${PRICING_PATH}">Compare all plans${maxPlan() ? ", with Max" : ""} →</a></p>
 ${fairUseNote}${billingNote}`
     : "";
 
@@ -914,27 +920,48 @@ function pricingPage() {
   const exTool = (suffix) => (ex.tools || []).find((t) => t.type === "meta" && t.name.endsWith(suffix))?.name;
   const up = exTool("_upgrade"), cancel = exTool("_cancel_subscription"), usage = exTool("_usage_status");
   if (!up || !cancel) throw new Error(`/pricing/ example server ${ex.slug} has no _upgrade or _cancel_subscription tool`);
-  const or = (p) => esc(priceText(p).replace(" · ", " or "));
-  // Card price: the monthly price on the big line, the yearly price below it, so 4 cards fit in one row.
-  const cardPrice = (p) => {
-    const paid = p.monthly && p.monthly !== "$0";
-    const big = paid ? `${esc(p.monthly)}<span class="per">/mo</span>` : "$0";
-    const yearly = paid && p.yearly ? `<p class="yearly">or ${esc(p.yearly)}/yr</p>` : `<p class="yearly" aria-hidden="true">&nbsp;</p>`;
-    return `<p class="price">${big}</p>${yearly}`;
-  };
   const calls = (p) => esc(String(p.limit).replace(/\s*\/\s*month$/i, " a month"));
+  const usd = (c) => `$${(c / 100).toFixed(c % 100 ? 2 : 0)}`;
+  const savings = [pt, plus, max].filter(Boolean).map(freeMonths);
+  const saving = Math.max(...savings);
+  const savingText = saving ? `${savings.every((n) => n === saving) ? "" : "up to "}${monthsText(saving)}` : "";
   const title = "Pricing";
-  const desc = `Every UsefulAPI MCP server has the same plans: Free (${ft.limit}), Pro (${priceText(pt)}, ${pt.limit}), Pro+ (${priceText(plus)}, ${plus.limit})${max ? ` and Max (${priceText(max)}, ${max.limit})` : ""}. Each plan covers one server.`;
-  const plan = (name, p, limit, note) => `<div class="plan"><h2>${name}</h2>${cardPrice(p)}<p class="limit">${limit.replace(/^(\S+)\s+/, "<strong>$1</strong> ")}</p><p class="note">${note}</p></div>`;
+  const desc = `Every UsefulAPI MCP server has the same plans: Free (${ft.limit}), Pro (${priceText(pt)}, ${pt.limit}), Pro+ (${priceText(plus)}, ${plus.limit})${max ? ` and Max (${priceText(max)}, ${max.limit})` : ""}. Each plan covers one server.${saving ? ` Yearly billing: ${savingText}.` : ""}`;
+  // Card price: monthly and yearly views; a CSS-only switch (radio inputs, no script) shows one of them.
+  const cardPrice = (p) => {
+    const m = cents(p.monthly), y = cents(p.yearly), n = freeMonths(p);
+    const badge = (t) => `<p class="badge">${t ? `<span class="save">${t}</span>` : ""}</p>`;
+    if (!m) return `<div class="price-box"><p class="price">$0</p><p class="yearly">Free on every server</p>${badge("")}</div>`;
+    const monthly = `<div class="v-m"><p class="price">${esc(p.monthly)}<span class="per">/mo</span></p>` +
+      `<p class="yearly">${y ? `or ${esc(p.yearly)} a year` : "billed monthly"}</p>${badge(y && n ? `Yearly: ${monthsText(n)}` : "")}</div>`;
+    const yearly = y ? `<div class="v-y"><p class="price">${esc(p.yearly)}<span class="per">/yr</span></p>` +
+      `<p class="yearly">${usd(Math.round(y / 12))} a month, billed yearly</p>${badge(n ? monthsText(n) : "")}</div>` : "";
+    return `<div class="price-box${y ? " has-y" : ""}">${monthly}${yearly}</div>`;
+  };
+  const check = (t) => `<li>${t}</li>`;
+  const plan = (name, p, features, cta, extra = "") =>
+    `<div class="plan${extra}"><h2>${name}</h2>${cardPrice(p)}<p class="limit">${calls(p).replace(/^(\S+)\s+/, "<strong>$1</strong> ")}</p>` +
+    `<ul class="feat">${features.map(check).join("")}</ul>${cta}</div>`;
+  const ctaFree = `<a class="cta ghost" href="/servers/">Find your server</a>`;
+  const ctaPaid = (name) => `<a class="cta" href="#subscribe">Get ${name}</a>`;
+  const aa = `<a href="#autonomous-access">Autonomous access</a>`;
   const body = `<h1>${title}</h1>
 <p class="sub">All ${manifest.servers.length} servers have the same ${max ? "four" : "three"} plans. Each plan covers one server: you subscribe only on the servers that you need.</p>
-<div class="plans">
-${plan(esc(ft.plan), ft, calls(ft), "No card. Sign in and start.")}
-${plan(esc(pt.plan), pt, calls(pt), "For regular use of one server.")}
-${plan(esc(plus.plan), plus, calls(plus), `For automations and heavy use. On servers with <a href="#autonomous-access">Autonomous access</a>: actions that a person confirms one by one.`)}
-${max ? plan(esc(max.plan), max, calls(max), `For unattended actions and very heavy use. On servers with <a href="#autonomous-access">Autonomous access</a>: actions without a person, within your limits.`) + "\n" : ""}</div>
+${saving ? `<fieldset class="switch"><legend class="sr">Billing period</legend><input type="radio" name="billing" id="bill-m" class="bill"><label for="bill-m">Monthly</label><input type="radio" name="billing" id="bill-y" class="bill" checked><label for="bill-y">Yearly <span class="save">${savingText}</span></label></fieldset>
+` : ""}<div class="plans">
+${plan(esc(ft.plan), ft, ["All tools of the server", "No card. Sign in and start."], ctaFree)}
+${plan(esc(pt.plan), pt, ["All tools of the server", "For regular use of one server", "Cancel at any time"], ctaPaid(esc(pt.plan)), " pick")}
+${plan(esc(plus.plan), plus, ["Everything in Pro", "For automations and heavy use", ...(max ? [`${aa} (some servers): actions that a person confirms one by one`] : [])], ctaPaid(esc(plus.plan)))}
+${max ? plan(esc(max.plan), max, [`Everything in ${esc(plus.plan)}`, "For unattended actions and very heavy use", `${aa} (some servers): actions without a person, within your limits`], ctaPaid(esc(max.plan))) + "\n" : ""}</div>
+<p class="plans-note">Prices are in USD for one server. VAT can be added where it applies.</p>
+<h2 id="subscribe">How to subscribe</h2>
+<ol class="steps">
+<li><strong>Connect a server.</strong> <a href="/servers/">Find your tool</a> and connect it in Claude, ChatGPT, Cursor or another MCP client. The free calls start at once.</li>
+<li><strong>Ask your AI assistant.</strong> For example: “Upgrade ${esc(ex.name)} to Pro, yearly.” The server's upgrade tool, for example <code>${esc(up)}</code>, returns a Stripe Checkout link.</li>
+<li><strong>Confirm on Stripe.</strong> Choose monthly or yearly${saving ? ` (yearly: ${savingText})` : ""}. Stripe shows the exact charge before you confirm.</li>
+</ol>
 <h2>How billing works</h2>
-<ul>
+<ul class="facts">
 <li><strong>One plan for one server.</strong> A subscription covers only the server that you subscribed on. If you use two servers, each server has its own plan, and each server has its own free calls.</li>
 <li><strong>Automatic renewal.</strong> ${max ? "Pro, Pro+ and Max" : "Pro and Pro+"} renew each month or year until you cancel, also in a period when you make no calls.</li>
 <li><strong>Billing unit.</strong> Each server's page states its billing unit, for example per user or per account.</li>
@@ -955,15 +982,41 @@ ${max ? `<h2 id="autonomous-access">Autonomous access</h2>
 <p>The limits and the stop switch apply to every connection of the same vendor account. Any connection can lower a setting or stop all actions. Actions that move money, unlock doors or change account access are never offered. The <a href="/terms/#action-settings-autonomous-access">Terms</a> and the <a href="/privacy/">Privacy Policy</a> give the details.</p>
 ` : ""}<p>Do you need more than ${calls(max ?? plus)} on one server, or a server for your company only? Email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>, or see <a href="${SERVICES_PATH}">custom integrations</a>. The full billing terms are in <a href="/terms/#3-plans-billing-and-cancellation">Terms, section 3</a>.</p>
 <p><a href="/servers/">Find a server for your tool →</a></p>`;
-  const css = `.sub{color:var(--muted);font-size:17px;margin:-8px 0 28px}
- .plans{display:grid;grid-template-columns:repeat(${max ? 4 : 3},minmax(0,1fr));gap:14px;margin:0 0 12px}
- .plan{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+  const cols = max ? 4 : 3;
+  const css = `.sub{color:var(--muted);font-size:17px;margin:-8px 0 24px}
+ .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .bill{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+ .switch{display:inline-flex;gap:4px;padding:4px;margin:0 0 18px;background:var(--chip);border:1px solid var(--border);border-radius:999px;min-width:0}
+ .switch label{cursor:pointer;padding:8px 16px;border-radius:999px;font-size:15px;font-weight:600;color:var(--muted);border:1px solid transparent}
+ .switch .bill:checked+label{background:var(--card);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+ .switch .bill:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
+ @media(forced-colors:active){.switch .bill:checked+label{border-color:Highlight;text-decoration:underline}}
+ .save{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+ .plans{display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:14px;margin:0 0 10px}
+ .plan{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 20px 20px}
+ .plan.pick{border:2px solid var(--accent);padding:21px 19px 19px}
+ .plan.pick::before{content:"Recommended";position:absolute;top:-11px;left:18px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--accent);color:var(--on-accent)}
  .plan h2{font-size:18px;margin:0 0 10px}.plan p{margin:0}
- .plan .price{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.plan .per{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
- .plan .yearly{color:var(--muted);font-size:14px;margin-top:2px}
- .plan .limit{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:14px;color:var(--muted)}.plan .limit strong{display:block;font-size:18px;color:var(--fg)}.plan .note{color:var(--muted);font-size:14px;margin-top:8px}
- @media(max-width:860px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
- @media(max-width:480px){.plans{grid-template-columns:1fr}}`;
+ .plan .price{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.plan .per{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
+ .plan .yearly{color:var(--muted);font-size:14px;margin-top:4px}.plan .badge{min-height:24px;margin-top:6px}.plan .badge .save{margin-left:0}
+ .price-box .v-y{display:none}
+ .switch:has(#bill-y:checked)~.plans .has-y .v-m{display:none}.switch:has(#bill-y:checked)~.plans .has-y .v-y{display:block}
+ .plan .limit{margin-top:16px;padding-top:16px;border-top:1px solid var(--border);font-size:14px;color:var(--muted)}.plan .limit strong{display:block;font-size:18px;color:var(--fg)}
+ .feat{list-style:none;margin:14px 0 18px;padding:0;font-size:14px;color:var(--muted)}
+ .feat li{position:relative;padding-left:22px;margin:0 0 8px}.feat li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+ .cta{margin-top:auto;display:block;text-align:center;padding:10px 12px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--accent);color:var(--on-accent)}
+ .cta:hover{text-decoration:none;filter:brightness(1.08)}
+ .cta.ghost{background:transparent;color:var(--accent);border:1px solid var(--border)}.cta.ghost:hover{border-color:var(--accent)}
+ .plans-note{color:var(--muted);font-size:13px;margin:0 0 36px}
+ .steps{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 36px;padding:0}
+ .steps li{counter-increment:step;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;font-size:15px}
+ .steps li::before{content:counter(step);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin:0 0 10px;border-radius:50%;font-size:14px;font-weight:700;background:var(--accent);color:var(--on-accent)}
+ .steps strong{display:block;margin-bottom:4px}
+ .facts{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;margin:0 0 36px;padding:0}
+ .facts li{border-top:1px solid var(--border);padding:14px 0;font-size:14px;color:var(--muted);margin:0}
+ .facts strong{display:block;font-size:15px;margin-bottom:2px;color:var(--fg)}
+ @media(max-width:900px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.steps{grid-template-columns:1fr}}
+ @media(max-width:560px){.plans,.facts{grid-template-columns:1fr}}`;
   return SHELL(title, body)
     .replace(`<title>${title} — UsefulAPI</title>`, `<title>${title} — UsefulAPI</title>\n${headMeta({ title: `${title} — UsefulAPI`, desc, url: `${SITE}${PRICING_PATH}` })}`)
     .replace("<style>", `<style>\n ${css}`);

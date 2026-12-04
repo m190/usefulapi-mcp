@@ -328,12 +328,24 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
   for (const p of plans) {
     assert.ok(html.includes(`<h2>${p.plan.replace(/&/g, "&amp;")}</h2>`), p.plan);
     assert.ok(html.includes(p.limit.replace(/\s*\/\s*month$/i, " a month").replace(/^(\S+) /, "<strong>$1</strong> ")), p.limit);
-    if (!/free/i.test(p.plan)) assert.ok(html.includes(`${p.monthly}<span class="per">/mo</span></p><p class="yearly">or ${p.yearly}/yr</p>`), p.plan);
+    if (!/free/i.test(p.plan)) assert.ok(html.includes(`${p.monthly}<span class="per">/mo</span></p><p class="yearly">or ${p.yearly} a year</p>`) && html.includes(`${p.yearly}<span class="per">/yr</span>`), p.plan);
   }
   // Max (2026-12-04) is on /pricing/ only (not in each server's rows), with its prices.json amounts and the Autonomous access part.
   const max = maxPlan();
-  assert.ok(max && html.includes("<h2>Max</h2>") && html.includes(`${max.monthly}<span class="per">/mo</span></p><p class="yearly">or ${max.yearly}/yr</p>`) && html.includes('id="autonomous-access"'));
+  assert.ok(max && html.includes("<h2>Max</h2>") && html.includes(`${max.monthly}<span class="per">/mo</span></p><p class="yearly">or ${max.yearly} a year</p>`) && html.includes('id="autonomous-access"'));
   assert.ok(read("terms/index.html").includes('id="action-settings-autonomous-access"'));
+  // Yearly saving (2026-12-04): computed from prices.json, shown on the switch, the cards and each product's price table.
+  const c = (v) => Math.round(Number(String(v).replace(/[$,]/g, "")) * 100);
+  const monthsOf = (p) => Math.max(0, Math.floor((12 * c(p.monthly) - c(p.yearly)) / c(p.monthly) + 1e-9));
+  const paid = [...plans.filter((p) => !/free/i.test(p.plan)), ...(max ? [max] : [])];
+  const top = Math.max(...paid.map(monthsOf));
+  const label = (n) => `${n} month${n === 1 ? "" : "s"} free`;
+  if (top >= 1) {
+    const sw = `${paid.every((p) => monthsOf(p) === top) ? "" : "up to "}${label(top)}`;
+    assert.ok(html.includes(`<label for="bill-y">Yearly <span class="save">${sw}</span></label>`) && html.includes('id="bill-y" class="bill" checked'));
+    for (const p of plans) if (monthsOf(p) >= 1) assert.ok(read("pipedrive/index.html").includes(`<span class="save">yearly: ${label(monthsOf(p))}</span>`), p.plan);
+  }
+  assert.ok(read("pipedrive/index.html").includes('href="/pricing/">Compare all plans'));
   assert.ok(html.includes('<link rel="canonical" href="https://usefulapi.io/pricing/">'));
   assert.ok(html.includes("<code>pipedrive_upgrade</code>") && html.includes("<code>pipedrive_cancel_subscription</code>"));
   // The billing facts must match Terms §3: renewal, trial charge and its Pro+ exception, email from the payer, refunds, VAT.
