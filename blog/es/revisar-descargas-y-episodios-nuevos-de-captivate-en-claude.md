@@ -1,11 +1,11 @@
 ---
 title: Descargas y episodios nuevos de tu pódcast de Captivate en Claude
 description: Pide a Claude, ChatGPT o Cursor las descargas de tu pódcast de Captivate de los últimos 30 días, los mejores episodios y cómo van los más nuevos.
-date: 2026-12-08
+date: 2026-12-09
 products: captivate
 lang: es
 translation: check-captivate-podcast-downloads-and-latest-episodes-in-claude
-source: 18679d8804c521d4ae5d178bd94471fbff95faf5bc1f472e224fddcdfe680568
+source: 45f566d7e1a3093b99e267ae4ddc35cdbd2bd9945282dc25784719a5cacf5023
 ---
 Puedes preguntarle a Claude, ChatGPT o Cursor cómo le fue a tu pódcast de Captivate en los últimos 30 días. La IA consulta las estadísticas de descargas del programa para ese periodo, la lista de episodios con mejor rendimiento que da Captivate y las descargas de tus episodios más recientes. Añade `https://captivate.usefulapi.io/mcp` como servidor MCP y pregunta con tus propias palabras.
 

@@ -1,11 +1,11 @@
 ---
 title: Vergelijk in Claude de geplande en gewerkte uren uit Tamigo
 description: Laat Claude, ChatGPT of Cursor per medewerker het geplande rooster vergelijken met de gewerkte uren in Tamigo, voordat je de salarissen verwerkt.
-date: 2026-12-07
+date: 2026-12-08
 products: tamigo
 lang: nl
 translation: compare-planned-and-worked-hours-in-tamigo-in-claude
-source: 0ffdc2e9911c6735445daab7f89b3f763c5fc5b1f5f5b2f46307ae5cce660209
+source: 278491f64cfa1c12e74c39e8c5f93a952b937227b61ef7aad6399fd82c47f09d
 ---
 Je kunt Claude, ChatGPT of Cursor vragen om de geplande uren en de gewerkte uren in Tamigo te vergelijken, per medewerker en per dag. De AI leest de diensten van een periode, zet het geplande rooster naast de urenregistratie en toont de verschillen die je vóór de salarisverwerking wilt controleren. Voeg `https://tamigo.usefulapi.io/mcp` toe als MCP-server en stel je vraag in gewone woorden.
 

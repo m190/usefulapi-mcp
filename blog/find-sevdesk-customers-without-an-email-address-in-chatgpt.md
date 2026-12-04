@@ -1,7 +1,7 @@
 ---
 title: Find sevdesk customers without an email address in ChatGPT
 description: Ask ChatGPT or Claude which sevdesk customers have no email address, then add the missing addresses that you give it to the right contacts.
-date: 2026-12-12
+date: 2026-12-13
 products: sevdesk
 ---
 You can ask ChatGPT or Claude to find the customers in your sevdesk account that have no email address. The AI compares your customer contacts with the email addresses stored in sevdesk and lists the customers with none. When you give it the missing addresses, it matches them to the customers. Ask it to show you the pairs first, then tell it which ones to save. Add `https://sevdesk.usefulapi.io/mcp` as a connector, then ask in plain words.

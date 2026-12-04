@@ -1,7 +1,7 @@
 ---
 title: Send updates to a Telegram group from Claude
 description: Ask Claude, ChatGPT or Cursor to post a message from your Telegram bot to a group or channel after your approval, then edit or delete it if needed.
-date: 2026-12-05
+date: 2026-12-06
 products: telegram
 ---
 You can ask Claude, ChatGPT or Cursor to post a message from your Telegram bot to a group, a channel or a private chat. The AI finds the chat, sends the text, and can edit or delete the message later. The server acts as your bot, not as your personal Telegram account. Add `https://telegram.usefulapi.io/mcp` as an MCP server, then ask in plain words.

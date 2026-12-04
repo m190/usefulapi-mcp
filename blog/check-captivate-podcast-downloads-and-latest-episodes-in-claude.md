@@ -1,7 +1,7 @@
 ---
 title: Check Captivate podcast downloads and new episodes in Claude
 description: Ask Claude, ChatGPT or Cursor for the downloads of your Captivate podcast in the last 30 days, the top episodes, and how the newest episodes do.
-date: 2026-12-08
+date: 2026-12-09
 products: captivate
 ---
 You can ask Claude, ChatGPT or Cursor how your Captivate podcast did in the last 30 days. The AI reads the download analytics of the show for that date range, the top episodes that Captivate gives, and the downloads of your newest episodes. Add `https://captivate.usefulapi.io/mcp` as an MCP server, then ask in plain words.

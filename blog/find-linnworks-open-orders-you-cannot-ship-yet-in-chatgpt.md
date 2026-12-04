@@ -1,7 +1,7 @@
 ---
 title: Find Linnworks open orders you cannot ship yet in ChatGPT
 description: Ask ChatGPT, Claude or Cursor which open Linnworks orders are short of stock, with the SKUs that are short and the stock at each location.
-date: 2026-12-06
+date: 2026-12-07
 products: linnworks
 ---
 You can ask ChatGPT, Claude or Cursor which of your open Linnworks orders you cannot ship yet. The AI reads your open orders with the stock state that Linnworks gives each one, checks the stock of the SKUs on the short orders, and lists those orders with the SKUs that are short. Add `https://linnworks.usefulapi.io/mcp` as an MCP server, then ask in plain words.

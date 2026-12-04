@@ -1,11 +1,11 @@
 ---
 title: Claude: busca donantes de Neon CRM que donaron el año pasado y no este
 description: Pide a Claude o ChatGPT la lista de donantes de Neon CRM que donaron el año pasado y aún no este, con sus totales de ese año, y planea tareas de seguimiento.
-date: 2026-12-13
+date: 2026-12-14
 products: neon-crm
 lang: es
 translation: find-neon-crm-donors-who-gave-last-year-but-not-this-year-in-claude
-source: 283e2512d7705776f32e77a96eb68f59e6322b9a95998eda18652be078085326
+source: a50b6580a2ef7a1df7891f80eb9f45efc916b545ee00fb2a877edf0391bbdf74
 ---
 Puedes pedirle a Claude o ChatGPT que encuentre a los donantes de tu cuenta de Neon CRM que donaron el año pasado pero que aún no han donado este año. La IA busca las donaciones de los dos años, compara las cuentas de los donantes y muestra cuáles de esos donantes aún no han donado este año y cuánto donaron el año pasado. Si se lo pides, también redacta una tarea de seguimiento para cada donante y registra las tareas que le indiques guardar. Agrega `https://neon-crm.usefulapi.io/mcp` como conector y pregunta con tus propias palabras.
 

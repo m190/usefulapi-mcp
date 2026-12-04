@@ -1,7 +1,7 @@
 ---
 title: Find expired and expiring Arthur Online certificates in Cursor
 description: Ask Cursor, Claude or ChatGPT to read the certificates in Arthur Online and list the ones that expired or expire soon, grouped by property.
-date: 2026-12-14
+date: 2026-12-15
 products: arthur-online
 ---
 You can ask Cursor, Claude or ChatGPT to check the certificates in Arthur Online, such as gas safety or boiler service records. The AI reads all pages of certificates, compares each expiry date with today, and lists the certificates that expired or expire soon, grouped by property. When you ask, it adds a maintenance task to a unit, for example to book a renewal. Add `https://arthur-online.usefulapi.io/mcp` as an MCP server, then ask in plain words.

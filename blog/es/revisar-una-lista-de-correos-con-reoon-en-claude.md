@@ -1,11 +1,11 @@
 ---
 title: Revisa una lista de correos con Reoon antes de una campaña en Claude
 description: Pide a Claude, ChatGPT o Cursor que revise una lista de correos con Reoon después de tu aprobación y muestre cuáles marca Reoon como seguros para enviar.
-date: 2026-11-07
+date: 2026-12-05
 products: reoon-email-verifier
 lang: es
 translation: check-an-email-list-with-reoon-in-claude
-source: bf318cfa586b2a0c27928b9e2707b217dd8170d8b8aebcaa32469445c80771bd
+source: 74a1944041b269c612d1f09ac8883649e85383cdb819829460de9e5a2a7eb23f
 ---
 Puedes pedirle a Claude, ChatGPT o Cursor que revise una lista de direcciones de correo con Reoon Email Verifier antes de enviar una campaña. Para 10 a 1.000 direcciones, la IA crea una tarea de verificación masiva en Reoon, espera a que termine y agrupa las direcciones según el estado que da Reoon: seguras, no válidas, desechables, catch-all y otras. Añade `https://reoon-email-verifier.usefulapi.io/mcp` como servidor MCP y pregunta con tus propias palabras.
 

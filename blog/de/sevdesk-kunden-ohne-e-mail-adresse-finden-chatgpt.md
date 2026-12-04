@@ -1,11 +1,11 @@
 ---
 title: sevdesk-Kunden ohne E-Mail-Adresse in ChatGPT finden
 description: Frag ChatGPT oder Claude, welche sevdesk-Kunden keine E-Mail-Adresse haben, und lass die fehlenden Adressen, die du angibst, beim richtigen Kontakt eintragen.
-date: 2026-12-12
+date: 2026-12-13
 products: sevdesk
 lang: de
 translation: find-sevdesk-customers-without-an-email-address-in-chatgpt
-source: 7f37c6901996eb01bea99e68c9469347b78c1ca465294947a348a6b2f7949dc4
+source: 53a7470fe6c5dce3b76436d823da170b3025ffe009b89a7a8a8326647a0eedb9
 ---
 Du kannst ChatGPT oder Claude die Kunden in deinem sevdesk-Konto finden lassen, die keine E-Mail-Adresse haben. Die KI vergleicht deine Kundenkontakte mit den E-Mail-Adressen, die in sevdesk gespeichert sind, und listet die Kunden ohne E-Mail-Adresse auf. Wenn du ihr die fehlenden Adressen gibst, ordnet sie diese den Kunden zu. Bitte sie, dir die Paare zuerst zu zeigen, und sag ihr dann, welche sie speichern soll. Füge `https://sevdesk.usefulapi.io/mcp` als Konnektor hinzu und stelle deine Frage in normalen Worten.
 

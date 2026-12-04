@@ -1,7 +1,7 @@
 ---
 title: Track a batch of parcels with 17TRACK in Claude
 description: Paste tracking numbers into Claude, ChatGPT or Cursor. The AI registers them in 17TRACK and later shows which parcels have a problem.
-date: 2026-12-10
+date: 2026-12-11
 products: 17track
 ---
 You can paste a list of tracking numbers into Claude, ChatGPT or Cursor and track them with your 17TRACK account. The AI registers the numbers, reads the carrier events, and later shows which parcels are delivered, on the way, or have a problem. Add `https://17track.usefulapi.io/mcp` as an MCP server, then ask in plain words.

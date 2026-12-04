@@ -1,7 +1,7 @@
 ---
 title: Compare planned and worked hours in Tamigo in Claude
 description: Ask Claude, ChatGPT or Cursor to compare the planned rota with the worked hours in Tamigo per employee, before you run payroll.
-date: 2026-12-07
+date: 2026-12-08
 products: tamigo
 ---
 You can ask Claude, ChatGPT or Cursor to compare the planned hours with the worked hours in Tamigo, per employee and day. The AI reads the shifts for a date range, puts the planned rota next to the timesheet, and lists the differences that you want to check before payroll. Add `https://tamigo.usefulapi.io/mcp` as an MCP server, then ask in plain words.

@@ -1,7 +1,7 @@
 ---
 title: Find stalled Kommo leads and plan follow-ups in Claude
 description: Ask Claude, ChatGPT or Cursor to find open Kommo leads with no record update in two weeks and no open task, and to draft follow-up tasks.
-date: 2026-12-11
+date: 2026-12-12
 products: kommo
 ---
 You can ask Claude, ChatGPT or Cursor to find the open leads in one Kommo pipeline that have no open task and whose lead record has not changed for two weeks. The AI lists them with the stage, the owner and the value, and drafts a follow-up task for each. It saves the tasks that you approve. Add `https://kommo.usefulapi.io/mcp` as an MCP server, then ask in plain words.

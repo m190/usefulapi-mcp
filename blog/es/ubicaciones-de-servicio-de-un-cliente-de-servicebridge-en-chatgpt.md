@@ -1,11 +1,11 @@
 ---
 title: Ubicaciones de servicio de un cliente de ServiceBridge en ChatGPT
 description: Pide a ChatGPT, Claude o Cursor que busque a un cliente de ServiceBridge y liste cada ubicación de servicio con su dirección, información de acceso y contactos.
-date: 2026-12-09
+date: 2026-12-10
 products: servicebridge
 lang: es
 translation: list-servicebridge-customer-service-locations-in-chatgpt
-source: 91e0cb2a5e9cd9fe0e7f86b21d49230a1ffd34e26dbf87c6cae851840307f328
+source: 602d370842075b24570425d77f36b509d7d37bf2f8fe7a527cbb89d7e85f18f6
 ---
 Puedes pedir a ChatGPT, Claude o Cursor las ubicaciones de servicio de un cliente de ServiceBridge. La IA busca al cliente y después lee cada ubicación de ese cliente con la dirección, la información de acceso y los contactos. Agrega `https://servicebridge.usefulapi.io/mcp` como servidor MCP y pregunta con tus propias palabras.
 

@@ -1,11 +1,11 @@
 ---
 title: Encontrar leads estancados de Kommo y planear seguimientos en Claude
 description: Pide a Claude, ChatGPT o Cursor que busque leads abiertos en Kommo sin tareas abiertas ni cambios en el registro en dos semanas y redacte tareas de seguimiento.
-date: 2026-12-11
+date: 2026-12-12
 products: kommo
 lang: es
 translation: find-stalled-kommo-leads-and-plan-follow-ups-in-claude
-source: ed46d40f63160a6fb50e26b20abf68e2e11f1adeb916f88456ed965825502b4b
+source: 7ed48e681f234b89a6b89e92d031f992f8235cf02191c634d8ad05f56068b844
 ---
 Puedes pedir a Claude, ChatGPT o Cursor los leads abiertos de un embudo de Kommo que no tienen ninguna tarea abierta y cuyo registro no cambió en dos semanas. La IA los lista con la etapa, el responsable y el valor, y redacta una tarea de seguimiento para cada uno. La IA guarda las tareas que apruebes. Agrega `https://kommo.usefulapi.io/mcp` como servidor MCP y pregunta con tus propias palabras.
 

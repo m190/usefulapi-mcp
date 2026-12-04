@@ -1,7 +1,7 @@
 ---
 title: List a customer's service locations in ServiceBridge from ChatGPT
 description: Ask ChatGPT, Claude or Cursor to find a ServiceBridge customer and list each service location with its address, access information and contacts.
-date: 2026-12-09
+date: 2026-12-10
 products: servicebridge
 ---
 You can ask ChatGPT, Claude or Cursor for the service locations of one ServiceBridge customer. The AI finds the customer, then reads every location of that customer with the address, the access information and the contacts. Add `https://servicebridge.usefulapi.io/mcp` as an MCP server, then ask in plain words.
