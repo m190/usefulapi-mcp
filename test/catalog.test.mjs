@@ -328,11 +328,11 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
   for (const p of plans) {
     assert.ok(html.includes(`<h2>${p.plan.replace(/&/g, "&amp;")}</h2>`), p.plan);
     assert.ok(html.includes(p.limit.replace(/\s*\/\s*month$/i, " a month").replace(/^(\S+) /, "<strong>$1</strong> ")), p.limit);
-    if (!/free/i.test(p.plan)) assert.ok(html.includes(`${p.monthly}<span class="per">/mo</span></p><p class="yearly">or ${p.yearly} a year</p>`) && html.includes(`<p class="yearly">${p.yearly} billed yearly</p>`), p.plan);
+    if (!/free/i.test(p.plan)) assert.ok(html.includes(`${p.monthly}<span class="per">/mo</span></p><p class="yearly">billed monthly</p>`) && html.includes(`<p class="yearly">${p.yearly} billed yearly</p>`), p.plan);
   }
   // Max (2026-12-04) is on /pricing/ only (not in each server's rows), with its prices.json amounts and the Autonomous access part.
   const max = maxPlan();
-  assert.ok(max && html.includes("<h2>Max</h2>") && html.includes(`${max.monthly}<span class="per">/mo</span></p><p class="yearly">or ${max.yearly} a year</p>`) && html.includes('id="autonomous-access"'));
+  assert.ok(max && html.includes("<h2>Max</h2>") && html.includes(`${max.monthly}<span class="per">/mo</span></p><p class="yearly">billed monthly</p>`) && html.includes('id="autonomous-access"'));
   assert.ok(read("terms/index.html").includes('id="action-settings-autonomous-access"'));
   // Yearly saving (2026-12-04): computed from prices.json, shown on the switch, the cards and each product's price table.
   const c = (v) => Math.round(Number(String(v).replace(/[$,]/g, "")) * 100);
