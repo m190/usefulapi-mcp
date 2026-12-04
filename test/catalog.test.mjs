@@ -327,12 +327,12 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
   const plans = withPrices(structuredClone([manifest.servers[0]]))[0].pricing; // the amounts come from prices.json
   for (const p of plans) {
     assert.ok(html.includes(`<h2>${p.plan.replace(/&/g, "&amp;")}</h2>`), p.plan);
-    assert.ok(html.includes(p.limit.replace(/\s*\/\s*month$/i, " a month")), p.limit);
-    if (!/free/i.test(p.plan)) assert.ok(html.includes(`${p.monthly}/mo or ${p.yearly}/yr`), p.plan);
+    assert.ok(html.includes(p.limit.replace(/\s*\/\s*month$/i, " a month").replace(/^(\S+) /, "<strong>$1</strong> ")), p.limit);
+    if (!/free/i.test(p.plan)) assert.ok(html.includes(`${p.monthly}<span class="per">/mo</span></p><p class="yearly">or ${p.yearly}/yr</p>`), p.plan);
   }
   // Max (2026-12-04) is on /pricing/ only (not in each server's rows), with its prices.json amounts and the Autonomous access part.
   const max = maxPlan();
-  assert.ok(max && html.includes("<h2>Max</h2>") && html.includes(`${max.monthly}/mo or ${max.yearly}/yr`) && html.includes('id="autonomous-access"'));
+  assert.ok(max && html.includes("<h2>Max</h2>") && html.includes(`${max.monthly}<span class="per">/mo</span></p><p class="yearly">or ${max.yearly}/yr</p>`) && html.includes('id="autonomous-access"'));
   assert.ok(read("terms/index.html").includes('id="action-settings-autonomous-access"'));
   assert.ok(html.includes('<link rel="canonical" href="https://usefulapi.io/pricing/">'));
   assert.ok(html.includes("<code>pipedrive_upgrade</code>") && html.includes("<code>pipedrive_cancel_subscription</code>"));

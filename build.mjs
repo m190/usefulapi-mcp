@@ -915,21 +915,28 @@ function pricingPage() {
   const up = exTool("_upgrade"), cancel = exTool("_cancel_subscription"), usage = exTool("_usage_status");
   if (!up || !cancel) throw new Error(`/pricing/ example server ${ex.slug} has no _upgrade or _cancel_subscription tool`);
   const or = (p) => esc(priceText(p).replace(" · ", " or "));
+  // Card price: the monthly price on the big line, the yearly price below it, so 4 cards fit in one row.
+  const cardPrice = (p) => {
+    const paid = p.monthly && p.monthly !== "$0";
+    const big = paid ? `${esc(p.monthly)}<span class="per">/mo</span>` : "$0";
+    const yearly = paid && p.yearly ? `<p class="yearly">or ${esc(p.yearly)}/yr</p>` : `<p class="yearly" aria-hidden="true">&nbsp;</p>`;
+    return `<p class="price">${big}</p>${yearly}`;
+  };
   const calls = (p) => esc(String(p.limit).replace(/\s*\/\s*month$/i, " a month"));
   const title = "Pricing";
   const desc = `Every UsefulAPI MCP server has the same plans: Free (${ft.limit}), Pro (${priceText(pt)}, ${pt.limit}), Pro+ (${priceText(plus)}, ${plus.limit})${max ? ` and Max (${priceText(max)}, ${max.limit})` : ""}. Each plan covers one server.`;
-  const plan = (name, price, limit, note) => `<div class="plan"><h2>${name}</h2><p class="price">${price}</p><p class="limit">${limit}</p><p class="note">${note}</p></div>`;
+  const plan = (name, p, limit, note) => `<div class="plan"><h2>${name}</h2>${cardPrice(p)}<p class="limit">${limit.replace(/^(\S+)\s+/, "<strong>$1</strong> ")}</p><p class="note">${note}</p></div>`;
   const body = `<h1>${title}</h1>
 <p class="sub">All ${manifest.servers.length} servers have the same ${max ? "four" : "three"} plans. Each plan covers one server: you subscribe only on the servers that you need.</p>
 <div class="plans">
-${plan(esc(ft.plan), "$0", calls(ft), "No card. Sign in and start.")}
-${plan(esc(pt.plan), or(pt), calls(pt), "For regular use of one server.")}
-${plan(esc(plus.plan), or(plus), calls(plus), `For automations and heavy use. On servers with <a href="#autonomous-access">Autonomous access</a>: actions that a person confirms one by one.`)}
-${max ? plan(esc(max.plan), or(max), calls(max), `For unattended actions and very heavy use. On servers with <a href="#autonomous-access">Autonomous access</a>: actions without a person, within your limits.`) + "\n" : ""}</div>
+${plan(esc(ft.plan), ft, calls(ft), "No card. Sign in and start.")}
+${plan(esc(pt.plan), pt, calls(pt), "For regular use of one server.")}
+${plan(esc(plus.plan), plus, calls(plus), `For automations and heavy use. On servers with <a href="#autonomous-access">Autonomous access</a>: actions that a person confirms one by one.`)}
+${max ? plan(esc(max.plan), max, calls(max), `For unattended actions and very heavy use. On servers with <a href="#autonomous-access">Autonomous access</a>: actions without a person, within your limits.`) + "\n" : ""}</div>
 <h2>How billing works</h2>
 <ul>
 <li><strong>One plan for one server.</strong> A subscription covers only the server that you subscribed on. If you use two servers, each server has its own plan, and each server has its own free calls.</li>
-<li><strong>Automatic renewal.</strong> Pro and Pro+ renew each month or year until you cancel, also in a period when you make no calls.</li>
+<li><strong>Automatic renewal.</strong> ${max ? "Pro, Pro+ and Max" : "Pro and Pro+"} renew each month or year until you cancel, also in a period when you make no calls.</li>
 <li><strong>Billing unit.</strong> Each server's page states its billing unit, for example per user or per account.</li>
 <li><strong>Monthly limits.</strong> The limits count tool calls in each calendar month (UTC). When a server reaches its limit, its tool calls stop until the next month or until you change the plan.</li>
 <li><strong>7-day Pro trial.</strong> When you use all free calls on a server, the server can offer Pro free for 7 days, once per account on each server. Stripe asks for a card and charges nothing at the start. If you do not cancel, the trial continues as monthly Pro, and Stripe charges the first monthly payment when the trial ends. A change to Pro+ during the trial ends the trial and charges the full Pro+ price at once.</li>
@@ -949,10 +956,14 @@ ${max ? `<h2 id="autonomous-access">Autonomous access</h2>
 ` : ""}<p>Do you need more than ${calls(max ?? plus)} on one server, or a server for your company only? Email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>, or see <a href="${SERVICES_PATH}">custom integrations</a>. The full billing terms are in <a href="/terms/#3-plans-billing-and-cancellation">Terms, section 3</a>.</p>
 <p><a href="/servers/">Find a server for your tool →</a></p>`;
   const css = `.sub{color:var(--muted);font-size:17px;margin:-8px 0 28px}
- .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:0 0 12px}
- .plan{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
- .plan h2{font-size:18px;margin:0 0 8px}.plan p{margin:0}.plan .price{font-size:22px;font-weight:700;letter-spacing:-.01em}
- .plan .limit{margin-top:6px}.plan .note{color:var(--muted);font-size:14px;margin-top:10px}`;
+ .plans{display:grid;grid-template-columns:repeat(${max ? 4 : 3},minmax(0,1fr));gap:14px;margin:0 0 12px}
+ .plan{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+ .plan h2{font-size:18px;margin:0 0 10px}.plan p{margin:0}
+ .plan .price{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.plan .per{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
+ .plan .yearly{color:var(--muted);font-size:14px;margin-top:2px}
+ .plan .limit{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:14px;color:var(--muted)}.plan .limit strong{display:block;font-size:18px;color:var(--fg)}.plan .note{color:var(--muted);font-size:14px;margin-top:8px}
+ @media(max-width:860px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:480px){.plans{grid-template-columns:1fr}}`;
   return SHELL(title, body)
     .replace(`<title>${title} — UsefulAPI</title>`, `<title>${title} — UsefulAPI</title>\n${headMeta({ title: `${title} — UsefulAPI`, desc, url: `${SITE}${PRICING_PATH}` })}`)
     .replace("<style>", `<style>\n ${css}`);
