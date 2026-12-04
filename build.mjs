@@ -579,6 +579,9 @@ ${TOOL_GROUPS.map(([type, label]) => {
       return list.length ? `<div class="tgroup"><h3>${label} · ${list.length}</h3><ul class="tlist">${list.map(toolItem).join("")}</ul></div>` : "";
     }).join("")}</details>`
     : "";
+  // Max is sold on every server (_upgrade plan "max") but is not in the servers' manifest rows: add it after Pro+.
+  const maxRow = maxPlan() && plusTier(s) ? { ...maxPlan(), ...(plusTier(s).scope ? { scope: plusTier(s).scope } : {}) } : null;
+  const priceRows = [...(s.pricing || []), ...(maxRow ? [maxRow] : [])];
   const priceRow = (p) =>
     `<tr><td>${esc(p.plan)}${p.scope ? `<span class="scope">${esc(p.scope)}</span>` : ""}</td>` +
     `<td>${esc(priceText(p))}${freeMonths(p) ? ` <span class="save">yearly: ${monthsText(freeMonths(p))}</span>` : ""}</td><td>${esc(p.limit)}${isUnlimitedPro(p) ? "*" : ""}</td></tr>`;
@@ -587,16 +590,16 @@ ${TOOL_GROUPS.map(([type, label]) => {
   const upTool = metaTool("_upgrade"), cancelTool = metaTool("_cancel_subscription");
   const fairUseNote = pt && isUnlimitedPro(pt) ? `<p class="hint">*Pro ${esc(PRO_FAIR_USE)} on this server. For more, write to <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>.</p>` : "";
   const billingNote = pt && upTool && cancelTool
-    ? `<p class="hint">Each paid plan covers this ${esc(s.name)} server only. Ask your AI to run <code>${esc(upTool.name)}</code> and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). ` +
-      `If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. ` +
+    ? `<p class="hint">Each paid plan covers this ${esc(s.name)} server only. Ask your AI to run <code>${esc(upTool.name)}</code> and choose Pro or Pro+${maxRow ? " (or ask for Max)" : ""}, billed monthly or yearly (it returns a Stripe Checkout link). ` +
+      `If you already have Pro, ask to change it to Pro+${maxRow ? " or Max" : ""}. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. ` +
       `Cancel any time with <code>${esc(cancelTool.name)}</code>: your paid plan continues to the end of the paid period, with no refund for the current period, ` +
       `and asking to resume the same plan with <code>${esc(upTool.name)}</code> before then undoes the cancel. Or write to <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>.</p>`
     : "";
   const pricingSection = (s.pricing || []).length
     ? `<h2 class="sec">Pricing</h2>
 <table class="pricing"><thead><tr><th>Plan</th><th>Price</th><th>Limit</th></tr></thead>
-<tbody>${s.pricing.map(priceRow).join("")}</tbody></table>
-<p class="hint"><a href="${PRICING_PATH}">Compare all plans${maxPlan() ? ", with Max" : ""} →</a></p>
+<tbody>${priceRows.map(priceRow).join("")}</tbody></table>
+<p class="hint"><a href="${PRICING_PATH}">Compare all plans →</a></p>
 ${fairUseNote}${billingNote}`
     : "";
 
@@ -940,8 +943,9 @@ function pricingPage() {
     return `<div class="price-box${y ? " has-y" : ""}">${monthly}${yearly}</div>`;
   };
   const check = (t) => `<li>${t}</li>`;
-  const plan = (name, p, features, cta, extra = "") =>
-    `<div class="plan${extra}"><h2>${name}</h2>${cardPrice(p)}<p class="limit">${calls(p).replace(/^(\S+)\s+/, "<strong>$1</strong> ")}</p>` +
+  // tag: a short label above the card; "pick" makes it the accented Recommended card.
+  const plan = (name, p, features, cta, extra = "", tag = "") =>
+    `<div class="plan${extra}">${tag ? `<span class="tag">${tag}</span>` : ""}<h2>${name}</h2>${cardPrice(p)}<p class="limit">${calls(p).replace(/^(\S+)\s+/, "<strong>$1</strong> ")}</p>` +
     `<ul class="feat">${features.map(check).join("")}</ul>${cta}</div>`;
   const ctaFree = `<a class="cta ghost" href="/servers/">Find your server</a>`;
   const ctaPaid = (name) => `<a class="cta" href="#subscribe">Get ${name}</a>`;
@@ -951,9 +955,9 @@ function pricingPage() {
 ${saving ? `<fieldset class="switch"><legend class="sr">Billing period</legend><input type="radio" name="billing" id="bill-m" class="bill"><label for="bill-m">Monthly</label><input type="radio" name="billing" id="bill-y" class="bill" checked><label for="bill-y">Yearly <span class="save">${savingText}</span></label></fieldset>
 ` : ""}<div class="plans">
 ${plan(esc(ft.plan), ft, ["All tools of the server", "No card. Sign in and start."], ctaFree)}
-${plan(esc(pt.plan), pt, ["All tools of the server", "For regular use of one server", "Cancel at any time"], ctaPaid(esc(pt.plan)), " pick")}
-${plan(esc(plus.plan), plus, ["Everything in Pro", "For automations and heavy use", ...(max ? [`${aa} (some servers): actions that a person confirms one by one`] : [])], ctaPaid(esc(plus.plan)))}
-${max ? plan(esc(max.plan), max, [`Everything in ${esc(plus.plan)}`, "For unattended actions and very heavy use", `${aa} (some servers): actions without a person, within your limits`], ctaPaid(esc(max.plan))) + "\n" : ""}</div>
+${plan(esc(pt.plan), pt, ["All tools of the server", "For regular use of one server", "Cancel at any time"], ctaPaid(esc(pt.plan)), " pick", "Recommended")}
+${plan(esc(plus.plan), plus, ["Everything in Pro", "For automations and heavy use", ...(max ? [`${aa} (some servers): actions that a person confirms one by one`] : [])], ctaPaid(esc(plus.plan)), "", "For teams and automations")}
+${max ? plan(esc(max.plan), max, [`Everything in ${esc(plus.plan)}`, "For unattended actions and very heavy use", `${aa} (some servers): actions without a person, within your limits`], ctaPaid(esc(max.plan)), "", "For unattended AI agents") + "\n" : ""}</div>
 <p class="plans-note">Prices are in USD for one server. VAT can be added where it applies.</p>
 <h2 id="subscribe">How to subscribe</h2>
 <ol class="steps">
@@ -996,7 +1000,8 @@ ${max ? `<h2 id="autonomous-access">Autonomous access</h2>
  .plans{display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:14px;margin:0 0 10px}
  .plan{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 20px 20px}
  .plan.pick{border:2px solid var(--accent);padding:21px 19px 19px}
- .plan.pick::before{content:"Recommended";position:absolute;top:-11px;left:18px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--accent);color:var(--on-accent)}
+ .plan .tag{position:absolute;top:-11px;left:18px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--chip);color:var(--fg);border:1px solid var(--border)}
+ .plan.pick .tag{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
  .plan h2{font-size:18px;margin:0 0 10px}.plan p{margin:0}
  .plan .price{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.plan .per{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
  .plan .yearly{color:var(--muted);font-size:14px;margin-top:4px}.plan .badge{min-height:24px;margin-top:6px}.plan .badge .save{margin-left:0}

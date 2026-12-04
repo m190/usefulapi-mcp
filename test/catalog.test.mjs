@@ -330,10 +330,12 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
     assert.ok(html.includes(p.limit.replace(/\s*\/\s*month$/i, " a month").replace(/^(\S+) /, "<strong>$1</strong> ")), p.limit);
     if (!/free/i.test(p.plan)) assert.ok(html.includes(`${p.monthly}<span class="per">/mo</span></p><p class="yearly">billed monthly</p>`) && html.includes(`<p class="yearly">${p.yearly} billed yearly</p>`), p.plan);
   }
-  // Max (2026-12-04) is on /pricing/ only (not in each server's rows), with its prices.json amounts and the Autonomous access part.
+  // Max (2026-12-04): not in the servers' manifest rows; /pricing/ shows it with its prices.json amounts and the Autonomous access part,
+  // and every product page with a Pro+ row adds a Max row (Max is sold on every server).
   const max = maxPlan();
   assert.ok(max && html.includes("<h2>Max</h2>") && html.includes(`${max.monthly}<span class="per">/mo</span></p><p class="yearly">billed monthly</p>`) && html.includes('id="autonomous-access"'));
   assert.ok(read("terms/index.html").includes('id="action-settings-autonomous-access"'));
+  for (const tag of ["Recommended", "For teams and automations", "For unattended AI agents"]) assert.ok(html.includes(`<span class="tag">${tag}</span>`), tag);
   // Yearly saving (2026-12-04): computed from prices.json, shown on the switch, the cards and each product's price table.
   const c = (v) => Math.round(Number(String(v).replace(/[$,]/g, "")) * 100);
   const monthsOf = (p) => Math.max(0, Math.floor((12 * c(p.monthly) - c(p.yearly)) / c(p.monthly) + 1e-9));
@@ -346,6 +348,7 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
     for (const p of plans) if (monthsOf(p) >= 1) assert.ok(read("pipedrive/index.html").includes(`<span class="save">yearly: ${label(monthsOf(p))}</span>`), p.plan);
   }
   assert.ok(read("pipedrive/index.html").includes('href="/pricing/">Compare all plans'));
+  if (max) assert.ok(read("pipedrive/index.html").includes(`<tr><td>Max</td><td>${max.monthly}/mo · ${max.yearly}/yr`), "pipedrive Max row");
   assert.ok(html.includes('<link rel="canonical" href="https://usefulapi.io/pricing/">'));
   assert.ok(html.includes("<code>pipedrive_upgrade</code>") && html.includes("<code>pipedrive_cancel_subscription</code>"));
   // The billing facts must match Terms §3: renewal, trial charge and its Pro+ exception, email from the payer, refunds, VAT.
