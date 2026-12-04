@@ -335,7 +335,7 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
   const max = maxPlan();
   assert.ok(max && html.includes("<h2>Max</h2>") && html.includes(`${max.monthly}<span class="per">/mo</span></p><p class="yearly">billed monthly</p>`) && html.includes('id="autonomous-access"'));
   assert.ok(read("terms/index.html").includes('id="action-settings-autonomous-access"'));
-  for (const tag of ["Recommended", "For teams and automations", "For unattended AI agents"]) assert.ok(html.includes(`<span class="tag">${tag}</span>`), tag);
+  for (const tag of ["Recommended", "For automations", "For AI agents"]) assert.ok(html.includes(`<span class="tag">${tag}</span>`), tag);
   // Yearly saving (2026-12-04): computed from prices.json, shown on the switch, the cards and each product's price table.
   const c = (v) => Math.round(Number(String(v).replace(/[$,]/g, "")) * 100);
   const monthsOf = (p) => Math.max(0, Math.floor((12 * c(p.monthly) - c(p.yearly)) / c(p.monthly) + 1e-9));
