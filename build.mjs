@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } fro
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { loadContent } from "./content.mjs";
-import { sharedPlans, withPrices } from "./pricing.mjs";
+import { maxPlan, sharedPlans, withPrices } from "./pricing.mjs";
 import { pageHash, readLastmod, w3cTime } from "./lastmod.mjs";
 import { loadBlog, BLOG_LOCALES } from "./blog.mjs";
 import { blogPath, blogIndexPath, alternates } from "./locales.mjs";
@@ -909,6 +909,7 @@ function servicesPage() {
 const PRICING_PATH = "/pricing/";
 function pricingPage() {
   const { ft, pt, plus } = sharedPlans(manifest.servers);
+  const max = maxPlan();
   const ex = manifest.servers.find((s) => s.slug === "pipedrive") || manifest.servers[0];
   const exTool = (suffix) => (ex.tools || []).find((t) => t.type === "meta" && t.name.endsWith(suffix))?.name;
   const up = exTool("_upgrade"), cancel = exTool("_cancel_subscription"), usage = exTool("_usage_status");
@@ -916,15 +917,15 @@ function pricingPage() {
   const or = (p) => esc(priceText(p).replace(" · ", " or "));
   const calls = (p) => esc(String(p.limit).replace(/\s*\/\s*month$/i, " a month"));
   const title = "Pricing";
-  const desc = `Every UsefulAPI MCP server has the same plans: Free (${ft.limit}), Pro (${priceText(pt)}, ${pt.limit}) and Pro+ (${priceText(plus)}, ${plus.limit}). Each plan covers one server.`;
+  const desc = `Every UsefulAPI MCP server has the same plans: Free (${ft.limit}), Pro (${priceText(pt)}, ${pt.limit}), Pro+ (${priceText(plus)}, ${plus.limit})${max ? ` and Max (${priceText(max)}, ${max.limit})` : ""}. Each plan covers one server.`;
   const plan = (name, price, limit, note) => `<div class="plan"><h2>${name}</h2><p class="price">${price}</p><p class="limit">${limit}</p><p class="note">${note}</p></div>`;
   const body = `<h1>${title}</h1>
-<p class="sub">All ${manifest.servers.length} servers have the same three plans. Each plan covers one server: you subscribe only on the servers that you need.</p>
+<p class="sub">All ${manifest.servers.length} servers have the same ${max ? "four" : "three"} plans. Each plan covers one server: you subscribe only on the servers that you need.</p>
 <div class="plans">
 ${plan(esc(ft.plan), "$0", calls(ft), "No card. Sign in and start.")}
 ${plan(esc(pt.plan), or(pt), calls(pt), "For regular use of one server.")}
-${plan(esc(plus.plan), or(plus), calls(plus), "For automations and heavy use.")}
-</div>
+${plan(esc(plus.plan), or(plus), calls(plus), `For automations and heavy use. On servers with <a href="#autonomous-access">Autonomous access</a>: actions that a person confirms one by one.`)}
+${max ? plan(esc(max.plan), or(max), calls(max), `For unattended actions and very heavy use. On servers with <a href="#autonomous-access">Autonomous access</a>: actions without a person, within your limits.`) + "\n" : ""}</div>
 <h2>How billing works</h2>
 <ul>
 <li><strong>One plan for one server.</strong> A subscription covers only the server that you subscribed on. If you use two servers, each server has its own plan, and each server has its own free calls.</li>
@@ -932,12 +933,20 @@ ${plan(esc(plus.plan), or(plus), calls(plus), "For automations and heavy use.")}
 <li><strong>Billing unit.</strong> Each server's page states its billing unit, for example per user or per account.</li>
 <li><strong>Monthly limits.</strong> The limits count tool calls in each calendar month (UTC). When a server reaches its limit, its tool calls stop until the next month or until you change the plan.</li>
 <li><strong>7-day Pro trial.</strong> When you use all free calls on a server, the server can offer Pro free for 7 days, once per account on each server. Stripe asks for a card and charges nothing at the start. If you do not cancel, the trial continues as monthly Pro, and Stripe charges the first monthly payment when the trial ends. A change to Pro+ during the trial ends the trial and charges the full Pro+ price at once.</li>
-<li><strong>Subscribe.</strong> Ask your AI assistant to run the server's upgrade tool, for example <code>${esc(up)}</code>, and choose Pro or Pro+, monthly or yearly. The tool returns a Stripe Checkout link.</li>
-<li><strong>Change to Pro+.</strong> If you have paid Pro, ask for Pro+. The change keeps your billing interval and charges the price difference for the rest of the period at once.</li>
+<li><strong>Subscribe.</strong> Ask your AI assistant to run the server's upgrade tool, for example <code>${esc(up)}</code>, and choose Pro or Pro+${max ? " (or ask for Max)" : ""}, monthly or yearly. The tool returns a Stripe Checkout link.</li>
+<li><strong>Change to a higher plan.</strong> If you have paid Pro, ask for Pro+${max ? " or Max; with Pro+, ask for Max" : ""}. A Stripe page shows the exact charge before you confirm. The change keeps your billing interval and charges the price difference for the rest of the period at once.</li>
 <li><strong>Cancel at any time.</strong> Run the server's cancel tool, for example <code>${esc(cancel)}</code>, or email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a> from the address that you paid with. Your plan continues to the end of the paid period. We do not refund partial periods, except where the law requires it.</li>
 ${usage ? `<li><strong>Usage.</strong> Run the server's usage tool, for example <code>${esc(usage)}</code>, to see how many calls you used this month.</li>\n` : ""}<li><strong>Currency and tax.</strong> Prices are in USD. VAT can be added where it applies.</li>
 </ul>
-<p>Do you need more than ${calls(plus)} on one server, or a server for your company only? Email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>, or see <a href="${SERVICES_PATH}">custom integrations</a>. The full billing terms are in <a href="/terms/#3-plans-billing-and-cancellation">Terms, section 3</a>.</p>
+${max ? `<h2 id="autonomous-access">Autonomous access</h2>
+<p>Some servers (at first <a href="/edesk/">eDesk</a>) can do risky actions, such as a reply to a customer, only as the action settings of your vendor account allow. You connect with Autonomous access and set each action on a settings page:</p>
+<ul>
+<li><strong>Off:</strong> the action does not run. This is the default.</li>
+<li><strong>Confirm each</strong> (Pro+ or Max): a person checks the full action on a UsefulAPI page and clicks Confirm before it runs.</li>
+<li><strong>Unattended</strong> (Max): the AI runs the action without asking, within your daily and per-recipient limits, until the end date that you set.</li>
+</ul>
+<p>The limits and the stop switch apply to every connection of the same vendor account. Any connection can lower a setting or stop all actions. Actions that move money, unlock doors or change account access are never offered. The <a href="/terms/#action-settings-autonomous-access">Terms</a> and the <a href="/privacy/">Privacy Policy</a> give the details.</p>
+` : ""}<p>Do you need more than ${calls(max ?? plus)} on one server, or a server for your company only? Email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>, or see <a href="${SERVICES_PATH}">custom integrations</a>. The full billing terms are in <a href="/terms/#3-plans-billing-and-cancellation">Terms, section 3</a>.</p>
 <p><a href="/servers/">Find a server for your tool →</a></p>`;
   const css = `.sub{color:var(--muted);font-size:17px;margin:-8px 0 28px}
  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:0 0 12px}

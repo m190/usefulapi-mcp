@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadBlog } from "../blog.mjs";
-import { sharedPlans, withPrices } from "../pricing.mjs";
+import { maxPlan, sharedPlans, withPrices } from "../pricing.mjs";
 import { PAGE_SIZE, cardsHtml, directoryHref, paginate, paginationHtml, selectServers, staticPagePath } from "../portal/catalog-model.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -330,6 +330,10 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
     assert.ok(html.includes(p.limit.replace(/\s*\/\s*month$/i, " a month")), p.limit);
     if (!/free/i.test(p.plan)) assert.ok(html.includes(`${p.monthly}/mo or ${p.yearly}/yr`), p.plan);
   }
+  // Max (2026-12-04) is on /pricing/ only (not in each server's rows), with its prices.json amounts and the Autonomous access part.
+  const max = maxPlan();
+  assert.ok(max && html.includes("<h2>Max</h2>") && html.includes(`${max.monthly}/mo or ${max.yearly}/yr`) && html.includes('id="autonomous-access"'));
+  assert.ok(read("terms/index.html").includes('id="action-settings-autonomous-access"'));
   assert.ok(html.includes('<link rel="canonical" href="https://usefulapi.io/pricing/">'));
   assert.ok(html.includes("<code>pipedrive_upgrade</code>") && html.includes("<code>pipedrive_cancel_subscription</code>"));
   // The billing facts must match Terms §3: renewal, trial charge and its Pro+ exception, email from the payer, refunds, VAT.

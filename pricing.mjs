@@ -7,6 +7,13 @@ for (const k of ["pro_monthly", "pro_yearly", "plus_monthly", "plus_yearly"])
   if (!Number.isSafeInteger(PRICES[k]) || PRICES[k] <= 0) throw new Error(`prices.json: ${k} must be a whole number of cents above 0`);
 const dollars = (cents) => `$${cents % 100 ? (cents / 100).toFixed(2) : cents / 100}`;
 
+// Max (2026-12-04): sold on request (`<prefix>_upgrade` plan "max"), shown on /pricing/ only, not in each server's
+// rows. Its limit is the meter's PLANS.max. Null when prices.json has no Max prices (then /pricing/ shows no Max).
+export function maxPlan(prices = PRICES) {
+  if (!Number.isSafeInteger(prices.max_monthly) || !Number.isSafeInteger(prices.max_yearly)) return null;
+  return { plan: "Max", limit: "1,000,000 tool calls / month", monthly: dollars(prices.max_monthly), yearly: dollars(prices.max_yearly) };
+}
+
 // Puts the amounts into every server's Pro and Pro+ rows (monthly/yearly as "$15"); Free stays "$0". The key order
 // (plan, limit, monthly, yearly, scope) is the one the rows had, so page hashes (lastmod.mjs) stay the same.
 // build.mjs and codegen.mjs both call it: the pages and their sitemap dates see the same rows.

@@ -3,7 +3,7 @@
 
 # Privacy Policy
 
-**Effective date:** 16 July 2026 · **Last updated:** 20 November 2026
+**Effective date:** 16 July 2026 · **Last updated:** 4 December 2026
 **Operator:** Alexandr Maximov, IČO 88788814, Jeseniova 1196, 130 00 Prague, Czech Republic
 ("UsefulAPI", "we", "us"). Contact: **privacy@usefulapi.io**.
 
@@ -77,6 +77,28 @@ endpoint names and next-allowed-request timestamps to limit repeated polling acr
 These records contain no API credentials, message contents or phone numbers. Cooldown records may
 remain between sessions; you can request their deletion at privacy@usefulapi.io.
 
+**Action settings (Autonomous access).** Some servers (at first eDesk) offer Autonomous access: risky actions,
+such as a reply to a customer, run only as the action settings of that vendor account allow. For each vendor
+account that uses them, we store:
+
+- the settings: the mode and limits of each action, the end of an Unattended permission, the stop switch, the
+  vendor ids that you chose (for example channels, a tag and templates) and the account identifier of the
+  person whose plan allowed an Unattended permission;
+- a short record of each settings change, stop, confirmation and plan change, without message text;
+- daily counters per action, and daily counters per recipient that contain only a one-way hash of the recipient;
+- duplicate keys made of the vendor record id and message id (for example a ticket id and the customer message
+  that the reply answers), so that the same message does not get two automatic replies;
+- the action log: the time, the action, the vendor record id, the mode and the result of each action, without
+  message text;
+- for **Confirm each**, the confirmation request: the full action that the Confirm page shows (for example the
+  ticket, the customer's contact id, the subject and the full reply text), so that a person can check it before
+  it is sent;
+- settings links and confirmation links: a one-way hash of the link secret and, for a settings link, the list of
+  choices that the page shows (for example channel, tag and template names).
+
+We use this data only to apply your settings, to show you the log and to prove what was allowed. It is keyed by
+an identifier of the vendor account, so every connection of the same vendor account shares it.
+
 **Billing.** Payments are handled by **Stripe**. We do not receive or store full card numbers;
 Stripe does. We store your Stripe customer/subscription identifiers and plan status.
 
@@ -132,6 +154,12 @@ how it keeps or uses that data.
 - Billing/accounting records: retained as required by Czech accounting and tax law (**up to 10
   years** for tax/VAT documentation).
 - Operational logs: retained about **30 days**, then rotated.
+- Action settings (Autonomous access): the settings are kept while the vendor account uses them; ask us to delete
+  them at privacy@usefulapi.io. Confirmation requests (with the full action text) end after **15 minutes** and
+  are deleted within about one more hour; settings links end after **30 minutes** and are deleted the same way.
+  The action log is kept **24 hours** on Pro+ and **7 days** on Max (no log below Pro+). Records of settings
+  changes, stops, confirmations and plan changes: **30 days**. Duplicate keys: **7 days**. Daily counters: deleted
+  after their day.
 - Tool-call telemetry and feature requests: about **90 days**, then deleted.
 - Resumable copy checkpoints and mappings: kept until deletion is requested, then deleted within
   **30 days**. They are retained across completed jobs to prevent later duplicate copies.

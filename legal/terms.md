@@ -3,7 +3,7 @@
 
 # Terms of Service
 
-**Effective date:** 16 July 2026 · **Last updated:** 20 November 2026
+**Effective date:** 16 July 2026 · **Last updated:** 4 December 2026
 **Operator:** Alexandr Maximov, IČO 88788814, Jeseniova 1196, 130 00 Prague, Czech Republic
 ("UsefulAPI", "we", "us").
 
@@ -80,6 +80,29 @@ ensuring that they meet the conditions the ipapi.is terms set for contractors an
 and for their use of that data. No API account, licence, redistribution right or vendor endorsement
 is transferred or claimed.
 
+### Action settings (Autonomous access)
+
+Some servers (at first eDesk) let you connect with **Autonomous access**. Then their risky actions, such as a
+reply to a customer, run only as the action settings of that vendor account allow:
+
+- **Off** (the default): the action does not run.
+- **Confirm each** (Pro+ or Max): a person checks each action on a UsefulAPI page and clicks Confirm before it
+  runs. The page shows the full action.
+- **Unattended** (Max): your AI client may run the action **without asking a person**, within the limits that you
+  set (per day and per recipient) and the conditions of the server (for example the channels, tag and templates
+  that you choose), until the end date that you set.
+
+A person sets and raises the settings on a UsefulAPI page that a one-time link opens. Any connection of the same
+vendor account can lower a setting or turn on the stop switch, which stops every risky action of that account,
+also on Full access connections. Actions that move money, unlock doors or change account access are never
+offered. If your plan drops below Max, Unattended permissions end and the actions need Confirm each.
+
+**Your responsibility.** You choose which actions to allow, their limits and, in free text mode, that your AI
+client writes the text. Actions sent in Unattended mode are not checked by a person before they run. The server
+checks the conditions it states before each action, but it cannot judge whether the content is right for your
+customer. You are responsible for the actions that your settings allow, as for any other write action (section
+2). Send a stop at once if an action goes wrong.
+
 ### Data processing for business customers
 
 If you use the Service for a business or other organization and the records that you request contain
@@ -87,7 +110,7 @@ personal data, our [Data Processing Agreement](/dpa/) applies and forms part of 
 
 ## 3. Plans, billing, and cancellation
 
-- **Free tier:** up to the stated monthly call limit. **Paid plans** (Pro and Pro+) are billed via
+- **Free tier:** up to the stated monthly call limit. **Paid plans** (Pro, Pro+ and Max) are billed via
   Stripe on a recurring monthly or annual basis and **renew automatically** until cancelled.
 - **Pro:** up to **10,000 tool calls per calendar month (UTC)** on each server. Above the limit, tool calls on
   that server stop until the next month. If you need more, change to Pro+ (below) or write to
@@ -97,6 +120,11 @@ personal data, our [Data Processing Agreement](/dpa/) applies and forms part of 
   on each server, at the price shown when you subscribe. A Pro subscription can change to Pro+ with
   the `<product>_upgrade` tool; the change keeps the billing interval and charges the price
   difference for the rest of the current period at once.
+- **Max:** the same as Pro+, with up to **1,000,000 tool calls per calendar month (UTC)** on each
+  server and **Unattended** actions on servers that offer Autonomous access (section 2), at the price
+  shown when you subscribe. You get Max when you ask the `<product>_upgrade` tool for plan "max". A
+  Pro or Pro+ subscription changes to Max in the same way as Pro to Pro+, on a Stripe page that
+  shows the exact charge before you confirm.
 - **Free Pro trial:** when the free tier of a server is used up, the server may offer Pro free for
   **7 days**, once per account on each server. Stripe asks for a card and charges nothing at the
   start. Unless you cancel before the trial ends (with `<product>_cancel_subscription`), the trial
