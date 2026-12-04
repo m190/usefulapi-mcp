@@ -59,8 +59,8 @@ On first connect you provide your **API Secret ID** and **API Secret Key** (Heym
 | Plan | Price | Limit |
 |------|-------|-------|
 | **Free** | $0 | 50 tool calls / month |
-| **Pro** (per user) | **$9/mo** or **$90/yr** (2 months free) | 10,000 tool calls / month |
-| **Pro+** (per user) | **$39/mo** or **$390/yr** (2 months free) | 100,000 tool calls / month |
+| **Pro** (per user) | **$15/mo** or **$150/yr** (2 months free) | 10,000 tool calls / month |
+| **Pro+** (per user) | **$45/mo** or **$450/yr** (2 months free) | 100,000 tool calls / month |
 
 Each paid plan covers this server only. Ask your AI to run `heymarket_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `heymarket_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `heymarket_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
 

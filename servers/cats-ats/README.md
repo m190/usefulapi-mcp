@@ -73,8 +73,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | Plan | Price | Limit |
 |------|-------|-------|
 | **Free** (per connected CATS site) | $0 | 50 tool calls / month |
-| **Pro** (per connected CATS site) | **$9/mo** or **$90/yr** (2 months free) | 10,000 tool calls / month |
-| **Pro+** (per connected CATS site) | **$39/mo** or **$390/yr** (2 months free) | 100,000 tool calls / month |
+| **Pro** (per connected CATS site) | **$15/mo** or **$150/yr** (2 months free) | 10,000 tool calls / month |
+| **Pro+** (per connected CATS site) | **$45/mo** or **$450/yr** (2 months free) | 100,000 tool calls / month |
 
 Each paid plan covers this server only. Ask your AI to run `cats_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `cats_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `cats_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
 

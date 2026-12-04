@@ -77,8 +77,8 @@ On first connect you provide a **Pool Service Software API key** (PSS → Settin
 | Plan | Price | Limit |
 |------|-------|-------|
 | **Free** | $0 | 50 tool calls / month |
-| **Pro** (per user) | **$9/mo** or **$90/yr** (2 months free) | 10,000 tool calls / month |
-| **Pro+** (per user) | **$39/mo** or **$390/yr** (2 months free) | 100,000 tool calls / month |
+| **Pro** (per user) | **$15/mo** or **$150/yr** (2 months free) | 10,000 tool calls / month |
+| **Pro+** (per user) | **$45/mo** or **$450/yr** (2 months free) | 100,000 tool calls / month |
 
 Each paid plan covers this server only. Ask your AI to run `pss_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `pss_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `pss_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
 
