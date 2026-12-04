@@ -328,7 +328,7 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
   for (const p of plans) {
     assert.ok(html.includes(`<h2>${p.plan.replace(/&/g, "&amp;")}</h2>`), p.plan);
     assert.ok(html.includes(p.limit.replace(/\s*\/\s*month$/i, " a month").replace(/^(\S+) /, "<strong>$1</strong> ")), p.limit);
-    if (!/free/i.test(p.plan)) assert.ok(html.includes(`${p.monthly}<span class="per">/mo</span></p><p class="yearly">or ${p.yearly} a year</p>`) && html.includes(`${p.yearly}<span class="per">/yr</span>`), p.plan);
+    if (!/free/i.test(p.plan)) assert.ok(html.includes(`${p.monthly}<span class="per">/mo</span></p><p class="yearly">or ${p.yearly} a year</p>`) && html.includes(`<p class="yearly">${p.yearly} billed yearly</p>`), p.plan);
   }
   // Max (2026-12-04) is on /pricing/ only (not in each server's rows), with its prices.json amounts and the Autonomous access part.
   const max = maxPlan();

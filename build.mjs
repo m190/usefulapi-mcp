@@ -934,8 +934,9 @@ function pricingPage() {
     if (!m) return `<div class="price-box"><p class="price">$0</p><p class="yearly">Free on every server</p>${badge("")}</div>`;
     const monthly = `<div class="v-m"><p class="price">${esc(p.monthly)}<span class="per">/mo</span></p>` +
       `<p class="yearly">${y ? `or ${esc(p.yearly)} a year` : "billed monthly"}</p>${badge(y && n ? `Yearly: ${monthsText(n)}` : "")}</div>`;
-    const yearly = y ? `<div class="v-y"><p class="price">${esc(p.yearly)}<span class="per">/yr</span></p>` +
-      `<p class="yearly">${usd(Math.round(y / 12))} a month, billed yearly</p>${badge(n ? monthsText(n) : "")}</div>` : "";
+    // Yearly view: the price per month is the big number; the struck monthly price and the yearly total stay visible.
+    const yearly = y ? `<div class="v-y"><p class="price">${n ? `<s class="was" aria-hidden="true">${esc(p.monthly)}</s>` : ""}${usd(Math.round(y / 12))}<span class="per">/mo</span></p>` +
+      `<p class="yearly">${esc(p.yearly)} billed yearly</p>${badge(n ? monthsText(n) : "")}</div>` : "";
     return `<div class="price-box${y ? " has-y" : ""}">${monthly}${yearly}</div>`;
   };
   const check = (t) => `<li>${t}</li>`;
@@ -999,7 +1000,7 @@ ${max ? `<h2 id="autonomous-access">Autonomous access</h2>
  .plan h2{font-size:18px;margin:0 0 10px}.plan p{margin:0}
  .plan .price{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.plan .per{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
  .plan .yearly{color:var(--muted);font-size:14px;margin-top:4px}.plan .badge{min-height:24px;margin-top:6px}.plan .badge .save{margin-left:0}
- .price-box .v-y{display:none}
+ .price-box .v-y{display:none}.plan .was{font-size:18px;font-weight:500;color:var(--muted);margin-right:6px}
  .switch:has(#bill-y:checked)~.plans .has-y .v-m{display:none}.switch:has(#bill-y:checked)~.plans .has-y .v-y{display:block}
  .plan .limit{margin-top:16px;padding-top:16px;border-top:1px solid var(--border);font-size:14px;color:var(--muted)}.plan .limit strong{display:block;font-size:18px;color:var(--fg)}
  .feat{list-style:none;margin:14px 0 18px;padding:0;font-size:14px;color:var(--muted)}
