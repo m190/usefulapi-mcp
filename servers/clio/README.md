@@ -57,8 +57,6 @@ Clio. One subscription covers one Clio user in one firm.
 | `clio_update_task` | **write** | Update a task |
 | `clio_create_note` | **write** | Create a note |
 | `clio_log_communication` | **write** | Log a phone call or email |
-| `clio_create_folder` | **write** | Create a document folder |
-| `clio_create_comment` | **write** | Add a document comment |
 | `clio_create_calendar_entry` | **write** | Create a calendar entry |
 | `clio_usage_status` | meta | Usage status (free-tier meter) |
 | `clio_request_feature` | meta | Request a missing feature |
