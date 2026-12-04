@@ -100723,7 +100723,7 @@
           "scope": "per Rex user and region"
         }
       ],
-      "version": "1.13.0",
+      "version": "1.14.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -100871,6 +100871,24 @@
           "description": "Search campaigns (nurture and marketing campaigns with their members). Filters (criteria) combine with AND; results are paged with offset/limit (next_offset says where to continue). Call rex_describe_search_fields with service Campaigns for the searchable fields. POST /v1/rex/Campaigns/search."
         },
         {
+          "name": "rex_search_calendars",
+          "type": "read",
+          "title": "Search calendars",
+          "description": "Search calendars (each Rex user has one or more; a calendar event belongs to one calendar). Filters (criteria) combine with AND; results are paged with offset/limit (next_offset says where to continue). Searchable fields: id, name, owner_user_id, owner_user_name, access_level_id. Use a calendar id in rex_search_calendar_events, rex_create_appointment and rex_update_appointment; the user's own is_default calendar is the usual choice (owner_user_id from rex_get_user_profile). POST /v1/rex/Calendars/search."
+        },
+        {
+          "name": "rex_search_appointment_types",
+          "type": "read",
+          "title": "Search appointment types",
+          "description": "Search the account's appointment types (for example private inspection, open home, appraisal), with id, name and default duration. Filters (criteria) combine with AND; results are paged with offset/limit (next_offset says where to continue). Searchable fields: id, name, is_hidden, system_record_state. Use the id as appointment_type_id in rex_create_appointment. POST /v1/rex/AdminAppointmentTypes/search."
+        },
+        {
+          "name": "rex_search_calendar_events",
+          "type": "read",
+          "title": "Search calendar events",
+          "description": "Search calendar events (inspections, open homes, appraisals and meetings in Rex calendars). Filters (criteria) combine with AND; results are paged with offset/limit (next_offset says where to continue). Include a calendar_id criterion (rex_search_calendars). Other searchable fields: appointment_type_id, title, starts_at, ends_at, from, to, records.listing_id, records.contact_id, records.property_id, records.appraisal_id, status_id, owner_user_id. POST /v1/rex/CalendarEvents/search."
+        },
+        {
           "name": "rex_get_contact",
           "type": "read",
           "title": "Get a contact",
@@ -100941,6 +100959,18 @@
           "type": "write",
           "title": "Create a reminder",
           "description": "WRITE: create a follow-up reminder (task) of a reminder type, due on a date, optionally linked to a contact, property or listing and assigned to a user (default: Rex's default remindee). Not retried. Returns the new reminder id. POST /v1/rex/Reminders/create."
+        },
+        {
+          "name": "rex_create_appointment",
+          "type": "write",
+          "title": "Create a calendar appointment",
+          "description": "WRITE: create a calendar event (for example a private inspection, open home or appraisal) in one Rex calendar, linked to a listing, contacts and/or a property, with a start and end time and an appointment type. Call first without confirm: the reply is a preview, a duplicate check (events on the same calendar, day and start time) and a confirm_token. Show the preview to the user; then call again with the same arguments, confirm: true and that confirm_token. It invites no guests and sends no confirmations or alerts (do that in Rex). Find calendar_id with rex_search_calendars and appointment_type_id with rex_search_appointment_types. Not retried; read back after creation. POST /v1/rex/CalendarEvents/create."
+        },
+        {
+          "name": "rex_update_appointment",
+          "type": "write",
+          "title": "Update a calendar appointment",
+          "description": "WRITE: change the title, start/end time, appointment type, description or private note of one existing calendar event. Fields you omit stay unchanged; linked records, guests and cancellation are not changed here. Call first without confirm: the reply shows the current and the new values and a fingerprint. Show it to the user; then call again with the same arguments, confirm: true and expected_fingerprint. Refuses recurring and cancelled events. Sends no messages. Read back after the update. POST /v1/rex/CalendarEvents/update."
         },
         {
           "name": "rex_usage_status",

@@ -48,6 +48,9 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `rex_search_listing_events` | read | Search listing events |
 | `rex_search_users` | read | Search users |
 | `rex_search_campaigns` | read | Search campaigns |
+| `rex_search_calendars` | read | Search calendars |
+| `rex_search_appointment_types` | read | Search appointment types |
+| `rex_search_calendar_events` | read | Search calendar events |
 | `rex_get_contact` | read | Get a contact |
 | `rex_get_listing` | read | Get a listing |
 | `rex_get_property` | read | Get a property |
@@ -60,6 +63,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `rex_create_contact` | **write** | Create a person contact |
 | `rex_create_note` | **write** | Create a note |
 | `rex_create_reminder` | **write** | Create a reminder |
+| `rex_create_appointment` | **write** | Create a calendar appointment |
+| `rex_update_appointment` | **write** | Update a calendar appointment |
 | `rex_usage_status` | meta | Usage status (free-tier meter) |
 | `rex_request_feature` | meta | Request a missing feature |
 | `rex_upgrade` | meta | Upgrade to Pro or Pro+ |
