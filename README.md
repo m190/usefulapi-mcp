@@ -1018,7 +1018,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [fitDEGREE](servers/fitdegree/) | scheduling | 12 | API token | [servers/fitdegree/](servers/fitdegree/) |
 | [Appntmnts](servers/appntmnts/) | scheduling | 13 | API token | [servers/appntmnts/](servers/appntmnts/) |
 | [Regsta](servers/regsta/) | time-tracking | 7 | API token | [servers/regsta/](servers/regsta/) |
-| [SalesPlay POS](servers/salesplay-pos/) | retail | 30 | API token | [servers/salesplay-pos/](servers/salesplay-pos/) |
+| [SalesPlay POS](servers/salesplay-pos/) | retail | 28 | API token | [servers/salesplay-pos/](servers/salesplay-pos/) |
 | [Ellibo Rental](servers/ellibo-rental/) | rental | 10 | API token | [servers/ellibo-rental/](servers/ellibo-rental/) |
 | [Brother POS](servers/brother-pos/) | retail | 24 | API token | [servers/brother-pos/](servers/brother-pos/) |
 | [PrintPoss](servers/printposs/) | ecommerce | 11 | API token | [servers/printposs/](servers/printposs/) |
