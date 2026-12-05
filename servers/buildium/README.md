@@ -53,6 +53,10 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `buildium_list_vendors` | read | List vendors |
 | `buildium_list_bills` | read | List bills |
 | `buildium_list_gl_accounts` | read | List general ledger accounts |
+| `buildium_list_files` | read | List files |
+| `buildium_list_file_categories` | read | List file categories |
+| `buildium_get_file` | read | Get a file |
+| `buildium_list_gl_transactions` | read | List general ledger transactions |
 | `buildium_list_associations` | read | List associations |
 | `buildium_create_work_order` | **write** | Create a work order |
 | `buildium_update_work_order` | **write** | Update a work order |
