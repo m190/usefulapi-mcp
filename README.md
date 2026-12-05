@@ -1898,6 +1898,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Greenhouse](servers/greenhouse/) | hr | 18 | API token | [servers/greenhouse/](servers/greenhouse/) |
 | [Cloudsmith](servers/cloudsmith/) | dev-infra | 20 | API token | [servers/cloudsmith/](servers/cloudsmith/) |
 | [Partnero](servers/partnero/) | marketing | 24 | API token | [servers/partnero/](servers/partnero/) |
+| [ShopVOX](servers/shopvox/) | crm | 27 | API token | [servers/shopvox/](servers/shopvox/) |
+| [Aventra](servers/aventra/) | crm | 24 | API token | [servers/aventra/](servers/aventra/) |
+| [ContentStudio](servers/contentstudio/) | marketing | 18 | API token | [servers/contentstudio/](servers/contentstudio/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
