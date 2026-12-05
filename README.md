@@ -1887,6 +1887,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [PayWhirl](servers/paywhirl/) | billing | 22 | API token | [servers/paywhirl/](servers/paywhirl/) |
 | [Easyship](servers/easyship/) | shipping | 17 | API token | [servers/easyship/](servers/easyship/) |
 | [HotelBee](servers/hotelbee/) | property-management | 12 | API token | [servers/hotelbee/](servers/hotelbee/) |
+| [Guesty](servers/guesty/) | property-management | 18 | API token | [servers/guesty/](servers/guesty/) |
+| [Resly](servers/resly/) | property-management | 21 | API token | [servers/resly/](servers/resly/) |
+| [Maxxton](servers/maxxton/) | property-management | 18 | API token | [servers/maxxton/](servers/maxxton/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

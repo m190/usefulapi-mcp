@@ -307076,6 +307076,498 @@
         "List the rooms and room types of our property.",
         "What does reservation 'reservations_…' look like, with its invoices?"
       ]
+    },
+    {
+      "slug": "guesty",
+      "name": "Guesty",
+      "category": "property-management",
+      "description": "Read listings, calendars, reservations, guests, tasks and inbox; create tasks in Guesty.",
+      "endpoint": "https://guesty.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.1",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Guesty Client ID"
+          },
+          {
+            "label": "Guesty Client Secret"
+          }
+        ],
+        "hint": "In Guesty, open **Integrations → Developer tools → OAuth applications**, create an API application and copy both values. Guesty shows the client secret only once. Guesty allows five new tokens per client id per day, so use one application for this connection."
+      },
+      "tools": [
+        {
+          "name": "guesty_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Get the Guesty account this connection belongs to: name, timezone and status. A cheap first call to confirm the connection works. Open API: GET /v1/accounts/me."
+        },
+        {
+          "name": "guesty_list_listings",
+          "type": "read",
+          "title": "List listings",
+          "description": "List the properties (listings) in the account. Filter by search text, city, active or listed state, tags or ids. Open API: GET /v1/listings."
+        },
+        {
+          "name": "guesty_get_listing",
+          "type": "read",
+          "title": "Get listing",
+          "description": "Get one listing with its address, room details, timezone and settings. Open API: GET /v1/listings/{id}."
+        },
+        {
+          "name": "guesty_get_listing_calendar",
+          "type": "read",
+          "title": "Get listing calendar",
+          "description": "Get the day-by-day calendar of one listing: price, availability status, minimum nights, blocks and the reservation on each day. For multi-unit listings, check the allotment on each day as well as the status. Open API: GET /v1/availability-pricing/api/calendar/listings/{id}."
+        },
+        {
+          "name": "guesty_search_reservations",
+          "type": "read",
+          "title": "Search reservations",
+          "description": "Search reservations by status, source, listing, confirmation code, check-in or check-out date, or last update time. Returns one page; use skip for more. Open API: GET /v1/reservations-v3/search."
+        },
+        {
+          "name": "guesty_list_guests",
+          "type": "read",
+          "title": "List guests",
+          "description": "List guests with the columns you choose. Filters are a JSON object in Guesty's filter syntax, e.g. {\"allergies\":{\"@in\":[\"feather\"]}}. Open API: GET /v1/guests-crud."
+        },
+        {
+          "name": "guesty_get_guest",
+          "type": "read",
+          "title": "Get guest",
+          "description": "Get one guest's profile: name, contact details, notes and tags. Open API: GET /v1/guests-crud/{guestId}."
+        },
+        {
+          "name": "guesty_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "List operations tasks (cleaning, maintenance, check-in and others) with the columns you choose. Open API: GET /v1/tasks-open-api/tasks."
+        },
+        {
+          "name": "guesty_get_task",
+          "type": "read",
+          "title": "Get task",
+          "description": "Get one task with its status, schedule, checklist and assignee. Open API: GET /v1/tasks-open-api/{taskId}."
+        },
+        {
+          "name": "guesty_create_task",
+          "type": "write",
+          "title": "Create task",
+          "description": "Create one operations task on a listing or reservation. Creates a new record; this server offers no delete. Open API: POST /v1/tasks-open-api/create-single-task."
+        },
+        {
+          "name": "guesty_list_conversations",
+          "type": "read",
+          "title": "List conversations",
+          "description": "List inbox conversations with guests, owners or direct owner chats, newest first. Use the cursor values to page. Open API: GET /v1/communication/conversations."
+        },
+        {
+          "name": "guesty_list_conversation_posts",
+          "type": "read",
+          "title": "List conversation messages",
+          "description": "List the messages in one inbox conversation. Use the cursor values to page. Open API: GET /v1/communication/conversations/{conversationId}/posts."
+        },
+        {
+          "name": "guesty_list_owners",
+          "type": "read",
+          "title": "List owners",
+          "description": "List property owners in the account. Open API: GET /v1/owners."
+        },
+        {
+          "name": "guesty_list_reviews",
+          "type": "read",
+          "title": "List reviews",
+          "description": "List guest reviews, newest update first. Filter by channel, listing, reservation or update time. Open API: GET /v1/reviews."
+        },
+        {
+          "name": "guesty_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "guesty_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Guesty tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "guesty_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Guesty (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "guesty_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Guesty subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run guesty_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which reservations check in this week, and which are still unconfirmed?",
+        "Is the Harbour Flat free from 24 to 27 December?",
+        "List the open cleaning tasks for tomorrow and who is assigned to each one.",
+        "Show the unread guest messages in the inbox and the listing each one is about."
+      ]
+    },
+    {
+      "slug": "resly",
+      "name": "Resly",
+      "category": "property-management",
+      "description": "Read reservations, rooms and rates; set room status, send guest messages, change rates in Resly.",
+      "endpoint": "https://resly.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.1",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Resly Account ID"
+          },
+          {
+            "label": "Resly API key"
+          }
+        ],
+        "hint": "Create the key in Resly under **Settings → Integrations → API Key**. Give it only the permissions you need (for example View Reservations). Revoke the key in Resly to end access. Booking and guest data pass through UsefulAPI to your selected AI assistant and its provider."
+      },
+      "tools": [
+        {
+          "name": "resly_get_property",
+          "type": "read",
+          "title": "Get property details",
+          "description": "Return the property (account) details: name, address, currency, booking link and status. Resly GET /property."
+        },
+        {
+          "name": "resly_list_agents",
+          "type": "read",
+          "title": "List agents",
+          "description": "List the staff agents (users) of the property account. Resly GET /agents."
+        },
+        {
+          "name": "resly_list_reservations",
+          "type": "read",
+          "title": "List reservations",
+          "description": "List reservations. dateType selects the filter: checkIn or checkOut (use startDate and endDate, max 365 days) or updated (use startTime and endTime in UTC, max 3 days). Needs View Reservations. Resly GET /reservations."
+        },
+        {
+          "name": "resly_get_reservation",
+          "type": "read",
+          "title": "Get reservation",
+          "description": "Return one reservation with its guest, dates, rooms and amounts. Needs View Reservations. Resly GET /reservations/{reservationId}."
+        },
+        {
+          "name": "resly_list_in_house_reservations",
+          "type": "read",
+          "title": "List in-house guests",
+          "description": "List the reservations that have guests in the property on a date (default: the API's current day). Resly GET /reservations-inhouse."
+        },
+        {
+          "name": "resly_list_room_types",
+          "type": "read",
+          "title": "List room types",
+          "description": "List room types (listings) with their names and bed setup. Resly GET /room-types."
+        },
+        {
+          "name": "resly_get_room_type",
+          "type": "read",
+          "title": "Get room type",
+          "description": "Return one room type. Resly GET /room-types/{roomTypeId}."
+        },
+        {
+          "name": "resly_get_room_type_inventory",
+          "type": "read",
+          "title": "Get room type availability",
+          "description": "Return the inventory (units available and booked) of one room type for a date range. Resly GET /room-types/{roomTypeId}/inventory."
+        },
+        {
+          "name": "resly_list_rooms",
+          "type": "read",
+          "title": "List rooms",
+          "description": "List rooms (units) with their housekeeping status. Resly GET /rooms."
+        },
+        {
+          "name": "resly_get_room",
+          "type": "read",
+          "title": "Get room",
+          "description": "Return one room with its housekeeping status. Resly GET /rooms/{roomId}."
+        },
+        {
+          "name": "resly_list_rate_plans",
+          "type": "read",
+          "title": "List rate plans",
+          "description": "List the rate plans of the property. Resly GET /rate-plans."
+        },
+        {
+          "name": "resly_get_rates",
+          "type": "read",
+          "title": "Get rates and restrictions",
+          "description": "Return the rates and restrictions (stop sell, minimum and maximum stay, closed to arrival or departure) of one rate plan for a date range. Resly GET /rate-plans/{ratePlanId}/rates-and-restrictions."
+        },
+        {
+          "name": "resly_list_conversations",
+          "type": "read",
+          "title": "List conversations",
+          "description": "List guest conversations (emails, SMS and channel messages) updated in a UTC time range. Needs View Messages. Resly GET /conversations."
+        },
+        {
+          "name": "resly_list_service_items",
+          "type": "read",
+          "title": "List service items",
+          "description": "List the service items (guest charges and experiences) on one reservation. Needs View Services. Resly GET /services."
+        },
+        {
+          "name": "resly_update_room_housekeeping",
+          "type": "write",
+          "title": "Set room housekeeping status",
+          "description": "Set the housekeeping status of ONE room to clean, dirty or ready. Needs Manage Reservations. Resly PUT /rooms/{roomId}."
+        },
+        {
+          "name": "resly_send_message",
+          "type": "write",
+          "title": "Send guest message",
+          "description": "Send ONE message to a guest: an email (needs reservationId and subject), an SMS (needs reservationId) or a channel message (needs reservationId or threadId). The message is sent at once and cannot be recalled. Needs Manage Messages. Resly POST /messages."
+        },
+        {
+          "name": "resly_update_rate",
+          "type": "write",
+          "title": "Update one day's rate",
+          "description": "Change the rate or restrictions of ONE rate plan on ONE date (set at least one of rate, stopSell, cta, ctd, minStay, maxStay). Needs Manage Rates. Resly PATCH /rate-plans/{ratePlanId}/rates-and-restrictions."
+        },
+        {
+          "name": "resly_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "resly_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Resly tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "resly_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Resly (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "resly_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Resly subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run resly_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which guests check in tomorrow, and which rooms are they in?",
+        "Who is staying in the property tonight?",
+        "Show the availability of our double room for next weekend.",
+        "Mark room 12 as clean."
+      ]
+    },
+    {
+      "slug": "maxxton",
+      "name": "Maxxton",
+      "category": "property-management",
+      "description": "Read reservations, units, availability, customers, invoices and housekeeping tasks in Maxxton.",
+      "endpoint": "https://maxxton.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Maxxton environment"
+          },
+          {
+            "label": "API user login name"
+          },
+          {
+            "label": "API key"
+          },
+          {
+            "label": "Concern code"
+          }
+        ],
+        "hint": "In Maxxton, open **Integration Manager → API users** and add an API user with only the concerns you want this server to read. Use **production** for live data and **acceptance** for the test environment. The concern code is the three-letter code of one of those concerns."
+      },
+      "tools": [
+        {
+          "name": "maxxton_list_reservations",
+          "type": "read",
+          "title": "List reservations",
+          "description": "List reservations, filtered by ids, unit, customer name or email, phone, accommodation type or distribution channel. Use it first to find a reservation id. Maxxton: GET /maxxton/v2/reservations."
+        },
+        {
+          "name": "maxxton_get_reservation_details",
+          "type": "read",
+          "title": "Get reservation details",
+          "description": "Get one reservation with its reserved resources, customers, status and bill. Maxxton: GET /maxxton/v2/reservations/{reservationId}/details."
+        },
+        {
+          "name": "maxxton_list_reservation_payments",
+          "type": "read",
+          "title": "List reservation payments",
+          "description": "List the payments booked on one reservation. Maxxton: GET /maxxton/v2/reservations/{reservationId}/payments."
+        },
+        {
+          "name": "maxxton_list_units",
+          "type": "read",
+          "title": "List units",
+          "description": "List units (rentable accommodation units) with their codes and types. Maxxton: GET /maxxton/v2/units."
+        },
+        {
+          "name": "maxxton_get_unit",
+          "type": "read",
+          "title": "Get unit",
+          "description": "Get one unit by id. Maxxton: GET /maxxton/v2/units/{unitId}."
+        },
+        {
+          "name": "maxxton_list_accommodation_types",
+          "type": "read",
+          "title": "List accommodation types",
+          "description": "List accommodation types (groups of similar units) with brand and country. Maxxton: GET /maxxton/v2/accommodationtypes."
+        },
+        {
+          "name": "maxxton_check_availability",
+          "type": "read",
+          "title": "Check availability",
+          "description": "Check which accommodation types are free for an arrival date range and stay length, with offers and prices when requested. Maxxton: GET /maxxton/v2/accommodationtypes/availability."
+        },
+        {
+          "name": "maxxton_list_locations",
+          "type": "read",
+          "title": "List locations",
+          "description": "List locations (properties or parks) in the account. Maxxton: GET /maxxton/v2/locations."
+        },
+        {
+          "name": "maxxton_list_owners",
+          "type": "read",
+          "title": "List owners",
+          "description": "List property owners. Maxxton: GET /maxxton/v2/owners."
+        },
+        {
+          "name": "maxxton_get_owner",
+          "type": "read",
+          "title": "Get owner",
+          "description": "Get one owner by id. Maxxton: GET /maxxton/v2/owners/{ownerId}."
+        },
+        {
+          "name": "maxxton_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers (guests and contacts), filtered by e-mail or phone. Maxxton: GET /maxxton/v2/customers."
+        },
+        {
+          "name": "maxxton_get_customer",
+          "type": "read",
+          "title": "Get customer",
+          "description": "Get one customer by id. Maxxton: GET /maxxton/v2/customers/{customerId}."
+        },
+        {
+          "name": "maxxton_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List invoices created in a date-time range. Maxxton: GET /maxxton/v2/invoices."
+        },
+        {
+          "name": "maxxton_list_housekeeping_tasks",
+          "type": "read",
+          "title": "List housekeeping tasks",
+          "description": "List housekeeping tasks (cleaning and maintenance). Maxxton: GET /maxxton/v2/housekeeping/tasks."
+        },
+        {
+          "name": "maxxton_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "maxxton_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Maxxton tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "maxxton_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Maxxton (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "maxxton_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Maxxton subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run maxxton_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which reservations arrive this week, and which of them have not paid yet?",
+        "Is the two-bedroom apartment free from 20 to 27 December for four nights?",
+        "Show the owner and the units for the accommodation type Lakeside Cottage.",
+        "List the housekeeping tasks that are still open for today."
+      ]
     }
   ]
 }
