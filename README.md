@@ -1874,6 +1874,11 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Parcel2Go](servers/parcel2go/) | shipping | 7 | API token | [servers/parcel2go/](servers/parcel2go/) |
 | [Pinpoint](servers/pinpoint-ats/) | hr | 14 | API token | [servers/pinpoint-ats/](servers/pinpoint-ats/) |
 | [ConfigCat](servers/configcat/) | feature-flags | 21 | API token | [servers/configcat/](servers/configcat/) |
+| [Lokalise](servers/lokalise/) | localization | 17 | API token | [servers/lokalise/](servers/lokalise/) |
+| [Planday](servers/planday/) | scheduling | 21 | API token | [servers/planday/](servers/planday/) |
+| [Xubio](servers/xubio/) | accounting | 30 | API token | [servers/xubio/](servers/xubio/) |
+| [Cflow](servers/cflow/) | business-operations | 19 | API token | [servers/cflow/](servers/cflow/) |
+| [Expensify](servers/expensify/) | Finance | 9 | API token | [servers/expensify/](servers/expensify/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

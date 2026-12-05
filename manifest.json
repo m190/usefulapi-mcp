@@ -304959,6 +304959,822 @@
         "Show the audit log entries for the Production environment from last week.",
         "How much of our monthly request quota have we used?"
       ]
+    },
+    {
+      "slug": "lokalise",
+      "name": "Lokalise",
+      "category": "localization",
+      "description": "Read projects, keys, translations and tasks; update translations in Lokalise.",
+      "endpoint": "https://lokalise.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Lokalise API token"
+          }
+        ],
+        "hint": "Find it in Lokalise → **Profile settings → API tokens**. Your token is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "lokalise_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List the Lokalise projects this token can access, with their base language, language count and key count. Good first call to find a project_id. Lokalise API: GET /projects."
+        },
+        {
+          "name": "lokalise_get_project",
+          "type": "read",
+          "title": "Get a project",
+          "description": "Get one Lokalise project: name, base language, statistics and settings. Lokalise API: GET /projects/{project_id}."
+        },
+        {
+          "name": "lokalise_list_teams",
+          "type": "read",
+          "title": "List teams",
+          "description": "List the teams this token belongs to, with their ids and plan. Use the team id for orders and team users. Lokalise API: GET /teams."
+        },
+        {
+          "name": "lokalise_list_team_users",
+          "type": "read",
+          "title": "List team users",
+          "description": "List the users of one team with their role and language permissions. Lokalise API: GET /teams/{team_id}/users."
+        },
+        {
+          "name": "lokalise_list_orders",
+          "type": "read",
+          "title": "List translation orders",
+          "description": "List the translation orders of one team (status, languages, price and project). Lokalise API: GET /teams/{team_id}/orders."
+        },
+        {
+          "name": "lokalise_list_languages",
+          "type": "read",
+          "title": "List project languages",
+          "description": "List the languages of one project with their language_id and ISO code. Use the language_id for translation filters. Lokalise API: GET /projects/{project_id}/languages."
+        },
+        {
+          "name": "lokalise_list_keys",
+          "type": "read",
+          "title": "List keys",
+          "description": "List the translation keys of one project. Set include_translations to get each key's translations in the same call. Filter by key name, key id or file name. Lokalise API: GET /projects/{project_id}/keys."
+        },
+        {
+          "name": "lokalise_get_key",
+          "type": "read",
+          "title": "Get a key",
+          "description": "Get one translation key by id, optionally with its translations and comments. Lokalise API: GET /projects/{project_id}/keys/{key_id}."
+        },
+        {
+          "name": "lokalise_list_translations",
+          "type": "read",
+          "title": "List translations",
+          "description": "List the translations of one project for one language. For the next page, pass _pagination.next_cursor from the previous response as cursor. Lokalise API: GET /projects/{project_id}/translations."
+        },
+        {
+          "name": "lokalise_get_translation",
+          "type": "read",
+          "title": "Get a translation",
+          "description": "Get one translation by id: its text, review state and last editor. Lokalise API: GET /projects/{project_id}/translations/{translation_id}."
+        },
+        {
+          "name": "lokalise_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "List the translation and review tasks of one project (title, status, languages, due date). Lokalise API: GET /projects/{project_id}/tasks."
+        },
+        {
+          "name": "lokalise_list_snapshots",
+          "type": "read",
+          "title": "List snapshots",
+          "description": "List the snapshots (saved states of the project's translations) of one project. Lokalise API: GET /projects/{project_id}/snapshots."
+        },
+        {
+          "name": "lokalise_update_translation",
+          "type": "write",
+          "title": "Update a translation",
+          "description": "Replace the text of one translation, and optionally set its review flags. This overwrites the current text in Lokalise. Lokalise API: PUT /projects/{project_id}/translations/{translation_id}."
+        },
+        {
+          "name": "lokalise_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "lokalise_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Lokalise tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "lokalise_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Lokalise (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ link and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "lokalise_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Lokalise subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run lokalise_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which keys in our checkout project have no German translation yet?",
+        "List the tasks due this week and who is assigned to each one.",
+        "Show the translations of the key welcome_title in every language.",
+        "Mark the French translation of pricing_cta as reviewed."
+      ]
+    },
+    {
+      "slug": "planday",
+      "name": "Planday",
+      "category": "scheduling",
+      "description": "Read shifts and absences; create draft shifts, approve or deny absence requests in Planday.",
+      "endpoint": "https://planday.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "App ID"
+          },
+          {
+            "label": "Token"
+          }
+        ],
+        "hint": "You must be an Administrator of the Planday portal. In Planday open **Settings → Integrations → API Access**, click **Create App**, choose the scopes the app needs (scopes cannot be added later), save, click **Authorize**, and copy the **App Id** and the **Token** from the list. They are used only to call the Planday API on your behalf and are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "planday_get_portal_info",
+          "type": "read",
+          "title": "Get the portal information",
+          "description": "The Planday portal this connection belongs to: id, name, company, country, time zone and linked portals. Good first call. GET /portal/v1.0/info."
+        },
+        {
+          "name": "planday_list_departments",
+          "type": "read",
+          "title": "List departments",
+          "description": "List the departments (sites) of the portal with their ids. Paged: pass next_offset as offset. GET /hr/v1.0/departments."
+        },
+        {
+          "name": "planday_list_employee_groups",
+          "type": "read",
+          "title": "List employee groups",
+          "description": "List the employee groups (roles that shifts are planned for) with their ids. Paged. GET /hr/v1.0/employeegroups."
+        },
+        {
+          "name": "planday_list_employees",
+          "type": "read",
+          "title": "List employees",
+          "description": "List employees (name, email, department, employee group, active state). Paged. Bank account, birth date and national id are never requested. GET /hr/v1.0/employees."
+        },
+        {
+          "name": "planday_get_employee",
+          "type": "read",
+          "title": "Get an employee",
+          "description": "One employee with the details the HR API returns for the id. GET /hr/v1.0/employees/{employeeId}."
+        },
+        {
+          "name": "planday_list_positions",
+          "type": "read",
+          "title": "List positions",
+          "description": "List the scheduling positions (job roles on a shift) with their ids. Paged. GET /scheduling/v1.0/positions."
+        },
+        {
+          "name": "planday_list_shift_types",
+          "type": "read",
+          "title": "List shift types",
+          "description": "List the shift types (named shift templates with their ids). Paged. GET /scheduling/v1.0/shifttypes."
+        },
+        {
+          "name": "planday_list_shifts",
+          "type": "read",
+          "title": "List shifts",
+          "description": "List shifts in a date range with their times, department, employee, position and status. Paged (up to 5000 per page). GET /scheduling/v1.0/shifts."
+        },
+        {
+          "name": "planday_get_shift",
+          "type": "read",
+          "title": "Get a shift",
+          "description": "One shift with its times, breaks, skills, comment and status. GET /scheduling/v1.0/shifts/{shiftId}."
+        },
+        {
+          "name": "planday_get_schedule_day",
+          "type": "read",
+          "title": "Get the schedule for a department",
+          "description": "The schedule of one department over a date range, day by day. Paged (50 per page). GET /scheduling/v1.0/scheduleDay."
+        },
+        {
+          "name": "planday_list_shift_swap_requests",
+          "type": "read",
+          "title": "List shift swap requests",
+          "description": "Shift swap requests open in one department. Paged. GET /scheduling/v1.0/shifts/swaps."
+        },
+        {
+          "name": "planday_get_time_and_cost",
+          "type": "read",
+          "title": "Get time and cost for a department",
+          "description": "Planned hours and labour cost of one department over a date range. GET /scheduling/v1.0/timeandcost/{departmentId}."
+        },
+        {
+          "name": "planday_list_absence_types",
+          "type": "read",
+          "title": "List absence types",
+          "description": "The absence types of the portal (for example holiday or sick leave) with their ids. GET /absence/v1.0/absencetypes."
+        },
+        {
+          "name": "planday_list_absence_requests",
+          "type": "read",
+          "title": "List absence requests",
+          "description": "Absence requests with their status, dates and employee. Paged. GET /absence/v1.0/absencerequests."
+        },
+        {
+          "name": "planday_create_shift",
+          "type": "write",
+          "title": "Create a shift",
+          "description": "Create one shift for a department and an employee group, optionally for an employee. It is a DRAFT unless is_draft is false (publishing a shift changes the schedule people see). Conflicts are refused unless allow_conflicts is true. POST /scheduling/v1.0/shifts."
+        },
+        {
+          "name": "planday_approve_absence_request",
+          "type": "write",
+          "title": "Approve an absence request",
+          "description": "Approve one absence request. The change affects the employee's leave balance and the schedule. PUT /absence/v1.0/absencerequests/{id}/approve."
+        },
+        {
+          "name": "planday_deny_absence_request",
+          "type": "write",
+          "title": "Deny an absence request",
+          "description": "Deny one absence request. The employee sees the denial. PUT /absence/v1.0/absencerequests/{id}/deny."
+        },
+        {
+          "name": "planday_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "planday_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Planday tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "planday_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Planday (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ link and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "planday_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Planday subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run planday_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Who is scheduled in the kitchen department on Saturday?",
+        "List the absence requests waiting for approval this month.",
+        "Create a draft shift for employee 42 on 2026-12-05 from 09:00 to 17:00.",
+        "What are the planned hours and labour cost of department 7 next week?"
+      ]
+    },
+    {
+      "slug": "xubio",
+      "name": "Xubio",
+      "category": "accounting",
+      "description": "Read sales and purchase vouchers, stock, customers and accounts in Xubio.",
+      "endpoint": "https://xubio.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Xubio Client ID"
+          },
+          {
+            "label": "Xubio Secret ID"
+          }
+        ],
+        "hint": "Create the app in Xubio → **Configuración → Integraciones → API de Xubio → Nueva App Cliente**. Your plan must include the API. The credentials are used only to call the Xubio API for your company."
+      },
+      "tools": [
+        {
+          "name": "xubio_get_company",
+          "type": "read",
+          "title": "Get company details",
+          "description": "Get the company that this app client belongs to: name, tax id and settings. Xubio API: GET /miempresa."
+        },
+        {
+          "name": "xubio_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers (clientes) with optional filters by name, tax id, email and status. Xubio API: GET /clienteBean."
+        },
+        {
+          "name": "xubio_get_customer",
+          "type": "read",
+          "title": "Get a customer",
+          "description": "Get one customer by its Xubio id. Xubio API: GET /clienteBean/{id}."
+        },
+        {
+          "name": "xubio_list_sales_invoices",
+          "type": "read",
+          "title": "List sales invoices",
+          "description": "List sales vouchers (comprobantes de venta, such as invoices) issued between two dates. One call returns one response: the product does not follow Xubio's pagination headers, so narrow the dates if the list is long. Xubio API: GET /comprobanteVentaBean."
+        },
+        {
+          "name": "xubio_get_sales_invoice",
+          "type": "read",
+          "title": "Get a sales invoice",
+          "description": "Get one sales voucher by its Xubio id, with its lines and totals. Xubio API: GET /comprobanteVentaBean/{id}."
+        },
+        {
+          "name": "xubio_list_purchase_invoices",
+          "type": "read",
+          "title": "List purchase invoices",
+          "description": "List purchase vouchers (comprobantes de compra) dated between two dates. One call returns one response: the product does not follow Xubio's pagination headers, so narrow the dates if the list is long. Xubio API: GET /comprobanteCompraBean."
+        },
+        {
+          "name": "xubio_get_purchase_invoice",
+          "type": "read",
+          "title": "Get a purchase invoice",
+          "description": "Get one purchase voucher by its Xubio id. Xubio API: GET /comprobanteCompraBean/{id}."
+        },
+        {
+          "name": "xubio_get_invoice_pdf_url",
+          "type": "read",
+          "title": "Get a voucher PDF link",
+          "description": "Get the PDF link of one sales or purchase voucher by its transaction id. Xubio API: GET /imprimirPDF."
+        },
+        {
+          "name": "xubio_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List sales products (productos de venta) with optional filters by name, product code, category, VAT rate and status. Xubio API: GET /ProductoVentaBean."
+        },
+        {
+          "name": "xubio_list_stock",
+          "type": "read",
+          "title": "List product stock",
+          "description": "List stock levels for all products, optionally at one date and one deposit, one page at a time. Xubio API: GET /productoStock."
+        },
+        {
+          "name": "xubio_get_product_stock",
+          "type": "read",
+          "title": "Get stock for one product",
+          "description": "Get the stock of one product, optionally at one date and one deposit. Xubio API: GET /productoStock/{productoId}."
+        },
+        {
+          "name": "xubio_list_deposits",
+          "type": "read",
+          "title": "List deposits",
+          "description": "List the stock deposits (depósitos) of the company. Xubio API: GET /depositos."
+        },
+        {
+          "name": "xubio_list_delivery_notes",
+          "type": "read",
+          "title": "List delivery notes",
+          "description": "List sales delivery notes (remitos de venta), optionally by transaction id or by date range. Xubio API: GET /remitoVentaBean."
+        },
+        {
+          "name": "xubio_list_suppliers",
+          "type": "read",
+          "title": "List suppliers",
+          "description": "List suppliers (proveedores), optionally by tax id number. Xubio API: GET /ProveedorBean."
+        },
+        {
+          "name": "xubio_get_supplier",
+          "type": "read",
+          "title": "Get a supplier",
+          "description": "Get one supplier by its Xubio id. Xubio API: GET /ProveedorBean/{id}."
+        },
+        {
+          "name": "xubio_list_collections",
+          "type": "read",
+          "title": "List collections",
+          "description": "List customer collections (cobranzas) dated between two dates. Xubio API: GET /cobranzaBean."
+        },
+        {
+          "name": "xubio_list_price_lists",
+          "type": "read",
+          "title": "List price lists",
+          "description": "List price lists (listas de precios). Xubio API: GET /listaPrecioBean."
+        },
+        {
+          "name": "xubio_get_price_list",
+          "type": "read",
+          "title": "Get a price list",
+          "description": "Get one price list by its Xubio id, with its prices. Xubio API: GET /listaPrecioBean/{id}."
+        },
+        {
+          "name": "xubio_list_accounts",
+          "type": "read",
+          "title": "List chart of accounts",
+          "description": "List the accounts of the chart of accounts (plan de cuentas), optionally by status or category. Xubio API: GET /cuenta."
+        },
+        {
+          "name": "xubio_get_account",
+          "type": "read",
+          "title": "Get an account",
+          "description": "Get one account of the chart of accounts by its Xubio id. Xubio API: GET /cuenta/{id}."
+        },
+        {
+          "name": "xubio_list_journal_entries",
+          "type": "read",
+          "title": "List manual journal entries",
+          "description": "List the manual accounting entries (asientos contables manuales). Xubio API: GET /asientoContableManualBean."
+        },
+        {
+          "name": "xubio_get_journal_entry",
+          "type": "read",
+          "title": "Get a manual journal entry",
+          "description": "Get one manual accounting entry by its Xubio id, with its lines. Xubio API: GET /asientoContableManualBean/{id}."
+        },
+        {
+          "name": "xubio_list_vat_rates",
+          "type": "read",
+          "title": "List VAT rates",
+          "description": "List the tax rates (tasas impositivas) the company can use, optionally only the default rate. Xubio API: GET /tasaImpositiva."
+        },
+        {
+          "name": "xubio_list_currencies",
+          "type": "read",
+          "title": "List currencies",
+          "description": "List the currencies (monedas) the company can use. Xubio API: GET /monedaBean."
+        },
+        {
+          "name": "xubio_list_sales_points",
+          "type": "read",
+          "title": "List sales points",
+          "description": "List the sales points (puntos de venta) and their numbering mode, optionally by status. Xubio API: GET /puntoVentaBean."
+        },
+        {
+          "name": "xubio_list_sellers",
+          "type": "read",
+          "title": "List sellers",
+          "description": "List the sellers (vendedores) of the company. Xubio API: GET /vendedorBean."
+        },
+        {
+          "name": "xubio_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "xubio_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Xubio tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "xubio_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Xubio (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ link and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "xubio_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Xubio subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run xubio_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List the sales invoices issued in January 2026.",
+        "Show the current stock of product 1042 in all deposits.",
+        "Find the customer with tax id 30-12345678-9 and show its details.",
+        "List the collections received between 2026-01-01 and 2026-01-31."
+      ]
+    },
+    {
+      "slug": "cflow",
+      "name": "Cflow",
+      "category": "business-operations",
+      "description": "Read workflows and records, submit and approve records, add comments in Cflow.",
+      "endpoint": "https://cflow.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Cflow region"
+          },
+          {
+            "label": "Cflow API key"
+          },
+          {
+            "label": "Your user key"
+          }
+        ],
+        "hint": "Ask your Cflow admin for the API key: Dashboard → Admin → API Settings. Copy your user key from Cflow: Profile → API Key → UserKey. Your keys are used only to call the API on your behalf and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "cflow_list_workflows",
+          "type": "read",
+          "title": "List workflows",
+          "description": "List all workflows the user key can access. Good first call to find workflow names. Cflow: GET /api/Public/workflows."
+        },
+        {
+          "name": "cflow_list_stages",
+          "type": "read",
+          "title": "List workflow stages",
+          "description": "List the stages of one workflow, with each stage's valid status values (for example Approved or Rejected) and its reviewer role. Cflow: GET /api/Public/workflow/stages/{workflowname}."
+        },
+        {
+          "name": "cflow_get_fields",
+          "type": "read",
+          "title": "Get workflow fields",
+          "description": "Get the section fields, table sections and date format of one workflow stage. Use it before cflow_submit_record to learn the field names. Cflow: POST /api/Public/fields."
+        },
+        {
+          "name": "cflow_list_pending_items",
+          "type": "read",
+          "title": "List pending items for a user",
+          "description": "List the records waiting for action from one user (the username in Cflow), with the workflow, stage and pending-since date. Cflow: GET /api/Public/pendingitems/{username}."
+        },
+        {
+          "name": "cflow_get_record",
+          "type": "read",
+          "title": "Get record details",
+          "description": "Get the field values and table rows of one record in a given stage. Cflow: POST /api/Public/recorddetails."
+        },
+        {
+          "name": "cflow_get_current_stage",
+          "type": "read",
+          "title": "Get current stage of a record",
+          "description": "Get the current stage, its status and the overall status of one record. Cflow: POST /api/Public/currentstage."
+        },
+        {
+          "name": "cflow_list_triggered_workflows",
+          "type": "read",
+          "title": "List workflows triggered by a record",
+          "description": "List the workflows that a record has triggered, with their record ids. Cflow: POST /api/Public/triggers."
+        },
+        {
+          "name": "cflow_search_records",
+          "type": "read",
+          "title": "Search records",
+          "description": "Search the records of one workflow stage. Each filter is a field name and its value, sent as a query parameter. Cflow: POST /api/Public/searchrecord."
+        },
+        {
+          "name": "cflow_list_records_initiated",
+          "type": "read",
+          "title": "List records initiated in a period",
+          "description": "List the records submitted in a date range, 100 per page. The field picks the date to filter on: a form date field's display name, \"Submitted Date\" or \"Updated Date\". Cflow: POST /api/Public/getinitiatedlist."
+        },
+        {
+          "name": "cflow_list_records_reviewed",
+          "type": "read",
+          "title": "List records reviewed in a period",
+          "description": "List the records updated or reviewed by any user in a date range, 100 per page. Cflow: POST /api/Public/getreviewedlist."
+        },
+        {
+          "name": "cflow_list_comments",
+          "type": "read",
+          "title": "List comments on a record",
+          "description": "List the comments on one record in a stage, with author and date. Cflow: POST /api/Public/getcomments."
+        },
+        {
+          "name": "cflow_list_clarifications",
+          "type": "read",
+          "title": "List pending clarification questions",
+          "description": "List the clarification questions waiting for a response from the user key. Cflow: GET /api/Clarification."
+        },
+        {
+          "name": "cflow_submit_record",
+          "type": "write",
+          "title": "Submit a new record",
+          "description": "Create a new record in a workflow stage and submit it, or save it as a draft when is_draft is true. This creates data in Cflow and is not idempotent: a repeated call creates another record. Cflow: POST /api/Public/submit."
+        },
+        {
+          "name": "cflow_update_record_status",
+          "type": "write",
+          "title": "Approve or reject a record",
+          "description": "Move a record on by setting its status for the current stage, such as Approved or Rejected (use cflow_list_stages for the valid values). This changes the workflow and may notify the next approver. Cflow: PUT /api/Public/updaterecordstatus."
+        },
+        {
+          "name": "cflow_add_comment",
+          "type": "write",
+          "title": "Add a comment to a record",
+          "description": "Add a comment to one record in a stage. The comment is visible to everyone who can open the record. Cflow: POST /api/Public/addcomment."
+        },
+        {
+          "name": "cflow_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "cflow_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Cflow tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "cflow_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Cflow (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ link and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "cflow_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Cflow subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run cflow_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which approvals are pending for me in Cflow right now?",
+        "Show the current stage and status of record 1042 in the Purchase Request workflow.",
+        "List the purchase requests submitted this month and their approval status.",
+        "Approve record 1042 at the Finance stage and add a comment saying the budget is confirmed."
+      ]
+    },
+    {
+      "slug": "expensify",
+      "name": "Expensify",
+      "category": "Finance",
+      "description": "List policies, export and download reports, create expenses in Expensify.",
+      "endpoint": "https://expensify.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "partnerUserID"
+          },
+          {
+            "label": "partnerUserSecret"
+          }
+        ],
+        "hint": "Create the pair at **expensify.com/tools/integrations**. The secret is shown only once, so store it safely. Your pair is used only to call the Expensify Integration Server on your behalf; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "expensify_list_policies",
+          "type": "read",
+          "title": "List policies",
+          "description": "List the Expensify workspaces (policies) the partner credentials can see, with id, name, type and role. Start here to find the policy IDs the other tools need. Integration Server job: get / policyList."
+        },
+        {
+          "name": "expensify_get_policies",
+          "type": "read",
+          "title": "Get policies",
+          "description": "Read the settings of one or more policies by ID: categories, tags, tax rates, report fields and more, as the Expensify policy getter returns them. Integration Server job: get / policy."
+        },
+        {
+          "name": "expensify_export_reports",
+          "type": "read",
+          "title": "Export reports",
+          "description": "Generate one file with the matching reports (Report Exporter, combinedReportData) and return its name. Send no email, upload nothing and mark no report as exported. Then call expensify_download_export with the name. Give reportIDList, startDate or approvedAfter. Integration Server job: file."
+        },
+        {
+          "name": "expensify_download_export",
+          "type": "read",
+          "title": "Download export file",
+          "description": "Download a file made by expensify_export_reports (or a reconciliation report) and return its content as text. Large files are cut at 60,000 characters. Integration Server job: download."
+        },
+        {
+          "name": "expensify_create_expense",
+          "type": "write",
+          "title": "Create expenses",
+          "description": "Create expenses in the Expensify account of employeeEmail. Amounts are in cents: 1234 means 12.34. Each call creates new expenses, so a repeated call makes duplicates; set externalID to tell them apart. Needs advanced permissions from Expensify. Integration Server job: create / expenses."
+        },
+        {
+          "name": "expensify_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "expensify_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Expensify tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "expensify_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Expensify (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ link and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "expensify_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Expensify subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run expensify_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List the Expensify policies I can see and tell me which ones are admin-only.",
+        "Export all reports approved in October 2026 as a CSV file and show me its totals.",
+        "Create an expense of 12.34 USD at Blue Bottle Coffee dated 2026-11-20 on jane@acme.com.",
+        "What categories and tax rates does our main policy use?"
+      ]
     }
   ]
 }
