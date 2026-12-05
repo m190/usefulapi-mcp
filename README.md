@@ -1904,6 +1904,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Okendo](servers/okendo/) | ecommerce | 6 | API token | [servers/okendo/](servers/okendo/) |
 | [Recranet](servers/recranet/) | property-management | 14 | API token | [servers/recranet/](servers/recranet/) |
 | [TTLock](servers/ttlock/) | security | 8 | API token | [servers/ttlock/](servers/ttlock/) |
+| [Last.app](servers/last-app/) | retail | 32 | API token | [servers/last-app/](servers/last-app/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
