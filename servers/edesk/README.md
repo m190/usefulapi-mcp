@@ -48,6 +48,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `edesk_get_sales_order` | read | Get sales order |
 | `edesk_list_order_notes` | read | List order notes |
 | `edesk_update_ticket` | **write** | Update ticket |
+| `edesk_bulk_update_tickets` | **write** | Update many tickets |
 | `edesk_add_ticket_note` | **write** | Add internal ticket note |
 | `edesk_reply_to_ticket` | **write** | Reply to customer |
 | `edesk_add_order_note` | **write** | Add order note |
