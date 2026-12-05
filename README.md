@@ -1902,6 +1902,8 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Aventra](servers/aventra/) | crm | 24 | API token | [servers/aventra/](servers/aventra/) |
 | [ContentStudio](servers/contentstudio/) | marketing | 18 | API token | [servers/contentstudio/](servers/contentstudio/) |
 | [Okendo](servers/okendo/) | ecommerce | 6 | API token | [servers/okendo/](servers/okendo/) |
+| [Recranet](servers/recranet/) | property-management | 14 | API token | [servers/recranet/](servers/recranet/) |
+| [TTLock](servers/ttlock/) | security | 8 | API token | [servers/ttlock/](servers/ttlock/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
