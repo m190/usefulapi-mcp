@@ -305804,6 +305804,1278 @@
         "Create an expense of 12.34 USD at Blue Bottle Coffee dated 2026-11-20 on jane@acme.com.",
         "What categories and tax rates does our main policy use?"
       ]
+    },
+    {
+      "slug": "autohost",
+      "name": "Autohost",
+      "category": "property-management",
+      "description": "Read reservations, ID-check status and listings; approve or decline verification in Autohost.",
+      "endpoint": "https://autohost.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Autohost API key"
+          }
+        ],
+        "hint": "Create the key in Autohost → **Settings → API** (Create API Key). Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "autohost_get_my_account",
+          "type": "read",
+          "title": "Get my account",
+          "description": "Return the Autohost account that the API key belongs to: name, company, and status. Good first call to confirm the connection. Autohost API: GET /accounts/me."
+        },
+        {
+          "name": "autohost_search_reservations",
+          "type": "read",
+          "title": "Search reservations",
+          "description": "List reservations with filters: date range (check-in, check-out, created, or updated date), listing, guest email, OTA status, pending manual review, and Guest Portal completion. Use it to find reservation ids. Autohost API: GET /reservations."
+        },
+        {
+          "name": "autohost_get_reservation",
+          "type": "read",
+          "title": "Get a reservation",
+          "description": "Get one reservation by id. Read only. Autohost API: GET /reservations/{id}."
+        },
+        {
+          "name": "autohost_get_reservation_summary",
+          "type": "read",
+          "title": "Get reservation summary",
+          "description": "Get the summary view of one reservation. Read only. Autohost API: GET /reservations/{id}/summary."
+        },
+        {
+          "name": "autohost_get_reservation_status",
+          "type": "read",
+          "title": "Get reservation status",
+          "description": "Get the verification status of one reservation (verified, review, or pending), its PMS status, the supervised decision, the reason, and the business rules that fired. Autohost API: GET /reservations/{id}/status."
+        },
+        {
+          "name": "autohost_get_reservation_screens",
+          "type": "read",
+          "title": "Get reservation screens",
+          "description": "List the Guest Portal screens of one reservation and which ones the guest completed. Autohost API: GET /reservations/{id}/screens."
+        },
+        {
+          "name": "autohost_get_reservation_payments",
+          "type": "read",
+          "title": "Get reservation payments",
+          "description": "List the payment records of one reservation. Read only. Autohost API: GET /reservations/{id}/payments."
+        },
+        {
+          "name": "autohost_get_reservation_notes",
+          "type": "read",
+          "title": "Get reservation notes",
+          "description": "List the notes saved on one reservation. Read only. Autohost API: GET /reservations/{id}/notes."
+        },
+        {
+          "name": "autohost_search_listings",
+          "type": "read",
+          "title": "Search listings",
+          "description": "List properties (listings) with their status, name, and building. Use it to find listing ids for reservation searches. Autohost API: GET /listings."
+        },
+        {
+          "name": "autohost_get_listing",
+          "type": "read",
+          "title": "Get a listing",
+          "description": "Get one listing by id. Read only. Autohost API: GET /listings/{id}."
+        },
+        {
+          "name": "autohost_get_id_check_status",
+          "type": "read",
+          "title": "Get ID check status",
+          "description": "Get the status of one ID verification (guest identity check). Read only. Autohost API: GET /idcheck/status/{id}."
+        },
+        {
+          "name": "autohost_validate_email",
+          "type": "read",
+          "title": "Validate an email address",
+          "description": "Check whether an email address is valid and deliverable. Read only; no message is sent to the address. Autohost API: GET /validate/email/{email}."
+        },
+        {
+          "name": "autohost_validate_phone",
+          "type": "read",
+          "title": "Validate a phone number",
+          "description": "Check whether a phone number is valid and its line type and country. Read only; no call or message is sent. Autohost API: GET /validate/phone/{number}."
+        },
+        {
+          "name": "autohost_set_reservation_verification",
+          "type": "write",
+          "title": "Set supervised verification",
+          "description": "Set the supervised verification of ONE reservation to approve or decline, with an optional internal note. This changes the reservation's verification status in Autohost. Autohost API: POST /reservations/{id}/status."
+        },
+        {
+          "name": "autohost_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "autohost_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Autohost tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "autohost_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Autohost (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "autohost_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Autohost subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run autohost_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which reservations need a manual review this week?",
+        "Show me the verification status of the guest checking in tomorrow at our Harbor listing.",
+        "Has the ID check idc-123 been completed yet?",
+        "Is this guest email address valid and deliverable?"
+      ]
+    },
+    {
+      "slug": "properly",
+      "name": "Properly",
+      "category": "property-management",
+      "description": "Manage properties, bookings and cleaning jobs, and post job chat messages in Properly.",
+      "endpoint": "https://properly.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Properly Platform API key"
+          }
+        ],
+        "hint": "Create it in Properly under **Settings → API & AI assistants** (Platform Pro or Real-Time Inspection plan). The key is shown once. It is used only to call the Platform API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "properly_list_properties",
+          "type": "read",
+          "title": "List properties",
+          "description": "List the properties on the account with address, bedrooms, time zone, tags and pictures. The Wi-Fi password is not returned (details.wifiPasswordSet says whether one is set). Start here to find a propertyId. Platform API: GET /v1/properties."
+        },
+        {
+          "name": "properly_get_property",
+          "type": "read",
+          "title": "Get a property",
+          "description": "Get one property by propertyId, including its details (access, parking, Wi-Fi name). The Wi-Fi password is not returned (details.wifiPasswordSet says whether one is set). Platform API: GET /v1/properties/{propertyId}."
+        },
+        {
+          "name": "properly_create_property",
+          "type": "write",
+          "title": "Create a property",
+          "description": "Create one property. sourceId is your own unique id for it. Bedrooms, beds, bathrooms, country, time zone and coordinates are required. Platform API: POST /v1/properties."
+        },
+        {
+          "name": "properly_update_property",
+          "type": "write",
+          "title": "Update a property",
+          "description": "Change fields of one property. Send only the fields to change. Platform API: PATCH /v1/properties/{propertyId}."
+        },
+        {
+          "name": "properly_list_property_checklists",
+          "type": "read",
+          "title": "List a property's checklists",
+          "description": "List the cleaning checklists attached to one property. Platform API: GET /v1/properties/{propertyId}/checklists."
+        },
+        {
+          "name": "properly_list_bookings",
+          "type": "read",
+          "title": "List bookings",
+          "description": "List bookings whose dates fall in a window, optionally for one property or one state. Platform API: GET /v1/bookings."
+        },
+        {
+          "name": "properly_get_booking",
+          "type": "read",
+          "title": "Get a booking",
+          "description": "Get one booking by bookingId: dates, guests, state and tags. Platform API: GET /v1/bookings/{bookingId}."
+        },
+        {
+          "name": "properly_create_booking",
+          "type": "write",
+          "title": "Create a booking",
+          "description": "Create one booking for a property. Give propertyId, or sourcePropertyId (your own id). sourceBookingId is your own unique id for the booking. Platform API: POST /v1/bookings."
+        },
+        {
+          "name": "properly_update_booking",
+          "type": "write",
+          "title": "Update a booking",
+          "description": "Change the title, guest count, guest list or tags of one booking. Send only the fields to change. A guest list replaces the old one. Platform API: PATCH /v1/bookings/{bookingId}."
+        },
+        {
+          "name": "properly_change_booking_dates",
+          "type": "write",
+          "title": "Change booking dates",
+          "description": "Set new start and end dates on one booking. The booking state becomes 'dates changed'. Platform API: PATCH /v1/bookings/{bookingId}/dates."
+        },
+        {
+          "name": "properly_cancel_booking",
+          "type": "write",
+          "title": "Cancel a booking",
+          "description": "Cancel one booking by bookingId. The cancellation can be reversed only by creating the booking again. Platform API: POST /v1/bookings/{bookingId}/cancel."
+        },
+        {
+          "name": "properly_list_job_requests",
+          "type": "read",
+          "title": "List job requests",
+          "description": "List cleaning job requests whose dates fall in a window, optionally by state. Platform API: GET /v1/jobRequests."
+        },
+        {
+          "name": "properly_get_job_request",
+          "type": "read",
+          "title": "Get a job request",
+          "description": "Get one job request: time, property, assigned cleaner, state and verification progress. Platform API: GET /v1/jobRequests/{jobRequestId}."
+        },
+        {
+          "name": "properly_create_job_request",
+          "type": "write",
+          "title": "Create a job request",
+          "description": "Invite ONE cleaner to one job at one property. The cleaner gets an email. Give propertyId or sourcePropertyId. Platform API: POST /v1/jobRequests."
+        },
+        {
+          "name": "properly_update_job_request",
+          "type": "write",
+          "title": "Update a job request",
+          "description": "Change the time, offered price, message or update setting of one job request. Send only the fields to change. A time change reaches the cleaner. Platform API: PATCH /v1/jobRequests/{jobRequestId}."
+        },
+        {
+          "name": "properly_cancel_job_request",
+          "type": "write",
+          "title": "Cancel a job request",
+          "description": "Cancel one job request. The assigned cleaner is told. Platform API: POST /v1/jobRequests/{jobRequestId}/cancel."
+        },
+        {
+          "name": "properly_list_job_comments",
+          "type": "read",
+          "title": "Read a job chat",
+          "description": "Read the chat messages of one job request, optionally only those after a time. Platform API: GET /v1/jobRequests/{jobRequestId}/comments."
+        },
+        {
+          "name": "properly_post_job_comment",
+          "type": "write",
+          "title": "Post a job chat message",
+          "description": "Post one chat message as the host in one job's chat. The assigned cleaner sees it. Platform API: POST /v1/jobRequests/{jobRequestId}/comments."
+        },
+        {
+          "name": "properly_list_events",
+          "type": "read",
+          "title": "List events",
+          "description": "Poll the account's change events (job and booking updates) after a cursor. Platform API: GET /v1/events."
+        },
+        {
+          "name": "properly_list_webhooks",
+          "type": "read",
+          "title": "List webhooks",
+          "description": "List the webhook subscriptions on the account, with their URL, event filters and state. Platform API: GET /v1/webhooks."
+        },
+        {
+          "name": "properly_list_webhook_deliveries",
+          "type": "read",
+          "title": "List webhook deliveries",
+          "description": "Read the delivery log of one webhook: status, attempts and retry times. Platform API: GET /v1/webhooks/{webhookId}/deliveries."
+        },
+        {
+          "name": "properly_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "properly_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Properly tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "properly_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Properly (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "properly_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Properly subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run properly_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which bookings start at our beach house this weekend?",
+        "List the cleaning jobs for next week and who is assigned to each.",
+        "Move the start of job request J-1042 to 2pm on Saturday.",
+        "Post a message in the job chat asking the cleaner to check the balcony."
+      ]
+    },
+    {
+      "slug": "hostex",
+      "name": "Hostex",
+      "category": "rental",
+      "description": "Read reservations, guests and conversations; send messages and manage tasks in Hostex.",
+      "endpoint": "https://hostex.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Hostex access token"
+          }
+        ],
+        "hint": "Create it in the Hostex Host Portal → **OpenAPI Settings** → **+ Add new**. Choose read-only, or writable to let the server send messages and create or change tasks. Your token is used only to call the Hostex API on your behalf; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "hostex_get_account",
+          "type": "read",
+          "title": "Get the account",
+          "description": "Return the stable Hostex account id for the connected token. Use it to check the connection. Hostex API: GET /v3/accounts/me."
+        },
+        {
+          "name": "hostex_list_properties",
+          "type": "read",
+          "title": "List properties",
+          "description": "List the operator's properties (rooms) with ids, names, addresses, status and connected channels. Start here to find property_id values. Hostex API: GET /v3/properties."
+        },
+        {
+          "name": "hostex_list_room_types",
+          "type": "read",
+          "title": "List room types",
+          "description": "List room types (the sellable unit types of a property) with their ids and names. Hostex API: GET /v3/room_types."
+        },
+        {
+          "name": "hostex_list_channel_accounts",
+          "type": "read",
+          "title": "List channel accounts",
+          "description": "List the connected sales-channel accounts (for example Airbnb or Booking.com accounts) with their ids and types. Hostex API: GET /v3/channel_accounts."
+        },
+        {
+          "name": "hostex_list_listings",
+          "type": "read",
+          "title": "List channel listings",
+          "description": "List the listings on the connected channels, with their ids and status. Hostex API: GET /v3/listings."
+        },
+        {
+          "name": "hostex_get_availabilities",
+          "type": "read",
+          "title": "Get availability",
+          "description": "Return whether each property is open for booking on each date in a range. Use it before a booking or a block. Hostex API: GET /v3/availabilities."
+        },
+        {
+          "name": "hostex_list_reservations",
+          "type": "read",
+          "title": "List reservations",
+          "description": "Search reservations by code, property, status, channel or check-in and check-out dates. Each record has the guest, dates, status and amounts. Hostex API: GET /v3/reservations."
+        },
+        {
+          "name": "hostex_list_reservation_guests",
+          "type": "read",
+          "title": "List reservation guests",
+          "description": "List the guests of one reservation (stay). Use the stay_code from hostex_list_reservations. Hostex API: GET /v3/reservations/{stay_code}/guests."
+        },
+        {
+          "name": "hostex_list_conversations",
+          "type": "read",
+          "title": "List conversations",
+          "description": "List guest conversations (message threads), newest first, with ids, guests and last activity. Hostex API: GET /v3/conversations."
+        },
+        {
+          "name": "hostex_get_conversation",
+          "type": "read",
+          "title": "Get a conversation",
+          "description": "Return one conversation with its guest, messages and activities. Hostex API: GET /v3/conversations/{conversation_id}."
+        },
+        {
+          "name": "hostex_send_message",
+          "type": "write",
+          "title": "Send a message to a guest",
+          "description": "Send one text message to the guest of one conversation, through the booking channel. It cannot be unsent. Hostex returns no delivery status, so a success reply shows only that Hostex accepted the message. Hostex API: POST /v3/conversations/{conversation_id}."
+        },
+        {
+          "name": "hostex_list_reviews",
+          "type": "read",
+          "title": "List reviews",
+          "description": "List guest and host reviews, filterable by reservation, property, review status and check-out dates. Hostex API: GET /v3/reviews."
+        },
+        {
+          "name": "hostex_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "List operational tasks (cleaning, maintenance, reception, room service) with their dates, assignee and status. Hostex API: GET /v3/tasks."
+        },
+        {
+          "name": "hostex_create_task",
+          "type": "write",
+          "title": "Create a task",
+          "description": "Create one operational task, optionally linked to a reservation (stay_code) or a property. Hostex API: POST /v3/tasks."
+        },
+        {
+          "name": "hostex_update_task",
+          "type": "write",
+          "title": "Update a task",
+          "description": "Change one task: its date, assignee, fee, note, status or type. Only the fields you pass change. Hostex API: PATCH /v3/tasks/{id}."
+        },
+        {
+          "name": "hostex_list_transactions",
+          "type": "read",
+          "title": "List income and expenses",
+          "description": "List income and expense transactions, filterable by date, property, reservation, direction, item, payment method, currency or keyword. Hostex API: GET /v3/transactions."
+        },
+        {
+          "name": "hostex_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "hostex_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Hostex tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "hostex_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Hostex (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "hostex_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Hostex subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run hostex_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which reservations check in this weekend, and which properties are they in?",
+        "Show the guests of the reservation with stay code ABC123.",
+        "Create a cleaning task for property 101 on 2026-12-20 and note the late check-out.",
+        "List the open guest conversations that have no reply yet."
+      ]
+    },
+    {
+      "slug": "camping-care",
+      "name": "Camping.care",
+      "category": "rental",
+      "description": "Read reservations, invoices and availability; check in, confirm or cancel bookings in Camping.care.",
+      "endpoint": "https://camping-care.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Camping.care private API key"
+          }
+        ],
+        "hint": "Create it in Camping.care → **Settings → API keys**. Each key belongs to one administration and only has the rights you tick. The login check calls the users.get right, so the key needs it. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "campingcare_get_current_user",
+          "type": "read",
+          "title": "Get the API key's user",
+          "description": "Show the user behind this API key and its scopes (rights). Good first call to confirm the key works. Camping.care API: GET /v21/users/me."
+        },
+        {
+          "name": "campingcare_list_administrations",
+          "type": "read",
+          "title": "List administrations",
+          "description": "List the administrations (campsites or parks) this API key can reach, with their accommodations if requested. Camping.care API: GET /v21/administrations."
+        },
+        {
+          "name": "campingcare_list_accommodations",
+          "type": "read",
+          "title": "List accommodations",
+          "description": "List accommodations (pitches, houses, rental units) with their status. Camping.care API: GET /v21/accommodations."
+        },
+        {
+          "name": "campingcare_get_accommodation",
+          "type": "read",
+          "title": "Get an accommodation",
+          "description": "Get one accommodation by id. Camping.care API: GET /v21/accommodations/{id}."
+        },
+        {
+          "name": "campingcare_list_reservations",
+          "type": "read",
+          "title": "List reservations",
+          "description": "List reservations, filtered by status and by exact arrival, departure or created date. For a date range, call once per day. Camping.care API: GET /v21/reservations."
+        },
+        {
+          "name": "campingcare_get_reservation",
+          "type": "read",
+          "title": "Get a reservation",
+          "description": "Get one reservation by id, with its price rows and the main guest contact. Camping.care API: GET /v21/reservations/{id}."
+        },
+        {
+          "name": "campingcare_get_contact",
+          "type": "read",
+          "title": "Get a guest contact",
+          "description": "Get one guest or customer contact by id, with its meta data. Camping.care API: GET /v21/contacts/{id}."
+        },
+        {
+          "name": "campingcare_get_invoice",
+          "type": "read",
+          "title": "Get an invoice",
+          "description": "Get one invoice by id, with its rows, payments, contact and reservation. Camping.care API: GET /v21/invoices/{id}."
+        },
+        {
+          "name": "campingcare_check_availability",
+          "type": "read",
+          "title": "Check availability",
+          "description": "List the places (pitches) that are free for a date range, for one accommodation. Camping.care API: GET /v21/availability/places."
+        },
+        {
+          "name": "campingcare_confirm_reservation",
+          "type": "write",
+          "title": "Confirm a reservation",
+          "description": "Set one reservation to confirmed. One reservation per call. Camping.care API: PUT /v21/reservations/{id}/status/confirm."
+        },
+        {
+          "name": "campingcare_check_in_reservation",
+          "type": "write",
+          "title": "Check in a reservation",
+          "description": "Set one reservation to checked in. One reservation per call. Camping.care API: PUT /v21/reservations/{id}/status/checkin."
+        },
+        {
+          "name": "campingcare_check_out_reservation",
+          "type": "write",
+          "title": "Check out a reservation",
+          "description": "Set one reservation to checked out. One reservation per call. Camping.care API: PUT /v21/reservations/{id}/status/checkout."
+        },
+        {
+          "name": "campingcare_cancel_reservation",
+          "type": "write",
+          "title": "Cancel a reservation",
+          "description": "Cancel one reservation. One reservation per call. The vendor applies its own cancellation rules; this server cannot undo a cancel. Camping.care API: PUT /v21/reservations/{id}/status/cancel."
+        },
+        {
+          "name": "campingcare_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "campingcare_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Camping.care tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "campingcare_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Camping.care (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "campingcare_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Camping.care subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run campingcare_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which reservations arrive on my campsite tomorrow?",
+        "Is pitch 12 free from 14 to 18 July?",
+        "Show the invoice for reservation 1940 and whether it is paid.",
+        "Check in the guest of reservation 1940."
+      ]
+    },
+    {
+      "slug": "passpass",
+      "name": "PassPass",
+      "category": "commerce",
+      "description": "Read events, orders, attendees and per-event analytics in PassPass.",
+      "endpoint": "https://passpass.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "PassPass API key"
+          }
+        ],
+        "hint": "Find it in PassPass → **organization Developer Settings** (API keys). The key only reaches the organizations it was issued for, with only the scopes it was given. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "passpass_get_me",
+          "type": "read",
+          "title": "Get API key details",
+          "description": "Show the API key in use: its scopes, the organization it belongs to and its key name and prefix. The full key is never shown. Use it first to see which endpoints the key can call. PassPass API: GET /api/v1/me."
+        },
+        {
+          "name": "passpass_list_organizations",
+          "type": "read",
+          "title": "List organizations",
+          "description": "List the organizations this API key can address (usually one). PassPass API: GET /api/v1/organizations."
+        },
+        {
+          "name": "passpass_get_organization",
+          "type": "read",
+          "title": "Get an organization",
+          "description": "Get one organization this API key can address: name, slug, currency and short description. PassPass API: GET /api/v1/organizations/{id}."
+        },
+        {
+          "name": "passpass_list_events",
+          "type": "read",
+          "title": "List events",
+          "description": "List events of the organization with title, status, visibility, dates, capacity, sold count and ticket types. Good first call. PassPass API: GET /api/v1/events."
+        },
+        {
+          "name": "passpass_get_event",
+          "type": "read",
+          "title": "Get an event",
+          "description": "Get one event by id, including its ticket types, prices, capacity and sold count. PassPass API: GET /api/v1/events/{id}."
+        },
+        {
+          "name": "passpass_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List orders, most recent first. Only paid orders are returned unless status is set: use status all for pending and cancelled orders too. Filter by event and creation time. PassPass API: GET /api/v1/orders."
+        },
+        {
+          "name": "passpass_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Get one order by id: buyer, line items, amounts, fees and status. PassPass API: GET /api/v1/orders/{id}."
+        },
+        {
+          "name": "passpass_list_event_attendees",
+          "type": "read",
+          "title": "List attendees of an event",
+          "description": "List the attendees of one event: name, email, ticket, seat and status. The QR access token is never returned. PassPass API: GET /api/v1/events/{eventId}/attendees."
+        },
+        {
+          "name": "passpass_list_order_attendees",
+          "type": "read",
+          "title": "List attendees of an order",
+          "description": "List the attendees who belong to one order. The QR access token is never returned. PassPass API: GET /api/v1/orders/{orderId}/attendees."
+        },
+        {
+          "name": "passpass_get_event_kpis",
+          "type": "read",
+          "title": "Get event KPIs",
+          "description": "Revenue, tickets sold, visitors and conversion rate for one event in a time window. PassPass API: GET /api/v1/events/{eventId}/analytics/kpis."
+        },
+        {
+          "name": "passpass_get_event_timeline",
+          "type": "read",
+          "title": "Get event sales timeline",
+          "description": "Daily sales and visitor counts for one event in a time window. PassPass API: GET /api/v1/events/{eventId}/analytics/timeline."
+        },
+        {
+          "name": "passpass_get_event_ticket_mix",
+          "type": "read",
+          "title": "Get event ticket mix",
+          "description": "Sales split across the ticket types of one event in a time window. PassPass API: GET /api/v1/events/{eventId}/analytics/ticket-mix."
+        },
+        {
+          "name": "passpass_get_event_sources",
+          "type": "read",
+          "title": "Get event traffic sources",
+          "description": "Traffic sources of one event, grouped by one UTM dimension (source, medium, campaign, referrer, device or embed). PassPass API: GET /api/v1/events/{eventId}/analytics/sources."
+        },
+        {
+          "name": "passpass_get_event_funnel",
+          "type": "read",
+          "title": "Get event conversion funnel",
+          "description": "Conversion funnel of one event, from page view to purchase, in a time window. PassPass API: GET /api/v1/events/{eventId}/analytics/funnel."
+        },
+        {
+          "name": "passpass_get_event_segments",
+          "type": "read",
+          "title": "Get event buyer segments",
+          "description": "New versus returning buyers of one event in a time window. PassPass API: GET /api/v1/events/{eventId}/analytics/segments."
+        },
+        {
+          "name": "passpass_get_event_geo",
+          "type": "read",
+          "title": "Get event visitor locations",
+          "description": "Where the visitors of one event came from, by city or by country, in a time window. PassPass API: GET /api/v1/events/{eventId}/analytics/geo."
+        },
+        {
+          "name": "passpass_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "passpass_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the PassPass tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "passpass_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for PassPass (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "passpass_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid PassPass subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run passpass_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of our events are on sale now, and how many tickets have sold for each?",
+        "Show me the paid orders from the last 7 days.",
+        "How many attendees are on the list for the Saturday event?",
+        "Which traffic sources brought the most visitors to our spring event in the last 30 days?"
+      ]
+    },
+    {
+      "slug": "paywhirl",
+      "name": "PayWhirl",
+      "category": "billing",
+      "description": "Read customers, subscriptions, invoices and charges; pause or cancel subscriptions in PayWhirl.",
+      "endpoint": "https://paywhirl.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "PayWhirl API key"
+          },
+          {
+            "label": "PayWhirl API secret"
+          }
+        ],
+        "hint": "Find both in PayWhirl under **Settings & Account → Developer → API Keys**. API access needs a paid PayWhirl plan or an API unlock from PayWhirl. Your key and secret are used only to call the API on your behalf and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "paywhirl_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Get the PayWhirl account that the API keys belong to: company, plan, currency, trial end and gateway. Good first call to confirm the connection. PayWhirl API: GET /account."
+        },
+        {
+          "name": "paywhirl_get_stats",
+          "type": "read",
+          "title": "Get account statistics",
+          "description": "Get totals for the account: customers, invoices, and revenue today, this month and all time. PayWhirl API: GET /stats."
+        },
+        {
+          "name": "paywhirl_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers, newest first by default. Filter with a keyword that matches first name, last name or email. PayWhirl API: GET /customers."
+        },
+        {
+          "name": "paywhirl_get_customer",
+          "type": "read",
+          "title": "Get a customer",
+          "description": "Get one customer by PayWhirl customer ID or by email address. PayWhirl API: GET /customer/{id}."
+        },
+        {
+          "name": "paywhirl_list_plans",
+          "type": "read",
+          "title": "List plans",
+          "description": "List subscription plans with price, billing interval, trial days and currency. PayWhirl API: GET /plans."
+        },
+        {
+          "name": "paywhirl_get_plan",
+          "type": "read",
+          "title": "Get a plan",
+          "description": "Get one plan by ID, including its billing amount, interval, setup fee and trial. PayWhirl API: GET /plan/{id}."
+        },
+        {
+          "name": "paywhirl_list_customer_subscriptions",
+          "type": "read",
+          "title": "List a customer's subscriptions",
+          "description": "List one customer's subscriptions, active by default. Use status 'all' to include canceled ones. PayWhirl API: GET /subscriptions/{customer_id}."
+        },
+        {
+          "name": "paywhirl_get_subscription",
+          "type": "read",
+          "title": "Get a subscription",
+          "description": "Get one subscription: status, plan, current billing period, trial and installments. PayWhirl API: GET /subscription/{id}."
+        },
+        {
+          "name": "paywhirl_list_subscribers",
+          "type": "read",
+          "title": "List subscribers",
+          "description": "List subscriptions with the customer's name and email, the plan and the current period. Filter with a keyword. PayWhirl API: GET /subscribers."
+        },
+        {
+          "name": "paywhirl_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List invoices. By default only upcoming ones: set all to true for past invoices too. Filter by customer, subscription or status such as Paid or Failed - Retrying. PayWhirl API: GET /invoices."
+        },
+        {
+          "name": "paywhirl_get_invoice",
+          "type": "read",
+          "title": "Get an invoice",
+          "description": "Get one invoice: amount due, status, paid flag, attempts and the linked subscription and charge. PayWhirl API: GET /invoice/{id}."
+        },
+        {
+          "name": "paywhirl_list_charges",
+          "type": "read",
+          "title": "List charges",
+          "description": "List payment charges, optionally for one customer. Shows amount, currency, gateway reference and description. PayWhirl API: GET /charges."
+        },
+        {
+          "name": "paywhirl_get_charge",
+          "type": "read",
+          "title": "Get a charge",
+          "description": "Get one charge by ID: amount, currency, status, gateway reference and description. PayWhirl API: GET /charge/{id}."
+        },
+        {
+          "name": "paywhirl_create_customer",
+          "type": "write",
+          "title": "Create a customer",
+          "description": "Create a customer record. It does not charge anyone and does not start a subscription. The customer sets a password from the welcome email, so no password is sent here. PayWhirl API: POST /create/customer."
+        },
+        {
+          "name": "paywhirl_update_customer",
+          "type": "write",
+          "title": "Update a customer",
+          "description": "Change one customer's details. Send only the fields to change; the rest stay as they are. Does not change subscriptions or invoices. PayWhirl API: POST /update/customer."
+        },
+        {
+          "name": "paywhirl_pause_subscription",
+          "type": "write",
+          "title": "Pause a subscription",
+          "description": "Pause an active subscription. Billing stops until it is unpaused, and PayWhirl emails the customer. Pausing a paused subscription does nothing. Returns an error (HTTP 422) when there is no upcoming invoice to pause. PayWhirl API: POST /subscription/{id}/pause."
+        },
+        {
+          "name": "paywhirl_unpause_subscription",
+          "type": "write",
+          "title": "Unpause a subscription",
+          "description": "Resume a paused subscription so billing starts again, and later invoices charge the customer. PayWhirl API: POST /subscription/{id}/unpause."
+        },
+        {
+          "name": "paywhirl_cancel_customer_subscription",
+          "type": "write",
+          "title": "Cancel a subscription",
+          "description": "Cancel one subscription by its ID. Billing for it stops. Other subscriptions of the customer are not changed. Find the ID with paywhirl_list_customer_subscriptions. PayWhirl API: POST /unsubscribe/customer."
+        },
+        {
+          "name": "paywhirl_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "paywhirl_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the PayWhirl tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "paywhirl_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for PayWhirl (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "paywhirl_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid PayWhirl subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run paywhirl_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which subscriptions failed to renew this week, and which customers do they belong to?",
+        "How much revenue did we book this month, and how many customers do we have?",
+        "Pause the subscription of this customer while we fix their billing details.",
+        "Show me the last five invoices for jane@example.com."
+      ]
+    },
+    {
+      "slug": "easyship",
+      "name": "Easyship",
+      "category": "shipping",
+      "description": "Compare courier rates, track shipments and validate or save addresses in Easyship.",
+      "endpoint": "https://easyship.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Easyship API access token"
+          }
+        ],
+        "hint": "Find it in Easyship → **APIs & Webhooks** → Create API Connection. Use a production token (starts with `prod_`) for live shipments, or a sandbox token (`sand_`) to test. Your token is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "easyship_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Show the Easyship account this API token belongs to, with the properties the token's scopes allow. Good first call. GET /2024-09/account."
+        },
+        {
+          "name": "easyship_get_credit",
+          "type": "read",
+          "title": "Get credit balance",
+          "description": "Show the prepaid credit balance used to buy labels. GET /2024-09/account/credit."
+        },
+        {
+          "name": "easyship_list_addresses",
+          "type": "read",
+          "title": "List addresses",
+          "description": "List saved sender, return and billing addresses, newest first. GET /2024-09/addresses."
+        },
+        {
+          "name": "easyship_validate_address",
+          "type": "read",
+          "title": "Validate address",
+          "description": "Check a single address with Easyship's validation (US and non-US). Read-only: it saves nothing. POST /2024-09/addresses/validations."
+        },
+        {
+          "name": "easyship_create_address",
+          "type": "write",
+          "title": "Create address",
+          "description": "Save a new address to the account (it changes saved data). Requires company name, contact name, phone and email. Set default_for to make it the default for pickup, billing, sender or return. POST /2024-09/addresses."
+        },
+        {
+          "name": "easyship_list_courier_services",
+          "type": "read",
+          "title": "List courier services",
+          "description": "List the courier services active on this account, with filters by country, umbrella courier or service type. GET /2024-09/courier_services."
+        },
+        {
+          "name": "easyship_request_rates",
+          "type": "read",
+          "title": "Request shipping rates",
+          "description": "Get shipping quotes from every eligible courier for a prospective shipment. Read-only: it buys nothing. POST /2024-09/rates."
+        },
+        {
+          "name": "easyship_list_shipments",
+          "type": "read",
+          "title": "List shipments",
+          "description": "List shipments with filters by date, order number, state and country. Use it to find a shipment id. GET /2024-09/shipments."
+        },
+        {
+          "name": "easyship_get_shipment",
+          "type": "read",
+          "title": "Get shipment",
+          "description": "Show one shipment: addresses, parcels, rates, label and tracking state. GET /2024-09/shipments/{easyship_shipment_id}."
+        },
+        {
+          "name": "easyship_list_trackings",
+          "type": "read",
+          "title": "List tracking updates",
+          "description": "List tracking records for shipments, optionally with the checkpoint history. GET /2024-09/shipments/trackings."
+        },
+        {
+          "name": "easyship_list_pickups",
+          "type": "read",
+          "title": "List pickups",
+          "description": "List scheduled courier pickups, with filters by date, courier, state or shipment. GET /2024-09/pickups."
+        },
+        {
+          "name": "easyship_list_stores",
+          "type": "read",
+          "title": "List stores",
+          "description": "List the stores (sales channels) connected to this account. GET /2024-09/stores."
+        },
+        {
+          "name": "easyship_list_transactions",
+          "type": "read",
+          "title": "List transaction records",
+          "description": "List account transactions, such as label charges, credit top-ups and adjustments, within a date range. GET /2024-09/transaction_records."
+        },
+        {
+          "name": "easyship_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "easyship_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Easyship tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "easyship_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Easyship (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "easyship_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Easyship subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run easyship_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "What would it cost to ship a 2 kg parcel from Berlin to Toronto, and which couriers are fastest?",
+        "Which shipments from last week are still waiting for a label?",
+        "Show the tracking history of shipment ES1234 and its latest checkpoint.",
+        "Check whether this customer address is valid before I save it."
+      ]
+    },
+    {
+      "slug": "hotelbee",
+      "name": "HotelBee",
+      "category": "property-management",
+      "description": "Read reservations, guests, rooms and the reservation change feed in HotelBee.",
+      "endpoint": "https://hotelbee.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "HotelBee Partner API key"
+          },
+          {
+            "label": "Property identifier"
+          }
+        ],
+        "hint": "Your hotel creates the key in HotelBee under **Settings → API → Partner API**. It is shown only once. The key needs the **reservations:read** scope. It is used only to call the API for you."
+      },
+      "tools": [
+        {
+          "name": "hotelbee_get_property",
+          "type": "read",
+          "title": "Get property details",
+          "description": "Get the hotel property: name, timezone, currency, address, contact details and check-in/check-out times. Needs the property:read scope. HotelBee API: GET /property."
+        },
+        {
+          "name": "hotelbee_list_rooms",
+          "type": "read",
+          "title": "List rooms",
+          "description": "List the rooms of the property with their room type. Needs the property:read scope. HotelBee API: GET /rooms."
+        },
+        {
+          "name": "hotelbee_list_room_types",
+          "type": "read",
+          "title": "List room types",
+          "description": "List the room types of the property (for example Double, Suite). Needs the property:read scope. HotelBee API: GET /room-types."
+        },
+        {
+          "name": "hotelbee_list_guest_categories",
+          "type": "read",
+          "title": "List guest categories",
+          "description": "List the guest categories the hotel uses to count guests per room (for example Adults 18+, Children 0-11), with age ranges. Needs the property:read scope. HotelBee API: GET /guest-categories."
+        },
+        {
+          "name": "hotelbee_list_reservations",
+          "type": "read",
+          "title": "List reservations",
+          "description": "List reservations by arrival window (arrival_from and arrival_to, both required, inclusive, at most 366 days apart) or by up to 50 reservation ids (ids). Filter by status. Page with cursor while hasMore is true. Extra data: 'guests' (needs guests:read) or 'folios' (needs folios:read: invoices, lines, taxes, payments). Needs the reservations:read scope. HotelBee API: GET /reservations."
+        },
+        {
+          "name": "hotelbee_get_reservation",
+          "type": "read",
+          "title": "Get a reservation",
+          "description": "Get one reservation: status, arrival and departure dates, rooms, guest counts, the main guest, price and booking source. Extra data: 'guests' (needs guests:read) or 'folios' (needs folios:read: invoices, lines, taxes, payments). Needs the reservations:read scope. HotelBee API: GET /reservations/{id}."
+        },
+        {
+          "name": "hotelbee_list_reservation_changes",
+          "type": "read",
+          "title": "List reservation changes",
+          "description": "The change feed: reservations created, changed, cancelled or deleted since the cursor. Omit cursor on the first call: it returns no data and a cursor for now. Store the returned cursor and pass it on the next call. While hasMore is true, call again at once. Ignore deleted entries you never saw. Needs the reservations:read scope. HotelBee API: GET /reservations/changes."
+        },
+        {
+          "name": "hotelbee_get_guest",
+          "type": "read",
+          "title": "Get a guest profile",
+          "description": "Get one guest profile: name, contact details, birth date, nationality and address. Identity document and place of birth appear only with the guests.documents:read scope. Needs the guests:read scope. HotelBee API: GET /guests/{id}."
+        },
+        {
+          "name": "hotelbee_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "hotelbee_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the HotelBee tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "hotelbee_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for HotelBee (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "hotelbee_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid HotelBee subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run hotelbee_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which guests arrive at our hotel this weekend, and in which room type?",
+        "Show the reservations that changed since my last sync.",
+        "List the rooms and room types of our property.",
+        "What does reservation 'reservations_…' look like, with its invoices?"
+      ]
     }
   ]
 }

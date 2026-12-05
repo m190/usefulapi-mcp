@@ -1879,6 +1879,14 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Xubio](servers/xubio/) | accounting | 30 | API token | [servers/xubio/](servers/xubio/) |
 | [Cflow](servers/cflow/) | business-operations | 19 | API token | [servers/cflow/](servers/cflow/) |
 | [Expensify](servers/expensify/) | Finance | 10 | API token | [servers/expensify/](servers/expensify/) |
+| [Autohost](servers/autohost/) | property-management | 18 | API token | [servers/autohost/](servers/autohost/) |
+| [Properly](servers/properly/) | property-management | 25 | API token | [servers/properly/](servers/properly/) |
+| [Hostex](servers/hostex/) | rental | 20 | API token | [servers/hostex/](servers/hostex/) |
+| [Camping.care](servers/camping-care/) | rental | 17 | API token | [servers/camping-care/](servers/camping-care/) |
+| [PassPass](servers/passpass/) | commerce | 20 | API token | [servers/passpass/](servers/passpass/) |
+| [PayWhirl](servers/paywhirl/) | billing | 22 | API token | [servers/paywhirl/](servers/paywhirl/) |
+| [Easyship](servers/easyship/) | shipping | 17 | API token | [servers/easyship/](servers/easyship/) |
+| [HotelBee](servers/hotelbee/) | property-management | 12 | API token | [servers/hotelbee/](servers/hotelbee/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
