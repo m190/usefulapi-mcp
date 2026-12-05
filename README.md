@@ -1890,6 +1890,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Guesty](servers/guesty/) | property-management | 18 | API token | [servers/guesty/](servers/guesty/) |
 | [Resly](servers/resly/) | property-management | 21 | API token | [servers/resly/](servers/resly/) |
 | [Maxxton](servers/maxxton/) | property-management | 18 | API token | [servers/maxxton/](servers/maxxton/) |
+| [BookingSync Smily](servers/bookingsync-smily/) | rental | 23 | OAuth | [servers/bookingsync-smily/](servers/bookingsync-smily/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
