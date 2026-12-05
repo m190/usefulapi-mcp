@@ -1891,6 +1891,11 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Resly](servers/resly/) | property-management | 21 | API token | [servers/resly/](servers/resly/) |
 | [Maxxton](servers/maxxton/) | property-management | 18 | API token | [servers/maxxton/](servers/maxxton/) |
 | [BookingSync Smily](servers/bookingsync-smily/) | rental | 23 | OAuth | [servers/bookingsync-smily/](servers/bookingsync-smily/) |
+| [Smartlead](servers/smartlead/) | email-marketing | 24 | API token | [servers/smartlead/](servers/smartlead/) |
+| [Unstructured](servers/unstructured/) | document-ai | 13 | API token | [servers/unstructured/](servers/unstructured/) |
+| [SumUp](servers/sumup/) | payments | 22 | API token | [servers/sumup/](servers/sumup/) |
+| [Emitti](servers/emitti/) | tax | 13 | API token | [servers/emitti/](servers/emitti/) |
+| [Greenhouse](servers/greenhouse/) | hr | 18 | API token | [servers/greenhouse/](servers/greenhouse/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
