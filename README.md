@@ -1896,6 +1896,8 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [SumUp](servers/sumup/) | payments | 22 | API token | [servers/sumup/](servers/sumup/) |
 | [Emitti](servers/emitti/) | tax | 13 | API token | [servers/emitti/](servers/emitti/) |
 | [Greenhouse](servers/greenhouse/) | hr | 18 | API token | [servers/greenhouse/](servers/greenhouse/) |
+| [Cloudsmith](servers/cloudsmith/) | dev-infra | 20 | API token | [servers/cloudsmith/](servers/cloudsmith/) |
+| [Partnero](servers/partnero/) | marketing | 24 | API token | [servers/partnero/](servers/partnero/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
