@@ -162,7 +162,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Bloomerang](servers/bloomerang/) | fundraising | 24 | API token | [servers/bloomerang/](servers/bloomerang/) |
 | [Together AI](servers/together-ai/) | ai-infra | 27 | API token | [servers/together-ai/](servers/together-ai/) |
 | [Eventbrite](servers/eventbrite/) | ecommerce | 32 | API token | [servers/eventbrite/](servers/eventbrite/) |
-| [Less Annoying CRM](servers/less-annoying-crm/) | crm | 27 | API token | [servers/less-annoying-crm/](servers/less-annoying-crm/) |
+| [Less Annoying CRM](servers/less-annoying-crm/) | crm | 28 | API token | [servers/less-annoying-crm/](servers/less-annoying-crm/) |
 | [Workiz](servers/workiz/) | productivity | 23 | API token | [servers/workiz/](servers/workiz/) |
 | [Depot](servers/depot/) | devops | 28 | API token | [servers/depot/](servers/depot/) |
 | [Mindbody](servers/mindbody/) | calendar | 24 | API token | [servers/mindbody/](servers/mindbody/) |
@@ -1878,7 +1878,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Planday](servers/planday/) | scheduling | 21 | API token | [servers/planday/](servers/planday/) |
 | [Xubio](servers/xubio/) | accounting | 30 | API token | [servers/xubio/](servers/xubio/) |
 | [Cflow](servers/cflow/) | business-operations | 19 | API token | [servers/cflow/](servers/cflow/) |
-| [Expensify](servers/expensify/) | Finance | 9 | API token | [servers/expensify/](servers/expensify/) |
+| [Expensify](servers/expensify/) | Finance | 10 | API token | [servers/expensify/](servers/expensify/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

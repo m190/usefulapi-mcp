@@ -37,7 +37,8 @@ On first connect you provide a **partnerUserID** and a **partnerUserSecret** (cr
 | `expensify_get_policies` | read | Get policies |
 | `expensify_export_reports` | read | Export reports |
 | `expensify_download_export` | read | Download export file |
-| `expensify_create_expense` | **write** | Create expenses |
+| `expensify_create_expense` | **write** | Create an expense |
+| `expensify_create_expenses` | **write** | Create expenses in bulk |
 | `expensify_usage_status` | meta | Usage status (free-tier meter) |
 | `expensify_request_feature` | meta | Request a missing feature |
 | `expensify_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
