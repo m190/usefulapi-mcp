@@ -1,37 +1,39 @@
 ---
 title: Find HDPhotoHub clients with a balance due in Cursor
-description: Ask Cursor, Claude or ChatGPT to read your HDPhotoHub clients and their orders and list each order with a balance due, grouped by client.
+description: Ask Cursor, Claude or ChatGPT to read your HDPhotoHub orders and list each order with a balance due, grouped by client, with the property address.
 date: 2026-12-16
 products: hdphotohub
 ---
-You can ask Cursor, Claude or ChatGPT which of your HDPhotoHub clients have orders with a balance due. The AI reads your clients, reads the orders of each client, and lists the orders that still have a balance due, grouped by client. When HDPhotoHub has them, it adds the property address and the invoice link. Add `https://hdphotohub.usefulapi.io/mcp` as an MCP server, then ask in plain words.
+You can ask Cursor, Claude or ChatGPT which of your HDPhotoHub clients have orders with a balance due. The AI searches your orders, keeps the orders that are not paid in full, and lists them grouped by client, with the property address and the amount due. Add `https://hdphotohub.usefulapi.io/mcp` as an MCP server, then ask in plain words.
 
 ## Which prompt do I start with?
 
-> List my HDPhotoHub orders with a balance due, grouped by client, with the address, the invoice link and the total due per client.
+> List my HDPhotoHub orders with a balance due, grouped by client, with the address and the total due per client.
 
-You can also name one client by email or name. You can name a group, such as a brokerage: the AI then finds the group with `hdphotohub_list_groups` and keeps the users that HDPhotoHub links to that group. You can ask for orders from a date range: the order tool has no date filter, so the AI reads the orders and filters them by their date itself.
+You can also name one client, a date range (for example, orders created last month) or a group, such as a brokerage. The AI finds a group with `hdphotohub_list_groups` and passes its id to the order search.
 
 ## What does the AI do, step by step?
 
-1. It reads your users with `hdphotohub_list_users`. One call gives one page of 25 users by default and at most 200. The reply gives the total, and a next offset when there are more users. The AI calls again until it has read every page. Users can have a type: client, team member, group admin or assistant. The AI keeps the clients, and it also keeps group admins if you ask. If a user has no type, it lists that user separately and does not drop the user. If you name a client, it searches by email or name and checks that the match is the right person.
-2. For each client, it reads the orders with `hdphotohub_list_orders` and the client's user id. One call gives one page of 50 orders by default and at most 200, with a next offset when there are more. The AI reads every page for each client. HDPhotoHub has answered an order list without a site or a user filter with an error, so the AI asks for the orders of one client at a time. If HDPhotoHub answers with "not found" for a client, the AI checks the user id. If the id is correct, it says that it could not read the orders of that client, and it does not count the client as paid.
-3. Each order can have a date, a site id, a subtotal, the tax, a total, a balance due, the payments and an invoice link. The AI keeps the orders with a balance due above zero. It uses the balance due of the order, not the total, because part of an order can already be paid. If an order has no balance due or no invoice link in the list, the AI opens it with `hdphotohub_get_order`. If the balance is still unknown, it lists the order separately and says that the totals are not complete. It adds up the balance due for each client. The orders have no currency field, so the AI does not add a currency.
-4. To show the address of each order, it reads the client's sites with `hdphotohub_list_sites` and the user id, and matches each order to its site id. One call gives 10 sites by default and at most 200, with a next offset. If HDPhotoHub sends the list slowly, a page can come back early with an unknown total, and the AI uses the next offset to continue. A list with a user filter is much faster than a list of all sites, which can take more than a minute on a large account. If a site id does not match, the AI opens that site with `hdphotohub_get_site`. If there is still no address, it says so.
-5. If you ask about one order, it opens it with `hdphotohub_get_order` to read the tasks, the taxes, the payments and the invoice link.
+1. It searches the orders with `hdphotohub_list_orders` and its unpaid-only filter. Each row has the order id, the client name and id, the site id, the property address, the tasks and `unpaid`, the amount still due. One call gives one page of 25 orders by default and at most 100, and a next offset when there are more. The AI calls again with the next offset until no next offset comes back. The order search has no total count.
+2. With that filter, the server filters the rows after HDPhotoHub sends a page. So a page can hold fewer rows than the page size, or none, while a next offset still comes back. The AI follows the next offset to the end and does not stop at a short page.
+3. It adds up `unpaid` for each client. The orders have no currency field, so the AI does not add a currency. For a date range, it passes the first and the last creation date. For one client, it passes the client's id: the server then searches by the client's name and keeps the rows of that client.
+4. To check the total per client, it can read your clients with `hdphotohub_list_users`. Each client row has the client's balance due and account funds. A client's balance can differ from the sum of the open orders when the client has account funds or manual transactions. `hdphotohub_list_user_transactions` shows the client's ledger with running balances.
+5. If you ask about one order, it opens it with `hdphotohub_get_order` to read the tasks, the taxes, the payments, the totals and `unpaid`. The HDPhotoHub API gives no invoice link.
 
-If a reply is too large for the result size limit, the server shortens it and adds a note. The AI should then read the same offset again with a smaller page size, so that it does not skip rows. With many clients, the AI makes at least one order call for each client. To check fewer clients, name them, or name a group. HDPhotoHub data calls that succeed count toward your plan. The server tries to refund a failed call.
+The order search needs an API token that acts as the business owner, or as a user with the Order Management key. With another token, HDPhotoHub refuses the order search, and the AI tells you so. If a reply is too large for the result size limit, the server shortens it and adds a note. The AI should then read the same offset again with a smaller page size, so that it does not skip rows. HDPhotoHub data calls that succeed count toward your plan. The server tries to refund a failed call.
 
 ## Can it change orders or payments in HDPhotoHub?
 
-No. No tool changes an order or an invoice, takes a payment or gives a refund. `hdphotohub_list_user_transactions` only reads the transactions of a user. The balance check above uses read tools only.
+No. No tool changes an order or an invoice, takes a payment or gives a refund. The balance check above uses read tools only.
 
-The server has six tools that write HDPhotoHub data. `hdphotohub_create_site` adds a property site for a user, and `hdphotohub_update_site` changes the fields of a site. `hdphotohub_set_site_status` sets a site to active, inactive or archived. `hdphotohub_set_site_media_order` sets the order of the media on a site, and `hdphotohub_update_media` changes one media item. `hdphotohub_upsert_user` adds a user or changes one. These tools act when they are called; they do not enforce a separate preview step. If you choose **Read only** when you connect, the server hides these six tools on that connection and refuses calls to them. Your AI client can ask you to approve each tool call; this depends on the client and its settings.
+The server has four tools that write HDPhotoHub data. `hdphotohub_update_site` changes the fields of a site, such as the list price or the banner. `hdphotohub_set_site_status` sets the status of a site. `hdphotohub_update_media` changes one media item, for example to hide it or to mark it as highlighted. `hdphotohub_upsert_user` adds a client or changes one. These tools act when they are called; they do not enforce a separate preview step. If you choose **Read only** when you connect, the server hides these four tools on that connection and refuses calls to them. Your AI client can ask you to approve each tool call; this depends on the client and its settings.
 
 The UsefulAPI account tools are separate. `hdphotohub_usage_status` shows your usage and plan. `hdphotohub_upgrade` gives plan options or a payment link; a change from Pro to Pro+ requires confirmation. `hdphotohub_cancel_subscription` also requires confirmation and ends the subscription at the end of the current period. `hdphotohub_request_feature` sends us a feature request. These tools do not change HDPhotoHub data.
 
 ## What do I need?
 
-An HDPhotoHub business API key. You find it in HDPhotoHub under **Business**, **Webhooks & API**. When you connect, you paste the key and choose **Full access** or **Read only**.
+An HDPhotoHub API token. You make one in HDPhotoHub under **Business Tools**, **API & Webhooks**, **API Tokens**, **Create Token**. A token acts as one user: pick the owner to see every order. When you connect, you paste the token and choose **Full access** or **Read only**.
+
+Did you connect before December 2026 with an HDPhotoHub business API key? HDPhotoHub is retiring that older API. Make an API token, connect again, and paste the old key in the optional second field. Your plan and usage then move to the new connection.
 
 See the [HDPhotoHub setup steps](/hdphotohub/) for Cursor, Claude, ChatGPT and other MCP clients.
