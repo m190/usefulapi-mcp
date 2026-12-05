@@ -565,7 +565,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Gladly](servers/gladly/) | support | 20 | API token | [servers/gladly/](servers/gladly/) |
 | [TextUs](servers/textus/) | messaging | 28 | API token | [servers/textus/](servers/textus/) |
 | [DoorLoop](servers/doorloop/) | property-management | 25 | API token | [servers/doorloop/](servers/doorloop/) |
-| [HDPhotoHub](servers/hdphotohub/) | real-estate | 24 | API token | [servers/hdphotohub/](servers/hdphotohub/) |
+| [HDPhotoHub](servers/hdphotohub/) | real-estate | 20 | API token | [servers/hdphotohub/](servers/hdphotohub/) |
 | [ThinkReservations](servers/thinkreservations/) | property-management | 15 | API token | [servers/thinkreservations/](servers/thinkreservations/) |
 | [Gripp](servers/gripp/) | project-management | 18 | API token | [servers/gripp/](servers/gripp/) |
 | [Universe](servers/universe/) | ecommerce | 13 | OAuth | [servers/universe/](servers/universe/) |

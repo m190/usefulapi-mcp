@@ -34,9 +34,9 @@ On first connect you paste your HDPhotoHub **business API key** (Business → We
 | Tool | Type | What it does |
 |------|------|--------------|
 | `hdphotohub_get_brand` | read | Get brand |
-| `hdphotohub_list_users` | read | List users |
-| `hdphotohub_get_user` | read | Get a user |
-| `hdphotohub_list_user_transactions` | read | List user transactions |
+| `hdphotohub_list_users` | read | List clients |
+| `hdphotohub_get_user` | read | Get a client |
+| `hdphotohub_list_user_transactions` | read | Client ledger |
 | `hdphotohub_list_sites` | read | List sites |
 | `hdphotohub_get_site` | read | Get a site |
 | `hdphotohub_get_media` | read | Get a media item |
@@ -44,15 +44,11 @@ On first connect you paste your HDPhotoHub **business API key** (Business → We
 | `hdphotohub_get_order` | read | Get an order |
 | `hdphotohub_list_groups` | read | List groups |
 | `hdphotohub_get_group` | read | Get a group |
-| `hdphotohub_list_webhooks` | read | List webhooks |
-| `hdphotohub_get_webhook` | read | Get a webhook |
-| `hdphotohub_list_webhook_events` | read | List webhook events |
-| `hdphotohub_create_site` | **write** | Create a site |
+| `hdphotohub_list_team_members` | read | List team members |
 | `hdphotohub_update_site` | **write** | Update a site |
 | `hdphotohub_set_site_status` | **write** | Set site status |
-| `hdphotohub_set_site_media_order` | **write** | Set media order |
 | `hdphotohub_update_media` | **write** | Update a media item |
-| `hdphotohub_upsert_user` | **write** | Create or update a user |
+| `hdphotohub_upsert_user` | **write** | Create or update a client |
 | `hdphotohub_usage_status` | meta | Usage status (free-tier meter) |
 | `hdphotohub_request_feature` | meta | Request a missing feature |
 | `hdphotohub_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
