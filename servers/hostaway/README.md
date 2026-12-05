@@ -56,6 +56,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `hostaway_create_reservation` | **write** | Create a reservation |
 | `hostaway_update_reservation` | **write** | Update a reservation |
 | `hostaway_update_calendar` | **write** | Update listing calendar |
+| `hostaway_bulk_update_calendar` | **write** | Update many listing calendars |
 | `hostaway_update_listing` | **write** | Update listing details |
 | `hostaway_send_message` | **write** | Send a guest message |
 | `hostaway_create_task` | **write** | Create a task |
