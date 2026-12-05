@@ -49,6 +49,8 @@ On first connect you provide a **SalesPlay personal access token** (Back Office 
 | `salesplay_list_suppliers` | read | List suppliers |
 | `salesplay_list_receipts` | read | List receipts |
 | `salesplay_list_void_receipts` | read | List voided receipts |
+| `salesplay_list_credit_notes` | read | List credit notes and refunds |
+| `salesplay_list_orders` | read | List orders |
 | `salesplay_list_online_order_status` | read | List online order status |
 | `salesplay_list_shifts` | read | List shifts |
 | `salesplay_list_inventory` | read | List inventory levels |
