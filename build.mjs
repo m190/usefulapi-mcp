@@ -987,8 +987,8 @@ function pricingPage() {
 ${saving ? `<fieldset class="switch"><legend class="sr">Billing period</legend><input type="radio" name="billing" id="bill-m" class="bill"><label for="bill-m">Monthly</label><input type="radio" name="billing" id="bill-y" class="bill" checked><label for="bill-y">Yearly <span class="save">${savingText}</span></label></fieldset>
 ` : ""}<div class="plans">
 ${plan(esc(ft.plan), ft, ["All tools of the server", "No card. Sign in and start."], ctaFree)}
-${plan(esc(pt.plan), pt, ["All tools of the server", "For regular use of one server", "Cancel at any time"], ctaPaid(esc(pt.plan)), " pick", "Recommended")}
-${plan(esc(plus.plan), plus, ["Everything in Pro", "For automations and heavy use", ...(max ? [`${aa} (some servers): actions that a person confirms one by one`] : [])], ctaPaid(esc(plus.plan)), "", "For automations")}
+${plan(esc(pt.plan), pt, ["All tools of the server", "For regular use of one server", "Email support: first reply target of 2 business days", "Cancel at any time"], ctaPaid(esc(pt.plan)), " pick", "Recommended")}
+${plan(esc(plus.plan), plus, ["Everything in Pro", "For automations and heavy use", `<a href="#support">Priority support</a>: first reply target of 1 business day. Feature requests that you email to support go first`, ...(max ? [`${aa} (some servers): actions that a person confirms one by one`] : [])], ctaPaid(esc(plus.plan)), "", "For automations")}
 ${max ? plan(esc(max.plan), max, [`Everything in ${esc(plus.plan)}`, "For unattended actions and very heavy use", `${aa} (some servers): actions without a person, within your limits`], ctaPaid(esc(max.plan)), "", "For AI agents") + "\n" : ""}</div>
 <p class="plans-note">Prices are in USD for one server. VAT can be added where it applies.</p>
 <h2 id="subscribe">How to subscribe</h2>
@@ -1008,6 +1008,7 @@ ${max ? plan(esc(max.plan), max, [`Everything in ${esc(plus.plan)}`, "For unatte
 <li><strong>Change to a higher plan.</strong> If you have paid Pro, ask for Pro+${max ? " or Max; with Pro+, ask for Max" : ""}. A Stripe page shows the exact charge before you confirm. The change keeps your billing interval and charges the price difference for the rest of the period at once.</li>
 <li><strong>Cancel at any time.</strong> Run the server's cancel tool, for example <code>${esc(cancel)}</code>, or email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a> from the address that you paid with. Your plan continues to the end of the paid period. We do not refund partial periods, except where the law requires it.</li>
 ${usage ? `<li><strong>Usage.</strong> Run the server's usage tool, for example <code>${esc(usage)}</code>, to see how many calls you used this month.</li>\n` : ""}<li><strong>Currency and tax.</strong> Prices are in USD. VAT can be added where it applies.</li>
+<li id="support"><strong>Support.</strong> Email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>. On a paid plan, write from the address that you paid with. First reply target: Pro+${max ? " and Max" : ""} 1 business day, Pro 2 business days, Free no target. Feature requests that Pro+${max ? " and Max" : ""} customers send to this address go first in the queue. Business days are Monday to Friday, Prague time, without Czech public holidays. These are targets, not guarantees.</li>
 </ul>
 ${max ? `<h2 id="autonomous-access">Autonomous access</h2>
 <p>Some servers (at first <a href="/edesk/">eDesk</a>) can do risky actions, such as a reply to a customer, only as the action settings of your vendor account allow. You connect with Autonomous access and set each action on a settings page:</p>

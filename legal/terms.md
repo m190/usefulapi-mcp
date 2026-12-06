@@ -3,7 +3,7 @@
 
 # Terms of Service
 
-**Effective date:** 16 July 2026 · **Last updated:** 4 December 2026
+**Effective date:** 16 July 2026 · **Last updated:** 6 December 2026
 **Operator:** Alexandr Maximov, IČO 88788814, Jeseniova 1196, 130 00 Prague, Czech Republic
 ("UsefulAPI", "we", "us").
 
@@ -146,6 +146,13 @@ personal data, our [Data Processing Agreement](/dpa/) applies and forms part of 
   from the address you paid with. Cancellation takes effect at the end of the paid period: Pro
   continues until then, and running `<product>_upgrade` before then undoes the cancellation. Except
   where required by law, payments are **non-refundable** and we do not provide partial-period refunds.
+- **Support:** email **support@usefulapi.io**; on a paid plan, write from the address you paid with. Our target for the first
+  reply is **1 business day** on Pro+ and Max and **2 business days** on Pro; Free has no reply target.
+  Feature requests that Pro+ and Max customers send to this address go first in our queue, but we do not
+  promise to build a requested feature or a delivery date. Business days are Monday to Friday, Prague
+  time, without Czech public holidays. Reply targets are goals, not guarantees. A missed reply target
+  does not by itself give a right to a refund, credit or damages; sections 7 and 8 apply. Mandatory
+  rights and remedies under applicable law are not affected.
 - Prices are shown in **USD**; your bank may apply currency conversion. Applicable **VAT** may be
   added.
 - Prices and limits may change; we will give reasonable notice of changes affecting your plan.
