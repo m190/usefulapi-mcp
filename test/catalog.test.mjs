@@ -385,3 +385,10 @@ test("prices come from prices.json only: manifest rows carry no amounts, and wit
   const servers = withPrices(structuredClone(m.servers.slice(0, 3)), { pro_monthly: 1250, pro_yearly: 15010, plus_monthly: 4500, plus_yearly: 39000 });
   const { pt, plus, ft } = sharedPlans(servers);
   assert.deepEqual([pt.monthly, pt.yearly, plus.monthly, plus.yearly, ft.monthly], ["$12.50", "$150.10", "$45", "$390", "$0"]);});
+
+test("a renamed group's old /category/ page 301-redirects to the new page", () => {
+  const redirects = read("_redirects");
+  assert.ok(redirects.includes("/category/documents-and-delivery/ /category/documents-and-e-signature/ 301\n"));
+  assert.ok(index.groups.some((g) => g.url === "/category/documents-and-e-signature/"));
+  assert.ok(!index.groups.some((g) => g.name === "Other"));
+});

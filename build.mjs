@@ -753,42 +753,47 @@ ${jsonLd(ld)}
 // ---- Catalog groups: shared by category pages, the directory and its compact search index. ----
 const GROUP_ORDER = [
   "Payments & Billing", "Fintech", "Accounting & Tax",
-  "Commerce & Memberships", "Messaging & Communication", "CRM & Sales",
-  "Real Estate", "Customer Support", "Scheduling",
-  "HR & Workforce", "Developer Tools & Infrastructure", "Observability",
-  "Project Management", "Documents & Delivery", "Business Operations",
+  "Commerce & Memberships", "Marketing", "Messaging & Communication", "CRM & Sales",
+  "Real Estate", "Vacation Rentals & Hotels", "Field Service & Repair", "Customer Support", "Scheduling",
+  "HR & Workforce", "Legal", "Developer Tools & Infrastructure", "Observability",
+  "Project Management", "Documents & E-signature", "Shipping & Logistics", "Business Operations",
   "AI", "Healthcare", "Education & Childcare",
   "Data & Analytics", "Media"
 ];
+// Old group names whose /category/ page moved: build.mjs writes a 301 to the new page.
+const GROUP_RENAMES = { "Documents & Delivery": "Documents & E-signature" };
 const CAT_GROUP = {
   "billing": "Payments & Billing", "payments": "Payments & Billing", "usage-metering": "Payments & Billing",
   "fintech": "Fintech", "payment-operations": "Fintech", "financial-data": "Fintech",
   "fraud-detection": "Fintech",
   "tax": "Accounting & Tax", "accounting": "Accounting & Tax", "accounting-practice": "Accounting & Tax",
-  "Finance": "Fintech",
+  "expenses": "Accounting & Tax",
   "ecommerce": "Commerce & Memberships", "membership": "Commerce & Memberships", "fundraising": "Commerce & Memberships",
   "commerce": "Commerce & Memberships", "digital-commerce": "Commerce & Memberships", "retail": "Commerce & Memberships",
-  "Food & Beverage": "Business Operations",
+  "marketing": "Marketing", "email-marketing": "Marketing",
   "email": "Messaging & Communication", "chat": "Messaging & Communication", "notifications": "Messaging & Communication",
-  "communications": "Messaging & Communication", "marketing": "Messaging & Communication", "messaging": "Messaging & Communication",
-  "email-validation": "Messaging & Communication", "email-marketing": "Messaging & Communication",
+  "communications": "Messaging & Communication", "messaging": "Messaging & Communication",
+  "email-validation": "Messaging & Communication",
   "crm": "CRM & Sales",
   "real-estate": "Real Estate", "property-management": "Real Estate", "real-estate-transactions": "Real Estate",
+  "vacation-rental": "Vacation Rentals & Hotels",
+  "field-service": "Field Service & Repair", "maintenance": "Field Service & Repair", "repair-shop": "Field Service & Repair",
   "support": "Customer Support",
   "calendar": "Scheduling", "scheduling": "Scheduling", "sports": "Scheduling",
-  "hr": "HR & Workforce", "time-tracking": "HR & Workforce",
+  "hr": "HR & Workforce", "time-tracking": "HR & Workforce", "recruiting": "HR & Workforce", "shift-scheduling": "HR & Workforce",
+  "legal": "Legal",
   "devops": "Developer Tools & Infrastructure", "dns": "Developer Tools & Infrastructure", "paas": "Developer Tools & Infrastructure",
   "feature-flags": "Developer Tools & Infrastructure", "localization": "Developer Tools & Infrastructure", "realtime": "Developer Tools & Infrastructure",
   "maps": "Developer Tools & Infrastructure", "no-code-database": "Developer Tools & Infrastructure", "devtools": "Developer Tools & Infrastructure",
-  "dev-infra": "Developer Tools & Infrastructure", "cloud": "Developer Tools & Infrastructure", "security": "Developer Tools & Infrastructure",
+  "cloud": "Developer Tools & Infrastructure", "security": "Developer Tools & Infrastructure",
   "observability": "Observability", "monitoring": "Observability",
   "project-management": "Project Management",
-  "documents": "Documents & Delivery", "esignature": "Documents & Delivery", "direct-mail": "Documents & Delivery",
-  "shipping": "Documents & Delivery", "knowledge-base": "Documents & Delivery", "e-sign": "Documents & Delivery",
-  "logistics": "Documents & Delivery",
+  "documents": "Documents & E-signature", "esignature": "Documents & E-signature", "direct-mail": "Documents & E-signature",
+  "knowledge-base": "Documents & E-signature",
+  "shipping": "Shipping & Logistics", "logistics": "Shipping & Logistics",
   "productivity": "Business Operations", "business-operations": "Business Operations", "rental": "Business Operations",
-  "inventory": "Business Operations", "winery-production": "Business Operations", "forms": "Business Operations",
-  "forms-surveys": "Business Operations",
+  "inventory": "Business Operations", "winery-production": "Business Operations", "forms-surveys": "Business Operations",
+  "food-beverage": "Business Operations",
   "ai-infra": "AI", "image-generation": "AI", "speech-to-text": "AI",
   "document-ai": "AI",
   "healthcare": "Healthcare", "health-data": "Healthcare",
@@ -797,6 +802,8 @@ const CAT_GROUP = {
   "image-cdn": "Media", "video-hosting": "Media"
 };
 const groupOf = (s) => CAT_GROUP[s.category] || "Other";
+const unmapped = [...new Set(manifest.servers.filter((s) => !Object.hasOwn(CAT_GROUP, s.category) || !GROUP_ORDER.includes(CAT_GROUP[s.category])).map((s) => s.category))];
+if (unmapped.length) throw new Error(`Categories without a browse group (add them to CAT_GROUP): ${unmapped.join(", ")}`);
 const groupsPresent = GROUP_ORDER.concat(["Other"]).filter((g) => manifest.servers.some((s) => groupOf(s) === g));
 const groups = groupsPresent.map((name) => ({ name, count: manifest.servers.filter((s) => groupOf(s) === name).length, url: categoryPath(name) }));
 // Search uses deduplicated tool-name/title words, not full tool descriptions or the 9 MB manifest.
@@ -1312,7 +1319,8 @@ for (const f of htmlFiles(outDir)) {
   writeFileSync(f, html.replace("</head>", () => `${SOURCE_TAG}</head>`));
 }
 writeFileSync(`${outDir}/_src.txt`, "ok\n");
-writeFileSync(`${outDir}/_redirects`, `/_src/* /_src.txt 200\n` + POSTS.flatMap(p => p.aliases.flatMap(alias => [`${alias} ${postPath(p)} 301`, `${alias.slice(0, -1)} ${postPath(p)} 301`])).join("\n") + "\n");
+writeFileSync(`${outDir}/_redirects`, `/_src/* /_src.txt 200\n` +
+  Object.entries(GROUP_RENAMES).map(([from, to]) => `${categoryPath(from)} ${categoryPath(to)} 301\n${categoryPath(from).slice(0, -1)} ${categoryPath(to)} 301\n`).join("") + POSTS.flatMap(p => p.aliases.flatMap(alias => [`${alias} ${postPath(p)} 301`, `${alias.slice(0, -1)} ${postPath(p)} 301`])).join("\n") + "\n");
 // /_build.json: the commit this site was built from. indexnow.mjs --after-push waits for it before it tells search
 // engines about changed pages, so they never fetch the old page. `time` = the commit's committer time (Unix seconds),
 // so a waiter can tell that a later commit is live without git.
