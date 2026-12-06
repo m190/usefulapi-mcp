@@ -310907,6 +310907,161 @@
         "Find the participant with ticket number 12345 and tell me whether they checked in.",
         "Show the sessions and sectors of this event's presentations."
       ]
+    },
+    {
+      "slug": "basecamp",
+      "name": "Basecamp",
+      "category": "project-management",
+      "description": "Read projects, to-dos and comments, and create or complete to-dos in Basecamp.",
+      "endpoint": "https://basecamp.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.1.0",
+      "login": {
+        "kind": "upstream",
+        "fields": [],
+        "hint": "This server reads your projects, to-dos, comments and people, and can create to-dos and comments and complete or reopen to-dos when you ask it to. You can revoke access any time in your Basecamp account settings."
+      },
+      "tools": [
+        {
+          "name": "basecamp_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List the active Basecamp projects this user can see, newest first. Each project has an id, name, description and its dock (tools such as the to-do set). Basecamp API: GET /projects.json."
+        },
+        {
+          "name": "basecamp_get_project",
+          "type": "read",
+          "title": "Get a project",
+          "description": "Get one project by id, with its dock (the ids of its tools). Basecamp API: GET /projects/{id}.json."
+        },
+        {
+          "name": "basecamp_list_todolists",
+          "type": "read",
+          "title": "List to-do lists in a project",
+          "description": "List the active to-do lists in a project. The server reads the project's to-do set first. Basecamp API: GET /projects/{id}.json, then GET /todosets/{id}/todolists.json."
+        },
+        {
+          "name": "basecamp_get_todolist",
+          "type": "read",
+          "title": "Get a to-do list",
+          "description": "Get one to-do list by id, with its name, description and counts. Basecamp API: GET /todolists/{id}.json."
+        },
+        {
+          "name": "basecamp_list_todos",
+          "type": "read",
+          "title": "List to-dos in a to-do list",
+          "description": "List the active to-dos in a to-do list: content, assignees, due date and completion state. Basecamp API: GET /todolists/{id}/todos.json."
+        },
+        {
+          "name": "basecamp_get_todo",
+          "type": "read",
+          "title": "Get a to-do",
+          "description": "Get one to-do by id: content, description (HTML), assignees, due and start dates, completion, and the to-do list it is in. Basecamp API: GET /todos/{id}.json."
+        },
+        {
+          "name": "basecamp_list_comments",
+          "type": "read",
+          "title": "List comments on a recording",
+          "description": "List the comments on a recording (a to-do, message, document or other item) by its id. Basecamp API: GET /recordings/{id}/comments.json."
+        },
+        {
+          "name": "basecamp_search",
+          "type": "read",
+          "title": "Search Basecamp",
+          "description": "Search recordings (to-dos, messages, documents, comments and more) by text, optionally in some projects or within a recent time range. Basecamp API: GET /search.json."
+        },
+        {
+          "name": "basecamp_list_people",
+          "type": "read",
+          "title": "List people",
+          "description": "List the people this user can see in the Basecamp account: id, name, email (where shown) and role flags. Basecamp API: GET /people.json."
+        },
+        {
+          "name": "basecamp_get_my_profile",
+          "type": "read",
+          "title": "Get my profile",
+          "description": "Get the signed-in person's own profile: id, name, email address and time zone. Basecamp API: GET /my/profile.json."
+        },
+        {
+          "name": "basecamp_list_my_assignments",
+          "type": "read",
+          "title": "List my assignments",
+          "description": "List the signed-in person's active assignments (to-dos and cards assigned to them), grouped into priorities (Up Next) and the rest. Basecamp API: GET /my/assignments.json."
+        },
+        {
+          "name": "basecamp_create_todo",
+          "type": "write",
+          "title": "Create a to-do",
+          "description": "Create a to-do at the end of a to-do list. Optional: HTML description, assignees, due and start dates. Assignees are notified only when notify is true. Basecamp API: POST /todolists/{id}/todos.json."
+        },
+        {
+          "name": "basecamp_complete_todo",
+          "type": "write",
+          "title": "Complete a to-do",
+          "description": "Mark a to-do as completed. Completing an already completed to-do changes nothing. Basecamp API: POST /todos/{id}/completion.json."
+        },
+        {
+          "name": "basecamp_uncomplete_todo",
+          "type": "write",
+          "title": "Reopen a to-do",
+          "description": "Mark a completed to-do as open again. Basecamp API: DELETE /todos/{id}/completion.json."
+        },
+        {
+          "name": "basecamp_create_comment",
+          "type": "write",
+          "title": "Add a comment",
+          "description": "Post a comment on a recording (to-do, message, document and more). All people subscribed to the recording are notified. Basecamp API: POST /recordings/{id}/comments.json."
+        },
+        {
+          "name": "basecamp_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "basecamp_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Basecamp tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "basecamp_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Basecamp (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "basecamp_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Basecamp subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run basecamp_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which to-dos are assigned to me, and which are due this week?",
+        "Show the open to-do lists in our Website project.",
+        "Create a to-do called 'Check the invoice' in the Finance list, due on Friday.",
+        "Search Basecamp for messages about the launch from the last 7 days."
+      ]
     }
   ]
 }

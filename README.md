@@ -1910,6 +1910,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Lekker Accounting](servers/lekker-accounting/) | accounting | 21 | API token | [servers/lekker-accounting/](servers/lekker-accounting/) |
 | [ready2order](servers/ready2order/) | retail | 23 | API token | [servers/ready2order/](servers/ready2order/) |
 | [Sympla](servers/sympla/) | ecommerce | 15 | API token | [servers/sympla/](servers/sympla/) |
+| [Basecamp](servers/basecamp/) | project-management | 19 | OAuth | [servers/basecamp/](servers/basecamp/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
