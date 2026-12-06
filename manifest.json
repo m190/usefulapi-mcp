@@ -310772,6 +310772,141 @@
         "Show the open orders on each table right now.",
         "Set the stock of item number 4711 to 25."
       ]
+    },
+    {
+      "slug": "sympla",
+      "name": "Sympla",
+      "category": "ecommerce",
+      "description": "List events, orders, sessions and participants, and check in attendees in Sympla.",
+      "endpoint": "https://sympla.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.1.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Sympla access token (s_token)"
+          }
+        ],
+        "hint": "Find it in Sympla → **Minha Conta → Integrações**. Your token is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "sympla_list_events",
+          "type": "read",
+          "title": "List events",
+          "description": "List the producer's events with name, dates, venue, publication and cancel status, and public URL. Good first call to find an event id. GET /v1.6.0/events."
+        },
+        {
+          "name": "sympla_get_event",
+          "type": "read",
+          "title": "Get an event",
+          "description": "Get one event by its id hash: name, dates, venue, host, category, publication and cancel status. GET /v1.6.0/events/{eventIdHash}."
+        },
+        {
+          "name": "sympla_list_presentations",
+          "type": "read",
+          "title": "List presentations",
+          "description": "List the sessions (presentations, for example dated shows or time slots) of one event with their dates and sectors. GET /v1.6.0/events/{eventIdHash}/presentations."
+        },
+        {
+          "name": "sympla_get_presentation",
+          "type": "read",
+          "title": "Get a presentation",
+          "description": "Get one presentation (session) of an event by its numeric id, with dates and sectors. GET /v1.6.0/events/{eventIdHash}/presentations/{presentationId}."
+        },
+        {
+          "name": "sympla_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List the orders of one event: buyer, status, dates, totals and discount code. Filter by purchase date or buyer email. GET /v1.6.0/events/{eventIdHash}/orders."
+        },
+        {
+          "name": "sympla_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Get one order of an event by its order key: buyer, status, totals, invoice info and UTM data. GET /v1.6.0/events/{eventIdHash}/orders/{orderSk}."
+        },
+        {
+          "name": "sympla_list_participants",
+          "type": "read",
+          "title": "List participants",
+          "description": "List the participants (ticket holders) of one event: name, email, ticket, presentation, order status and check-in state. GET /v1.6.0/events/{eventIdHash}/participants."
+        },
+        {
+          "name": "sympla_get_participant",
+          "type": "read",
+          "title": "Get a participant",
+          "description": "Get one participant of an event by participant id: name, email, ticket, order, and check-in state. GET /v1.6.0/events/{eventIdHash}/participants/{participantId}."
+        },
+        {
+          "name": "sympla_get_participant_by_ticket",
+          "type": "read",
+          "title": "Find a participant by ticket",
+          "description": "Find one participant of an event by ticket number (the code printed on the ticket): name, email, order, and check-in state. GET /v1.6.0/events/{eventIdHash}/participants/ticketNumber/{ticketNumber}."
+        },
+        {
+          "name": "sympla_check_in_participant",
+          "type": "write",
+          "title": "Check in a participant by ID",
+          "description": "Mark one participant as checked in at the event, by participant id. This changes the event's check-in record and cannot be undone through this API; a second check-in returns HTTP 400. POST /v1.6.0/events/{eventIdHash}/participants/{participantId}/check-in."
+        },
+        {
+          "name": "sympla_check_in_by_ticket",
+          "type": "write",
+          "title": "Check in a participant by ticket",
+          "description": "Mark one participant as checked in at the event, by ticket number. This changes the event's check-in record and cannot be undone through this API; a second check-in returns HTTP 400. POST /v1.6.0/events/{eventIdHash}/participants/ticketNumber/{ticketNumber}/check-in."
+        },
+        {
+          "name": "sympla_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "sympla_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Sympla tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "sympla_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Sympla (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "sympla_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Sympla subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run sympla_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of our events are published, and when do they start?",
+        "How many orders came in for this event in the last 7 days?",
+        "Find the participant with ticket number 12345 and tell me whether they checked in.",
+        "Show the sessions and sectors of this event's presentations."
+      ]
     }
   ]
 }
