@@ -309995,6 +309995,600 @@
         "Which reservations do we have for Saturday, and how many diners are booked?",
         "List the bills from last week at location X, with their totals."
       ]
+    },
+    {
+      "slug": "haravan",
+      "name": "Haravan",
+      "category": "ecommerce",
+      "description": "Read orders, products, customers, stock and collections; adjust stock in Haravan.",
+      "endpoint": "https://haravan.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Haravan private app access token"
+          }
+        ],
+        "hint": "In your Haravan admin, create a **private app** (Settings → Apps → private apps; only the store owner can) and grant it the read permissions you want (orders, products, customers, inventory, locations, shop), plus inventory write only if you want stock changes. Then copy its **access token**. The token is used only to call the Haravan API on your behalf; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "haravan_get_shop",
+          "type": "read",
+          "title": "Get shop",
+          "description": "Get the Haravan store's profile: name, domain, myharavan domain, currency, plan, timezone, contact details. Haravan: GET /com/shop.json."
+        },
+        {
+          "name": "haravan_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List orders (newest first by default; 50 per page max). Filter by status, payment or fulfillment state and by created/updated/processed date. Haravan: GET /com/orders.json."
+        },
+        {
+          "name": "haravan_get_order",
+          "type": "read",
+          "title": "Get order",
+          "description": "Get one order with its line items, customer, addresses, payments, shipping and fulfillments. Haravan: GET /com/orders/{id}.json."
+        },
+        {
+          "name": "haravan_count_orders",
+          "type": "read",
+          "title": "Count orders",
+          "description": "Count orders, optionally by status (cheap way to answer 'how many'). Haravan: GET /com/orders/count.json."
+        },
+        {
+          "name": "haravan_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products with their variants, options and images. Filter by vendor, type, collection, handle, SKU, barcode or dates. Haravan: GET /com/products.json."
+        },
+        {
+          "name": "haravan_get_product",
+          "type": "read",
+          "title": "Get product",
+          "description": "Get one product with all variants, options and images. Haravan: GET /com/products/{id}.json."
+        },
+        {
+          "name": "haravan_count_products",
+          "type": "read",
+          "title": "Count products",
+          "description": "Count all products. Haravan: GET /com/products/count.json."
+        },
+        {
+          "name": "haravan_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers (contact details, order counts, total spent, tags, addresses). Contains personal data. Haravan: GET /com/customers.json."
+        },
+        {
+          "name": "haravan_search_customers",
+          "type": "read",
+          "title": "Search customers",
+          "description": "Search customers by text (name, email, phone); default sort is most recent order first. Contains personal data. Haravan: GET /com/customers/search.json."
+        },
+        {
+          "name": "haravan_get_customer",
+          "type": "read",
+          "title": "Get customer",
+          "description": "Get one customer with addresses, tags, order count and total spent. Contains personal data. Haravan: GET /com/customers/{id}.json."
+        },
+        {
+          "name": "haravan_count_customers",
+          "type": "read",
+          "title": "Count customers",
+          "description": "Count customers. Haravan: GET /com/customers/count.json."
+        },
+        {
+          "name": "haravan_list_locations",
+          "type": "read",
+          "title": "List locations",
+          "description": "List the store's inventory locations (warehouses/stores). Use the ids with the inventory tools. Haravan: GET /com/locations.json."
+        },
+        {
+          "name": "haravan_get_location",
+          "type": "read",
+          "title": "Get location",
+          "description": "Get one inventory location. Haravan: GET /com/locations/{id}.json."
+        },
+        {
+          "name": "haravan_list_inventory_balances",
+          "type": "read",
+          "title": "List inventory balances",
+          "description": "Stock balances (on hand, available, committed, incoming) per variant per location. Needs location ids (haravan_list_locations) and variant ids (from haravan_get_product). Haravan: GET /com/inventory_locations.json."
+        },
+        {
+          "name": "haravan_list_inventory_adjustments",
+          "type": "read",
+          "title": "List inventory adjustments",
+          "description": "List stock adjustment documents (adjust/set history), optionally for one location. Haravan: GET /com/inventories/adjustments.json."
+        },
+        {
+          "name": "haravan_adjust_inventory",
+          "type": "write",
+          "title": "Adjust or set inventory",
+          "description": "WRITE: change stock at one location. type 'adjust' ADDS the (non-zero, may be negative) quantity to the current stock; type 'set' REPLACES the stock with the quantity. Creates an inventory adjustment document that cannot be undone except by another adjustment. Confirm the location, variants and quantities with the user first. Haravan: POST /com/inventories/adjustorset.json."
+        },
+        {
+          "name": "haravan_list_custom_collections",
+          "type": "read",
+          "title": "List custom collections",
+          "description": "List custom collections (manually curated product groups). Haravan: GET /com/custom_collections.json."
+        },
+        {
+          "name": "haravan_list_smart_collections",
+          "type": "read",
+          "title": "List smart collections",
+          "description": "List smart collections (rule-based product groups). Haravan: GET /com/smart_collections.json."
+        },
+        {
+          "name": "haravan_list_collects",
+          "type": "read",
+          "title": "List collects",
+          "description": "List collects: the links between products and custom collections. Filter by collection_id or product_id. Haravan: GET /com/collects.json."
+        },
+        {
+          "name": "haravan_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "haravan_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Haravan tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "haravan_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Haravan (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "haravan_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Haravan subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run haravan_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "How many orders came in this week and which are still unshipped?",
+        "Which products have the lowest stock at my main warehouse?",
+        "Find the customer with phone number 0901234567 and show their orders.",
+        "Which collections is product 1045244627 in?"
+      ]
+    },
+    {
+      "slug": "stallion-express",
+      "name": "Stallion Express",
+      "category": "shipping",
+      "description": "Quote rates, buy labels, track parcels and manage orders in Stallion Express.",
+      "endpoint": "https://stallion-express.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Stallion Express API token"
+          },
+          {
+            "label": "Environment"
+          }
+        ],
+        "hint": "Create it in Stallion under **Settings → Integrations → API** and tick only the scopes you need (for example shipments:read, rates:read, tracking:read; add shipments:write and labels:create to let the assistant create shipments and buy labels, which charges your credit balance). The token is used only to call the Stallion Express API on your behalf; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "stallion_list_shipments",
+          "type": "read",
+          "title": "List shipments",
+          "description": "List shipments (newest first) with status (incomplete, ready, processing, in_transit, delivered, voided), tracking number, service, addresses, packages, rate paid and label link. Filter by status, creation date, ship code, tracking number or your order id. Needs scope shipments:read. GET /shipments."
+        },
+        {
+          "name": "stallion_get_shipment",
+          "type": "read",
+          "title": "Get shipment",
+          "description": "One shipment by numeric id or ship code: status, tracking number, addresses, packages, customs items, selected service, rate, tax and total paid, label link (valid 30 minutes). Needs scope shipments:read. GET /shipments/{shipment_id}."
+        },
+        {
+          "name": "stallion_create_shipment",
+          "type": "write",
+          "title": "Create draft shipment",
+          "description": "WRITE: create ONE draft shipment (status incomplete) from a recipient address and packages. It costs nothing and buys no label: use stallion_get_shipment_rates to pick a service, then stallion_buy_label. Needs scope shipments:write. POST /shipments."
+        },
+        {
+          "name": "stallion_void_shipment",
+          "type": "write",
+          "title": "Void shipment",
+          "description": "WRITE: void a shipment so its label can no longer be used (the carrier/Stallion refund rules apply). Fails with a conflict when the shipment is not voidable (for example already in transit). Cannot be undone. Needs scope shipments:void. POST /shipments/{shipment_id}/void."
+        },
+        {
+          "name": "stallion_get_shipment_rates",
+          "type": "read",
+          "title": "Get rates for a shipment",
+          "description": "Quote the carrier services and prices (subtotal, tax, total, currency, estimated delivery days) for an existing shipment. Services that timed out or do not serve the lane are listed in excluded_services. Read-only: nothing is bought. Needs scope rates:read. GET /rates/{shipment_id}."
+        },
+        {
+          "name": "stallion_quote_rates",
+          "type": "read",
+          "title": "Quote rates from shipment details",
+          "description": "Quote carrier services and prices for a recipient address and packages without creating a shipment. Read-only: nothing is created or bought. Needs scope rates:read. POST /rates."
+        },
+        {
+          "name": "stallion_estimate_rates",
+          "type": "read",
+          "title": "Estimate rates from a postal code",
+          "description": "Estimate prices from only the destination country + postal code and the package weight/size: no street address needed (cart or checkout estimates). Read-only: nothing is created or bought. Needs scope rates:read. POST /rates/estimate."
+        },
+        {
+          "name": "stallion_buy_label",
+          "type": "write",
+          "title": "Buy label for a shipment",
+          "description": "WRITE, SPENDS MONEY: buy the label for an existing draft shipment with the chosen service. The price is charged to the account's credit balance immediately; a label can only be undone with stallion_void_shipment while it is still voidable. Get the service from stallion_get_shipment_rates and confirm the price with the user first. Returns the label link (PDF), tracking number and the rate charged. Needs scope labels:create. POST /labels/{shipment_id}."
+        },
+        {
+          "name": "stallion_create_label",
+          "type": "write",
+          "title": "Create shipment and buy label",
+          "description": "WRITE, SPENDS MONEY: create a shipment and buy its label in one step. The price is charged to the account's credit balance immediately. Omitting service buys the cheapest tracked service. Quote with stallion_quote_rates and confirm the price with the user first. Returns the label link (PDF), tracking number and the rate charged. Needs scope labels:create. POST /labels."
+        },
+        {
+          "name": "stallion_get_label",
+          "type": "read",
+          "title": "Get purchased label",
+          "description": "Re-fetch the label of a shipment whose label was already bought: a signed PDF link (valid 30 minutes), tracking number and the rate paid. Nothing is charged. Needs scope labels:create or shipments:read. GET /labels/{shipment_id}."
+        },
+        {
+          "name": "stallion_schedule_pickup",
+          "type": "write",
+          "title": "Schedule carrier pickup",
+          "description": "WRITE: book a carrier pickup for a COURIER shipment (type courier) that already has a purchased label. Availability depends on the carrier, postal code and time of day. Needs scope pickups:write. POST /pickups."
+        },
+        {
+          "name": "stallion_cancel_pickup",
+          "type": "write",
+          "title": "Cancel carrier pickup",
+          "description": "WRITE: cancel a scheduled carrier pickup. Needs scope pickups:write. DELETE /pickups/{pickup_id}."
+        },
+        {
+          "name": "stallion_get_tracking",
+          "type": "read",
+          "title": "Get tracking",
+          "description": "Tracking for a shipment of this account by carrier tracking number or ship code: carrier, service, destination, tracking page link, current status and the events (status, description, location, time). Needs scope tracking:read. GET /tracking/{tracking_number}."
+        },
+        {
+          "name": "stallion_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List imported/pre-shipment orders (awaiting_shipment, shipped, on_hold, voided) with customer, items, weight, value and tags. Filter by status, store, tag, creation date or order number. Needs scope orders:read. GET /orders."
+        },
+        {
+          "name": "stallion_get_order",
+          "type": "read",
+          "title": "Get order",
+          "description": "One order by id: customer, items, weight, value, status, tags and note. Needs scope orders:read. GET /orders/{order_id}."
+        },
+        {
+          "name": "stallion_create_order",
+          "type": "write",
+          "title": "Create order",
+          "description": "WRITE: add a pre-shipment order (it is not shipped and costs nothing). Orders from connected stores arrive on their own; use this for manual orders. Needs scope orders:write. POST /orders."
+        },
+        {
+          "name": "stallion_update_order",
+          "type": "write",
+          "title": "Update order",
+          "description": "WRITE: change fields of an order (partial update: only the fields you pass change; items and tag_ids, when passed, replace the whole list). Needs scope orders:write. PUT /orders/{order_id}."
+        },
+        {
+          "name": "stallion_delete_order",
+          "type": "write",
+          "title": "Delete order",
+          "description": "WRITE: permanently delete an order. Stallion only allows it before the order is linked to a non-voided shipment. Cannot be undone. Needs scope orders:write. DELETE /orders/{order_id}."
+        },
+        {
+          "name": "stallion_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List the product catalog used for customs: sku, title, value, weight, country of origin, HS code and DDP status. Search by text. Needs scope products:read. GET /products."
+        },
+        {
+          "name": "stallion_get_product",
+          "type": "read",
+          "title": "Get product",
+          "description": "One product by SKU: customs fields, manufacturer details and DDP classification status. Needs scope products:read. GET /products/{sku}."
+        },
+        {
+          "name": "stallion_create_product",
+          "type": "write",
+          "title": "Create product",
+          "description": "WRITE: add a product (customs data) to the catalog. The SKU must be new: an existing SKU returns a conflict (use stallion_update_product). Needs scope products:write. POST /products."
+        },
+        {
+          "name": "stallion_update_product",
+          "type": "write",
+          "title": "Update product",
+          "description": "WRITE: update the product with this SKU (title is required; the other fields you pass are changed). Needs scope products:write. PUT /products/{sku}."
+        },
+        {
+          "name": "stallion_validate_address",
+          "type": "read",
+          "title": "Validate address",
+          "description": "Check a recipient address before shipping: valid or not, the normalized address and warnings. Read-only. Needs scope addresses:validate. POST /addresses/validate."
+        },
+        {
+          "name": "stallion_list_postage_types",
+          "type": "read",
+          "title": "List postage types",
+          "description": "The carrier services (postage types) enabled for this account. Any valid token works. GET /postage-types."
+        },
+        {
+          "name": "stallion_list_locations",
+          "type": "read",
+          "title": "List drop-off locations",
+          "description": "Stallion Express branches and partner drop-off sites with their addresses (shared by all accounts). Any valid token works. GET /locations."
+        },
+        {
+          "name": "stallion_list_boxes",
+          "type": "read",
+          "title": "List box presets",
+          "description": "Saved package/box presets (name, dimensions, weight). Needs scope boxes:read. GET /boxes."
+        },
+        {
+          "name": "stallion_get_credit_balance",
+          "type": "read",
+          "title": "Get credit balance",
+          "description": "The account's credit balance (labels are paid from it): balance, currency, per-currency balances and the billing currency mode. Needs scope credits:read. GET /billing/credits/balance."
+        },
+        {
+          "name": "stallion_list_transactions",
+          "type": "read",
+          "title": "List transactions",
+          "description": "Credit and billing transactions (label purchases, top-ups, carrier adjustments) newest first. Filter by date range or text. Needs scope billing:read. GET /billing/transactions."
+        },
+        {
+          "name": "stallion_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "stallion_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Stallion Express tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "stallion_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Stallion Express (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "stallion_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Stallion Express subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run stallion_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "What would it cost to ship a 2 lb parcel from my account to Vancouver V6B 1A1?",
+        "Which of my shipments are still in transit, and where is tracking number 9400111899223765302514?",
+        "Create a shipment for Jane Doe in Toronto, quote the rates and buy the cheapest tracked label.",
+        "How much credit is left, and what were my last 20 label charges?"
+      ]
+    },
+    {
+      "slug": "lekker-accounting",
+      "name": "Lekker Accounting",
+      "category": "accounting",
+      "description": "Read invoices, clients, expenses and payments; add clients and expenses in Lekker Accounting.",
+      "endpoint": "https://lekker-accounting.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Lekker Accounting personal access token"
+          }
+        ],
+        "hint": "Create it in Lekker Accounting → **Settings → Claude**. Choose **read only** if the assistant should not create or change records. The token acts for your user in one workspace; it is used only to call the API for you and is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "lekkeraccounting_whoami",
+          "type": "read",
+          "title": "Show the connected workspace",
+          "description": "Show the user and workspace this token acts for, the token's abilities, the user's permissions and the invoice allowance left this month. Good first call. GET /me."
+        },
+        {
+          "name": "lekkeraccounting_list_clients",
+          "type": "read",
+          "title": "List clients",
+          "description": "List clients (the people and businesses the workspace invoices), newest first. Search matches first name, last name, company name or email. GET /clients."
+        },
+        {
+          "name": "lekkeraccounting_get_client",
+          "type": "read",
+          "title": "Get a client",
+          "description": "Get one client with its contact, VAT number and address. GET /clients/{id}."
+        },
+        {
+          "name": "lekkeraccounting_create_client",
+          "type": "write",
+          "title": "Create a client (write)",
+          "description": "WRITE: create a client in the workspace. Needs a write token. Only first and last name are required. POST /clients."
+        },
+        {
+          "name": "lekkeraccounting_update_client",
+          "type": "write",
+          "title": "Update a client (write)",
+          "description": "WRITE: change the given fields of a client. The current record is read first and merged, so fields you do not pass keep their values. Needs a write token. GET then PUT /clients/{id}."
+        },
+        {
+          "name": "lekkeraccounting_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products and services with unit price and tax rate. GET /products."
+        },
+        {
+          "name": "lekkeraccounting_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List invoices with status, dates and totals. Status: 0 Draft, 1 Unpaid, 2 Paid, 3 Partially Paid, 4 Overdue. The response also shows the invoice allowance left this month. GET /invoices."
+        },
+        {
+          "name": "lekkeraccounting_get_invoice",
+          "type": "read",
+          "title": "Get an invoice",
+          "description": "Get one invoice with its client, line items, totals, status and due date. GET /invoices/{id}."
+        },
+        {
+          "name": "lekkeraccounting_list_quotes",
+          "type": "read",
+          "title": "List quotes",
+          "description": "List quotes. Status: 0 Draft, 1 Converted, 2 Pending. GET /quotes."
+        },
+        {
+          "name": "lekkeraccounting_list_payments",
+          "type": "read",
+          "title": "List payments",
+          "description": "List payments recorded against invoices. New payments start unapproved. Filter by invoice, approval state or payment date. GET /payments."
+        },
+        {
+          "name": "lekkeraccounting_list_purchase_orders",
+          "type": "read",
+          "title": "List purchase orders",
+          "description": "List purchase orders to suppliers. Status: 0 Draft, 1 Sent, 2 Confirmed, 3 Received, 5 Cancelled. GET /purchase-orders."
+        },
+        {
+          "name": "lekkeraccounting_list_expenses",
+          "type": "read",
+          "title": "List expenses",
+          "description": "List expenses (supplier costs) by date, category or search text. GET /expenses."
+        },
+        {
+          "name": "lekkeraccounting_get_expense",
+          "type": "read",
+          "title": "Get an expense",
+          "description": "Get one expense with its supplier, amounts, tax, category and status. GET /expenses/{id}."
+        },
+        {
+          "name": "lekkeraccounting_create_expense",
+          "type": "write",
+          "title": "Create an expense (write)",
+          "description": "WRITE: record a supplier expense. Amounts are numbers; send the net amount, the tax and the total. Needs a write token. POST /expenses."
+        },
+        {
+          "name": "lekkeraccounting_list_currencies",
+          "type": "read",
+          "title": "List currencies",
+          "description": "List the currencies enabled for the workspace, with their ids. GET /currencies."
+        },
+        {
+          "name": "lekkeraccounting_list_expense_categories",
+          "type": "read",
+          "title": "List expense categories",
+          "description": "List the expense categories with their ids. GET /expense-categories."
+        },
+        {
+          "name": "lekkeraccounting_list_banking_details",
+          "type": "read",
+          "title": "List banking details",
+          "description": "List the workspace's banking details (the bank accounts shown on invoices). GET /banking-details."
+        },
+        {
+          "name": "lekkeraccounting_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "lekkeraccounting_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Lekker Accounting tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "lekkeraccounting_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Lekker Accounting (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "lekkeraccounting_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Lekker Accounting subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run lekkeraccounting_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which invoices are overdue, and who owes us the most?",
+        "Show the unpaid invoices for client Mokoena Consulting this year.",
+        "Add a client called Thandi Mokoena with the email accounts@mokoena.example.",
+        "What expenses did we record in October, grouped by category?"
+      ]
     }
   ]
 }

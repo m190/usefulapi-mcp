@@ -1905,6 +1905,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Recranet](servers/recranet/) | property-management | 14 | API token | [servers/recranet/](servers/recranet/) |
 | [TTLock](servers/ttlock/) | security | 8 | API token | [servers/ttlock/](servers/ttlock/) |
 | [Last.app](servers/last-app/) | retail | 32 | API token | [servers/last-app/](servers/last-app/) |
+| [Haravan](servers/haravan/) | ecommerce | 23 | API token | [servers/haravan/](servers/haravan/) |
+| [Stallion Express](servers/stallion-express/) | shipping | 32 | API token | [servers/stallion-express/](servers/stallion-express/) |
+| [Lekker Accounting](servers/lekker-accounting/) | accounting | 21 | API token | [servers/lekker-accounting/](servers/lekker-accounting/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
