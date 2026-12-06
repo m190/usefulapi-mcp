@@ -45,6 +45,7 @@ On first connect you provide your **STEL Order APIKEY**. Find it in STEL Order u
 | `stelorder_get_ordinary_invoice` | read | Get an ordinary invoice |
 | `stelorder_list_sales_delivery_notes` | read | List sales delivery notes |
 | `stelorder_get_sales_delivery_note` | read | Get a sales delivery note |
+| `stelorder_update_sales_delivery_note_lines` | **write** | Update sales delivery note lines |
 | `stelorder_list_invoice_receipts` | read | List invoice receipts |
 | `stelorder_list_warehouses` | read | List warehouses |
 | `stelorder_list_stock_movements` | read | List stock movements |

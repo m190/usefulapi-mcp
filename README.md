@@ -789,7 +789,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Rentlio](servers/rentlio/) | vacation-rental | 14 | API token | [servers/rentlio/](servers/rentlio/) |
 | [Exely](servers/exely/) | vacation-rental | 15 | API token | [servers/exely/](servers/exely/) |
 | [HR WORKS](servers/hrworks/) | hr | 10 | API token | [servers/hrworks/](servers/hrworks/) |
-| [STEL Order](servers/stel-order/) | billing | 25 | API token | [servers/stel-order/](servers/stel-order/) |
+| [STEL Order](servers/stel-order/) | billing | 26 | API token | [servers/stel-order/](servers/stel-order/) |
 | [Webfleet](servers/webfleet/) | logistics | 14 | API token | [servers/webfleet/](servers/webfleet/) |
 | [Superchat](servers/superchat/) | messaging | 20 | API token | [servers/superchat/](servers/superchat/) |
 | [Woffu](servers/woffu/) | hr | 9 | API token | [servers/woffu/](servers/woffu/) |
