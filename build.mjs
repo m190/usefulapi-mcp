@@ -287,6 +287,7 @@ details.inline>summary:hover{color:var(--accent)}.fold{margin:10px 0 4px}.fold p
 .cta{display:inline-block;padding:9px 16px;border-radius:10px;background:var(--accent);color:var(--on-accent)!important;text-decoration:none;font-weight:600;font-size:15px}
 .cta:hover{filter:brightness(1.08)}
 .lead-in{color:var(--muted);margin:-4px 0 14px;font-size:15px}
+.quick{margin:12px 0 8px;padding-left:20px;display:grid;gap:6px;font-size:15px}
 .need{margin-bottom:16px}.need h3{font-size:16px;margin:0 0 8px}
 .tabs{display:none;flex-wrap:wrap;gap:6px;margin:0 0 12px}.js .tabs{display:flex}
 .tabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--fg);cursor:pointer}
@@ -349,6 +350,7 @@ const ownApp = (s) => loginKind(s) === "upstream" && !!s.login?.customerClient;
 function authStepFor(s, client = "Claude") {
   const k = loginKind(s);
   if (ownApp(s)) return `${client} opens the login page: enter your own <b>${esc(s.name)}</b> app's client ID and secret, then sign in and approve the access`;
+  if (k === "upstream" && !keyAlt(s) && requiredFields(s).length) return `${client} opens the login page: enter ${credentialText(s)}, then sign in to <b>${esc(s.name)}</b> and approve the access`;
   if (k === "upstream") return `${client} opens the <b>${esc(s.name)}</b> login page: sign in and approve the access`;
   if (k === "email") return `${client} opens the login page: enter your email and the 6-digit code from <b>login@usefulapi.io</b> (no ${esc(s.name)} key needed)`;
   return `${client} opens the login page: enter ${credentialText(s)}`;
@@ -357,6 +359,7 @@ function authStepFor(s, client = "Claude") {
 function loginByOAuth(s) {
   const k = loginKind(s);
   if (ownApp(s)) return `you enter your own ${esc(s.name)} app's client ID and secret, then sign in with your ${esc(s.name)} account`;
+  if (k === "upstream" && !keyAlt(s) && requiredFields(s).length) return `you enter ${credentialText(s)}, then sign in with your ${esc(s.name)} account`;
   if (k === "upstream") return `you sign in with your ${esc(s.name)} account`;
   if (k === "email") return `the login page asks for your email address and a 6-digit code`;
   return `the login page asks for ${credentialText(s)}`;
@@ -389,6 +392,7 @@ function setupSection(s) {
   else if (keyAlt(s)) lead = `<p>You sign in with your ${esc(s.name)} account and approve the access (OAuth). You do not need an API key.</p>` +
     `<p>If you prefer, the login page also accepts ${keyAltText(s)} instead (under the sign-in button).</p>` +
     (keyAlt(s).hint ? `<p>${hintHtml(keyAlt(s).hint)}</p>` : "");
+  else if (k === "upstream" && requiredFields(s).length) lead = `<p>The login page asks for ${credentialText(s)}. Then you sign in with your ${esc(s.name)} account and approve the access (OAuth).</p>`;
   else if (k === "upstream") lead = `<p>You sign in with your ${esc(s.name)} account and approve the access (OAuth). You do not need an API key.</p>`;
   else if (k === "email") lead = `<p>You do not need an account or a key for ${esc(s.name)}. You log in with your email address and a 6-digit code.</p>`;
   else lead = `<p>The login page asks for ${credentialText(s)}.</p>`;
@@ -426,9 +430,16 @@ function faqFor(s) {
   if (PERSONAL_DATA[s.slug]) faq.push({ q: `Does this server handle personal data?`, a: `Yes. ${PERSONAL_DATA[s.slug]} See <a href="/terms/#5-acceptable-use">Terms, Health data</a>.` });
   if (PATIENT_DATA.has(s.slug)) faq.push({ q: `Can I use this server with patient data (PHI)?`, a:
     `No. ${PATIENT_DATA_TEXT} See <a href="/terms/#5-acceptable-use">Terms, Health data</a>.` });
-  faq.push({ q: `Can I connect ${n} to Claude or ChatGPT?`, a:
-    `Yes. In Claude, add this server's URL as a custom connector. In ChatGPT, add it as a custom MCP server in Plugins. ` +
-    `Then log in once. Cursor, VS Code, Claude Code and Codex work too. See <a href="#connect">the setup steps</a>.` });
+  // One question per client: people ask "how do I connect <vendor> to Claude" and "... to ChatGPT" separately.
+  const cn = esc(connectorName(s)), ep = `<code>${esc(s.endpoint)}</code>`;
+  faq.push({ q: `How do I connect ${n} to Claude?`, a:
+    `In Claude (claude.ai or Desktop), open Customize → Connectors → + Add → Add custom connector. Enter the name <b>${cn}</b> and the URL ${ep}, click Continue, keep the detected options and confirm. ` +
+    `${authStepFor(s)}. Then turn on <b>${cn}</b> in a chat with + → Connectors. The Claude Free plan allows one custom connector. On Team and Enterprise plans, an Owner adds the connector for the organization first. ` +
+    `Claude Code: run <code>claude mcp add --transport http ${esc(s.slug)} ${esc(s.endpoint)}</code>, then <code>/mcp</code> to log in. See <a href="#connect">the setup steps</a>.` });
+  faq.push({ q: `How do I connect ${n} to ChatGPT?`, a:
+    `In ChatGPT (chatgpt.com), open Plugins, click + and then Add custom MCP server. Enter the name <b>${cn}</b> and the URL ${ep}, choose OAuth, confirm the warning and create it. ` +
+    `${authStepFor(s, "ChatGPT")}. Then install <b>${cn}</b> in Plugins and choose it in a chat. ` +
+    `No Add custom MCP server option? It depends on your account or workspace settings: see <a href="${OPENAI_MCP_GUIDE}" rel="nofollow noopener">OpenAI's guide</a>.` });
   // AI answers compare us with self-hosted servers on "API key required" only; state the real differences.
   faq.push({ q: `How is this different from a self-hosted ${n} MCP server?`, a:
     `This server runs on UsefulAPI's infrastructure. You add its URL to your AI client and log in` +
@@ -570,6 +581,13 @@ ${x.html}</div>`).join("\n")}</div>` : `<div class="card"><h2>Launching soon</h2
   const ft = freeTier(s), pt = proTier(s);
   const facts = `<div class="facts">${live ? `<a class="cta" href="#connect">Connect<span class="cta-name"> ${name}</span></a>` : chip("launching soon")}` +
     `${freeShort(s) ? `<span class="f">${esc(freeShort(s))}</span>` : ""}</div>`;
+  // Short answer near the top for "connect <vendor> to Claude / ChatGPT" searches; full steps stay in #connect.
+  const quick = live ? `<h2 class="sec" id="quick">Connect ${name} to Claude and ChatGPT</h2>
+<p class="lead-in">Add this URL to your AI client as a custom connector. When you connect, ${loginByOAuth(s)}.</p>
+${copyLine(urlShown)}
+<ul class="quick"><li><b>Claude</b> (claude.ai, Desktop): <a href="${attr(claudeLink)}" target="_blank" rel="nofollow noopener">Add to Claude</a>, or open <b>Customize → Connectors → + Add → Add custom connector</b> and paste the URL.</li>
+<li><b>ChatGPT</b> (chatgpt.com): open <b>Plugins → + → Add custom MCP server</b>, paste the URL and choose <b>OAuth</b>.</li></ul>
+<p class="hint">${ft ? `Free plan: ${esc(ft.limit)}. ` : ""}<a href="#connect">All steps, also for Claude Code, Cursor, VS Code and Codex →</a></p>` : "";
 
   // All tools in one closed section, grouped by what they do. The "GET /path." suffix is for developers only.
   const plainDesc = (d) => String(d || "").replace(ROUTE_SENTENCE, "$1").replace(ROUTE_PAREN, "$1").trim();
@@ -623,8 +641,9 @@ ${fairUseNote}${billingNote}`
 <p class="sub">${esc(s.description)}<br> Hosted by <strong>UsefulAPI</strong>: connect it to Claude, ChatGPT, Cursor or any MCP client.</p>
 <p class="indep">Independent service by UsefulAPI. Not affiliated with or endorsed by ${esc(s.name)}.</p>
 ${facts}
+${quick}
 ${live ? examplesSection(s) : ""}
-${live && CONTENT.has(s.slug) ? `<div id="uses">${useCasesSection(s)}</div>\n` : ""}<h2 class="sec" id="connect">How do I connect ${esc(s.name)}?</h2>
+${live && CONTENT.has(s.slug) ? `<div id="uses">${useCasesSection(s)}</div>\n` : ""}<h2 class="sec" id="connect">How do I connect ${esc(s.name)}${live ? " to Claude, ChatGPT or another AI client" : ""}?</h2>
 ${live ? `<div id="setup">${setupSection(s)}</div>` : ""}
 ${cards}
 ${live && postsFor(s).length ? `<h2 class="sec">Guides</h2>\n${postList(postsFor(s))}\n` : ""}<div id="pricing">${pricingSection}</div>
@@ -1230,13 +1249,13 @@ function serverLlms(s) {
   return `# ${s.name} MCP server\n\n` +
     `> ${mdText(what)} A hosted remote MCP server by usefulapi.io, an independent service (not affiliated with or endorsed by ${s.name}).\n\n` +
     `- Server URL: ${s.endpoint}\n- Transport: Streamable HTTP, OAuth sign-in\n- Status: ${s.status === "live" ? "live" : "launching soon"}\n- Page: ${pageUrl}\n\n` +
-    `## Connect\n\n` +
+    `## Connect ${s.name} to Claude, ChatGPT and other clients\n\n` +
     `- Claude (claude.ai, Desktop): Customize → Connectors → Add custom connector, name ${connectorName(s)}, URL ${s.endpoint}. Prefilled dialog: ${claudeAddLink(s)}\n` +
     `- Claude Code: \`claude mcp add --transport http ${s.slug} ${s.endpoint}\`, then run \`/mcp\` to log in. ` +
     `As a plugin: \`claude plugin marketplace add ${base}/claude/marketplace.json\`, then \`claude plugin install ${s.slug}@usefulapi\`. ` +
     `As a claude.ai connector (Claude Code 2.1.335 or later, signed in with a claude.ai Pro, Max or Ultra plan): \`claude mcp add --web ${shellQuote(connectorName(s))} ${s.endpoint}\` opens claude.ai with the form filled in; add and connect it there.\n` +
     `- Codex: \`codex mcp add ${s.slug} --url ${s.endpoint}\`, then \`codex mcp login ${s.slug}\`.\n` +
-    `- ChatGPT: Plugins → Add custom MCP server, name ${connectorName(s)}, authentication OAuth.\n` +
+    `- ChatGPT (chatgpt.com): Plugins → + → Add custom MCP server, name ${connectorName(s)}, URL ${s.endpoint}, authentication OAuth.\n` +
     `- Perplexity (Pro, Max, Enterprise): Plugins → Add custom → Add MCP connector → Remote, name ${connectorName(s)}, URL ${s.endpoint}, Advanced: OAuth, Streamable HTTP.\n` +
     `- Cursor, VS Code and other MCP clients: add the URL as a remote MCP server.\n\n` +
     `${mdFromHtml(noHeaderText(s), pageUrl)}\n\n` +

@@ -276,9 +276,10 @@ test("every live product page and llms.txt name the connector 'X by UsefulAPI' a
     // The notice sits directly under the intro paragraph, not only in the FAQ.
     assert.match(page, new RegExp(`<p class="sub">[^\\n]*</p>\\n<p class="indep">Independent service by UsefulAPI\\. Not affiliated with or endorsed by ${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.</p>`), `${s.slug}: notice under the intro`);
     // Claude manual add, ChatGPT and Perplexity names; Claude, ChatGPT and Perplexity turn on / install / select steps; the "What can I ask?" line.
-    assert.equal(count(page, `enter the name <b>${cname}</b>`) + count(page, `Enter the name <b>${cname}</b>`), 3, `${s.slug}: three naming steps`);
-    for (const step of [`turn on <b>${cname}</b>`, `install <b>${cname}</b>`, `Select the <b>${cname}</b> card`, `Turn on the <b>${cname}</b> connector`])
-      assert.equal(count(page, step), 1, `${s.slug}: ${step}`);
+    // Cards: Claude, ChatGPT, Perplexity; FAQ "How do I connect X to Claude / ChatGPT?" repeat the Claude and ChatGPT steps.
+    assert.equal(count(page, `enter the name <b>${cname}</b>`) + count(page, `Enter the name <b>${cname}</b>`), 5, `${s.slug}: five naming steps`);
+    for (const [step, n] of [[`turn on <b>${cname}</b>`, 2], [`install <b>${cname}</b>`, 2], [`Select the <b>${cname}</b> card`, 1], [`Turn on the <b>${cname}</b> connector`, 1]])
+      assert.equal(count(page, step), n, `${s.slug}: ${step}`);
     for (const bare of [`the name <b>${name}</b>`, `turn on <b>${name}</b>`, `Plugins, install <b>${name}</b>`, `Select the <b>${name}</b>`, `Turn on the ${name} connector`])
       assert.equal(count(page, bare), 0, `${s.slug}: bare vendor name in "${bare}"`);
     assert.equal(count(txt, `name ${s.name} by UsefulAPI,`), 3, `${s.slug}: llms.txt names the connector for Claude, ChatGPT and Perplexity`);
