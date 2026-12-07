@@ -43,6 +43,7 @@ revoke access any time in FreeAgent (Settings → Approved apps).
 | `freeagent_get_contact` | read | Get one contact |
 | `freeagent_list_invoices` | read | List invoices |
 | `freeagent_get_invoice` | read | Get one invoice |
+| `freeagent_get_credit_note` | read | Get one credit note |
 | `freeagent_list_bills` | read | List bills |
 | `freeagent_list_expenses` | read | List expenses |
 | `freeagent_list_bank_accounts` | read | List bank accounts |
