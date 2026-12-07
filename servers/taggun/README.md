@@ -33,7 +33,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | Tool | Type | What it does |
 |------|------|--------------|
 | `taggun_scan_receipt_url` | **write** | Scan a receipt or invoice from a URL |
-| `taggun_scan_receipt_base64` | **write** | Scan a receipt or invoice from base64 data |
+| `taggun_scan_receipt_base64` | **write** | Scan an attached receipt or invoice |
 | `taggun_validate_receipt_campaign_url` | **write** | Validate a receipt against a stored campaign |
 | `taggun_list_campaigns` | read | List validation campaigns |
 | `taggun_get_campaign` | read | Get a validation campaign's rules |

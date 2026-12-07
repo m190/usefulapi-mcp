@@ -39,7 +39,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `docparser_get_document_results` | read | Get parsed data of one document |
 | `docparser_list_document_results` | read | List parsed data of many documents |
 | `docparser_fetch_document_from_url` | **write** | Import a document from a URL |
-| `docparser_upload_document` | **write** | Upload a document (base64) |
+| `docparser_upload_document` | **write** | Upload a document |
 | `docparser_reparse_documents` | **write** | Re-parse documents |
 | `docparser_usage_status` | meta | Usage status (free-tier meter) |
 | `docparser_request_feature` | meta | Request a missing feature |

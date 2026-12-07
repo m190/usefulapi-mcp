@@ -34,7 +34,7 @@ On first connect you provide your **OCR.space API key**. Request it at ocr.space
 | Tool | Type | What it does |
 |------|------|--------------|
 | `ocrspace_ocr_url` | **write** | OCR an image or PDF from a URL |
-| `ocrspace_ocr_base64` | **write** | OCR a base64-encoded image or PDF |
+| `ocrspace_ocr_base64` | **write** | OCR an attached file |
 | `ocrspace_create_searchable_pdf` | **write** | Create a searchable PDF from a URL |
 | `ocrspace_list_languages` | read | List OCR languages, engines and limits |
 | `ocrspace_usage_status` | meta | Usage status (free-tier meter) |

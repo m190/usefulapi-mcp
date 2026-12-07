@@ -56,7 +56,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `dochorizon_document_render` | **write** | Render PDF pages as images |
 | `dochorizon_document_merge` | **write** | Merge PDFs |
 | `dochorizon_upload_file` | **write** | Upload a file to Doxis AI.dp storage |
-| `dochorizon_download_file` | read | Download a stored file (small files only) |
+| `dochorizon_download_file` | read | Read a stored file |
 | `dochorizon_validate_einvoice` | **write** | Validate an e-invoice |
 | `dochorizon_convert_einvoice` | **write** | Convert an e-invoice to Universal Invoice JSON |
 | `dochorizon_list_einvoice_types` | read | List e-invoice types |
