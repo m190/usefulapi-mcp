@@ -64,6 +64,9 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `sevdesk_create_draft_invoice` | **write** | Create a draft invoice |
 | `sevdesk_create_draft_order` | **write** | Create a draft order |
 | `sevdesk_get_invoice_pdf` | read | Get an invoice PDF |
+| `sevdesk_get_order_pdf` | read | Get an order or quote PDF |
+| `sevdesk_get_order_positions` | read | Get an order with its line items and discounts |
+| `sevdesk_update_draft_order` | **write** | Edit a draft order or quote |
 | `sevdesk_list_document_layouts` | read | List document templates and letterpapers |
 | `sevdesk_update_draft_invoice` | **write** | Edit a draft invoice |
 | `sevdesk_get_invoice_xml` | read | Get the e-invoice XML |
