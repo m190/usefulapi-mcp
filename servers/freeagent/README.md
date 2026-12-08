@@ -53,6 +53,8 @@ revoke access any time in FreeAgent (Settings → Approved apps).
 | `freeagent_list_projects` | read | List projects |
 | `freeagent_list_tasks` | read | List tasks |
 | `freeagent_list_timeslips` | read | List timeslips |
+| `freeagent_receivables_report` | read | Receivables aging report |
+| `freeagent_project_report` | read | Project time and money report |
 | `freeagent_get_profit_and_loss` | read | Get profit and loss |
 | `freeagent_get_balance_sheet` | read | Get the balance sheet |
 | `freeagent_get_trial_balance` | read | Get the trial balance |

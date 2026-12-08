@@ -162,13 +162,13 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Bloomerang](servers/bloomerang/) | fundraising | 24 | API token | [servers/bloomerang/](servers/bloomerang/) |
 | [Together AI](servers/together-ai/) | ai-infra | 27 | API token | [servers/together-ai/](servers/together-ai/) |
 | [Eventbrite](servers/eventbrite/) | ecommerce | 32 | API token | [servers/eventbrite/](servers/eventbrite/) |
-| [Less Annoying CRM](servers/less-annoying-crm/) | crm | 28 | API token | [servers/less-annoying-crm/](servers/less-annoying-crm/) |
+| [Less Annoying CRM](servers/less-annoying-crm/) | crm | 29 | API token | [servers/less-annoying-crm/](servers/less-annoying-crm/) |
 | [Workiz](servers/workiz/) | field-service | 23 | API token | [servers/workiz/](servers/workiz/) |
 | [Depot](servers/depot/) | devops | 28 | API token | [servers/depot/](servers/depot/) |
 | [Mindbody](servers/mindbody/) | calendar | 24 | API token | [servers/mindbody/](servers/mindbody/) |
 | [Buildium](servers/buildium/) | property-management | 35 | API token | [servers/buildium/](servers/buildium/) |
-| [Housecall Pro](servers/housecall-pro/) | field-service | 30 | API token | [servers/housecall-pro/](servers/housecall-pro/) |
-| [Hostaway](servers/hostaway/) | vacation-rental | 30 | API token | [servers/hostaway/](servers/hostaway/) |
+| [Housecall Pro](servers/housecall-pro/) | field-service | 32 | API token | [servers/housecall-pro/](servers/housecall-pro/) |
+| [Hostaway](servers/hostaway/) | vacation-rental | 31 | API token | [servers/hostaway/](servers/hostaway/) |
 | [Invoice Ninja](servers/invoice-ninja/) | billing | 28 | API token | [servers/invoice-ninja/](servers/invoice-ninja/) |
 | [Atera](servers/atera/) | support | 24 | API token | [servers/atera/](servers/atera/) |
 | [Beds24](servers/beds24/) | vacation-rental | 23 | API token | [servers/beds24/](servers/beds24/) |
@@ -218,7 +218,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Wufoo](servers/wufoo/) | forms-surveys | 22 | API token | [servers/wufoo/](servers/wufoo/) |
 | [Lightspeed Retail (R-Series)](servers/lightspeed-r-series/) | ecommerce | 26 | OAuth | [servers/lightspeed-r-series/](servers/lightspeed-r-series/) |
 | [Lightspeed Retail (X-Series)](servers/lightspeed-x-series/) | ecommerce | 34 | OAuth | [servers/lightspeed-x-series/](servers/lightspeed-x-series/) |
-| [FreeAgent](servers/freeagent/) | billing | 32 | OAuth | [servers/freeagent/](servers/freeagent/) |
+| [FreeAgent](servers/freeagent/) | billing | 34 | OAuth | [servers/freeagent/](servers/freeagent/) |
 | [Airbrake](servers/airbrake/) | observability | 17 | API token | [servers/airbrake/](servers/airbrake/) |
 | [ChurchSuite](servers/churchsuite/) | crm | 33 | API token | [servers/churchsuite/](servers/churchsuite/) |
 | [Cin7 Core](servers/cin7-core/) | ecommerce | 21 | API token | [servers/cin7-core/](servers/cin7-core/) |

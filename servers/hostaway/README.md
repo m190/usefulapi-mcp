@@ -43,6 +43,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `hostaway_get_reservation` | read | Get one reservation |
 | `hostaway_get_reservation_logs` | read | Get reservation change history |
 | `hostaway_get_calendar` | read | Get listing calendar |
+| `hostaway_occupancy_report` | read | Occupancy and revenue report |
 | `hostaway_calculate_price` | read | Quote a stay |
 | `hostaway_list_conversations` | read | List guest conversations |
 | `hostaway_list_conversation_messages` | read | Read a conversation |

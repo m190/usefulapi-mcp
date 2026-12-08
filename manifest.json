@@ -25300,6 +25300,12 @@
           "description": "All pipeline items attached to one contact or company, grouped by pipeline. LACRM: GetPipelineItemsAttachedToContact."
         },
         {
+          "name": "lacrm_pipeline_report",
+          "type": "read",
+          "title": "Pipeline report",
+          "description": "The pipeline at a glance, computed here in ONE call from the pipeline setup, every pipeline item and the open tasks: per status (pipeline order, also empty and closed statuses) and per contact owner, the items, their value, items not updated for stale_after_days, items whose contact has no open task (no next step), average days open; plus the items to act on (stale or without an open task), most idle first, with the last note. Totals count active statuses only. Value: the custom field value_field, else the pipeline's first Currency field (LACRM items have no built-in amount); items without it count in items_without_value. Reads at most 10,000 items per pipeline and 10,000 open tasks; complete is false when there were more. LACRM: GetPipelines, GetUsers, GetPipelineItems, GetTasks (Incomplete). Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
           "name": "lacrm_list_groups",
           "type": "read",
           "title": "List groups",
@@ -25408,7 +25414,7 @@
           "description": "Cancel every paid Less Annoying CRM subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run lacrm_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.44.2",
+      "version": "1.45.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -26398,6 +26404,18 @@
           "description": "List the company's job types (e.g. Repair, Install, Maintenance). Use an id as job_type_id when creating a job or estimate. Housecall Pro: GET /job_fields/job_types."
         },
         {
+          "name": "housecall_revenue_report",
+          "type": "read",
+          "title": "Revenue and estimate report",
+          "description": "Revenue by employee, job type, lead source or month, computed here in ONE call from the jobs and estimates scheduled in [from, to]: jobs, completed and canceled jobs, revenue (job totals, canceled jobs left out), collected and outstanding, average job; estimates, decided, won (an option approved), win rate and approved value. Per employee, a job's amount is split evenly between its assigned employees. Rows with the most revenue first; months in date order. Reads at most 5,000 jobs and 3,000 estimates; complete is false when there were more. Housecall Pro: GET /jobs and GET /estimates (scheduled_start in the period). Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
+          "name": "housecall_invoice_report",
+          "type": "read",
+          "title": "Invoice aging and weekly invoice report",
+          "description": "Who owes money and for how long, computed here in ONE call: every open or pending_payment invoice aged by days past due_at (not yet due, 1-30, 31-60, 61-90, over 90 days) per customer (the customer of the invoice's job), customers with the most money overdue first, plus the 25 most overdue invoices. With from and to, also per week (Monday start, UTC): invoices issued (by invoice_date, voided and canceled left out; Housecall Pro filters invoices only by creation, so invoices created up to 31 days before or after the period are read) and money received (payments with paid_at in the week, on invoices still open, paid since from, or issued around the period; a payment on an invoice that was later voided and issued outside that window is not seen). Reads at most 3,000 invoices per list and looks up at most 100 jobs for customer names; complete is false when there were more. Housecall Pro: GET /invoices, GET /jobs/{id}. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
           "name": "housecall_list_tags",
           "type": "read",
           "title": "List tags",
@@ -26494,7 +26512,7 @@
           "description": "Cancel every paid Housecall Pro subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run housecall_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.43.1",
+      "version": "1.44.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -26589,6 +26607,12 @@
           "type": "read",
           "title": "Get listing calendar",
           "description": "Day-by-day availability and pricing for one listing over a date range: status (available, blocked, reserved, pending), nightly price, min/max stay, closed-to-arrival/departure and notes. Set includeResources to see the reservations occupying each day. Hostaway returns the whole range at once, so this tool pages the days: 25 per page by default (limit max 100, offset). The response adds total, returned and next_offset (null on the last page). Hostaway: GET /v1/listings/{listingId}/calendar."
+        },
+        {
+          "name": "hostaway_occupancy_report",
+          "type": "read",
+          "title": "Occupancy and revenue report",
+          "description": "Occupancy, ADR and RevPAR per listing, month or listing and month, computed here in ONE call from the reservations and listing calendars for [from, to]: nights in the period, blocked (owner stays and host-blocked calendar days), available, booked, occupancy %, stays, revenue, ADR (revenue per booked night) and RevPAR (revenue per available night), plus revenue per channel. Stays are reservations with status new or modified; a stay that crosses the period counts only its nights inside it, with its share of the price. Revenue basis room (default: totalPrice minus cleaningFee and taxAmount) or total. One currency per report: a stay in another currency books its nights but adds no money. Only active listings count (or the given listing_ids, archived ones too). Listings with the most revenue first; months in date order. Reads at most 5,000 reservations, 1,000 listings and 100 calendars; complete is false when there were more. Hostaway: GET /v1/listings, GET /v1/reservations, GET /v1/listings/{id}/calendar. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
         },
         {
           "name": "hostaway_calculate_price",
@@ -26723,7 +26747,7 @@
           "description": "Cancel every paid Hostaway subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run hostaway_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.48.3",
+      "version": "1.49.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -37005,6 +37029,18 @@
           "description": "List logged time, optionally by date range, user, task or project; view=unbilled for time not yet invoiced. FreeAgent: GET /v2/timeslips."
         },
         {
+          "name": "freeagent_receivables_report",
+          "type": "read",
+          "title": "Receivables aging report",
+          "description": "Who owes money and for how long (aged debtors), computed here in ONE call from every open or overdue invoice: per contact, the amount still due (due_value) split into not yet due, 1-30, 31-60, 61-90 and over 90 days past due_on, the overdue total and the oldest overdue days; contacts with the most money overdue first; plus totals and the 25 most overdue invoices. One currency per report. Reads at most 3,000 invoices; complete is false when there were more. FreeAgent: GET /v2/invoices?view=open_or_overdue. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
+          "name": "freeagent_project_report",
+          "type": "read",
+          "title": "Project time and money report",
+          "description": "Per project for [from, to], computed here in ONE call from the projects, tasks, timeslips and invoices: hours logged, billable hours and their value at the task rate (the project rate when the task has none; day rates use hours_per_day; a timeslip of an unknown task counts its hours only), the part not yet invoiced (unbilled), net invoiced (invoices dated in the period, drafts left out), and the budget used by the period. Each row is in its project's currency; totals add one currency. Projects with the most money first. Reads at most 1,000 projects, 1,000 tasks, 5,000 timeslips and 3,000 invoices; complete is false when there were more. FreeAgent: GET /v2/projects, /v2/tasks, /v2/timeslips, /v2/invoices. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
           "name": "freeagent_get_profit_and_loss",
           "type": "read",
           "title": "Get profit and loss",
@@ -37095,7 +37131,7 @@
           "description": "Cancel every paid FreeAgent subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run freeagent_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.40.0",
+      "version": "1.41.0",
       "login": {
         "kind": "upstream",
         "fields": [],

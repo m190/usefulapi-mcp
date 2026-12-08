@@ -45,6 +45,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `lacrm_list_pipelines` | read | List pipelines |
 | `lacrm_list_pipeline_items` | read | List pipeline items |
 | `lacrm_get_contact_pipeline_items` | read | Get a contact's pipeline items |
+| `lacrm_pipeline_report` | read | Pipeline report |
 | `lacrm_list_groups` | read | List groups |
 | `lacrm_list_contacts_in_group` | read | List contacts in a group |
 | `lacrm_get_contact_groups` | read | Get a contact's groups |

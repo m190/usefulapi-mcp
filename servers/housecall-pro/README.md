@@ -49,6 +49,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `housecall_list_leads` | read | List leads |
 | `housecall_get_lead` | read | Get one lead |
 | `housecall_list_job_types` | read | List job types |
+| `housecall_revenue_report` | read | Revenue and estimate report |
+| `housecall_invoice_report` | read | Invoice aging and weekly invoice report |
 | `housecall_list_tags` | read | List tags |
 | `housecall_list_price_book_services` | read | List price book services |
 | `housecall_create_customer` | **write** | Create a customer |
