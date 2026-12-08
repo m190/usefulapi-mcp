@@ -312306,6 +312306,155 @@
         "Create a client in Warsaw for Example Sp. z o.o. and tell me its id.",
         "What number will the next VAT invoice get?"
       ]
+    },
+    {
+      "slug": "dinero",
+      "name": "Dinero",
+      "category": "accounting",
+      "description": "Read invoices, contacts, products, ledger entries and balance reports in Dinero.",
+      "endpoint": "https://dinero.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.1",
+      "login": {
+        "kind": "upstream",
+        "fields": [],
+        "hint": "This server only reads: invoices, payments, contacts, products, ledger entries, accounts, VAT types, purchase vouchers and the balance and result reports. It never changes anything in Dinero. The company needs a Dinero Pro or Total plan. If your Visma user opens several companies, the tools use your Pro company with the lowest Dinero id, and you can name another one. You can revoke access any time in your Visma account settings."
+      },
+      "tools": [
+        {
+          "name": "dinero_list_organizations",
+          "type": "read",
+          "title": "List organizations",
+          "description": "List the Dinero organizations (companies) the signed-in Visma user can open: id, name, VAT number, country and whether it has Pro. Other tools use the organization chosen at sign-in unless you pass organization_id. Dinero API: GET /v1.1/organizations."
+        },
+        {
+          "name": "dinero_list_accounting_years",
+          "type": "read",
+          "title": "List accounting years",
+          "description": "List the accounting years of the organization with their start and end dates. Use the year to request the balance or result report. Dinero API: GET /v1/{organizationId}/accountingyears."
+        },
+        {
+          "name": "dinero_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List sales invoices, optionally by date range and status (Draft, Booked, Paid, OverPaid, Overdue, comma-separated). Each record has a guid for the other invoice tools. Dinero API: GET /v1/{organizationId}/invoices."
+        },
+        {
+          "name": "dinero_get_invoice",
+          "type": "read",
+          "title": "Get invoice",
+          "description": "Get one sales invoice by guid, with its lines, totals, status and the timestamp (version) that a payment needs. Dinero API: GET /v1/{organizationId}/invoices/{guid}."
+        },
+        {
+          "name": "dinero_list_invoice_payments",
+          "type": "read",
+          "title": "List invoice payments",
+          "description": "List the payments registered on one sales invoice. Dinero API: GET /v2/{organizationId}/invoices/{guid}/payments."
+        },
+        {
+          "name": "dinero_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List customers and suppliers (contacts) of the organization. Use queryFilter to narrow the list. Dinero API: GET /v1/{organizationId}/contacts."
+        },
+        {
+          "name": "dinero_get_contact",
+          "type": "read",
+          "title": "Get contact",
+          "description": "Get one contact by guid. Dinero API: GET /v1/{organizationId}/contacts/{guid}."
+        },
+        {
+          "name": "dinero_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List the products and services with their prices and VAT settings. Dinero API: GET /v1/{organizationId}/products."
+        },
+        {
+          "name": "dinero_list_entries",
+          "type": "read",
+          "title": "List ledger entries",
+          "description": "List the booked ledger entries (posted lines) for a date range. Dinero API: GET /v1/{organizationId}/entries."
+        },
+        {
+          "name": "dinero_list_entry_accounts",
+          "type": "read",
+          "title": "List ledger accounts",
+          "description": "List the ledger accounts (chart of accounts) that a booking can use. Dinero API: GET /v1/{organizationId}/accounts/entry."
+        },
+        {
+          "name": "dinero_list_vat_types",
+          "type": "read",
+          "title": "List VAT types",
+          "description": "List the VAT types (codes and rates) of the organization. Dinero API: GET /v1/{organizationId}/vatTypes."
+        },
+        {
+          "name": "dinero_get_purchase_voucher",
+          "type": "read",
+          "title": "Get purchase voucher",
+          "description": "Get one purchase voucher (expense) by guid, with its lines and status. Dinero API: GET /v1/{organizationId}/vouchers/purchase/{guid}."
+        },
+        {
+          "name": "dinero_get_balance_report",
+          "type": "read",
+          "title": "Get balance report",
+          "description": "Get the balance report (saldobalance) for one accounting year. Get the year from dinero_list_accounting_years. Dinero API: GET /v1/{organizationId}/{accountingYear}/reports/balance."
+        },
+        {
+          "name": "dinero_get_result_report",
+          "type": "read",
+          "title": "Get result report",
+          "description": "Get the profit and loss (result) report for one accounting year. Dinero API: GET /v1/{organizationId}/{accountingYear}/reports/result."
+        },
+        {
+          "name": "dinero_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "dinero_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Dinero tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "dinero_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Dinero (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "dinero_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Dinero subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run dinero_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which invoices are overdue in Dinero, and how much is owed in total?",
+        "Show the balance report for 2026 and list the accounts with a non-zero balance.",
+        "Which suppliers did we buy from this quarter, and what did each purchase voucher cost?",
+        "List my Dinero companies and show the result report of the second one."
+      ]
     }
   ]
 }

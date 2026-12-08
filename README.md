@@ -1918,6 +1918,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Tidely](servers/tidely/) | accounting | 22 | API token | [servers/tidely/](servers/tidely/) |
 | [eduMe](servers/edume/) | education | 15 | API token | [servers/edume/](servers/edume/) |
 | [inFakt](servers/infakt/) | accounting | 17 | API token | [servers/infakt/](servers/infakt/) |
+| [Dinero](servers/dinero/) | accounting | 18 | OAuth | [servers/dinero/](servers/dinero/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
