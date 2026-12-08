@@ -312582,6 +312582,321 @@
         "Which suppliers did we buy from this quarter, and what did each purchase voucher cost?",
         "List my Dinero companies and show the result report of the second one."
       ]
+    },
+    {
+      "slug": "ontraport",
+      "name": "Ontraport",
+      "category": "marketing",
+      "description": "Read contacts, tags and object fields; create, update and tag records in Ontraport.",
+      "endpoint": "https://ontraport.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "App ID"
+          },
+          {
+            "label": "API key"
+          }
+        ],
+        "hint": "Find both in Ontraport → **Administration → Ontraport API**. Your credentials are used only to call the Ontraport API on your behalf; the key is stored encrypted and is never shown to anyone. Keep it server-side: never put it in software you distribute."
+      },
+      "tools": [
+        {
+          "name": "ontraport_list_objects",
+          "type": "read",
+          "title": "List records of an object",
+          "description": "List up to 50 records of one object type (contacts, tags, and so on) with optional filter, fields, sort and paging. Ontraport: GET /1/objects."
+        },
+        {
+          "name": "ontraport_get_object",
+          "type": "read",
+          "title": "Get one record",
+          "description": "Get all data of one record by object type and id. Ontraport: GET /1/object."
+        },
+        {
+          "name": "ontraport_find_object_by_email",
+          "type": "read",
+          "title": "Find a record by email",
+          "description": "Find the id of a record by its email address. Ontraport: GET /1/object/getByEmail."
+        },
+        {
+          "name": "ontraport_list_objects_with_tag",
+          "type": "read",
+          "title": "List records with a tag",
+          "description": "List up to the first page of records of one object type that carry a tag. Ontraport: GET /1/objects/tag."
+        },
+        {
+          "name": "ontraport_count_objects",
+          "type": "read",
+          "title": "Count records",
+          "description": "Count the records of one object type, optionally filtered by a condition. Ontraport: GET /1/objects/getInfo."
+        },
+        {
+          "name": "ontraport_get_object_meta",
+          "type": "read",
+          "title": "Get object fields",
+          "description": "List the fields of one object type, keyed by field id, so a write can use the right field names. Ontraport: GET /1/objects/meta?format=byId."
+        },
+        {
+          "name": "ontraport_create_or_update_object",
+          "type": "write",
+          "title": "Create or update a record",
+          "description": "Create one record, or merge into the existing record that matches its unique field (for contacts, the email). Ontraport: POST /1/objects/saveorupdate (form body). Existing values of the given fields are overwritten."
+        },
+        {
+          "name": "ontraport_update_object",
+          "type": "write",
+          "title": "Update one record",
+          "description": "Update the given fields of one existing record. Other fields stay as they are. Ontraport: PUT /1/objects (JSON body). Existing values of the given fields are overwritten."
+        },
+        {
+          "name": "ontraport_tag_object",
+          "type": "write",
+          "title": "Add tags to one record",
+          "description": "Add one or more tags, by name, to one record. Ontraport: PUT /1/objects/tagByName (JSON body)."
+        },
+        {
+          "name": "ontraport_untag_object",
+          "type": "write",
+          "title": "Remove tags from one record",
+          "description": "Remove one or more tags, by name, from one record. Ontraport: DELETE /1/objects/tagByName (JSON body)."
+        },
+        {
+          "name": "ontraport_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "ontraport_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Ontraport tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "ontraport_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Ontraport (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "ontraport_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Ontraport subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run ontraport_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Find the contact with the email address jane@example.com and show her tags.",
+        "How many contacts do I have who carry the tag 'Webinar 2026'?",
+        "Add the tags 'VIP' and 'Newsletter' to contact 42.",
+        "Update the company field of contact 42 to Acme Ltd."
+      ]
+    },
+    {
+      "slug": "tomticket",
+      "name": "TomTicket",
+      "category": "support",
+      "description": "Read tickets, customers and knowledge base; open, reply to and close tickets in TomTicket.",
+      "endpoint": "https://tomticket.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "TomTicket API token"
+          }
+        ],
+        "hint": "Create it in TomTicket under **Administração → Configurações da Conta → API → Novo Token**. The API needs a Premium or Enterprise plan. Tick **Pode criar e modificar dados** only if you want the write tools. Your token is used only to call the TomTicket API on your behalf; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "tomticket_list_tickets",
+          "type": "read",
+          "title": "List tickets",
+          "description": "List support tickets (chamados), 50 per page. Filter by customer, department, status, operator, organization, category, priority or dates. Use page to read more. TomTicket API: GET /v2.0/ticket/list."
+        },
+        {
+          "name": "tomticket_get_ticket",
+          "type": "read",
+          "title": "Get ticket",
+          "description": "Get the full details of one ticket, with its messages and history. TomTicket API: GET /v2.0/ticket/detail."
+        },
+        {
+          "name": "tomticket_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers (clientes), 50 per page. TomTicket API: GET /v2.0/customer/list."
+        },
+        {
+          "name": "tomticket_get_customer",
+          "type": "read",
+          "title": "Get customer",
+          "description": "Get the details of one customer by internal id or e-mail. TomTicket API: GET /v2.0/customer/details."
+        },
+        {
+          "name": "tomticket_list_organizations",
+          "type": "read",
+          "title": "List organizations",
+          "description": "List organizations, 50 per page. TomTicket API: GET /v2.0/organization/list."
+        },
+        {
+          "name": "tomticket_list_departments",
+          "type": "read",
+          "title": "List departments",
+          "description": "List the departments of the account. Use their ids for tickets, statuses, categories and operators. TomTicket API: GET /v2.0/department/list."
+        },
+        {
+          "name": "tomticket_list_department_statuses",
+          "type": "read",
+          "title": "List department statuses",
+          "description": "List the ticket statuses of one department. TomTicket API: GET /v2.0/department/status/list."
+        },
+        {
+          "name": "tomticket_list_department_categories",
+          "type": "read",
+          "title": "List department categories",
+          "description": "List the ticket categories of one department. TomTicket API: GET /v2.0/department/category/list."
+        },
+        {
+          "name": "tomticket_list_department_operators",
+          "type": "read",
+          "title": "List department operators",
+          "description": "List the operators (atendentes) of one department. TomTicket API: GET /v2.0/department/operator/list."
+        },
+        {
+          "name": "tomticket_list_ticket_custom_fields",
+          "type": "read",
+          "title": "List ticket custom fields",
+          "description": "List the custom fields used on tickets, with their ids. Use the ids as keys of custom_field when you create a ticket. TomTicket API: GET /v2.0/custom_field/ticket/list."
+        },
+        {
+          "name": "tomticket_search_knowledge_base",
+          "type": "read",
+          "title": "Search knowledge base",
+          "description": "Search the help-desk knowledge base (base de conhecimento) articles by a search term. TomTicket API: GET /v2.0/kb/search."
+        },
+        {
+          "name": "tomticket_read_knowledge_base_article",
+          "type": "read",
+          "title": "Read knowledge base article",
+          "description": "Read one knowledge base article by id. TomTicket API: GET /v2.0/kb/article/read."
+        },
+        {
+          "name": "tomticket_create_ticket",
+          "type": "write",
+          "title": "Create ticket",
+          "description": "Open a new ticket for a customer. TomTicket does not send an e-mail for a ticket created through the API. TomTicket API: POST /v2.0/ticket/new."
+        },
+        {
+          "name": "tomticket_reply_to_ticket",
+          "type": "write",
+          "title": "Reply to ticket",
+          "description": "Add an operator reply message to a ticket. For an internal note, use tomticket_add_ticket_comment instead. TomTicket API: POST /v2.0/ticket/reply/operator."
+        },
+        {
+          "name": "tomticket_add_ticket_comment",
+          "type": "write",
+          "title": "Add ticket comment",
+          "description": "Add a comment to a ticket. TomTicket API: POST /v2.0/ticket/comment."
+        },
+        {
+          "name": "tomticket_update_ticket",
+          "type": "write",
+          "title": "Update ticket",
+          "description": "Change the customer, department, category or subject of one ticket. Only the fields you send are changed. TomTicket API: POST /v2.0/ticket/update."
+        },
+        {
+          "name": "tomticket_finish_ticket",
+          "type": "write",
+          "title": "Finish ticket",
+          "description": "Finish (close) one ticket with a closing message and an optional work time. Reopen it in TomTicket if needed. TomTicket API: POST /v2.0/ticket/finish."
+        },
+        {
+          "name": "tomticket_create_customer",
+          "type": "write",
+          "title": "Create customer",
+          "description": "Create one customer. The password is not set by this tool. TomTicket API: POST /v2.0/customer/new."
+        },
+        {
+          "name": "tomticket_update_customer",
+          "type": "write",
+          "title": "Update customer",
+          "description": "Change the details of one customer. Only the fields you send are changed. The password is not set by this tool. TomTicket API: POST /v2.0/customer/update."
+        },
+        {
+          "name": "tomticket_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "tomticket_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the TomTicket tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "tomticket_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for TomTicket (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "tomticket_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid TomTicket subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run tomticket_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which open tickets are waiting for an operator in the support department?",
+        "Show me the full history of ticket 1234 and the last customer message.",
+        "Find the help-center article about resetting a password and summarise it.",
+        "Open a new ticket for customer ana@example.com about a late delivery, normal priority."
+      ]
     }
   ]
 }
