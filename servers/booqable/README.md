@@ -45,6 +45,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `booqable_check_inventory_availability` | read | Check inventory availability |
 | `booqable_get_availability_calendar` | read | Get a product's availability calendar |
 | `booqable_list_plannings` | read | List plannings |
+| `booqable_rental_report` | read | Rental report |
 | `booqable_list_documents` | read | List documents |
 | `booqable_list_payments` | read | List payments |
 | `booqable_list_locations` | read | List locations |

@@ -172,7 +172,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Invoice Ninja](servers/invoice-ninja/) | billing | 28 | API token | [servers/invoice-ninja/](servers/invoice-ninja/) |
 | [Atera](servers/atera/) | support | 24 | API token | [servers/atera/](servers/atera/) |
 | [Beds24](servers/beds24/) | vacation-rental | 23 | API token | [servers/beds24/](servers/beds24/) |
-| [Booqable](servers/booqable/) | ecommerce | 28 | API token | [servers/booqable/](servers/booqable/) |
+| [Booqable](servers/booqable/) | ecommerce | 29 | API token | [servers/booqable/](servers/booqable/) |
 | [Boulevard](servers/boulevard/) | scheduling | 25 | API token | [servers/boulevard/](servers/boulevard/) |
 | [bunny.net](servers/bunny-net/) | devtools | 30 | API token | [servers/bunny-net/](servers/bunny-net/) |
 | [Civo](servers/civo/) | cloud | 26 | API token | [servers/civo/](servers/civo/) |
@@ -241,7 +241,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Track-POD](servers/track-pod/) | shipping | 20 | API token | [servers/track-pod/](servers/track-pod/) |
 | [Veeqo](servers/veeqo/) | ecommerce | 26 | API token | [servers/veeqo/](servers/veeqo/) |
 | [Clockify](servers/clockify/) | project-management | 29 | API token | [servers/clockify/](servers/clockify/) |
-| [Gelato](servers/gelato/) | ecommerce | 23 | API token | [servers/gelato/](servers/gelato/) |
+| [Gelato](servers/gelato/) | ecommerce | 24 | API token | [servers/gelato/](servers/gelato/) |
 | [Fathom Analytics](servers/fathom-analytics/) | analytics | 20 | API token | [servers/fathom-analytics/](servers/fathom-analytics/) |
 | [Paperform](servers/paperform/) | forms-surveys | 27 | API token | [servers/paperform/](servers/paperform/) |
 | [UserVoice](servers/uservoice/) | support | 25 | API token | [servers/uservoice/](servers/uservoice/) |
@@ -442,7 +442,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Sellsy](servers/sellsy/) | crm | 57 | API token | [servers/sellsy/](servers/sellsy/) |
 | [smallinvoice](servers/smallinvoice/) | billing | 31 | API token | [servers/smallinvoice/](servers/smallinvoice/) |
 | [Smaregi](servers/smaregi/) | ecommerce | 24 | API token | [servers/smaregi/](servers/smaregi/) |
-| [Street.co.uk](servers/street-co-uk/) | real-estate | 59 | API token | [servers/street-co-uk/](servers/street-co-uk/) |
+| [Street.co.uk](servers/street-co-uk/) | real-estate | 60 | API token | [servers/street-co-uk/](servers/street-co-uk/) |
 | [TicketSpice](servers/ticketspice/) | ecommerce | 19 | API token | [servers/ticketspice/](servers/ticketspice/) |
 | [Upper Route Planner](servers/upper-route-planner/) | shipping | 16 | API token | [servers/upper-route-planner/](servers/upper-route-planner/) |
 | [Spoke Phone](servers/spoke-phone/) | communications | 31 | API token | [servers/spoke-phone/](servers/spoke-phone/) |

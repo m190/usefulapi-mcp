@@ -43,6 +43,7 @@ Add only the URL. Do not add an `Authorization` header or an API key to the clie
 | `gelato_check_stock` | read | Check stock availability |
 | `gelato_list_shipment_methods` | read | List shipment methods |
 | `gelato_search_orders` | read | Search orders |
+| `gelato_fulfillment_report` | read | Fulfillment report |
 | `gelato_get_order` | read | Get order |
 | `gelato_quote_order` | read | Quote order |
 | `gelato_create_order` | **write** | Create order (draft by default) |

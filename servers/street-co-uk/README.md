@@ -77,6 +77,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `street_get_interested_applicant` | read | Get interested applicant |
 | `street_list_task_types` | read | List task types |
 | `street_list_areas` | read | List areas |
+| `street_sales_pipeline_report` | read | Sales pipeline report |
 | `street_create_enquiry` | **write** | Create enquiry |
 | `street_create_note` | **write** | Create note |
 | `street_create_task` | **write** | Create task |
