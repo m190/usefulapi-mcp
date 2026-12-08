@@ -204,7 +204,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [sevdesk](servers/sevdesk/) | billing | 38 | API token | [servers/sevdesk/](servers/sevdesk/) |
 | [Shopmonkey](servers/shopmonkey/) | repair-shop | 51 | API token | [servers/shopmonkey/](servers/shopmonkey/) |
 | [Smile.io](servers/smile-io/) | ecommerce | 18 | API token | [servers/smile-io/](servers/smile-io/) |
-| [Smoobu](servers/smoobu/) | vacation-rental | 25 | API token | [servers/smoobu/](servers/smoobu/) |
+| [Smoobu](servers/smoobu/) | vacation-rental | 26 | API token | [servers/smoobu/](servers/smoobu/) |
 | [Sortly](servers/sortly/) | inventory | 24 | API token | [servers/sortly/](servers/sortly/) |
 | [StatusCake](servers/statuscake/) | observability | 25 | API token | [servers/statuscake/](servers/statuscake/) |
 | [Tito](servers/tito/) | ecommerce | 24 | API token | [servers/tito/](servers/tito/) |
@@ -505,14 +505,14 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Fitssey](servers/fitssey/) | membership | 19 | API token | [servers/fitssey/](servers/fitssey/) |
 | [Prodigi](servers/prodigi/) | ecommerce | 10 | API token | [servers/prodigi/](servers/prodigi/) |
 | [Bokio](servers/bokio/) | billing | 27 | OAuth | [servers/bokio/](servers/bokio/) |
-| [SOS Inventory](servers/sos-inventory/) | ecommerce | 23 | OAuth | [servers/sos-inventory/](servers/sos-inventory/) |
+| [SOS Inventory](servers/sos-inventory/) | ecommerce | 24 | OAuth | [servers/sos-inventory/](servers/sos-inventory/) |
 | [Arthur Online](servers/arthur-online/) | real-estate | 24 | OAuth | [servers/arthur-online/](servers/arthur-online/) |
 | [pretix](servers/pretix/) | ecommerce | 23 | OAuth | [servers/pretix/](servers/pretix/) |
 | [EasyStore](servers/easystore/) | ecommerce | 33 | OAuth | [servers/easystore/](servers/easystore/) |
 | [bol.com](servers/bol-com/) | ecommerce | 22 | OAuth | [servers/bol-com/](servers/bol-com/) |
 | [Pin Payments](servers/pin-payments/) | payments | 39 | OAuth | [servers/pin-payments/](servers/pin-payments/) |
 | [Tillhub](servers/tillhub/) | retail | 31 | OAuth | [servers/tillhub/](servers/tillhub/) |
-| [Jackrabbit Class](servers/jackrabbit-class/) | education | 30 | OAuth | [servers/jackrabbit-class/](servers/jackrabbit-class/) |
+| [Jackrabbit Class](servers/jackrabbit-class/) | education | 31 | OAuth | [servers/jackrabbit-class/](servers/jackrabbit-class/) |
 | [Bsale](servers/bsale/) | retail | 29 | OAuth | [servers/bsale/](servers/bsale/) |
 | [Glue Up](servers/glue-up/) | crm | 17 | OAuth | [servers/glue-up/](servers/glue-up/) |
 | [Extensiv](servers/extensiv/) | inventory | 20 | OAuth | [servers/extensiv/](servers/extensiv/) |
@@ -889,7 +889,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [INWX](servers/inwx/) | dns | 15 | API token | [servers/inwx/](servers/inwx/) |
 | [Comet Backup](servers/comet-backup/) | devops | 16 | API token | [servers/comet-backup/](servers/comet-backup/) |
 | [Dotypos](servers/dotypos/) | retail | 27 | OAuth | [servers/dotypos/](servers/dotypos/) |
-| [Fatture in Cloud](servers/fatture-in-cloud/) | accounting | 30 | OAuth | [servers/fatture-in-cloud/](servers/fatture-in-cloud/) |
+| [Fatture in Cloud](servers/fatture-in-cloud/) | accounting | 31 | OAuth | [servers/fatture-in-cloud/](servers/fatture-in-cloud/) |
 | [Maqplan ERP](servers/erp-saas-maqplan/) | business-operations | 26 | API token | [servers/erp-saas-maqplan/](servers/erp-saas-maqplan/) |
 | [Vendty](servers/vendty/) | retail | 32 | API token | [servers/vendty/](servers/vendty/) |
 | [NubeFact](servers/nubefact/) | tax | 8 | API token | [servers/nubefact/](servers/nubefact/) |

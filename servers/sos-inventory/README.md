@@ -44,6 +44,7 @@ Sign in with your SOS Inventory company account and approve access. The connecti
 | `sosinventory_get_purchase_order` | read | Get purchase order |
 | `sosinventory_list_transactions` | read | List other transactions |
 | `sosinventory_get_transaction` | read | Get transaction |
+| `sosinventory_sales_report` | read | Sales by item report |
 | `sosinventory_list_reference_data` | read | List reference data |
 | `sosinventory_create_customer` | **write** | Create customer |
 | `sosinventory_create_vendor` | **write** | Create vendor |

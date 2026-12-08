@@ -43,6 +43,7 @@ On first connect you sign in to Fatture in Cloud and approve access. The server 
 | `fattureincloud_list_products` | read | List products |
 | `fattureincloud_get_product` | read | Get a product |
 | `fattureincloud_list_issued_documents` | read | List issued documents |
+| `fattureincloud_revenue_report` | read | Revenue and receivables report |
 | `fattureincloud_get_issued_document` | read | Get an issued document |
 | `fattureincloud_list_received_documents` | read | List received documents |
 | `fattureincloud_get_received_document` | read | Get a received document |

@@ -50,6 +50,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `jackrabbit_get_enrollment` | read | Get enrollment |
 | `jackrabbit_list_attendance` | read | List attendance |
 | `jackrabbit_list_waitlist_entries` | read | List waitlist entries |
+| `jackrabbit_class_report` | read | Class attendance and enrollment report |
 | `jackrabbit_get_franchise_revenue_summary` | read | Get franchise revenue summary |
 | `jackrabbit_create_student` | **write** | Create student |
 | `jackrabbit_create_waitlist_entry` | **write** | Add student to a class waitlist |
