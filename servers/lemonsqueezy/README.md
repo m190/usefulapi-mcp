@@ -43,6 +43,7 @@ On first connect you'll paste your Lemon Squeezy API key. It's validated, stored
 | `lemonsqueezy_get_customer` | read | Get a customer |
 | `lemonsqueezy_list_orders` | read | List orders |
 | `lemonsqueezy_get_order` | read | Get an order |
+| `lemonsqueezy_subscription_report` | read | Subscription and MRR report |
 | `lemonsqueezy_list_subscriptions` | read | List subscriptions |
 | `lemonsqueezy_get_subscription` | read | Get a subscription |
 | `lemonsqueezy_list_subscription_invoices` | read | List subscription invoices |

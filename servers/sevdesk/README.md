@@ -40,6 +40,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `sevdesk_get_contact` | read | Get one contact |
 | `sevdesk_list_communication_ways` | read | List contact emails, phones and websites |
 | `sevdesk_list_communication_way_keys` | read | List communication way keys |
+| `sevdesk_receivables_report` | read | Receivables aging report |
 | `sevdesk_list_invoices` | read | List invoices |
 | `sevdesk_get_invoice` | read | Get one invoice |
 | `sevdesk_get_invoice_positions` | read | Get an invoice's line items |

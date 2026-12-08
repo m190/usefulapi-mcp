@@ -50,6 +50,7 @@ Connect with your Text Request credentials using the hosted authorization flow.
 | `textrequest_get_user` | read | Get an account user |
 | `textrequest_list_field_definitions` | read | List custom field definitions |
 | `textrequest_get_field_definition` | read | Get a field definition |
+| `textrequest_response_report` | read | Messaging and response-time report |
 | `textrequest_usage_status` | meta | Usage status (free-tier meter) |
 | `textrequest_request_feature` | meta | Request a missing feature |
 | `textrequest_upgrade` | meta | Upgrade to Pro, Pro+ or Max |

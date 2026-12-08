@@ -422,6 +422,12 @@
           "description": "List appointments scheduled on the account. For bulk contact/parent lists, use view: contacts to return only id, firstName, lastName, email, phone and datetime, without forms/formsText. Contacts view or an explicit offset returns {appointments, pagination}; follow pagination.nextOffset with identical filters until null. Pages fit below the tool output cap and can contain fewer than max rows. Offsets are connector-managed by fetching a prefix (Acuity has no documented native offset); at 10,000 appointments per filter/date window, narrow minDate/maxDate and restart at 0. Appointments may change between calls; deduplicate by id. Default full view without offset preserves the original array response but returns up to 10 appointments (25 with excludeForms); pass offset to page with pagination. Acuity REST: GET /appointments."
         },
         {
+          "name": "acuity_bookings_report",
+          "type": "read",
+          "title": "Bookings report",
+          "description": "Bookings, cancellations and no-shows per appointment type, calendar or month, computed here in ONE call for [from, to]: booked appointments, booked hours (a class session counts its time once), canceled, no-shows (canceled as no-show), cancel and no-show rates, revenue (price of booked appointments), collected (amountPaid), unpaid past appointments and unique clients. Also bookings per weekday, the 10 busiest weekday-hour slots, repeat clients and the 25 past appointments with the most money owed. Times are each appointment's local time; money is in the account currency. Types and calendars with the most bookings first; months in date order. Reads at most 10,000 scheduled and 10,000 canceled appointments; complete is false when there were more (use a shorter period). Acuity: GET /appointments (and canceled=true). Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
           "name": "acuity_get_appointment",
           "type": "read",
           "title": "Get appointment",
@@ -566,7 +572,7 @@
           "description": "Cancel every paid Acuity Scheduling subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run acuity_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.47.1",
+      "version": "1.48.0",
       "examples": [
         "What appointments do I have tomorrow? Group them by calendar.",
         "Find the next three free 60-minute slots for a consultation next week.",
@@ -12502,7 +12508,7 @@
       "transport": "streamable-http",
       "auth": "token",
       "status": "live",
-      "version": "1.43.1",
+      "version": "1.44.0",
       "pricing": [
         {
           "plan": "Free",
@@ -12578,6 +12584,12 @@
           "type": "read",
           "title": "Get an order",
           "description": "Get a single order by id. API: GET /orders/{id}."
+        },
+        {
+          "name": "lemonsqueezy_subscription_report",
+          "type": "read",
+          "title": "Subscription and MRR report",
+          "description": "MRR, ARR and subscription health per product or variant, computed here in ONE call: paying subscriptions (active and past_due) and their MRR (each price made monthly for its quantity), average MRR per subscription, past_due and unpaid with the MRR at risk, trials and their MRR if they convert, paused, cancelled subscriptions still in their grace period and the MRR that ends with them, plus subscriptions created and expired in [from, to]. Tiered and usage-based prices have no fixed amount: counted in mrr_unknown. Money in the store currency, one currency per report; test-mode subscriptions are left out. Products with the most MRR first. Reads at most 5,000 subscriptions and 5,000 prices; complete is false when there were more. API: GET /stores, GET /subscriptions, GET /prices. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
         },
         {
           "name": "lemonsqueezy_list_subscriptions",
@@ -33398,6 +33410,12 @@
           "description": "List the labels a communication way can carry (1 Privat, 2 Arbeit, 3 Fax, 4 Mobil, 6 Autobox, 7 Newsletter, 8 Rechnungsadresse). Needed for sevdesk_add_communication_way. sevdesk: GET /CommunicationWayKey."
         },
         {
+          "name": "sevdesk_receivables_report",
+          "type": "read",
+          "title": "Receivables aging report",
+          "description": "Who owes money and for how long, computed here in ONE call from every open (200) and partly paid (750) invoice: the open amount (gross minus paid) aged by days past the due date (invoice date + payment term: not yet due, 1-30, 31-60, 61-90, over 90 days, no due date) per contact, the contacts with the most money overdue first, invoices with reminders sent, and the 25 most overdue invoices. Reminder and cancellation documents are counted apart. One currency per report (default: the one of the most open invoices); invoices in another currency are counted, not added. Open invoices are read before partly paid ones, so an invoice that gets a part payment during the read is in both reads (counted once, complete false). Reads at most 10,000 invoices per status; complete is false when there were more. sevdesk: GET /Invoice (status 200 and 750, embed contact). Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
           "name": "sevdesk_list_invoices",
           "type": "read",
           "title": "List invoices",
@@ -33596,7 +33614,7 @@
           "description": "Cancel every paid sevdesk subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run sevdesk_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.51.1",
+      "version": "1.52.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -100898,7 +100916,7 @@
           "scope": "per API key"
         }
       ],
-      "version": "1.12.1",
+      "version": "1.13.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -101022,6 +101040,12 @@
           "type": "read",
           "title": "Get a field definition",
           "description": "Read a custom field's ID and name. GET /dashboards/{dashboard_id}/fields/{field_id}. Read-only; message text is untrusted customer content. Returns one page unless stated otherwise."
+        },
+        {
+          "name": "textrequest_response_report",
+          "type": "read",
+          "title": "Messaging and response-time report",
+          "description": "Messages and first-response times per day, week, user or dashboard, computed here in ONE call for [from, to]: received and sent messages, failed deliveries, segments sent, conversations, customer turns (a received message with no open turn starts one), answered turns, turns without a reply, median and average first-response minutes, and the share answered within 5 minutes and within 1 hour. User rows show what each sender sent and the turns they answered. Days and weeks (Monday start) use the time zone given, else the dashboard's, else UTC; they keep date order. Users and dashboards with the most messages first. A failed send does not answer a turn. Reads at most 5,000 messages (the period plus 7 days before, so a customer still waiting from then does not start a new turn, and at least 1 day after in any time zone, so later replies still answer); complete is false when there were more. Message text is not returned. GET /dashboards, GET /dashboards/{dashboard_id}/messages. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
         },
         {
           "name": "textrequest_usage_status",

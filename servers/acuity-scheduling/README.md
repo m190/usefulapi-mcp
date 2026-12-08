@@ -37,6 +37,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | Tool | Type | What it does |
 |------|------|--------------|
 | `acuity_list_appointments` | read | List appointments |
+| `acuity_bookings_report` | read | Bookings report |
 | `acuity_get_appointment` | read | Get appointment |
 | `acuity_list_appointment_types` | read | List appointment types |
 | `acuity_list_calendars` | read | List calendars |
