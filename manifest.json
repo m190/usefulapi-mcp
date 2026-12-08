@@ -26101,6 +26101,12 @@
           "description": "Delinquency report: leases that owe money, with aged buckets (0-30, 31-60, 61-90, 90+ days), total balance, past-due-email and eviction-pending dates. Leases with zero or credit balances are not returned. Buildium: GET /v1/leases/outstandingbalances."
         },
         {
+          "name": "buildium_rent_roll_report",
+          "type": "read",
+          "title": "Rent roll and delinquency report",
+          "description": "Rent roll per property, computed here in ONE call from Buildium's rentals, units, active leases and outstanding balances: units, occupied and vacant units, occupancy %, active leases, monthly rent of the active leases, market rent of the vacant units, money owed by age (0-30, 31-60, 61-90, over 90 days, as Buildium ages it), delinquent and eviction-pending leases, and leases that end within ending_within_days. Rows are sorted by money owed, then vacant units; plus totals, the 25 leases that owe the most and the 25 leases that end first. A unit is occupied when an active lease names it (else Buildium's IsUnitOccupied). Without property_ids it covers the active properties. A lease without rent details counts in leases_without_rent. Amounts are in the account's currency. Reads at most 10,000 records per list; complete is false when a list had more. Buildium: GET /v1/rentals, /v1/rentals/units, /v1/leases?leasestatuses=Active, /v1/leases/outstandingbalances. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
           "name": "buildium_list_lease_transactions",
           "type": "read",
           "title": "List lease transactions",
@@ -26257,7 +26263,7 @@
           "description": "Cancel every paid Buildium subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run buildium_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.51.0",
+      "version": "1.52.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -34272,7 +34278,7 @@
           "description": "Cancel every paid Smoobu subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run smoobu_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.46.0",
+      "version": "1.47.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -35917,6 +35923,12 @@
           "description": "List clocked time entries — actual hours worked, clock-in/out times, length and approval state. Use only_open to see who is clocked in right now. Returns 25 per call by default; page with offset (next_offset is null on the last page). When I Work: GET /2/times."
         },
         {
+          "name": "wheniwork_labor_report",
+          "type": "read",
+          "title": "Labor report: scheduled vs worked hours",
+          "description": "Scheduled hours (published shifts minus unpaid breaks) against worked hours (clocked times) for a date range of at most 62 days, computed here in ONE call: per user (default), position or schedule — difference, weekly overtime (hours above overtime_weekly_hours in a Monday-Sunday week, per user), late clock-ins (a time linked to a shift that starts more than late_after_minutes after it), missed shifts (an assigned shift that has ended with no clocked time of that user over it), open shifts (of the schedules the login is assigned to) and labor cost (worked hours x the time's hourly rate, account currency). Users are sorted by overtime, then by the gap between worked and scheduled; positions and schedules by worked hours. Shifts and times count on the date they start; open times (clocked in now) are counted apart. Reads in 7-day windows of at most 1000 shifts; complete is false when a window was full. When I Work: GET /2/users, /2/positions, /2/locations, /2/shifts, /2/times. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
           "name": "wheniwork_list_time_off_requests",
           "type": "read",
           "title": "List time-off requests",
@@ -36013,7 +36025,7 @@
           "description": "Cancel every paid When I Work subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run wheniwork_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.41.1",
+      "version": "1.42.0",
       "examples": [
         "Who works tomorrow, and which shifts are still open?",
         "List the pending time-off requests for next week.",
@@ -36503,6 +36515,12 @@
           "description": "One sale by saleID with its line items (SaleLines with Item), payments (SalePayments with PaymentType) and customer. GET /Account/{accountID}/Sale/{saleID}.json."
         },
         {
+          "name": "lightspeedrseries_inventory_health_report",
+          "type": "read",
+          "title": "Inventory health: dead stock and reorder list",
+          "description": "Dead stock and a reorder list, computed here in ONE call from the completed, non-voided sales of the last `days` days and the stock on hand (one shop, or all shops together): dead_stock = items with stock and no unit sold in the window, largest stock value first (qoh x average cost, else default cost); reorder = items that sold and have fewer than target_days of stock left at that sales speed (or are at or below their reorder point), fewest days first, with units sold, units per day, days of cover and a suggested order quantity (enough for target_days). Totals: stocked items, stock value, dead stock value and share; items without a cost count in items_without_cost (their stock value is not known). Reads at most 3,000 sales and 3,000 stock rows; complete is false when there were more or Lightspeed rate limited the reads. GET Sale.json (SaleLines), ItemShop.json (Item). Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
           "name": "lightspeedrseries_sales_by_category",
           "type": "read",
           "title": "Sales by category report",
@@ -36599,7 +36617,7 @@
           "description": "Cancel every paid Lightspeed Retail (R-Series) subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run lightspeedrseries_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.42.0",
+      "version": "1.43.0",
       "login": {
         "kind": "upstream",
         "fields": [],
@@ -57337,7 +57355,7 @@
           "scope": "per calendar"
         }
       ],
-      "version": "1.29.3",
+      "version": "1.30.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -57398,6 +57416,12 @@
           "type": "read",
           "title": "List changed events",
           "description": "Events created, changed or deleted since a Unix timestamp (at most 30 days back), for syncing. A recurring event comes back once, as its series, not as occurrences. Deleted events carry delete_dt. Pass the reply's timestamp as since_timestamp next time so nothing is missed. GET /{calendarKey}/events?modifiedSince=."
+        },
+        {
+          "name": "teamup_utilization_report",
+          "type": "read",
+          "title": "Utilization report",
+          "description": "How busy each sub-calendar (room, person, vehicle, resource) is in a date range of at most 366 days, computed here from every event of the range in ONE call: events, booked hours (sum of event lengths), busy hours (time covered by at least one event; overlaps count once, the difference is overlap_hours = double bookings), all-day events and days, and utilization % = busy hours / open hours when you give open_hours_per_day (and open_weekdays). Rows per sub-calendar (busiest first, also empty ones), or per weekday, start hour or month (with the 5 busiest sub-calendars). An event counts in full on the day it starts (in the calendar's timezone, or tz); events that started before start_date are left out; recurring events count per occurrence; an event on several sub-calendars counts on each, once in the total. Teamup: GET /{calendarKey}/configuration and GET /{calendarKey}/events. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
         },
         {
           "name": "teamup_list_event_signups",
@@ -62521,7 +62545,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.29.1",
+      "version": "1.30.0",
       "login": {
         "kind": "upstream",
         "fields": [],
@@ -62611,6 +62635,18 @@
           "type": "read",
           "title": "List invoices",
           "description": "List or search outgoing invoices. Filter by term, invoice number, status (draft / outstanding / matched = paid), customer, deal, project, invoice date range or last update. Returns totals, due date and paid state. Teamleader: invoices.list."
+        },
+        {
+          "name": "teamleader_receivables_report",
+          "type": "read",
+          "title": "Receivables aging report",
+          "description": "Who owes money and for how long, computed here in ONE call from every outstanding invoice: per customer, the open amount (total.due, after partial payments) split into not yet due, 1-30, 31-60, 61-90 and over 90 days past the due date, the overdue total and the oldest overdue days; customers with the most money overdue first; plus totals and the 25 most overdue invoices (with their Teamleader link). One currency per report (others are counted apart, never added). Reads at most 3,000 invoices; complete is false when there were more. Teamleader: invoices.list with status outstanding. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
+          "name": "teamleader_pipeline_report",
+          "type": "read",
+          "title": "Deal pipeline and win rate report",
+          "description": "The sales pipeline, computed here in ONE call from the deal lists: per phase (flow order, also empty phases) or per responsible user, the open deals, their estimated and weighted value, open deals not updated for stale_after_days, and the deals won and lost with a closing date in [from, to] with won value and win rate (won / (won + lost), by count). One currency per report (others are counted apart). Reads at most 3,000 open and 5,000 won or lost deals; complete is false when there were more. Teamleader: dealPhases.list, users.list, deals.list (status open; status won and lost, filtered here by closed_at). Deals without an estimated value count in deals_without_value. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
         },
         {
           "name": "teamleader_get_invoice",

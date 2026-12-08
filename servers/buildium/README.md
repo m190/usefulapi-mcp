@@ -43,6 +43,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `buildium_list_leases` | read | List leases |
 | `buildium_get_lease` | read | Get a lease |
 | `buildium_list_outstanding_balances` | read | List lease outstanding balances |
+| `buildium_rent_roll_report` | read | Rent roll and delinquency report |
 | `buildium_list_lease_transactions` | read | List lease transactions |
 | `buildium_list_tenants` | read | List tenants |
 | `buildium_get_tenant` | read | Get a tenant |

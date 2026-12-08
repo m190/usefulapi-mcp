@@ -166,7 +166,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Workiz](servers/workiz/) | field-service | 23 | API token | [servers/workiz/](servers/workiz/) |
 | [Depot](servers/depot/) | devops | 28 | API token | [servers/depot/](servers/depot/) |
 | [Mindbody](servers/mindbody/) | calendar | 24 | API token | [servers/mindbody/](servers/mindbody/) |
-| [Buildium](servers/buildium/) | property-management | 34 | API token | [servers/buildium/](servers/buildium/) |
+| [Buildium](servers/buildium/) | property-management | 35 | API token | [servers/buildium/](servers/buildium/) |
 | [Housecall Pro](servers/housecall-pro/) | field-service | 30 | API token | [servers/housecall-pro/](servers/housecall-pro/) |
 | [Hostaway](servers/hostaway/) | vacation-rental | 30 | API token | [servers/hostaway/](servers/hostaway/) |
 | [Invoice Ninja](servers/invoice-ninja/) | billing | 28 | API token | [servers/invoice-ninja/](servers/invoice-ninja/) |
@@ -213,10 +213,10 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [UpCloud](servers/upcloud/) | cloud | 26 | API token | [servers/upcloud/](servers/upcloud/) |
 | [updown.io](servers/updown-io/) | observability | 18 | API token | [servers/updown-io/](servers/updown-io/) |
 | [Virtuous](servers/virtuous-crm/) | fundraising | 27 | API token | [servers/virtuous-crm/](servers/virtuous-crm/) |
-| [When I Work](servers/when-i-work/) | shift-scheduling | 25 | API token | [servers/when-i-work/](servers/when-i-work/) |
+| [When I Work](servers/when-i-work/) | shift-scheduling | 26 | API token | [servers/when-i-work/](servers/when-i-work/) |
 | [Wild Apricot](servers/wild-apricot/) | membership | 25 | API token | [servers/wild-apricot/](servers/wild-apricot/) |
 | [Wufoo](servers/wufoo/) | forms-surveys | 22 | API token | [servers/wufoo/](servers/wufoo/) |
-| [Lightspeed Retail (R-Series)](servers/lightspeed-r-series/) | ecommerce | 25 | OAuth | [servers/lightspeed-r-series/](servers/lightspeed-r-series/) |
+| [Lightspeed Retail (R-Series)](servers/lightspeed-r-series/) | ecommerce | 26 | OAuth | [servers/lightspeed-r-series/](servers/lightspeed-r-series/) |
 | [Lightspeed Retail (X-Series)](servers/lightspeed-x-series/) | ecommerce | 34 | OAuth | [servers/lightspeed-x-series/](servers/lightspeed-x-series/) |
 | [FreeAgent](servers/freeagent/) | billing | 32 | OAuth | [servers/freeagent/](servers/freeagent/) |
 | [Airbrake](servers/airbrake/) | observability | 17 | API token | [servers/airbrake/](servers/airbrake/) |
@@ -330,7 +330,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Cuttly](servers/cuttly/) | marketing | 10 | API token | [servers/cuttly/](servers/cuttly/) |
 | [Beacon CRM](servers/beacon-crm/) | fundraising | 15 | API token | [servers/beacon-crm/](servers/beacon-crm/) |
 | [Emailable](servers/emailable/) | email | 8 | API token | [servers/emailable/](servers/emailable/) |
-| [Teamup Calendar](servers/teamup-calendar/) | calendar | 19 | API token | [servers/teamup-calendar/](servers/teamup-calendar/) |
+| [Teamup Calendar](servers/teamup-calendar/) | calendar | 20 | API token | [servers/teamup-calendar/](servers/teamup-calendar/) |
 | [Fieldwire](servers/fieldwire/) | project-management | 26 | API token | [servers/fieldwire/](servers/fieldwire/) |
 | [CashCtrl](servers/cashctrl/) | billing | 32 | API token | [servers/cashctrl/](servers/cashctrl/) |
 | [Zenserp](servers/zenserp/) | analytics | 23 | API token | [servers/zenserp/](servers/zenserp/) |
@@ -357,7 +357,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [CharlieHR](servers/charliehr/) | hr | 31 | API token | [servers/charliehr/](servers/charliehr/) |
 | [FieldPulse](servers/fieldpulse/) | field-service | 47 | API token | [servers/fieldpulse/](servers/fieldpulse/) |
 | [bexio](servers/bexio/) | billing | 32 | OAuth | [servers/bexio/](servers/bexio/) |
-| [Teamleader Focus](servers/teamleader-focus/) | crm | 47 | OAuth | [servers/teamleader-focus/](servers/teamleader-focus/) |
+| [Teamleader Focus](servers/teamleader-focus/) | crm | 49 | OAuth | [servers/teamleader-focus/](servers/teamleader-focus/) |
 | [Clio](servers/clio/) | legal | 27 | OAuth | [servers/clio/](servers/clio/) |
 | [Chatra](servers/chatra/) | chat | 14 | API token | [servers/chatra/](servers/chatra/) |
 | [Corsizio](servers/corsizio/) | calendar | 10 | API token | [servers/corsizio/](servers/corsizio/) |

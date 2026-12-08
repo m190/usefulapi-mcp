@@ -44,6 +44,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `wheniwork_get_shift` | read | Get one shift |
 | `wheniwork_list_eligible_users_for_shift` | read | List users eligible for an open shift |
 | `wheniwork_list_times` | read | List clocked times (timesheets) |
+| `wheniwork_labor_report` | read | Labor report: scheduled vs worked hours |
 | `wheniwork_list_time_off_requests` | read | List time-off requests |
 | `wheniwork_get_time_off_request` | read | Get one time-off request |
 | `wheniwork_list_time_off_types` | read | List time-off types |

@@ -40,6 +40,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `teamup_search_events` | read | Search events |
 | `teamup_get_event` | read | Get event |
 | `teamup_list_changed_events` | read | List changed events |
+| `teamup_utilization_report` | read | Utilization report |
 | `teamup_list_event_signups` | read | List event signups |
 | `teamup_create_event` | **write** | Create event |
 | `teamup_update_event` | **write** | Update event |

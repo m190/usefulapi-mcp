@@ -48,6 +48,8 @@ You can remove the access any time in Teamleader Focus. One subscription covers 
 | `teamleader_list_deal_pipelines` | read | List deal pipelines |
 | `teamleader_list_deal_phases` | read | List deal phases |
 | `teamleader_list_invoices` | read | List invoices |
+| `teamleader_receivables_report` | read | Receivables aging report |
+| `teamleader_pipeline_report` | read | Deal pipeline and win rate report |
 | `teamleader_get_invoice` | read | Get an invoice |
 | `teamleader_list_projects` | read | List projects |
 | `teamleader_list_project_groups` | read | List project groups |
