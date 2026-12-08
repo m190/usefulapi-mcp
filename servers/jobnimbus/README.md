@@ -58,6 +58,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `jobnimbus_create_task` | **write** | Create a task |
 | `jobnimbus_update_task` | **write** | Update a task |
 | `jobnimbus_create_note` | **write** | Add a note |
+| `jobnimbus_receivables_report` | read | Receivables report: open invoices by age |
+| `jobnimbus_job_pipeline_report` | read | Job pipeline report: jobs per status and stale jobs |
 | `jobnimbus_usage_status` | meta | Usage status (free-tier meter) |
 | `jobnimbus_request_feature` | meta | Request a missing feature |
 | `jobnimbus_upgrade` | meta | Upgrade to Pro, Pro+ or Max |

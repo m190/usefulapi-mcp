@@ -62,7 +62,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Folk](servers/folk/) | crm | 18 | API token | [servers/folk/](servers/folk/) |
 | [Formbricks](servers/formbricks/) | forms-surveys | 21 | API token | [servers/formbricks/](servers/formbricks/) |
 | [Foxy.io](servers/foxyio/) | ecommerce | 18 | API token | [servers/foxyio/](servers/foxyio/) |
-| [Freshdesk](servers/freshdesk/) | support | 69 | API token | [servers/freshdesk/](servers/freshdesk/) |
+| [Freshdesk](servers/freshdesk/) | support | 70 | API token | [servers/freshdesk/](servers/freshdesk/) |
 | [Geoapify](servers/geoapify/) | maps | 12 | API token | [servers/geoapify/](servers/geoapify/) |
 | [GetResponse](servers/getresponse/) | marketing | 18 | API token | [servers/getresponse/](servers/getresponse/) |
 | [GitBook](servers/gitbook/) | documents | 18 | API token | [servers/gitbook/](servers/gitbook/) |
@@ -187,7 +187,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Hostfully](servers/hostfully/) | vacation-rental | 24 | API token | [servers/hostfully/](servers/hostfully/) |
 | [Humanitix](servers/humanitix/) | ecommerce | 19 | API token | [servers/humanitix/](servers/humanitix/) |
 | [IntakeQ](servers/intakeq/) | healthcare | 23 | API token | [servers/intakeq/](servers/intakeq/) |
-| [JobNimbus](servers/jobnimbus/) | crm | 27 | API token | [servers/jobnimbus/](servers/jobnimbus/) |
+| [JobNimbus](servers/jobnimbus/) | crm | 29 | API token | [servers/jobnimbus/](servers/jobnimbus/) |
 | [Kayako](servers/kayako/) | support | 25 | API token | [servers/kayako/](servers/kayako/) |
 | [Kickserv](servers/kickserv/) | field-service | 24 | API token | [servers/kickserv/](servers/kickserv/) |
 | [LearnWorlds](servers/learnworlds/) | membership | 24 | API token | [servers/learnworlds/](servers/learnworlds/) |
@@ -199,7 +199,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [OptimoRoute](servers/optimoroute/) | shipping | 19 | API token | [servers/optimoroute/](servers/optimoroute/) |
 | [Paymo](servers/paymo/) | project-management | 25 | API token | [servers/paymo/](servers/paymo/) |
 | [Printful](servers/printful/) | ecommerce | 25 | API token | [servers/printful/](servers/printful/) |
-| [Recruitee](servers/recruitee/) | recruiting | 28 | API token | [servers/recruitee/](servers/recruitee/) |
+| [Recruitee](servers/recruitee/) | recruiting | 29 | API token | [servers/recruitee/](servers/recruitee/) |
 | [Rewardful](servers/rewardful/) | marketing | 24 | API token | [servers/rewardful/](servers/rewardful/) |
 | [sevdesk](servers/sevdesk/) | billing | 39 | API token | [servers/sevdesk/](servers/sevdesk/) |
 | [Shopmonkey](servers/shopmonkey/) | repair-shop | 51 | API token | [servers/shopmonkey/](servers/shopmonkey/) |
@@ -229,7 +229,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Nookal](servers/nookal/) | healthcare | 15 | API token | [servers/nookal/](servers/nookal/) |
 | [Ordoro](servers/ordoro/) | shipping | 22 | API token | [servers/ordoro/](servers/ordoro/) |
 | [Photon Health](servers/photon-health/) | healthcare | 25 | API token | [servers/photon-health/](servers/photon-health/) |
-| [RotaCloud](servers/rotacloud/) | shift-scheduling | 36 | API token | [servers/rotacloud/](servers/rotacloud/) |
+| [RotaCloud](servers/rotacloud/) | shift-scheduling | 37 | API token | [servers/rotacloud/](servers/rotacloud/) |
 | [Shiftbase](servers/shiftbase/) | shift-scheduling | 26 | API token | [servers/shiftbase/](servers/shiftbase/) |
 | [Shipday](servers/shipday/) | shipping | 18 | API token | [servers/shipday/](servers/shipday/) |
 | [SlickText](servers/slicktext/) | communications | 28 | API token | [servers/slicktext/](servers/slicktext/) |
@@ -473,7 +473,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [CourtReserve](servers/courtreserve/) | sports | 27 | API token | [servers/courtreserve/](servers/courtreserve/) |
 | [Emma](servers/emma/) | email-marketing | 23 | API token | [servers/emma/](servers/emma/) |
 | [OKSign](servers/oksign/) | esignature | 18 | API token | [servers/oksign/](servers/oksign/) |
-| [HireHop](servers/hirehop/) | rental | 13 | API token | [servers/hirehop/](servers/hirehop/) |
+| [HireHop](servers/hirehop/) | rental | 19 | API token | [servers/hirehop/](servers/hirehop/) |
 | [TOConline](servers/toconline/) | billing | 24 | API token | [servers/toconline/](servers/toconline/) |
 | [Vision Helpdesk](servers/vision-helpdesk/) | support | 23 | API token | [servers/vision-helpdesk/](servers/vision-helpdesk/) |
 | [SMS Everyone](servers/sms-everyone/) | communications | 15 | API token | [servers/sms-everyone/](servers/sms-everyone/) |

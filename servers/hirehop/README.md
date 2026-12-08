@@ -40,6 +40,12 @@ Connect your HireHop credentials to access your account through usefulapi.
 | `hirehop_list_contacts` | read | List contacts |
 | `hirehop_list_products` | read | List rental or tracked sales products |
 | `hirehop_list_notes` | read | Read record notes |
+| `hirehop_get_job_income` | read | Get job income list |
+| `hirehop_get_job_costings` | read | Get job or project costings |
+| `hirehop_get_jobs_totals` | read | Get jobs totals |
+| `hirehop_list_purchase_orders` | read | List purchase orders by date |
+| `hirehop_revenue_report` | read | Revenue and profit report |
+| `hirehop_supplier_cost_report` | read | Supplier cost report |
 | `hirehop_usage_status` | meta | Usage status (free-tier meter) |
 | `hirehop_request_feature` | meta | Request a missing feature |
 | `hirehop_upgrade` | meta | Upgrade to Pro, Pro+ or Max |

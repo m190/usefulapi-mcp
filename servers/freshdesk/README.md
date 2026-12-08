@@ -100,6 +100,7 @@ keys in config files.
 | `freshdesk_list_products` | read | List products |
 | `freshdesk_list_sla_policies` | read | List SLA policies |
 | `freshdesk_list_business_hours` | read | List business hours |
+| `freshdesk_support_report` | read | Support report: volume, backlog and response times |
 | `freshdesk_usage_status` | meta | Usage status (free-tier meter) |
 | `freshdesk_request_feature` | meta | Request a missing feature |
 | `freshdesk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |

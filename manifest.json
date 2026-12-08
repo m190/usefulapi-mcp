@@ -8750,6 +8750,12 @@
           "description": "Business hours calendars with time zone and working hours. Freshdesk REST: GET /business_hours."
         },
         {
+          "name": "freshdesk_support_report",
+          "type": "read",
+          "title": "Support report: volume, backlog and response times",
+          "description": "Ticket volume, backlog and response times for a date range (UTC, at most 92 days), computed here in ONE call: per agent (default; the ticket's current agent) or per group — tickets created, tickets first resolved in the period (stats.resolved_at, whenever created; a reopened ticket keeps its first resolution), of the created ones still open, overdue (still open past due_by) and first_response_escalated (fr_escalated: Freshdesk escalated the first response as late), and the median first response and first resolution hours. Rows are sorted by overdue, then still open, then created. Spam never counts. Archived tickets are not in Freshdesk's ticket list, so they are not counted (an old period can show fewer tickets than the helpdesk). Reads the tickets updated since start_date with their stats (oldest created first, pages of 100, at most 10 pages: Freshdesk limits ticket list calls per minute). complete is false when the read was cut by the page cap or by Freshdesk's rate limit (rate_limited: true), or when pages overlapped (the list moved). start_date filters by update time (tickets updated since then are read, oldest created first) and the read stops once it passes end_date by creation time, so an earlier end_date shortens the read; a later start_date helps only when many older tickets were updated. Freshdesk: GET /agents, /groups, /tickets?include=stats. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
           "name": "freshdesk_usage_status",
           "type": "meta",
           "title": "Usage status (free-tier meter)",
@@ -8774,7 +8780,7 @@
           "description": "Cancel every paid Freshdesk subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run freshdesk_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.44.2",
+      "version": "1.45.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -30760,6 +30766,18 @@
           "description": "Add a note (activity entry) to a contact or job's activity feed. record_type_name defaults to Note; use another activity type from the account settings if needed. JobNimbus: POST /activities."
         },
         {
+          "name": "jobnimbus_receivables_report",
+          "type": "read",
+          "title": "Receivables report: open invoices by age",
+          "description": "Open invoices aged by due date, computed here in ONE call over every invoice of the account: per customer (default; the invoice's related contact; invoices without one are in the No customer row) or per job — open invoices, amount due, overdue amount, oldest days overdue, and the amount in each bucket (not yet due, 1-30, 31-60, 61-90, over 90 days past date_due; date_invoice when there is no due date; no_due_date when there is neither). Counts active invoices that are not Draft, Void or Cancelled and have an amount due above 0 (due, else total - total_paid). Rows are sorted by overdue amount, then amount due. Amounts are in the account currency. Reads pages of 500, at most 20 pages (10,000 invoices, JobNimbus's search window); complete is false when the read was cut or the list changed during it. JobNimbus: GET /v2/invoices. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
+          "name": "jobnimbus_job_pipeline_report",
+          "type": "read",
+          "title": "Job pipeline report: jobs per status and stale jobs",
+          "description": "Active jobs per workflow status (default) or per sales rep, computed here in ONE call over every job of the account: jobs, stale jobs (more than stale_after_days in the current status), average and oldest days in the current status (from date_status_change, else date_created; jobs with neither date count as jobs_without_date), plus the stalest jobs (name, number, status, sales rep, days). Counts active jobs that are not archived. Status rows follow the account's workflow order (account settings, read only for status rows); sales reps are sorted by stale jobs, then jobs. Reads pages of 500 jobs (oldest first), at most 20 pages (10,000 jobs, JobNimbus's search window); complete is false when the read was cut or the list changed during it. JobNimbus: GET /account/settings, /jobs. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
           "name": "jobnimbus_usage_status",
           "type": "meta",
           "title": "Usage status (free-tier meter)",
@@ -30784,7 +30802,7 @@
           "description": "Cancel every paid JobNimbus subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run jobnimbus_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.44.1",
+      "version": "1.45.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -33125,6 +33143,12 @@
           "description": "WRITE: create a job (kind job, the default) or a talent pool (kind talent_pool). Needs a title, description and at least one location; a job also needs requirements (optional for a talent pool). Get location ids from recruitee_list_locations and department ids from recruitee_list_departments. When you set a work model, at least one of on_site, hybrid or remote must be true. Ask the user before calling this. Recruitee: POST /c/{company_id}/offers."
         },
         {
+          "name": "recruitee_hiring_report",
+          "type": "read",
+          "title": "Hiring report: candidates per job and stage",
+          "description": "The candidates created in a date range (UTC, at most 366 days), computed here in ONE call: per job (default; each placement of a candidate on a job or talent pool counts once) or per source (each candidate once, its first source tag) — candidates, active, hired (is_hired or hired_at), disqualified, overdue (an active placement past its stage time limit), hire rate in % and the average of whole days (each rounded down) from the candidate's creation to the hire; per job also the active candidates by current stage. The total counts placements (a candidate on two jobs is two), plus candidates and hired_candidates, and adds the top 10 disqualify reasons. Stage lists are sorted by size, not by pipeline order. Rows are sorted by candidates, then hires. Only the cohort created in the range counts (not every candidate who moved in it). Reads search pages of 100 (oldest first), at most 50 pages; complete is false when the read was cut, the total or order changed during it, or Recruitee's rate limit stopped a later page (rate_limited: true; the candidates read so far are reported). Recruitee: GET /c/{company_id}/search/new/candidates. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
           "name": "recruitee_usage_status",
           "type": "meta",
           "title": "Usage status (free-tier meter)",
@@ -33149,7 +33173,7 @@
           "description": "Cancel every paid Recruitee subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run recruitee_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.46.2",
+      "version": "1.47.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -39320,6 +39344,12 @@
           "description": "WRITE: add locations and/or roles to an employee. It sends the full lists with the ones already assigned, and never asks RotaCloud to remove one. Reads the user, then writes. default_role_id must be one of the user's roles after the change. Run one call per user at a time. Ask the user before. GET and POST /users/{id}."
         },
         {
+          "name": "rotacloud_labor_report",
+          "type": "read",
+          "title": "Labor report: scheduled vs worked hours",
+          "description": "Scheduled hours (published rota shifts minus the unpaid break) against worked hours (attendance records: RotaCloud's paid hours) for a date range of at most 62 days (both ends included), computed here in ONE call: per employee (default), location or role — difference, weekly overtime (employee rows only; locations and roles show it in the total: hours above overtime_weekly_hours in a Monday-Sunday week, counting the paid hours of each record in the week of its clock-in date, only records whose clock-in date is inside the range and at the locations asked for), late clock-ins (RotaCloud's minutes_late above late_after_minutes), missed shifts (a published assigned shift that has ended with no attendance record naming it and none of that employee overlapping it; a record still clocked in covers at most 24 hours; attendance is read from 2 days before the range; missed_shifts is null when the attendance read was not complete), open shifts, unpublished shifts and unapproved records. Employees are sorted by overtime, then by the gap between worked and scheduled; locations and roles by worked hours. Shifts and records count on the local date (time_zone) they start; deleted ones never count; a record without a clock-out and without paid hours counts apart (clocked_in_now when its clock-in is in the last 24 hours, else missing_clock_out). No pay or cost (RotaCloud's payroll is rotacloud_get_payroll). Reads pages of 500, at most 20 pages per list; complete is false when a list was cut or moved during the read. RotaCloud: GET /users, /locations, /roles, /shifts, /attendance. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
           "name": "rotacloud_usage_status",
           "type": "meta",
           "title": "Usage status (free-tier meter)",
@@ -39344,7 +39374,7 @@
           "description": "Cancel every paid RotaCloud subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run rotacloud_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.36.1",
+      "version": "1.37.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -86241,7 +86271,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.14.1",
+      "version": "1.15.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -86310,6 +86340,42 @@
           "description": "Read a page of notes belonging to a job, project, rental inventory product (stock) or asset. Sales inventory notes are not included. Notes can contain HTML. GET /php_functions/notes_list.php. This tool never creates or changes notes."
         },
         {
+          "name": "hirehop_get_job_income",
+          "type": "read",
+          "title": "Get job income list",
+          "description": "HireHop's Job Income report: the jobs HireHop selects for the date range (at most 366 days) with their job-to-date amounts (a later invoice or payment changes a rerun): per job the net revenue to date (TOTAL), INVOICED, CREDITS, UNINVOICED, COSTS, PROFIT, MARGIN and PAID, with customer, depot, job type, managers, dates and status (0=Enquiry, 1=Provisional, 2=Booked, 3=Prepped, 4=Part Dispatched, 5=Dispatched, 6=Returned Incomplete, 7=Returned, 8=Requires Attention, 9=Cancelled, 10=Not Interested, 11=Completed). HireHop sends the whole list; this tool returns limit rows from offset (default 50): pass next_offset for the rest. Amounts are as HireHop reports them (the report names no currency). GET /reports/job_income_list.php."
+        },
+        {
+          "name": "hirehop_get_job_costings",
+          "type": "read",
+          "title": "Get job or project costings",
+          "description": "Revenue and costs of ONE job or project for profit and margin: per type (1=sales, 2=hire, 3=custom, 4=labour, 6=calculated, 50=additional late fees less early returns) and per nominal group, the revenue, approved and unapproved purchase order costs and estimated costs, plus totals (base currency). HireHop does not estimate hire item costs. Give job_id or project_id. GET /php_functions/job_margins.php."
+        },
+        {
+          "name": "hirehop_get_jobs_totals",
+          "type": "read",
+          "title": "Get jobs totals",
+          "description": "Totals of up to 50 jobs by ID: quoted (to today if open-ended), late fees, early-return credit and total (quoted + late - early returns). GET /php_functions/jobs_totals.php."
+        },
+        {
+          "name": "hirehop_list_purchase_orders",
+          "type": "read",
+          "title": "List purchase orders by date",
+          "description": "HireHop's purchase order nominal codes report for a date range (at most 366 days): per purchase order the number, supplier (NAME, COMPANY), kind (0=Sub Hire, 1=Crew, 2=Service, 3=Purchase, 4=Transport, 5=Internal, 6=Travel), status (0=Draft, 1=Awaiting Approval, 2=Approved, 3=Confirmed, 4=Part Received, 5=Received, 6=Part Returned, 7=Returned, 8=Cancelled), net total, nominal code, depot, dates and owner (MAIN_ID with TYPE 1=job, 6=project). HireHop sends the whole list; this tool returns limit rows from offset (default 50): pass next_offset for the rest. GET /reports/nominal_purchase_list.php."
+        },
+        {
+          "name": "hirehop_revenue_report",
+          "type": "read",
+          "title": "Revenue and profit report",
+          "description": "Revenue, invoiced, uninvoiced, credits, costs, profit, margin % and paid for a date range (at most 366 days), computed here from HireHop's Job Income list in ONE call. The dates select the jobs (as in HireHop's report); amounts are each job's job-to-date totals, so a later invoice, credit or payment changes a rerun. Margin % = profit / (total - credits). Per customer (company and account reference, default), job type, manager, depot, month (by out date) or job, with totals over every kept job. Custom statuses (decimals such as 5.1) count as their base status. Default statuses: Booked to Completed (Booked, Prepped, Part Dispatched, Dispatched, Returned Incomplete, Returned, Requires Attention, Completed); enquiries, provisional, cancelled and not-interested jobs only with statuses. Filters: customer (company name contains), job_type (exact), manager (manager or manager 2 contains), depot. Rows: most revenue first (months in calendar order). Amounts are as HireHop reports them (no currency is named); an amount HireHop leaves empty is not counted (jobs_with_unknown_amounts), and a sum no job has a value for is null. GET /reports/job_income_list.php. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
+          "name": "hirehop_supplier_cost_report",
+          "type": "read",
+          "title": "Supplier cost report",
+          "description": "Net purchase order cost for a date range (at most 366 days), computed here from HireHop's purchase order nominal codes report in ONE call: per supplier (default), kind (0=Sub Hire, 1=Crew, 2=Service, 3=Purchase, 4=Transport, 5=Internal, 6=Travel), nominal code, owner job/project or month (by start date), with order counts, share of the total and the total. Default statuses: every status but Draft and Cancelled; pass statuses to change. Filters: supplier (name or company contains), kinds, depot. Rows: most cost first (months in calendar order). Amounts are HireHop's net totals, not converted. GET /reports/nominal_purchase_list.php. Pro+ report: on other plans each list shows only its first 5 rows; an active Pro+ or Max plan shows every row."
+        },
+        {
           "name": "hirehop_usage_status",
           "type": "meta",
           "title": "Usage status (free-tier meter)",
@@ -86338,7 +86404,8 @@
         "Which rental jobs have late returns? Show the customer and return date.",
         "Find jobs for Acme, then show the details and notes for the job I choose.",
         "List the jobs in project 12 and summarize their dates and status.",
-        "Show our rental product catalog and depot names."
+        "Show our rental product catalog and depot names.",
+        "What were our revenue, costs and margin this month by customer?"
       ]
     },
     {
