@@ -46,6 +46,7 @@ Your credentials are validated, stored per-user, and scoped to you — no keys i
 | `cin7core_get_supplier` | read | Get supplier |
 | `cin7core_list_sales` | read | List sales |
 | `cin7core_get_sale` | read | Get sale |
+| `cin7core_shipping_backlog_report` | read | Shipping backlog report |
 | `cin7core_list_purchases` | read | List purchases |
 | `cin7core_get_purchase` | read | Get purchase |
 | `cin7core_list_stock_adjustments` | read | List stock adjustments |
