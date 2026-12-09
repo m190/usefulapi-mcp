@@ -1946,6 +1946,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [RescueTime](servers/rescuetime/) | time-tracking | 10 | API token | [servers/rescuetime/](servers/rescuetime/) |
 | [Booking Experts](servers/booking-experts/) | property-management | 30 | API token | [servers/booking-experts/](servers/booking-experts/) |
 | [Breezeway](servers/breezeway/) | vacation-rental | 27 | API token | [servers/breezeway/](servers/breezeway/) |
+| [Lever](servers/lever/) | recruiting | 17 | OAuth | [servers/lever/](servers/lever/) |
+| [QuickBooks Time](servers/quickbooks-time/) | time-tracking | 13 | OAuth | [servers/quickbooks-time/](servers/quickbooks-time/) |
+| [Exact Officient](servers/officient/) | hr | 32 | OAuth | [servers/officient/](servers/officient/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

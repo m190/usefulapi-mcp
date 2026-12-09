@@ -317225,6 +317225,522 @@
         "Create an urgent maintenance task at the lake cabin: the dishwasher is leaking.",
         "Close task 74589947 and approve it."
       ]
+    },
+    {
+      "slug": "lever",
+      "name": "Lever",
+      "category": "recruiting",
+      "description": "Read opportunities, postings and feedback; add notes, move or archive opportunities in Lever.",
+      "endpoint": "https://lever.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.2",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Lever API key"
+          },
+          {
+            "label": "Your Lever email"
+          }
+        ],
+        "hint": "A Lever Super Admin creates the key in Lever → **Settings → Integrations and API → API Credentials**. Give it access to the endpoints you want the assistant to use; it needs at least **Users** (read). Your email selects the Lever user that notes, stage moves and archiving are recorded as (Lever's `perform_as`). Your plan belongs to this key: a new key starts a new account here. This server reads opportunities, postings, pipeline stages, users, notes and interview feedback; it shows candidate contact details only when you ask. It never deletes anything. The key is used only to call the Lever API on your behalf; it is never shown to anyone. Revoke it any time on the same Lever page."
+      },
+      "tools": [
+        {
+          "name": "lever_list_opportunities",
+          "type": "read",
+          "title": "List opportunities",
+          "description": "Lists opportunities (a candidate's pursuit of a role) as short summaries: name, headline, current stage id, owner id, tags, sources, origin, dates, archive state. No emails, phones or links (use lever_get_opportunity with includeContact). Filters combine. Confidential opportunities are excluded. Lever: GET /opportunities."
+        },
+        {
+          "name": "lever_get_opportunity",
+          "type": "read",
+          "title": "Get an opportunity",
+          "description": "One opportunity: summary fields plus its stage history. Contact details (emails, phones, links, address) are included only when includeContact is true. Lever: GET /opportunities/{id}."
+        },
+        {
+          "name": "lever_list_notes",
+          "type": "read",
+          "title": "List notes on an opportunity",
+          "description": "The notes (comments) on one opportunity: author id, text, time, and secret flag. Lever: GET /opportunities/{id}/notes."
+        },
+        {
+          "name": "lever_list_feedback",
+          "type": "read",
+          "title": "List interview feedback on an opportunity",
+          "description": "The feedback forms on one opportunity: form title, author id, completion time and each answered field (text, value, score). Lever: GET /opportunities/{id}/feedback."
+        },
+        {
+          "name": "lever_list_postings",
+          "type": "read",
+          "title": "List job postings",
+          "description": "Lists job postings (title, state, team, department, location, owner id, links), without the job description (use lever_get_posting). Lever: GET /postings."
+        },
+        {
+          "name": "lever_get_posting",
+          "type": "read",
+          "title": "Get a job posting",
+          "description": "One job posting with its description, requirement lists, closing text and salary range. Lever: GET /postings/{id}."
+        },
+        {
+          "name": "lever_list_stages",
+          "type": "read",
+          "title": "List pipeline stages",
+          "description": "The pipeline stages (id and name), needed for the stage filter and for lever_change_stage. Lever: GET /stages."
+        },
+        {
+          "name": "lever_list_archive_reasons",
+          "type": "read",
+          "title": "List archive reasons",
+          "description": "The reasons an opportunity can be archived with (id, text, hired or non-hired), needed for lever_archive_opportunity. Lever: GET /archive_reasons."
+        },
+        {
+          "name": "lever_list_users",
+          "type": "read",
+          "title": "List Lever users",
+          "description": "The users of the Lever account (id, name, username, email, access role, job title). Active users only unless includeDeactivated. Use the username to @-mention someone in a note. Lever: GET /users."
+        },
+        {
+          "name": "lever_get_user",
+          "type": "read",
+          "title": "Get a Lever user",
+          "description": "One user of the Lever account by id. Lever: GET /users/{id}."
+        },
+        {
+          "name": "lever_add_note",
+          "type": "write",
+          "title": "Add a note to an opportunity",
+          "description": "Adds a note to a candidate's opportunity, recorded as the Lever user who connected this server. Writing @username in the text notifies that user. Followers are notified only when notifyFollowers is true. Sent once, never retried: if it fails or times out, check the result before trying again. Lever: POST /opportunities/{id}/notes?perform_as=<connected user>."
+        },
+        {
+          "name": "lever_change_stage",
+          "type": "write",
+          "title": "Move an opportunity to a stage",
+          "description": "Moves an opportunity to another pipeline stage, recorded as the Lever user who connected this server. Stage automations in Lever (emails, tasks) may fire; the move can be undone only by moving the opportunity again. Sent once, never retried: if it fails or times out, check the result before trying again. Lever: PUT /opportunities/{id}/stage?perform_as=<connected user>."
+        },
+        {
+          "name": "lever_archive_opportunity",
+          "type": "write",
+          "title": "Archive an opportunity",
+          "description": "Archives an active opportunity with a reason (id from lever_list_archive_reasons), recorded as the Lever user who connected this server. On an already archived opportunity it changes the reason. Rejection emails or automations configured in Lever may fire. Optionally removes pending interviews. Nothing is deleted and Lever can unarchive it. Sent once, never retried: if it fails or times out, check the result before trying again. Lever: PUT /opportunities/{id}/archived?perform_as=<connected user>."
+        },
+        {
+          "name": "lever_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "lever_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Lever tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "lever_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Lever (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "lever_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Lever subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run lever_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which candidates for the Senior Engineer posting are still in the phone screen stage?",
+        "Summarize the interview feedback for this candidate.",
+        "List our published job postings by team.",
+        "Add a note to this opportunity: strong system design round, move to onsite."
+      ]
+    },
+    {
+      "slug": "quickbooks-time",
+      "name": "QuickBooks Time",
+      "category": "time-tracking",
+      "description": "Read users, jobcodes and timesheets; add or change timesheets and add jobcodes in QuickBooks Time.",
+      "endpoint": "https://quickbooks-time.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.1",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "QuickBooks Time API access token"
+          }
+        ],
+        "hint": "An admin creates the token in QuickBooks Time → **Feature Add-ons → Manage Add-ons → API** (install it if needed) → **Add a new application** → **Add Token**, then **Save**. The token acts as the QuickBooks Time user chosen when it was created, with that user's permissions. This server reads your users, jobcodes, projects and timesheets, and can add or change timesheets and create jobcodes when you ask it to. It never deletes anything. The token is used only to call the QuickBooks Time API on your behalf; it is never shown to anyone. Delete it any time on the same page to revoke access."
+      },
+      "tools": [
+        {
+          "name": "quickbookstime_get_current_user",
+          "type": "read",
+          "title": "Get the signed-in user",
+          "description": "Return the user that owns the access token: id, name, email, group and role. Use it first to learn the user id for other calls. QuickBooks Time API: GET /current_user."
+        },
+        {
+          "name": "quickbookstime_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List employees in the company with their ids, names, group and active state. QuickBooks Time API: GET /users."
+        },
+        {
+          "name": "quickbookstime_list_jobcodes",
+          "type": "read",
+          "title": "List jobcodes",
+          "description": "List jobcodes (the things people track time against: customers, projects, tasks, breaks). Use the ids in timesheet calls. QuickBooks Time API: GET /jobcodes."
+        },
+        {
+          "name": "quickbookstime_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List projects (jobcodes with project settings, such as notes and activity). QuickBooks Time API: GET /projects."
+        },
+        {
+          "name": "quickbookstime_list_timesheets",
+          "type": "read",
+          "title": "List timesheets",
+          "description": "List time entries. Give start_date (with end_date), or ids, or modified_since: the API rejects other calls. Use page to read more results. QuickBooks Time API: GET /timesheets."
+        },
+        {
+          "name": "quickbookstime_get_current_totals",
+          "type": "read",
+          "title": "Get current totals",
+          "description": "Return who is on the clock now, their current timesheet and jobcode, and today's total seconds. Read-only report (the API takes a POST). QuickBooks Time API: POST /reports/current_totals."
+        },
+        {
+          "name": "quickbookstime_create_timesheet",
+          "type": "write",
+          "title": "Create a timesheet",
+          "description": "Add one time entry for a user. type 'regular' needs start and end (ISO 8601 with offset). type 'manual' needs date (yyyy-mm-dd) and duration (seconds). Creates a new entry only; it never changes existing ones. QuickBooks Time API: POST /timesheets."
+        },
+        {
+          "name": "quickbookstime_update_timesheet",
+          "type": "write",
+          "title": "Update a timesheet",
+          "description": "Change one existing time entry: its jobcode, start, end, date, duration or notes. Only the fields you pass change. QuickBooks Time API: PUT /timesheets."
+        },
+        {
+          "name": "quickbookstime_create_jobcode",
+          "type": "write",
+          "title": "Create a jobcode",
+          "description": "Add one jobcode (a customer, project or task) that people can track time against. Creates a new jobcode only. QuickBooks Time API: POST /jobcodes."
+        },
+        {
+          "name": "quickbookstime_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "quickbookstime_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the QuickBooks Time tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "quickbookstime_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for QuickBooks Time (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "quickbookstime_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid QuickBooks Time subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run quickbookstime_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Who is on the clock right now, and which jobcode are they on?",
+        "Show my timesheets for last week and the total hours per jobcode.",
+        "Add a 2-hour manual timesheet for jobcode 12345 on 2026-11-06.",
+        "Which active jobcodes sit under our top-level customer jobcode?"
+      ]
+    },
+    {
+      "slug": "officient",
+      "name": "Exact Officient",
+      "category": "hr",
+      "description": "Read people, teams, leave, contracts, company cars and assets in Exact Officient.",
+      "endpoint": "https://officient.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.1",
+      "login": {
+        "kind": "upstream",
+        "fields": [
+          {
+            "label": "Client ID"
+          },
+          {
+            "label": "Client secret"
+          }
+        ],
+        "hint": "This server only reads: people and teams, roles and managers, contracts, wages, leave calendars and requests, company cars and assets, documents (names only, never files), performance reviews and custom fields. National numbers, social security numbers and bank accounts are never returned. It sees only what your Officient user may see. You can revoke access any time in Officient.",
+        "customerClient": true,
+        "appHint": "An Officient admin creates the app once: avatar menu (top right) → **Developers** → create a client app, and set its OAuth callback URL to **https://officient.usefulapi.io/callback**. Give it **basics:read** (needed to sign in) and the other **read** scopes for the data you want the assistant to see (people, teams, leave, wages, contracts, assets…). Then copy the client ID and the secret here. The secret is stored encrypted and is used only to sign you in and refresh your Officient access."
+      },
+      "tools": [
+        {
+          "name": "officient_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "The Officient company this token belongs to: company id, name and subdomain. A cheap way to confirm the sign-in. Officient: GET /1.0/account."
+        },
+        {
+          "name": "officient_list_people",
+          "type": "read",
+          "title": "List people",
+          "description": "List the company's people (employees): id, name, email, role name, archived flag and payroll link. 30 per page; archived people are left out unless include_archived is true. Officient: GET /1.0/people/list."
+        },
+        {
+          "name": "officient_search_people",
+          "type": "read",
+          "title": "Search people",
+          "description": "Find people by name or by email address; returns id, name, email and which field matched. Give name or email (or both). Officient: GET /1.0/people/search."
+        },
+        {
+          "name": "officient_get_person",
+          "type": "read",
+          "title": "Get person",
+          "description": "Full profile of one person: name, contact data, birthdate, address, emergency contact, team, employment dates, current role and manager, custom fields. National number, social security number and bank account are removed. Needs the personal.info:read scope. Officient: GET /1.0/people/{person_id}/detail."
+        },
+        {
+          "name": "officient_get_person_manager",
+          "type": "read",
+          "title": "Get person's manager",
+          "description": "The manager(s) a person reports to. Needs the managers:read scope. Officient: GET /1.0/people/{person_id}/manager."
+        },
+        {
+          "name": "officient_get_weekly_schedule",
+          "type": "read",
+          "title": "Get weekly schedule",
+          "description": "A person's current weekly working schedule (minutes per weekday). Officient: GET /1.0/people/{person_id}/weekly_schedule/current."
+        },
+        {
+          "name": "officient_list_teams",
+          "type": "read",
+          "title": "List teams",
+          "description": "List the company's teams with their members. Officient: GET /1.0/teams/list."
+        },
+        {
+          "name": "officient_get_role_history",
+          "type": "read",
+          "title": "Get role history",
+          "description": "A person's job roles over time (role name, start and end date). Officient: GET /1.0/roles/{person_id}/history."
+        },
+        {
+          "name": "officient_get_current_wage",
+          "type": "read",
+          "title": "Get current wage",
+          "description": "A person's current wage: rate, estimated monthly total and cost breakdown, currency, weekly time engagement and contract index. SENSITIVE: salary data; only call it when the user asks for it. Needs the wages:read scope. Officient: GET /1.0/wages/{person_id}/current."
+        },
+        {
+          "name": "officient_list_functions",
+          "type": "read",
+          "title": "List job functions",
+          "description": "List the wage-scale job functions (functions with an internal code) defined in the company. Needs the wages:read scope. Officient: GET /1.0/wages/functions/list."
+        },
+        {
+          "name": "officient_get_function",
+          "type": "read",
+          "title": "Get job function",
+          "description": "One wage-scale job function by its internal code (from officient_list_functions). Officient: GET /1.0/wages/functions/detail/{internal_code}."
+        },
+        {
+          "name": "officient_list_contracts",
+          "type": "read",
+          "title": "List contracts",
+          "description": "List the company's contract documents (id, name, owner). 30 per page. Needs the contracts:read scope. Officient: GET /1.0/contracts/list."
+        },
+        {
+          "name": "officient_get_contract",
+          "type": "read",
+          "title": "Get contract",
+          "description": "One contract: owner, signatures and their status, dates, custom fields. The PDF is not downloaded. Officient: GET /1.0/contracts/{contract_id}/detail."
+        },
+        {
+          "name": "officient_list_leave_requests",
+          "type": "read",
+          "title": "List leave requests",
+          "description": "List days-off (calendar) requests with their status and requester. status: all, pending or closed (default all). 30 per page. Needs calendar:read. Officient: GET /1.0/calendar/requests/list."
+        },
+        {
+          "name": "officient_get_leave_request",
+          "type": "read",
+          "title": "Get leave request",
+          "description": "One days-off request: requester, dates, type, status. Officient: GET /1.0/calendar/requests/{request_id}/detail."
+        },
+        {
+          "name": "officient_get_calendar",
+          "type": "read",
+          "title": "Get calendar",
+          "description": "A person's time off, overtime, sick days and scheduled minutes. With year only: the whole year, by default only the days that have events (filter=all returns every day, about 365 entries). With year and month: that month. With year, month and day: that day. Needs calendar:read. Officient: GET /1.0/calendar/{person_id}/{year}[/{month}[/{day}]]."
+        },
+        {
+          "name": "officient_list_event_types",
+          "type": "read",
+          "title": "List leave and event types",
+          "description": "The company's custom event types for a year (time off types, overtime types, ...): id, name, alias, color, interpretation. Needs calendar:read. Officient: GET /1.0/calendar/events/types/{year}."
+        },
+        {
+          "name": "officient_get_leave_limits",
+          "type": "read",
+          "title": "Get leave limits",
+          "description": "How many days off of each type a person may take in a year (limit in days or minutes, approval needed, self-service allowed). Needs calendar:read. Officient: GET /1.0/calendar/{person_id}/events/types/{year}/limits."
+        },
+        {
+          "name": "officient_list_custom_fields",
+          "type": "read",
+          "title": "List custom fields",
+          "description": "The custom fields defined for people, assets, vehicles, contracts and more: id, name, type, object type. Needs custom.fields:read. Officient: GET /1.0/custom_fields/list."
+        },
+        {
+          "name": "officient_list_documents",
+          "type": "read",
+          "title": "List documents",
+          "description": "List the documents attached to an employee, asset or car: id, filename, size, type, upload date, visible in self-service. Names only, files are not downloaded. 30 per page. Officient: GET /1.0/documents/{object_type}/{object_id}/list."
+        },
+        {
+          "name": "officient_list_vehicles",
+          "type": "read",
+          "title": "List vehicles",
+          "description": "List the company fleet (cars), optionally only one person's. 30 per page. Needs basics:read. Officient: GET /1.0/fleet/list."
+        },
+        {
+          "name": "officient_get_vehicle",
+          "type": "read",
+          "title": "Get vehicle",
+          "description": "One company vehicle by id (from officient_list_vehicles). Officient: GET /1.0/fleet/{vehicle_id}/detail."
+        },
+        {
+          "name": "officient_list_assets",
+          "type": "read",
+          "title": "List assets",
+          "description": "List company assets (laptops, phones, ...), optionally only the ones assigned to one person. Needs basics:read. Officient: GET /1.0/assets/list."
+        },
+        {
+          "name": "officient_get_asset",
+          "type": "read",
+          "title": "Get asset",
+          "description": "One company asset by id (from officient_list_assets). Officient: GET /1.0/assets/{asset_id}/detail."
+        },
+        {
+          "name": "officient_list_performance_reviews",
+          "type": "read",
+          "title": "List performance reviews",
+          "description": "A person's performance reviews. 30 per page. Needs performance.reviews:read. Officient: GET /1.0/performance_reviews/{person_id}/list."
+        },
+        {
+          "name": "officient_list_budget_items",
+          "type": "read",
+          "title": "List budget items",
+          "description": "The items spent from one budget of a person (for example a training or equipment budget). Needs budgets:read. Officient: GET /1.0/budgets/people/{person_id}/{budget_id}/items/list."
+        },
+        {
+          "name": "officient_list_dimona_declarations",
+          "type": "read",
+          "title": "List Dimona declarations",
+          "description": "A person's Belgian Dimona (employment start/end declaration) records. Belgium only. Needs legal:read. Officient: GET /1.0/legal/dimonas/{person_id}/list."
+        },
+        {
+          "name": "officient_list_webhooks",
+          "type": "read",
+          "title": "List webhooks",
+          "description": "The webhooks registered for this Officient app. Needs webhooks:read. Officient: GET /1.0/webhooks/list."
+        },
+        {
+          "name": "officient_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "officient_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Exact Officient tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "officient_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Exact Officient (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "officient_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Exact Officient subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run officient_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Who is on leave next week, and which leave requests are still pending?",
+        "List the people in the Sales team and their managers.",
+        "How many days off of each type does Walter White have in 2026?",
+        "Which company cars and laptops are assigned to which employees?",
+        "Show the current role and start date of everyone hired this year."
+      ]
     }
   ]
 }
