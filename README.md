@@ -1943,6 +1943,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Kickbox](servers/kickbox/) | email-validation | 10 | API token | [servers/kickbox/](servers/kickbox/) |
 | [actiTIME](servers/actitime/) | time-tracking | 34 | API token | [servers/actitime/](servers/actitime/) |
 | [WhosOnLocation](servers/whosonlocation/) | security | 26 | API token | [servers/whosonlocation/](servers/whosonlocation/) |
+| [RescueTime](servers/rescuetime/) | time-tracking | 10 | API token | [servers/rescuetime/](servers/rescuetime/) |
+| [Booking Experts](servers/booking-experts/) | property-management | 30 | API token | [servers/booking-experts/](servers/booking-experts/) |
+| [Breezeway](servers/breezeway/) | vacation-rental | 27 | API token | [servers/breezeway/](servers/breezeway/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
