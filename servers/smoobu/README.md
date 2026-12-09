@@ -40,6 +40,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `smoobu_get_apartment` | read | Get one property |
 | `smoobu_list_reservations` | read | List reservations |
 | `smoobu_occupancy_report` | read | Occupancy and revenue report |
+| `smoobu_owner_statement` | read | Owner statements |
 | `smoobu_get_reservation` | read | Get one reservation |
 | `smoobu_list_price_elements` | read | List a reservation's price elements |
 | `smoobu_get_reservation_placeholders` | read | Get a reservation's message placeholders |
