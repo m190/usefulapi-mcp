@@ -971,8 +971,8 @@ function pricingPage() {
       `<p class="yearly">billed monthly</p>${badge("")}</div>`;
     // Yearly view: the price per month is the big number; the yearly total stays visible below it.
     // The monthly price, struck through, shows the yearly saving at a glance.
-    const was = m && Math.round(y / 12) < m ? `<s class="was"><span class="sr">instead of </span>${usd(m)}/mo</s>` : "";
-    const yearly = y ? `<div class="v-y"><p class="price">${usd(Math.round(y / 12))}<span class="per">/mo</span>${was}</p>` +
+    const was = m && Math.round(y / 12) < m ? `<s class="was"><span class="sr">instead of </span>${usd(m)}</s>` : "";
+    const yearly = y ? `<div class="v-y"><p class="price">${usd(Math.round(y / 12))}${was}<span class="per${was ? " gap" : ""}">/mo</span></p>` +
       `<p class="yearly">${esc(p.yearly)} billed yearly</p>${badge(n ? monthsText(n) : "")}</div>` : "";
     return `<div class="price-box${y ? " has-y" : ""}">${monthly}${yearly}</div>`;
   };
@@ -1042,7 +1042,7 @@ ${max ? `<h2 id="autonomous-access">Autonomous access</h2>
  .plan .tag{position:absolute;top:-11px;left:18px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--chip);color:var(--fg);border:1px solid var(--border)}
  .plan.pick .tag{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
  .plan h2{font-size:18px;margin:0 0 10px}.plan p{margin:0}
- .plan .price{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.plan .per{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}.plan .was{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:6px;white-space:nowrap}
+ .plan .price{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.plan .per{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}.plan .was{font-size:20px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:8px;white-space:nowrap;text-decoration-thickness:1.5px}.plan .per.gap{margin-left:5px}
  .plan .yearly{color:var(--muted);font-size:14px;margin-top:4px}.plan .badge{min-height:24px;margin-top:6px}.plan .badge .save{margin-left:0}
  .price-box .v-y{display:none}.switch:has(#bill-m:checked)~.plans .badge:empty{display:none}
  .switch:has(#bill-y:checked)~.plans .has-y .v-m{display:none}.switch:has(#bill-y:checked)~.plans .has-y .v-y{display:block}
