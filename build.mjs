@@ -970,7 +970,9 @@ function pricingPage() {
     const monthly = `<div class="v-m"><p class="price">${esc(p.monthly)}<span class="per">/mo</span></p>` +
       `<p class="yearly">billed monthly</p>${badge("")}</div>`;
     // Yearly view: the price per month is the big number; the yearly total stays visible below it.
-    const yearly = y ? `<div class="v-y"><p class="price">${usd(Math.round(y / 12))}<span class="per">/mo</span></p>` +
+    // The monthly price, struck through, shows the yearly saving at a glance.
+    const was = m && Math.round(y / 12) < m ? ` <s class="was"><span class="sr">instead of </span>${usd(m)}</s>` : "";
+    const yearly = y ? `<div class="v-y"><p class="price">${usd(Math.round(y / 12))}<span class="per">/mo</span>${was}</p>` +
       `<p class="yearly">${esc(p.yearly)} billed yearly</p>${badge(n ? monthsText(n) : "")}</div>` : "";
     return `<div class="price-box${y ? " has-y" : ""}">${monthly}${yearly}</div>`;
   };
@@ -982,13 +984,14 @@ function pricingPage() {
   const ctaFree = `<a class="cta ghost" href="/servers/">Find your server</a>`;
   const ctaPaid = (name) => `<a class="cta" href="#subscribe">Get ${name}</a>`;
   const aa = `<a href="#autonomous-access">Autonomous access</a>`;
+  const risky = (t) => `<a href="#risky-actions">${t}</a>`;
   const body = `<h1>${title}</h1>
 <p class="sub">All ${manifest.servers.length} servers have the same ${max ? "four" : "three"} plans. Each plan covers one server: you subscribe only on the servers that you need.</p>
 ${saving ? `<fieldset class="switch"><legend class="sr">Billing period</legend><input type="radio" name="billing" id="bill-m" class="bill"><label for="bill-m">Monthly</label><input type="radio" name="billing" id="bill-y" class="bill" checked><label for="bill-y">Yearly <span class="save">${savingText}</span></label></fieldset>
 ` : ""}<div class="plans">
-${plan(esc(ft.plan), ft, ["All tools of the server", "No card. Sign in and start."], ctaFree)}
-${plan(esc(pt.plan), pt, ["All tools of the server", "For regular use of one server", "Email support: first reply target of 2 business days", "Cancel at any time"], ctaPaid(esc(pt.plan)), " pick", "Recommended")}
-${plan(esc(plus.plan), plus, ["Everything in Pro", "For automations and heavy use", `<a href="#support">Priority support</a>: first reply target of 1 business day. Feature requests that you email to support go first`, ...(max ? [`${aa} (some servers): actions that a person confirms one by one`] : [])], ctaPaid(esc(plus.plan)), "", "For automations")}
+${plan(esc(ft.plan), ft, [`All tools of the server except ${risky("risky actions")}`, `${risky("Reports")} (some servers) show the first 5 rows`, "No card. Sign in and start."], ctaFree)}
+${plan(esc(pt.plan), pt, [`All tools of the server except ${risky("risky actions")}`, `Full ${risky("reports")} (some servers)`, "For regular use of one server", "Email support: first reply target of 2 business days", "Cancel at any time"], ctaPaid(esc(pt.plan)), " pick", "Recommended")}
+${plan(esc(plus.plan), plus, ["Everything in Pro", "For automations and heavy use", `<a href="#support">Priority support</a>: first reply target of 1 business day. Feature requests that you email to support go first`, `${risky("Risky actions with confirmation")} (some servers): a person checks each action before it runs`], ctaPaid(esc(plus.plan)), "", "For automations")}
 ${max ? plan(esc(max.plan), max, [`Everything in ${esc(plus.plan)}`, "For unattended actions and very heavy use", `${aa} (some servers): actions without a person, within your limits`], ctaPaid(esc(max.plan)), "", "For AI agents") + "\n" : ""}</div>
 <p class="plans-note">Prices are in USD for one server. VAT can be added where it applies.</p>
 <h2 id="subscribe">How to subscribe</h2>
@@ -1002,7 +1005,7 @@ ${max ? plan(esc(max.plan), max, [`Everything in ${esc(plus.plan)}`, "For unatte
 <li><strong>One plan for one server.</strong> A subscription covers only the server that you subscribed on. If you use two servers, each server has its own plan, and each server has its own free calls.</li>
 <li><strong>Automatic renewal.</strong> ${max ? "Pro, Pro+ and Max" : "Pro and Pro+"} renew each month or year until you cancel, also in a period when you make no calls.</li>
 <li><strong>Billing unit.</strong> Each server's page states its billing unit, for example per user or per account.</li>
-<li><strong>Monthly limits.</strong> The limits count tool calls in each calendar month (UTC). When a server reaches its limit, its tool calls stop until the next month or until you change the plan.</li>
+<li><strong>Monthly limits.</strong> The limits count tool calls in each calendar month (UTC). When a server reaches its limit, its tool calls stop until the next month or until you change to a higher plan. The usage, upgrade and cancel tools still work.</li>
 <li><strong>7-day Pro trial.</strong> When you use all free calls on a server, the server can offer Pro free for 7 days, once per account on each server. Stripe asks for a card and charges nothing at the start. If you do not cancel, the trial continues as monthly Pro, and Stripe charges the first monthly payment when the trial ends. A change to Pro+ during the trial ends the trial and charges the full Pro+ price at once.</li>
 <li><strong>Subscribe.</strong> Ask your AI assistant to run the server's upgrade tool, for example <code>${esc(up)}</code>, and choose Pro or Pro+${max ? " (or ask for Max)" : ""}, monthly or yearly. The tool returns a Stripe Checkout link.</li>
 <li><strong>Change to a higher plan.</strong> If you have paid Pro, ask for Pro+${max ? " or Max; with Pro+, ask for Max" : ""}. A Stripe page shows the exact charge before you confirm. The change keeps your billing interval and charges the price difference for the rest of the period at once.</li>
@@ -1010,15 +1013,17 @@ ${max ? plan(esc(max.plan), max, [`Everything in ${esc(plus.plan)}`, "For unatte
 ${usage ? `<li><strong>Usage.</strong> Run the server's usage tool, for example <code>${esc(usage)}</code>, to see how many calls you used this month.</li>\n` : ""}<li><strong>Currency and tax.</strong> Prices are in USD. VAT can be added where it applies.</li>
 <li id="support"><strong>Support.</strong> Email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>. On a paid plan, write from the address that you paid with. First reply target: Pro+${max ? " and Max" : ""} 1 business day, Pro 2 business days, Free no target. Feature requests that Pro+${max ? " and Max" : ""} customers send to this address go first in the queue. Business days are Monday to Friday, Prague time, without Czech public holidays. These are targets, not guarantees.</li>
 </ul>
+<h2 id="risky-actions">Reports and risky actions</h2>
+<p><strong>Reports.</strong> Some servers have report tools that UsefulAPI computes over many records, for example totals per month or open invoices by age. On every paid plan, the 7-day Pro trial included, a report gives the full result. On Free it shows the first 5 rows of each list.</p>
+<p><strong>Risky actions (Pro+ actions).</strong> Some tools change many records in one call, for example a bulk update of tickets. Some tools copy data between accounts or shops. A new tool that sends a message to many people at once, or that cannot be taken back, is in this group too. These tools need ${max ? "Pro+ or Max" : "Pro+"}. On Pro+ a person checks each bulk change on a UsefulAPI page and clicks Confirm before it runs. A copy tool does not use that page: by default it only shows a preview, and it copies when the AI calls it with <code>confirm</code>.${max ? " On Max a bulk change can also run Unattended on an Autonomous access connection." : ""} On Free and Pro these tools show in the tool list, and a call explains the upgrade. Tools that read, create, or change or delete one record stay in Pro. The description of each tool says when it is a Pro+ action.</p>
 ${max ? `<h2 id="autonomous-access">Autonomous access</h2>
-<p>Some servers (at first <a href="/edesk/">eDesk</a>) can do risky actions, such as a reply to a customer, only as the action settings of your vendor account allow. You connect with Autonomous access and set each action on a settings page:</p>
+<p>Some servers (at first <a href="/edesk/">eDesk</a>) also offer Autonomous access. On a Full access connection, a tool such as a reply to a customer works on every plan. On an Autonomous access connection, these actions run only as your action settings allow, and they need Pro+ or Max. You set each action on a settings page:</p>
 <ul>
 <li><strong>Off:</strong> the action does not run. This is the default.</li>
 <li><strong>Confirm each</strong> (Pro+ or Max): a person checks the full action on a UsefulAPI page and clicks Confirm before it runs.</li>
 <li><strong>Unattended</strong> (Max): the AI runs the action without asking, within your daily and per-recipient limits, until the end date that you set.</li>
 </ul>
-<p><strong>Pro+ actions.</strong> New tools that change many records in one call, or that send a message to your customers (a reply, an email, an SMS), are Pro+ actions on every connection. On Pro+ a person confirms each call on a UsefulAPI page. On Max they can also run Unattended on an Autonomous access connection. On Free and Pro these tools show in the tool list, and a call explains the upgrade. Tools that read, create, or change or delete one record stay in Pro.</p>
-<p>The limits and the stop switch apply to every connection of the same vendor account. Any connection can lower a setting or stop all actions. Actions that move money, unlock doors or change account access are never offered. The <a href="/terms/#action-settings-autonomous-access">Terms</a> and the <a href="/privacy/">Privacy Policy</a> give the details.</p>
+<p>The limits and the stop switch apply to every connection of the same vendor account (on some servers, of the same user or API key). Any Full access or Autonomous access connection can lower a setting or stop the actions that the settings cover. The action settings never offer actions that move money, unlock doors or change account access. The <a href="/terms/#action-settings-autonomous-access">Terms</a> and the <a href="/privacy/">Privacy Policy</a> give the details.</p>
 ` : ""}<p>Do you need more than ${calls(max ?? plus)} on one server, or a server for your company only? Email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>, or see <a href="${SERVICES_PATH}">custom integrations</a>. The full billing terms are in <a href="/terms/#3-plans-billing-and-cancellation">Terms, section 3</a>.</p>
 <p><a href="/servers/">Find a server for your tool →</a></p>`;
   const cols = max ? 4 : 3;
@@ -1037,7 +1042,7 @@ ${max ? `<h2 id="autonomous-access">Autonomous access</h2>
  .plan .tag{position:absolute;top:-11px;left:18px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--chip);color:var(--fg);border:1px solid var(--border)}
  .plan.pick .tag{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
  .plan h2{font-size:18px;margin:0 0 10px}.plan p{margin:0}
- .plan .price{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.plan .per{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
+ .plan .price{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.plan .per{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}.plan .was{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:6px}
  .plan .yearly{color:var(--muted);font-size:14px;margin-top:4px}.plan .badge{min-height:24px;margin-top:6px}.plan .badge .save{margin-left:0}
  .price-box .v-y{display:none}.switch:has(#bill-m:checked)~.plans .badge:empty{display:none}
  .switch:has(#bill-y:checked)~.plans .has-y .v-m{display:none}.switch:has(#bill-y:checked)~.plans .has-y .v-y{display:block}
