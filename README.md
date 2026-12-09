@@ -1921,6 +1921,19 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Dinero](servers/dinero/) | accounting | 18 | OAuth | [servers/dinero/](servers/dinero/) |
 | [Ontraport](servers/ontraport/) | marketing | 14 | API token | [servers/ontraport/](servers/ontraport/) |
 | [TomTicket](servers/tomticket/) | support | 23 | API token | [servers/tomticket/](servers/tomticket/) |
+| [Vinoshipper](servers/vinoshipper/) | winery-production | 23 | API token | [servers/vinoshipper/](servers/vinoshipper/) |
+| [EducUp](servers/educup/) | education | 26 | API token | [servers/educup/](servers/educup/) |
+| [Bouncer](servers/bouncer/) | email-validation | 12 | API token | [servers/bouncer/](servers/bouncer/) |
+| [Moov](servers/moov/) | payments | 18 | API token | [servers/moov/](servers/moov/) |
+| [Squarespace](servers/squarespace/) | ecommerce | 18 | API token | [servers/squarespace/](servers/squarespace/) |
+| [Sensibo](servers/sensibo/) | maintenance | 18 | API token | [servers/sensibo/](servers/sensibo/) |
+| [Storeden](servers/storeden/) | ecommerce | 22 | API token | [servers/storeden/](servers/storeden/) |
+| [iFirma](servers/ifirma/) | accounting | 17 | API token | [servers/ifirma/](servers/ifirma/) |
+| [Loxo](servers/loxo/) | recruiting | 23 | API token | [servers/loxo/](servers/loxo/) |
+| [Lightspeed eCom C-Series](servers/lightspeed-c-series/) | ecommerce | 26 | API token | [servers/lightspeed-c-series/](servers/lightspeed-c-series/) |
+| [Factura.com](servers/factura-com/) | tax | 21 | API token | [servers/factura-com/](servers/factura-com/) |
+| [Hotelogix](servers/hotelogix/) | vacation-rental | 19 | API token | [servers/hotelogix/](servers/hotelogix/) |
+| [Lodgify](servers/lodgify/) | vacation-rental | 14 | API token | [servers/lodgify/](servers/lodgify/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
