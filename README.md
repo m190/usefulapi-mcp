@@ -1934,6 +1934,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Factura.com](servers/factura-com/) | tax | 21 | API token | [servers/factura-com/](servers/factura-com/) |
 | [Hotelogix](servers/hotelogix/) | vacation-rental | 19 | API token | [servers/hotelogix/](servers/hotelogix/) |
 | [Lodgify](servers/lodgify/) | vacation-rental | 14 | API token | [servers/lodgify/](servers/lodgify/) |
+| [EasyPractice](servers/easypractice/) | scheduling | 5 | API token | [servers/easypractice/](servers/easypractice/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
