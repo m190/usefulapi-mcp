@@ -33485,7 +33485,13 @@
           "name": "sevdesk_list_voucher_positions",
           "type": "read",
           "title": "List a voucher's positions",
-          "description": "List the positions (lines) of one voucher: id, tax rate, net/tax/gross amounts, booking account (accountDatev) and comment. Use the position id with sevdesk_set_draft_voucher_tax_rate. sevdesk: GET /VoucherPos."
+          "description": "List the positions (lines) of one voucher: id, tax rate, net/tax/gross amounts, booking account (account_datev_id) and comment. On bookkeeping 2.0 (vouchers with a taxRule), account_datev_id null = no booking account: sevdesk needs one on every position before the voucher can be opened (sevdesk_set_draft_voucher_account). Use the position id with sevdesk_set_draft_voucher_tax_rate or sevdesk_set_draft_voucher_account. sevdesk: GET /VoucherPos."
+        },
+        {
+          "name": "sevdesk_list_booking_accounts",
+          "type": "read",
+          "title": "List booking accounts for voucher positions",
+          "description": "List the booking accounts (account_datev_id) a voucher position can use, with the tax rates sevdesk allows for each under a tax rule (sevdesk ReceiptGuidance). With voucher_id the list is filtered to that voucher's receipt type (C = expense, D = revenue) and its tax rule, and tax_rates are the rates allowed there. search matches the account number, name or description (sevdesk uses German names, e.g. Bürobedarf, Porto, Software, Reisekosten). Use the account_datev_id with sevdesk_set_draft_voucher_account. Bookkeeping version 2.0. sevdesk: GET /ReceiptGuidance/forAllAccounts."
         },
         {
           "name": "sevdesk_attach_draft_voucher_file",
@@ -33497,13 +33503,19 @@
           "name": "sevdesk_set_draft_voucher_tax_rate",
           "type": "write",
           "title": "Change the tax rate of a draft voucher position",
-          "description": "Change the VAT rate of one position of an unlocked DRAFT voucher (status 50). keep_amount says which amount stays: gross (sevdesk recalculates net and tax) or net (it recalculates tax and gross). Default: the amount the position was entered with. The rate must be allowed for the position's booking account under the voucher's tax rule (sevdesk ReceiptGuidance): sevdesk itself saves any rate, so the tool checks. The tool sends all positions again (sevdesk recalculates the voucher total from the positions sent) and reads them back. Bookkeeping version 2.0 only; a voucher with asset, GWG, catering, percentage, special-field or foreign-currency positions is refused (change it in the sevdesk app). Get position ids from sevdesk_list_voucher_positions. sevdesk: POST /Voucher/Factory/saveVoucher."
+          "description": "Change the VAT rate of one position of an unlocked DRAFT voucher (status 50). keep_amount says which amount stays: gross (sevdesk recalculates net and tax) or net (it recalculates tax and gross). Default: the amount the position was entered with. The rate must be allowed for the position's booking account under the voucher's tax rule (sevdesk ReceiptGuidance): sevdesk itself saves any rate, so the tool checks. The tool sends all positions again (sevdesk recalculates the voucher total from the positions sent) and reads them back. Bookkeeping version 2.0 only; a voucher with asset, GWG, catering, percentage, special-field or foreign-currency positions is refused (change it in the sevdesk app). Get position ids from sevdesk_list_voucher_positions. Change one voucher at a time, never in parallel (each call sends all positions). sevdesk: POST /Voucher/Factory/saveVoucher."
+        },
+        {
+          "name": "sevdesk_set_draft_voucher_account",
+          "type": "write",
+          "title": "Set the booking accounts of draft voucher positions",
+          "description": "Set the booking account (account_datev_id) of one or more positions of an unlocked DRAFT voucher (status 50), each optionally with a new tax rate. sevdesk needs a booking account on every position before a voucher can be opened (sevdesk_set_voucher_status). Each account must fit the voucher's receipt type (C expense / D revenue) and tax rule, and the position's tax rate must be allowed for it (sevdesk ReceiptGuidance): the tool checks, because sevdesk saves any combination. Each position's entered amount stays. Set all positions of a voucher in ONE call: never call this tool or sevdesk_set_draft_voucher_tax_rate in parallel for the same voucher (each call sends all positions, so parallel calls overwrite each other). The tool reads the positions back; the reply lists positions that still have no account. Find accounts with sevdesk_list_booking_accounts (voucher_id filters them) and position ids with sevdesk_list_voucher_positions. Bookkeeping version 2.0 only; a voucher with asset, GWG, catering, special-field or foreign-currency positions is refused (change it in the sevdesk app). sevdesk: POST /Voucher/Factory/saveVoucher."
         },
         {
           "name": "sevdesk_set_voucher_status",
           "type": "write",
           "title": "Change a voucher's status (draft / open)",
-          "description": "Move a voucher between draft and open. status open: a draft (50) becomes an open, unpaid booking (100), which counts in the evaluations and the VAT return; a paid or partially paid voucher (1000/750) goes back to open, which unlinks its payments (the bank transactions become open again) and resets asset depreciation. status draft: an open voucher (100) becomes an editable draft again (asset depreciation is reset). A paid voucher must be set to open first. Enshrined vouchers are refused. Without confirm_token it only returns a preview with a confirm_token and changes nothing. Show the preview to the user; after they agree, call again with the same arguments and that confirm_token. sevdesk: POST /Voucher/Factory/saveVoucher (draft to open), PUT /Voucher/{id}/resetToOpen, PUT /Voucher/{id}/resetToDraft."
+          "description": "Move a voucher between draft and open. status open: a draft (50) becomes an open, unpaid booking (100), which counts in the evaluations and the VAT return; a paid or partially paid voucher (1000/750) goes back to open, which unlinks its payments (the bank transactions become open again) and resets asset depreciation. status draft: an open voucher (100) becomes an editable draft again (asset depreciation is reset). A paid voucher must be set to open first. Enshrined vouchers are refused. A draft opens only when every position has a booking account (sevdesk_set_draft_voucher_account). Without confirm_token it only returns a preview with a confirm_token and changes nothing. Show the preview to the user; after they agree, call again with the same arguments and that confirm_token. sevdesk: POST /Voucher/Factory/saveVoucher (draft to open), PUT /Voucher/{id}/resetToOpen, PUT /Voucher/{id}/resetToDraft."
         },
         {
           "name": "sevdesk_link_voucher_transaction",
@@ -33662,7 +33674,7 @@
           "description": "Cancel every paid sevdesk subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run sevdesk_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.53.1",
+      "version": "1.54.0",
       "login": {
         "kind": "key",
         "fields": [
