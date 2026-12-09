@@ -3,7 +3,7 @@
 
 # Terms of Service
 
-**Effective date:** 16 July 2026 · **Last updated:** 6 December 2026
+**Effective date:** 16 July 2026 · **Last updated:** 9 December 2026
 **Operator:** Alexandr Maximov, IČO 88788814, Jeseniova 1196, 130 00 Prague, Czech Republic
 ("UsefulAPI", "we", "us").
 
@@ -83,7 +83,8 @@ is transferred or claimed.
 ### Action settings (Autonomous access)
 
 Some servers (at first eDesk) let you connect with **Autonomous access**. Then their risky actions, such as a
-reply to a customer, run only as the action settings of that vendor account allow:
+reply to a customer, run only as the action settings of that vendor account allow, and they need an active Pro+ or
+Max plan. On a Full access connection, the same reply is a normal tool on every plan:
 
 - **Off** (the default): the action does not run.
 - **Confirm each** (Pro+ or Max): a person checks each action on a UsefulAPI page and clicks Confirm before it
@@ -92,17 +93,24 @@ reply to a customer, run only as the action settings of that vendor account allo
   set (per day and per recipient) and the conditions of the server (for example the channels, tag and templates
   that you choose), until the end date that you set.
 
-A person sets and raises the settings on a UsefulAPI page that a one-time link opens. Any connection of the same
-vendor account can lower a setting or turn on the stop switch, which stops every risky action of that account,
-also on Full access connections. Actions that move money, unlock doors or change account access are never
-offered. If your plan drops below Max, Unattended permissions end and the actions need Confirm each.
+A person sets and raises the settings on a UsefulAPI page that a one-time link opens. The settings apply to the
+vendor account (on some servers, to the vendor user or API key). Any Full access or Autonomous access connection of
+that account can lower a setting or turn on the stop switch, which blocks new calls of every action that the settings
+cover, also on Full access connections. A write that already runs can still finish. The action settings never offer actions that move money, unlock doors or change account
+access. If your plan drops below Max, the next call changes Unattended permissions to Confirm each.
+Below Pro+, the actions do not run.
 
-**Pro+ actions.** A tool that changes many records in one call, or that sends a message to your customers (for
-example a reply, an email or an SMS), can be a Pro+ action. Its description says so. A Pro+ action needs an active
+**Pro+ actions.** A tool that changes many records in one call, or that sends a message to many people at once or
+in a way that cannot be taken back, can be a Pro+ action. Its description says so. A Pro+ action needs an active
 Pro+ or Max plan on every connection: on a Full access connection a person confirms each call on a UsefulAPI page;
 on an Autonomous access connection the action settings above apply. Each record that one call changes counts
-against the daily limit. On Free and Pro the tool is listed, but a call does not run it. Tools that existed before
-4 December 2026 keep their plan.
+against the daily limit. On Free and Pro the tool is listed, but a call does not run it. An existing tool keeps its plan when paying
+customers used it in the 90 days before the change.
+
+**Pro+ tools.** Some servers have tools that UsefulAPI computes over many records, such as reports, or tools that
+copy data between accounts or shops. Their description says so. A read-only one (for example a report) gives the
+full result on every paid plan, the free Pro trial included; on Free it gives at most a preview with the first 5 rows of each list. A
+tool that copies or changes data needs an active Pro+ or Max plan.
 
 **Your responsibility.** You choose which actions to allow, their limits and, in free text mode, that your AI
 client writes the text. Actions sent in Unattended mode are not checked by a person before they run. The server
@@ -137,7 +145,7 @@ personal data, our [Data Processing Agreement](/dpa/) applies and forms part of 
   start. Unless you cancel before the trial ends (with `<product>_cancel_subscription`), the trial
   continues as monthly Pro and the first monthly payment is charged when the trial ends. If you
   cancel during the trial, Pro continues to the end of the trial and nothing is charged. A change to
-  Pro+ during the trial ends the trial and charges the full Pro+ price at once.
+  Pro+ or Max during the trial ends the trial and charges the full price of the new plan at once.
 - **Billing is per server:** a Pro subscription covers only the server (`<product>.usefulapi.io`) you
   subscribed on. You subscribe with that server's `<product>_upgrade` tool, which returns a Stripe
   Checkout link.

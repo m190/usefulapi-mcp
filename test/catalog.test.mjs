@@ -362,10 +362,10 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
   assert.ok(html.includes("<code>pipedrive_upgrade</code>") && html.includes("<code>pipedrive_cancel_subscription</code>"));
   // The billing facts must match Terms §3: renewal, trial charge and its Pro+ exception, email from the payer, refunds, VAT.
   for (const fact of ["renew each month or year until you cancel", "charges the first monthly payment when the trial ends",
-    "A change to Pro+ during the trial ends the trial and charges the full Pro+ price at once", "from the address that you paid with",
+    "during the trial ends the trial and charges the full price of the new plan at once", "from the address that you paid with",
     "We do not refund partial periods, except where the law requires it", "VAT can be added", "once per account on each server"]) assert.ok(html.includes(fact), fact);
   const terms = readFileSync(join(root, "legal/terms.md"), "utf8").replace(/\s+/g, " ");
-  for (const fact of ["renew automatically", "**7 days**, once per account on each server", "ends the trial and charges the full Pro+ price at once", "from the address you paid with", "non-refundable"]) assert.ok(terms.includes(fact), `Terms changed: ${fact}`);
+  for (const fact of ["renew automatically", "**7 days**, once per account on each server", "Pro+ or Max during the trial ends the trial and charges the full price of the new plan at once", "from the address you paid with", "non-refundable"]) assert.ok(terms.includes(fact), `Terms changed: ${fact}`);
   assert.ok(html.includes('href="/terms/#3-plans-billing-and-cancellation"') && read("terms/index.html").includes('id="3-plans-billing-and-cancellation"'));
   for (const path of ["index.html", "pipedrive/index.html", "services/index.html", "pricing/index.html"]) assert.ok(read(path).includes('<a href="/pricing/">Pricing</a>'), path);
   assert.ok(read("sitemap.xml").includes("<loc>https://usefulapi.io/pricing/</loc>"));
