@@ -1936,6 +1936,13 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Lodgify](servers/lodgify/) | vacation-rental | 14 | API token | [servers/lodgify/](servers/lodgify/) |
 | [EasyPractice](servers/easypractice/) | scheduling | 5 | API token | [servers/easypractice/](servers/easypractice/) |
 | [Employment Hero](servers/employment-hero/) | hr | 16 | OAuth | [servers/employment-hero/](servers/employment-hero/) |
+| [Nicereply](servers/nicereply/) | support | 30 | API token | [servers/nicereply/](servers/nicereply/) |
+| [Pingdom](servers/pingdom/) | monitoring | 28 | API token | [servers/pingdom/](servers/pingdom/) |
+| [HQ Rental Software](servers/hq-rental/) | rental | 32 | API token | [servers/hq-rental/](servers/hq-rental/) |
+| [Apptivo](servers/apptivo/) | crm | 12 | API token | [servers/apptivo/](servers/apptivo/) |
+| [Kickbox](servers/kickbox/) | email-validation | 10 | API token | [servers/kickbox/](servers/kickbox/) |
+| [actiTIME](servers/actitime/) | time-tracking | 34 | API token | [servers/actitime/](servers/actitime/) |
+| [WhosOnLocation](servers/whosonlocation/) | security | 26 | API token | [servers/whosonlocation/](servers/whosonlocation/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
