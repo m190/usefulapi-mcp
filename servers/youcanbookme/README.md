@@ -52,6 +52,9 @@ On first connect you'll paste **two** values — your **Account ID** and **API k
 | `youcanbookme_update_team_member` | **write** | Update a team member |
 | `youcanbookme_create_location` | **write** | Add a location |
 | `youcanbookme_create_one_time_link` | **write** | Create a one-time booking link |
+| `youcanbookme_list_booking_webhooks` | read | List booking webhooks of a booking page |
+| `youcanbookme_add_booking_webhook` | **write** | Add a booking webhook to a booking page |
+| `youcanbookme_remove_booking_webhook` | **write** | Remove a booking webhook from a booking page |
 | `youcanbookme_usage_status` | meta | Usage status (free-tier meter) |
 | `youcanbookme_request_feature` | meta | Request a missing feature |
 | `youcanbookme_upgrade` | meta | Upgrade to Pro, Pro+ or Max |

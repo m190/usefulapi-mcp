@@ -151,7 +151,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Uploadcare](servers/uploadcare/) | image-cdn | 15 | API token | [servers/uploadcare/](servers/uploadcare/) |
 | [Vital](servers/vital/) | health-data | 25 | API token | [servers/vital/](servers/vital/) |
 | [WHOOP](servers/whoop/) | health-data | 14 | API token | [servers/whoop/](servers/whoop/) |
-| [YouCanBook.me](servers/youcanbookme/) | calendar | 23 | API token | [servers/youcanbookme/](servers/youcanbookme/) |
+| [YouCanBook.me](servers/youcanbookme/) | calendar | 26 | API token | [servers/youcanbookme/](servers/youcanbookme/) |
 | [Zendesk](servers/zendesk/) | support | 23 | API token | [servers/zendesk/](servers/zendesk/) |
 | [Fillout](servers/fillout/) | forms-surveys | 13 | API token | [servers/fillout/](servers/fillout/) |
 | [Checkfront](servers/checkfront/) | calendar | 24 | API token | [servers/checkfront/](servers/checkfront/) |
