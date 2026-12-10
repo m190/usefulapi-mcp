@@ -1049,7 +1049,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Pool Brain](servers/pool-brain/) | field-service | 28 | API token | [servers/pool-brain/](servers/pool-brain/) |
 | [Areye](servers/areye-business/) | logistics | 18 | API token | [servers/areye-business/](servers/areye-business/) |
 | [Logiwa](servers/logiwa/) | logistics | 7 | API token | [servers/logiwa/](servers/logiwa/) |
-| [Rentec Direct](servers/rentec-direct/) | property-management | 19 | API token | [servers/rentec-direct/](servers/rentec-direct/) |
+| [Rentec Direct](servers/rentec-direct/) | property-management | 21 | API token | [servers/rentec-direct/](servers/rentec-direct/) |
 | [ReturnGO](servers/returngo/) | ecommerce | 13 | API token | [servers/returngo/](servers/returngo/) |
 | [SmartrMail](servers/smartrmail/) | email-marketing | 12 | API token | [servers/smartrmail/](servers/smartrmail/) |
 | [Zenventory](servers/zenventory/) | inventory | 18 | API token | [servers/zenventory/](servers/zenventory/) |

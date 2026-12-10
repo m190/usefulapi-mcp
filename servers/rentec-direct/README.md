@@ -36,6 +36,8 @@ On first connect you provide a **Rentec Direct API key**, created in Settings â†
 | `rentecdirect_ping` | read | Check connection |
 | `rentecdirect_list_properties` | read | List properties |
 | `rentecdirect_get_property` | read | Get a property |
+| `rentecdirect_get_property_marketing` | read | Get property marketing info |
+| `rentecdirect_get_marketing_photo` | read | View a marketing photo |
 | `rentecdirect_list_tenants` | read | List tenants |
 | `rentecdirect_get_tenant` | read | Get a tenant |
 | `rentecdirect_list_leases` | read | List leases |
