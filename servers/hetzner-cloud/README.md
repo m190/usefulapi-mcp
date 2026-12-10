@@ -61,6 +61,8 @@ stored per-user, and scoped to you — no keys in config files.
 | `hetzner_list_zones` | read | List DNS zones |
 | `hetzner_get_zone` | read | Get one DNS zone |
 | `hetzner_list_zone_rrsets` | read | List DNS record sets |
+| `hetzner_get_zone_rrset` | read | Get one DNS record set |
+| `hetzner_export_zone_file` | read | Export a DNS zone file |
 | `hetzner_create_server` | **write** | Create a server |
 | `hetzner_poweron_server` | **write** | Power on a server |
 | `hetzner_shutdown_server` | **write** | Shut down a server |
@@ -70,6 +72,8 @@ stored per-user, and scoped to you — no keys in config files.
 | `hetzner_disable_server_backup` | **write** | Disable server backups |
 | `hetzner_change_server_protection` | **write** | Change a server's protection |
 | `hetzner_create_zone_rrset` | **write** | Create a DNS record set |
+| `hetzner_set_zone_rrset_records` | **write** | Replace the records of a DNS record set |
+| `hetzner_delete_zone_rrset` | **write** | Delete a DNS record set |
 | `hetzner_create_volume` | **write** | Create a volume |
 | `hetzner_attach_volume` | **write** | Attach a volume to a server |
 | `hetzner_detach_volume` | **write** | Detach a volume |

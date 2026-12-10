@@ -10386,7 +10386,7 @@
       "transport": "streamable-http",
       "auth": "token",
       "status": "live",
-      "version": "1.43.1",
+      "version": "1.44.0",
       "pricing": [
         {
           "plan": "Free",
@@ -10566,6 +10566,18 @@
           "description": "List the record sets (A, MX, TXT and so on) of one PRIMARY DNS zone, optionally filtered by name or type (a secondary zone is refused by Hetzner with incorrect_zone_mode). The apex is named @. Hetzner Cloud: GET /zones/{id_or_name}/rrsets."
         },
         {
+          "name": "hetzner_get_zone_rrset",
+          "type": "read",
+          "title": "Get one DNS record set",
+          "description": "Fetch one record set of a PRIMARY DNS zone by name and type: its records, comments, TTL and protection. The apex is named @. Hetzner Cloud: GET /zones/{id_or_name}/rrsets/{rr_name}/{rr_type}."
+        },
+        {
+          "name": "hetzner_export_zone_file",
+          "type": "read",
+          "title": "Export a DNS zone file",
+          "description": "Export a PRIMARY DNS zone as a BIND zone file (RFC 1034/1035 text with every record set), for a backup or a move to another DNS provider. A secondary zone is refused by Hetzner with incorrect_zone_mode. Hetzner Cloud: GET /zones/{id_or_name}/zonefile."
+        },
+        {
           "name": "hetzner_create_server",
           "type": "write",
           "title": "Create a server",
@@ -10618,6 +10630,18 @@
           "type": "write",
           "title": "Create a DNS record set",
           "description": "WRITE: Add a NEW record set (for example an A record for api) to a primary DNS zone. This adds a record to live DNS, so ask the user before calling it. It never edits an existing set: call hetzner_list_zone_rrsets first to check the name and type are free. The response holds an action: poll it with hetzner_get_action until its status is success or error. Hetzner Cloud: POST /zones/{id_or_name}/rrsets."
+        },
+        {
+          "name": "hetzner_set_zone_rrset_records",
+          "type": "write",
+          "title": "Replace the records of a DNS record set",
+          "description": "WRITE: Replace ALL records of an EXISTING record set in a primary DNS zone with the list you give (for example point www to a new IP). Records not in the list are removed from live DNS, so read the set with hetzner_get_zone_rrset, show the user the old and new values, and ask before calling it. The SOA set and the apex NS set are refused. The response holds an action: poll it with hetzner_get_action until its status is success or error. Hetzner Cloud: POST /zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/set_records. Pro+ tool: needs an active Pro+ or Max plan for this server."
+        },
+        {
+          "name": "hetzner_delete_zone_rrset",
+          "type": "write",
+          "title": "Delete a DNS record set",
+          "description": "WRITE, CANNOT BE UNDONE: Delete one record set (every record of that name and type) from a primary DNS zone. The name stops resolving for that type, so read the set with hetzner_get_zone_rrset, show it to the user and ask before calling it. The SOA set and the apex NS set are refused; a protected set is refused by Hetzner. The response holds an action: poll it with hetzner_get_action until its status is success or error. Hetzner Cloud: DELETE /zones/{id_or_name}/rrsets/{rr_name}/{rr_type}. Pro+ tool: needs an active Pro+ or Max plan for this server."
         },
         {
           "name": "hetzner_create_volume",
@@ -27162,6 +27186,12 @@
           "description": "Mark one monitoring alert as resolved. If the underlying condition persists, Atera raises it again on the next check. Atera: PUT /api/v3/alerts/{alertId}."
         },
         {
+          "name": "atera_create_alert",
+          "type": "write",
+          "title": "Create an alert",
+          "description": "Raise a custom monitoring alert on one device (agent), for example from an outside check. It shows in Atera's alert list and follows the account's alert rules (notifications, auto tickets). Get device_guid and customer_id from atera_list_agents or atera_find_agents_by_machine. A token needs the Alerts write permission. Ask the user before calling it. Atera: POST /api/v3/alerts."
+        },
+        {
           "name": "atera_usage_status",
           "type": "meta",
           "title": "Usage status (free-tier meter)",
@@ -27186,7 +27216,7 @@
           "description": "Cancel every paid Atera subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run atera_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.42.2",
+      "version": "1.43.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -27874,6 +27904,12 @@
           "description": "Daily charts of storage used and file count for one storage zone. bunny.net: GET /storagezone/{id}/statistics."
         },
         {
+          "name": "bunny_list_storage_files",
+          "type": "read",
+          "title": "List files in a storage zone",
+          "description": "List the files and folders in one folder of an Edge Storage zone: name, folder or file, size, SHA-256 and dates. Omit folder for the zone root. The zone's read-only password is read from the account for this call and never shown. bunny.net Storage: GET /{storageZoneName}/{path}/."
+        },
+        {
           "name": "bunny_list_dns_zones",
           "type": "read",
           "title": "List DNS zones",
@@ -28000,6 +28036,30 @@
           "description": "WRITE. Create a collection in a Stream library to group videos. Ask the user before calling this. bunny.net: POST /library/{libraryId}/collections."
         },
         {
+          "name": "bunny_add_stream_caption",
+          "type": "write",
+          "title": "Add a caption track to a Stream video",
+          "description": "WRITE. Add a caption (subtitle) track in one language to a Stream video, from WebVTT or SRT text. A track that already exists for that language code is replaced. Ask the user before calling this. bunny.net: POST /library/{libraryId}/videos/{videoId}/captions/{srclang}."
+        },
+        {
+          "name": "bunny_add_pull_zone_hostname",
+          "type": "write",
+          "title": "Add a custom hostname to a pull zone",
+          "description": "WRITE. Add a custom hostname (for example cdn.example.com) to a pull zone, so the CDN answers for it. Point the hostname's DNS (a CNAME to <zone>.b-cdn.net) at the zone; SSL for it is set up in the bunny.net dashboard. Existing hostnames are not changed. Ask the user before calling this. bunny.net: POST /pullzone/{id}/addHostname."
+        },
+        {
+          "name": "bunny_upload_storage_file",
+          "type": "write",
+          "title": "Upload a new file to a storage zone",
+          "description": "WRITE. Upload a NEW file to an Edge Storage zone, from text (up to 1,000,000 characters) or base64 (up to 2 MiB decoded). Missing folders are created. An existing file is not overwritten: the folder is checked first and the call is refused (bunny.net has no atomic create, so two uploads of one name at the same moment can still collide), and replacing a file means bunny_delete_storage_file first. bunny.net checks the upload against its SHA-256. Ask the user before calling this. bunny.net Storage: PUT /{storageZoneName}/{path}/{fileName}."
+        },
+        {
+          "name": "bunny_delete_storage_file",
+          "type": "write",
+          "title": "Delete a file from a storage zone",
+          "description": "WRITE. CANNOT BE UNDONE: delete ONE file from an Edge Storage zone. Folders are refused (bunny.net deletes everything under a folder). The file must exist in the listing of its folder. Any page or app that links to the file breaks, so show the user the file (bunny_list_storage_files) and ask before calling this. bunny.net Storage: DELETE /{storageZoneName}/{path}/{fileName}. Pro+ tool: needs an active Pro+ or Max plan for this server."
+        },
+        {
           "name": "bunny_usage_status",
           "type": "meta",
           "title": "Usage status (free-tier meter)",
@@ -28024,7 +28084,7 @@
           "description": "Cancel every paid bunny.net subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run bunny_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.42.1",
+      "version": "1.43.0",
       "login": {
         "kind": "key",
         "fields": [

@@ -73,7 +73,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Healthchecks.io](servers/healthchecksio/) | observability | 16 | API token | [servers/healthchecksio/](servers/healthchecksio/) |
 | [Healthie](servers/healthie/) | healthcare | 20 | API token | [servers/healthie/](servers/healthie/) |
 | [HelpCrunch](servers/helpcrunch/) | support | 16 | API token | [servers/helpcrunch/](servers/helpcrunch/) |
-| [Hetzner Cloud](servers/hetzner-cloud/) | cloud | 45 | API token | [servers/hetzner-cloud/](servers/hetzner-cloud/) |
+| [Hetzner Cloud](servers/hetzner-cloud/) | cloud | 49 | API token | [servers/hetzner-cloud/](servers/hetzner-cloud/) |
 | [Hypertune](servers/hypertune/) | feature-flags | 9 | API token | [servers/hypertune/](servers/hypertune/) |
 | [Increase](servers/increase/) | fintech | 22 | API token | [servers/increase/](servers/increase/) |
 | [Infermedica](servers/infermedica/) | healthcare | 21 | API token | [servers/infermedica/](servers/infermedica/) |
@@ -170,11 +170,11 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Housecall Pro](servers/housecall-pro/) | field-service | 32 | API token | [servers/housecall-pro/](servers/housecall-pro/) |
 | [Hostaway](servers/hostaway/) | vacation-rental | 31 | API token | [servers/hostaway/](servers/hostaway/) |
 | [Invoice Ninja](servers/invoice-ninja/) | billing | 28 | API token | [servers/invoice-ninja/](servers/invoice-ninja/) |
-| [Atera](servers/atera/) | support | 24 | API token | [servers/atera/](servers/atera/) |
+| [Atera](servers/atera/) | support | 25 | API token | [servers/atera/](servers/atera/) |
 | [Beds24](servers/beds24/) | vacation-rental | 23 | API token | [servers/beds24/](servers/beds24/) |
 | [Booqable](servers/booqable/) | ecommerce | 29 | API token | [servers/booqable/](servers/booqable/) |
 | [Boulevard](servers/boulevard/) | scheduling | 25 | API token | [servers/boulevard/](servers/boulevard/) |
-| [bunny.net](servers/bunny-net/) | devtools | 30 | API token | [servers/bunny-net/](servers/bunny-net/) |
+| [bunny.net](servers/bunny-net/) | devtools | 35 | API token | [servers/bunny-net/](servers/bunny-net/) |
 | [Civo](servers/civo/) | cloud | 26 | API token | [servers/civo/](servers/civo/) |
 | [Current RMS](servers/current-rms/) | rental | 24 | API token | [servers/current-rms/](servers/current-rms/) |
 | [Deputy](servers/deputy/) | shift-scheduling | 25 | API token | [servers/deputy/](servers/deputy/) |

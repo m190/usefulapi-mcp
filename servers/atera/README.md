@@ -55,6 +55,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `atera_add_ticket_comment` | **write** | Comment on a ticket |
 | `atera_create_contact` | **write** | Create a contact |
 | `atera_resolve_alert` | **write** | Resolve an alert |
+| `atera_create_alert` | **write** | Create an alert |
 | `atera_usage_status` | meta | Usage status (free-tier meter) |
 | `atera_request_feature` | meta | Request a missing feature |
 | `atera_upgrade` | meta | Upgrade to Pro, Pro+ or Max |

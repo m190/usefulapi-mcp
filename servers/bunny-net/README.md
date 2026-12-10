@@ -40,6 +40,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `bunny_list_storage_zones` | read | List storage zones |
 | `bunny_get_storage_zone` | read | Get a storage zone |
 | `bunny_get_storage_zone_statistics` | read | Get storage zone statistics |
+| `bunny_list_storage_files` | read | List files in a storage zone |
 | `bunny_list_dns_zones` | read | List DNS zones |
 | `bunny_get_dns_zone` | read | Get a DNS zone |
 | `bunny_list_dns_records` | read | List DNS records |
@@ -61,6 +62,10 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `bunny_create_stream_video` | **write** | Create a Stream video |
 | `bunny_set_stream_thumbnail` | **write** | Set a Stream video thumbnail |
 | `bunny_create_stream_collection` | **write** | Create a Stream collection |
+| `bunny_add_stream_caption` | **write** | Add a caption track to a Stream video |
+| `bunny_add_pull_zone_hostname` | **write** | Add a custom hostname to a pull zone |
+| `bunny_upload_storage_file` | **write** | Upload a new file to a storage zone |
+| `bunny_delete_storage_file` | **write** | Delete a file from a storage zone |
 | `bunny_usage_status` | meta | Usage status (free-tier meter) |
 | `bunny_request_feature` | meta | Request a missing feature |
 | `bunny_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
