@@ -1981,6 +1981,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Scalapay](servers/scalapay/) | payment-operations | 7 | API token | [servers/scalapay/](servers/scalapay/) |
 | [ACS Courier](servers/acs-courier/) | shipping | 15 | API token | [servers/acs-courier/](servers/acs-courier/) |
 | [Bankart](servers/bankart/) | payments | 6 | API token | [servers/bankart/](servers/bankart/) |
+| [Phorest](servers/phorest/) | scheduling | 26 | API token | [servers/phorest/](servers/phorest/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

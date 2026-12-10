@@ -321956,6 +321956,216 @@
         "Check the status of transaction 12345",
         "Look up Bankart transaction UUID abc123"
       ]
+    },
+    {
+      "slug": "phorest",
+      "name": "Phorest",
+      "category": "scheduling",
+      "description": "Read clients, appointments and products; book, cancel and create clients or vouchers in Phorest.",
+      "endpoint": "https://phorest.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "API username"
+          },
+          {
+            "label": "API password"
+          },
+          {
+            "label": "Business id"
+          },
+          {
+            "label": "Region"
+          }
+        ],
+        "hint": "Phorest does not show these in the app: request API access from [Phorest Support](https://support.phorest.com/hc/en-us/requests/new?ticket_form_id=360000928660) (include your Phorest account number, from an email address that belongs to your business) and they send you an API **username** (like global/you@example.com), a **password** and your **business id**. Pick the region your salon is in. The connection acts with that API user's access to your live salon data, so bookings, client changes and vouchers it makes are real. Your credentials are used only to call the Phorest API on your behalf; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "phorest_list_branches",
+          "type": "read",
+          "title": "List branches",
+          "description": "List the salon locations (branches) of the connected Phorest business: branchId, name, time zone, address, currency. Most other tools need a branch_id from here. Optionally only the branches that offer one service. GET /business/{businessId}/branch."
+        },
+        {
+          "name": "phorest_list_staff",
+          "type": "read",
+          "title": "List staff",
+          "description": "List the staff members of one branch: staffId, name, role (staff category), contact details, whether hidden from online booking, and the services they are not qualified for. Tax and payroll numbers are never returned. GET /business/{businessId}/branch/{branchId}/staff."
+        },
+        {
+          "name": "phorest_list_services",
+          "type": "read",
+          "title": "List services",
+          "description": "List the services a branch offers (haircut, colour, massage...): serviceId, name, price, duration in minutes, category, online-booking flags and staff/room restrictions. Use the serviceId for availability and booking. GET /business/{businessId}/branch/{branchId}/service."
+        },
+        {
+          "name": "phorest_list_service_categories",
+          "type": "read",
+          "title": "List service categories",
+          "description": "List a branch's service categories (Hair, Nails, Beauty...). GET /business/{businessId}/branch/{branchId}/service-category."
+        },
+        {
+          "name": "phorest_list_clients",
+          "type": "read",
+          "title": "List or search clients",
+          "description": "Search the business's clients (business-wide, not per branch). Filter by email, mobile number, first name, last name, external id or update time. Names match exactly; end with * for a prefix match (Jo* finds John and Joe). Returns contact details, consent flags, visit dates, loyalty and credit balance. GET /business/{businessId}/client."
+        },
+        {
+          "name": "phorest_get_client",
+          "type": "read",
+          "title": "Get client",
+          "description": "One client by id: contact details, notes, consent flags, first/last visit, loyalty card, credit account. GET /business/{businessId}/client/{clientId}."
+        },
+        {
+          "name": "phorest_get_client_service_history",
+          "type": "read",
+          "title": "Get client service history",
+          "description": "A client's past visits: date, branch, booking id, notes and the services done (staff, duration, fees, cancellation / check-in flags). GET /business/{businessId}/client/{clientId}/service-history."
+        },
+        {
+          "name": "phorest_create_client",
+          "type": "write",
+          "title": "Create client",
+          "description": "WRITE: add a new client card to the salon's live Phorest client list. Needs first and last name. Marketing and reminder consent flags stay off unless you set them: only set them true when the client has agreed. Search first (phorest_list_clients) to avoid duplicates. POST /business/{businessId}/client."
+        },
+        {
+          "name": "phorest_update_client",
+          "type": "write",
+          "title": "Update client",
+          "description": "WRITE: change fields of an existing client. Only the fields you pass change: the current record is read first and everything else is sent back unchanged (Phorest's update replaces the whole card). Changing a consent flag changes whether the salon may message the client: only do it on the client's instruction. PUT /business/{businessId}/client/{clientId}."
+        },
+        {
+          "name": "phorest_list_appointments",
+          "type": "read",
+          "title": "List appointments",
+          "description": "List one branch's appointments in a date range (at most about one month per call, both dates required): client, staff, service, start/end time (UTC), price, state and booking id. Filter by staff, client, room or machine; canceled appointments are left out unless asked for. GET /business/{businessId}/branch/{branchId}/appointment."
+        },
+        {
+          "name": "phorest_get_appointment",
+          "type": "read",
+          "title": "Get appointment",
+          "description": "One appointment by id: client, staff, service, times (UTC), price, state, confirmation, deposit and notes. GET /business/{businessId}/branch/{branchId}/appointment/{appointmentId}."
+        },
+        {
+          "name": "phorest_check_availability",
+          "type": "read",
+          "title": "Find available appointment times",
+          "description": "Find free appointment slots at one branch for the chosen services within a time window (ISO 8601 UTC). Optionally pin a staff member per service. Each slot lists the staff, room and times to use; pass them to phorest_create_booking. Read-only: nothing is booked. POST /business/{businessId}/branch/{branchId}/appointments/availability."
+        },
+        {
+          "name": "phorest_create_booking",
+          "type": "write",
+          "title": "Create booking",
+          "description": "WRITE: book appointments for a client in the salon's LIVE calendar. Use slots from phorest_check_availability (staff, room, times in UTC). status ACTIVE confirms the booking; RESERVED holds it without confirming. The salon's normal appointment confirmation and reminder messages to the client may be sent. A clash (staff double-booked, not working, unqualified) is refused with a Phorest error code. POST /business/{businessId}/branch/{branchId}/booking."
+        },
+        {
+          "name": "phorest_cancel_appointments",
+          "type": "write",
+          "title": "Cancel appointments",
+          "description": "WRITE: cancel one or more appointments by id in the salon's live calendar. The slot is released and the salon's normal cancellation handling applies (the client may be notified). Confirm the appointment with the user first (phorest_get_appointment). POST /business/{businessId}/branch/{branchId}/appointment/cancel."
+        },
+        {
+          "name": "phorest_cancel_booking",
+          "type": "write",
+          "title": "Cancel booking",
+          "description": "WRITE: cancel a whole activated booking (all its appointments) by booking id. The salon's normal cancellation handling applies (the client may be notified). Confirm with the user first. POST /business/{businessId}/branch/{branchId}/booking/{bookingId}/cancel."
+        },
+        {
+          "name": "phorest_add_booking_note",
+          "type": "write",
+          "title": "Add booking note",
+          "description": "WRITE: add a note to a booking (visible to the salon team on the booking). Adds, does not replace. POST /business/{businessId}/branch/{branchId}/booking/{bookingId}/appendnote."
+        },
+        {
+          "name": "phorest_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List a branch's retail and professional products: name, brand, category, price, barcode, stock quantity and reorder levels. Search by name or barcode, or only low-stock / out-of-stock items. GET /business/{businessId}/branch/{branchId}/product."
+        },
+        {
+          "name": "phorest_list_vouchers",
+          "type": "read",
+          "title": "List vouchers",
+          "description": "List gift vouchers (business-wide): serial number, issue and expiry date, original and remaining balance, owner client. Filter by client or serial number; used-up vouchers are left out unless asked for. GET /business/{businessId}/voucher."
+        },
+        {
+          "name": "phorest_get_voucher",
+          "type": "read",
+          "title": "Get voucher",
+          "description": "One voucher by id, with its remaining balance. GET /business/{businessId}/voucher/{voucherId}."
+        },
+        {
+          "name": "phorest_create_voucher",
+          "type": "write",
+          "title": "Create voucher",
+          "description": "WRITE, ISSUES SPENDABLE CREDIT: create a gift voucher worth original_balance that the holder can redeem at the salon till. The amount is real money value in the salon's books. Only create one when the user explicitly asks for it and names the amount, branch and expiry. POST /business/{businessId}/voucher."
+        },
+        {
+          "name": "phorest_list_reviews",
+          "type": "read",
+          "title": "List reviews",
+          "description": "List client reviews of one branch: rating, text, review and visit date, client and staff names. Filter by client id, client name, staff name or review date. GET /business/{businessId}/branch/{branchId}/review."
+        },
+        {
+          "name": "phorest_list_leads",
+          "type": "read",
+          "title": "List leads",
+          "description": "List a branch's leads (enquiries not yet clients): name, contact details, status (NEW_LEAD, CONTACT_MADE, INTERESTED, CONVERTED, LOST...), source and last activity. GET /business/{businessId}/branch/{branchId}/leads."
+        },
+        {
+          "name": "phorest_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "phorest_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Phorest tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "phorest_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Phorest (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "phorest_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Phorest subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run phorest_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "What appointments does the salon have tomorrow, and with which stylist?",
+        "Find the next free slot this week for a cut and blow-dry with Sam.",
+        "Look up the client with mobile number 087 123 4567 and show her last visits.",
+        "Which retail products are low on stock at our main branch?"
+      ]
     }
   ]
 }
