@@ -1967,6 +1967,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Klix](servers/klix-app/) | payments | 14 | API token | [servers/klix-app/](servers/klix-app/) |
 | [JCC Payment Systems](servers/jcc-payment-systems/) | payments | 6 | API token | [servers/jcc-payment-systems/](servers/jcc-payment-systems/) |
 | [Systim](servers/systim/) | accounting | 12 | API token | [servers/systim/](servers/systim/) |
+| [eFaktura SEF](servers/efaktura-sef/) | accounting | 11 | API token | [servers/efaktura-sef/](servers/efaktura-sef/) |
+| [onOffice](servers/onoffice/) | property-management | 9 | API token | [servers/onoffice/](servers/onoffice/) |
+| [Unzer](servers/unzer/) | payments | 8 | API token | [servers/unzer/](servers/unzer/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
