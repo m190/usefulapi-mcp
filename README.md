@@ -1949,6 +1949,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Lever](servers/lever/) | recruiting | 17 | OAuth | [servers/lever/](servers/lever/) |
 | [QuickBooks Time](servers/quickbooks-time/) | time-tracking | 13 | OAuth | [servers/quickbooks-time/](servers/quickbooks-time/) |
 | [Exact Officient](servers/officient/) | hr | 32 | OAuth | [servers/officient/](servers/officient/) |
+| [Sage Accounting](servers/sage-accounting/) | accounting | 20 | OAuth | [servers/sage-accounting/](servers/sage-accounting/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
