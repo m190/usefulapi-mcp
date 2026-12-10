@@ -1956,6 +1956,11 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Balíkobot](servers/balikobot/) | shipping | 16 | API token | [servers/balikobot/](servers/balikobot/) |
 | [Sloneek](servers/sloneek/) | hr | 10 | API token | [servers/sloneek/](servers/sloneek/) |
 | [Alveno](servers/alveno/) | hr | 17 | API token | [servers/alveno/](servers/alveno/) |
+| [Foxentry](servers/foxentry/) | data-enrichment | 16 | API token | [servers/foxentry/](servers/foxentry/) |
+| [Productboard](servers/productboard/) | project-management | 18 | API token | [servers/productboard/](servers/productboard/) |
+| [KROS Fakturácia](servers/kros/) | accounting | 19 | API token | [servers/kros/](servers/kros/) |
+| [Dativery](servers/dativery/) | accounting | 9 | API token | [servers/dativery/](servers/dativery/) |
+| [iDoklad](servers/idoklad/) | accounting | 25 | API token | [servers/idoklad/](servers/idoklad/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
