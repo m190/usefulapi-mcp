@@ -1961,6 +1961,12 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [KROS Fakturácia](servers/kros/) | accounting | 19 | API token | [servers/kros/](servers/kros/) |
 | [Dativery](servers/dativery/) | accounting | 9 | API token | [servers/dativery/](servers/dativery/) |
 | [iDoklad](servers/idoklad/) | accounting | 25 | API token | [servers/idoklad/](servers/idoklad/) |
+| [helloCash](servers/hellocash/) | accounting | 18 | API token | [servers/hellocash/](servers/hellocash/) |
+| [Montonio](servers/montonio/) | payments | 9 | API token | [servers/montonio/](servers/montonio/) |
+| [Maksekeskus](servers/maksekeskus/) | payments | 13 | API token | [servers/maksekeskus/](servers/maksekeskus/) |
+| [Klix](servers/klix-app/) | payments | 14 | API token | [servers/klix-app/](servers/klix-app/) |
+| [JCC Payment Systems](servers/jcc-payment-systems/) | payments | 6 | API token | [servers/jcc-payment-systems/](servers/jcc-payment-systems/) |
+| [Systim](servers/systim/) | accounting | 12 | API token | [servers/systim/](servers/systim/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

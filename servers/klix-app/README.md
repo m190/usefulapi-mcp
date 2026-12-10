@@ -1,0 +1,67 @@
+# Klix MCP by usefulapi
+
+Use your [Klix](https://klix.app) account from Claude, Cursor, or any MCP client. Read merchant clients, purchase status, billing templates, balances, company statements and webhook subscriptions. Hosted, no local install: connect with your own credentials.
+
+**Live endpoint:** `https://klix-app.usefulapi.io/mcp` · **Homepage:** https://usefulapi.io
+
+## Connect
+
+- **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://klix-app.usefulapi.io/mcp`.
+- **Claude Code:** `claude mcp add --transport http klix-app https://klix-app.usefulapi.io/mcp`, then run `/mcp` to log in.
+- **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=klix-app&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fklix-app.usefulapi.io%2Fmcp%22%7D).
+- **Cursor and other clients:** add the URL as a remote MCP server:
+
+```json
+{
+  "mcpServers": {
+    "klix-app": {
+      "url": "https://klix-app.usefulapi.io/mcp"
+    }
+  }
+}
+```
+
+Add only the URL. Do not add an `Authorization` header or an API key to the client config: the server signs you in with OAuth, and the login page asks for your Klix credentials.
+
+Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.io/klix-app/
+
+<!-- connect:end (generated above, edit below) -->
+
+On first connect you provide a **Klix API secret** (find the API key in the Developers section of your Klix account). The server validates it and stores it per user. No keys go in config files.
+
+## Tools
+
+| Tool | Type | What it does |
+|------|------|--------------|
+| `klixapp_list_clients` | read | List Klix clients |
+| `klixapp_get_client` | read | Get a Klix client |
+| `klixapp_get_purchase` | read | Get a Klix purchase |
+| `klixapp_list_billing_templates` | read | List Klix billing templates |
+| `klixapp_get_billing_template` | read | Get a Klix billing template |
+| `klixapp_get_balance` | read | Get Klix account balance |
+| `klixapp_list_company_statements` | read | List Klix company statements |
+| `klixapp_get_company_statement` | read | Get a Klix company statement |
+| `klixapp_list_webhooks` | read | List Klix webhooks |
+| `klixapp_get_webhook` | read | Get a Klix webhook |
+| `klixapp_usage_status` | meta | Usage status (free-tier meter) |
+| `klixapp_request_feature` | meta | Request a missing feature |
+| `klixapp_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `klixapp_cancel_subscription` | meta | Cancel the paid plan |
+
+`read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
+
+## Pricing
+
+| Plan | Limit |
+|------|-------|
+| **Free** | 50 tool calls / month |
+| **Pro** (per user) | 10,000 tool calls / month |
+| **Pro+** (per user) | 100,000 tool calls / month |
+
+Free has no charge. Pro and Pro+ are billed monthly or yearly; the prices are on [the server's page](https://usefulapi.io/klix-app/#pricing) and on [usefulapi.io/pricing](https://usefulapi.io/pricing/).
+
+Each paid plan covers this server only. Ask your AI to run `klixapp_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `klixapp_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `klixapp_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
+
+## License
+
+MIT — see [LICENSE](../LICENSE). Documentation only; the server is hosted.
