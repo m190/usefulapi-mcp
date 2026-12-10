@@ -52,6 +52,7 @@ On first connect you provide a **BoxHero API token**. Create it in BoxHero under
 | `boxhero_list_transactions` | read | List stock transactions |
 | `boxhero_get_transaction` | read | Get stock transaction |
 | `boxhero_record_stock_transaction` | **write** | Record stock transaction |
+| `boxhero_update_stock_transaction` | **write** | Update stock transaction |
 | `boxhero_list_purchase_orders` | read | List purchase orders |
 | `boxhero_get_purchase_order` | read | Get purchase order |
 | `boxhero_list_sales_orders` | read | List sales orders |

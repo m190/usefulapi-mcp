@@ -63,6 +63,7 @@ On first connect you'll paste your CentralStationCRM **API key** (CentralStation
 | `centralstationcrm_update_company` | **write** | Update company |
 | `centralstationcrm_create_deal` | **write** | Create deal |
 | `centralstationcrm_update_deal` | **write** | Update deal |
+| `centralstationcrm_update_project` | **write** | Update legacy project |
 | `centralstationcrm_create_task` | **write** | Create task |
 | `centralstationcrm_update_task` | **write** | Update task |
 | `centralstationcrm_create_note` | **write** | Create note |

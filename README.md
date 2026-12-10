@@ -11,7 +11,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 |--------|----------|------:|------|------|
 | [Ably](servers/ably/) | realtime | 20 | API token | [servers/ably/](servers/ably/) |
 | [Accelo](servers/accelo/) | project-management | 27 | API token | [servers/accelo/](servers/accelo/) |
-| [Acuity Scheduling](servers/acuity-scheduling/) | calendar | 26 | API token | [servers/acuity-scheduling/](servers/acuity-scheduling/) |
+| [Acuity Scheduling](servers/acuity-scheduling/) | calendar | 27 | API token | [servers/acuity-scheduling/](servers/acuity-scheduling/) |
 | [Aircall](servers/aircall/) | communications | 31 | API token | [servers/aircall/](servers/aircall/) |
 | [All Quiet](servers/all-quiet/) | observability | 15 | API token | [servers/all-quiet/](servers/all-quiet/) |
 | [Amberflo](servers/amberflo/) | usage-metering | 18 | API token | [servers/amberflo/](servers/amberflo/) |
@@ -254,7 +254,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Teamgate](servers/teamgate/) | crm | 38 | API token | [servers/teamgate/](servers/teamgate/) |
 | [Homebase](servers/homebase/) | shift-scheduling | 20 | API token | [servers/homebase/](servers/homebase/) |
 | [Benchmark Email](servers/benchmark-email/) | email | 29 | API token | [servers/benchmark-email/](servers/benchmark-email/) |
-| [eDesk](servers/edesk/) | support | 24 | API token | [servers/edesk/](servers/edesk/) |
+| [eDesk](servers/edesk/) | support | 26 | API token | [servers/edesk/](servers/edesk/) |
 | [Encharge](servers/encharge/) | email | 14 | API token | [servers/encharge/](servers/encharge/) |
 | [Sendlane](servers/sendlane/) | email | 35 | API token | [servers/sendlane/](servers/sendlane/) |
 | [Simple Analytics](servers/simple-analytics/) | analytics | 10 | API token | [servers/simple-analytics/](servers/simple-analytics/) |
@@ -357,7 +357,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [CharlieHR](servers/charliehr/) | hr | 31 | API token | [servers/charliehr/](servers/charliehr/) |
 | [FieldPulse](servers/fieldpulse/) | field-service | 47 | API token | [servers/fieldpulse/](servers/fieldpulse/) |
 | [bexio](servers/bexio/) | billing | 32 | OAuth | [servers/bexio/](servers/bexio/) |
-| [Teamleader Focus](servers/teamleader-focus/) | crm | 49 | OAuth | [servers/teamleader-focus/](servers/teamleader-focus/) |
+| [Teamleader Focus](servers/teamleader-focus/) | crm | 50 | OAuth | [servers/teamleader-focus/](servers/teamleader-focus/) |
 | [Clio](servers/clio/) | legal | 27 | OAuth | [servers/clio/](servers/clio/) |
 | [Chatra](servers/chatra/) | chat | 14 | API token | [servers/chatra/](servers/chatra/) |
 | [Corsizio](servers/corsizio/) | calendar | 10 | API token | [servers/corsizio/](servers/corsizio/) |
@@ -391,7 +391,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Shippit](servers/shippit/) | shipping | 16 | API token | [servers/shippit/](servers/shippit/) |
 | [Bilflo](servers/bilflo/) | billing | 30 | API token | [servers/bilflo/](servers/bilflo/) |
 | [Bidsketch](servers/bidsketch/) | documents | 33 | API token | [servers/bidsketch/](servers/bidsketch/) |
-| [CentralStationCRM](servers/centralstationcrm/) | crm | 37 | API token | [servers/centralstationcrm/](servers/centralstationcrm/) |
+| [CentralStationCRM](servers/centralstationcrm/) | crm | 38 | API token | [servers/centralstationcrm/](servers/centralstationcrm/) |
 | [Chaport](servers/chaport/) | chat | 18 | API token | [servers/chaport/](servers/chaport/) |
 | [Africa's Talking](servers/africas-talking/) | communications | 14 | API token | [servers/africas-talking/](servers/africas-talking/) |
 | [Awtomic](servers/awtomic/) | ecommerce | 25 | API token | [servers/awtomic/](servers/awtomic/) |
@@ -1089,7 +1089,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [MoveitPro+](servers/moveitpro-plus/) | logistics | 31 | API token | [servers/moveitpro-plus/](servers/moveitpro-plus/) |
 | [Billetweb](servers/billetweb/) | commerce | 22 | API token | [servers/billetweb/](servers/billetweb/) |
 | [e-conomic](servers/visma-e-conomic/) | accounting | 34 | API token | [servers/visma-e-conomic/](servers/visma-e-conomic/) |
-| [BoxHero](servers/boxhero/) | inventory | 27 | API token | [servers/boxhero/](servers/boxhero/) |
+| [BoxHero](servers/boxhero/) | inventory | 28 | API token | [servers/boxhero/](servers/boxhero/) |
 | [OCR.space](servers/ocr-space/) | document-ai | 8 | API token | [servers/ocr-space/](servers/ocr-space/) |
 | [Return Prime](servers/return-prime/) | ecommerce | 5 | API token | [servers/return-prime/](servers/return-prime/) |
 | [A2X](servers/a2x-accounting/) | accounting | 17 | API token | [servers/a2x-accounting/](servers/a2x-accounting/) |

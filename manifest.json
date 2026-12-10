@@ -494,6 +494,12 @@
           "description": "List blocked-off (unavailable) time ranges on the account's calendars. Acuity REST: GET /blocks."
         },
         {
+          "name": "acuity_block_off_time",
+          "type": "write",
+          "title": "Block off calendar time",
+          "description": "WRITE: block a date and time range so clients cannot book it on the selected calendar. Get the calendar ID and timezone from acuity_list_calendars. Preview with confirm=false and ask the user before sending the same range with confirm=true. Acuity REST: POST /blocks."
+        },
+        {
           "name": "acuity_list_labels",
           "type": "read",
           "title": "List labels",
@@ -572,7 +578,7 @@
           "description": "Cancel every paid Acuity Scheduling subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run acuity_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.48.1",
+      "version": "1.49.0",
       "examples": [
         "What appointments do I have tomorrow? Group them by calendar.",
         "Find the next three free 60-minute slots for a consultation next week.",
@@ -44265,7 +44271,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.35.2",
+      "version": "1.36.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -44359,6 +44365,18 @@
           "type": "read",
           "title": "Get sales order",
           "description": "One sales order by id with items, amounts, ship-to and bill-to addresses, tracking codes, delivery dates, the linked ticket id and order note ids. GET /sales-orders/{id}."
+        },
+        {
+          "name": "edesk_list_order_tracking_links",
+          "type": "read",
+          "title": "List order tracking links",
+          "description": "Read parcel tracking links and carrier names for an eDesk sales order. GET /sales-orders-tracking-links/{salesOrderId}."
+        },
+        {
+          "name": "edesk_add_order_tracking_link",
+          "type": "write",
+          "title": "Add order tracking link",
+          "description": "WRITE: attach one parcel's tracking link to an eDesk sales order. Ask the user to confirm the order and link before calling. An identical link already on the order is left alone. If the write fails in transit, check the order's tracking links before trying again. POST /sales-orders-tracking-links/{salesOrderId}."
         },
         {
           "name": "edesk_list_order_notes",
@@ -62684,7 +62702,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.30.1",
+      "version": "1.31.0",
       "login": {
         "kind": "upstream",
         "fields": [],
@@ -62798,6 +62816,12 @@
           "type": "read",
           "title": "List projects",
           "description": "List projects (the projects module). Filter by term, status, customer or deal. Returns budget, time tracked, billed/unbilled amounts, dates and owners. Teamleader: projects-v2/projects.list."
+        },
+        {
+          "name": "teamleader_get_project",
+          "type": "read",
+          "title": "Get project",
+          "description": "Open one project in the new Projects module. Returns the description, dates, owners, billing method and time budget. Project administrators can also see actuals and budget details. Get the project id from teamleader_list_projects. Teamleader: projects-v2/projects.info."
         },
         {
           "name": "teamleader_list_project_groups",
@@ -69368,7 +69392,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.21.1",
+      "version": "1.22.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -69558,6 +69582,12 @@
           "type": "write",
           "title": "Update deal",
           "description": "WRITE: change fields of a deal, for example move it to another stage or set its state to won or lost. Only the fields you give are sent. PUT /deals/{id}."
+        },
+        {
+          "name": "centralstationcrm_update_project",
+          "type": "write",
+          "title": "Update legacy project",
+          "description": "WRITE: update a project in a legacy CentralStationCRM account. Read the project first and pass its current name and target_date if they should stay the same; the vendor requires both. Ask the user before changing the project. On newer accounts, use centralstationcrm_update_deal. PUT /projects/{id}."
         },
         {
           "name": "centralstationcrm_create_task",
@@ -180752,7 +180782,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.2.1",
+      "version": "1.3.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -180875,7 +180905,13 @@
           "name": "boxhero_record_stock_transaction",
           "type": "write",
           "title": "Record stock transaction",
-          "description": "WRITE: record a stock movement that CHANGES stock levels. type 'in' adds stock at to_location_id (optional supplier partner_id), 'out' removes stock at to_location_id (optional customer partner_id; stock may go negative), 'move' transfers from from_location_id to to_location_id, 'adjust' applies a signed RELATIVE correction at to_location_id (quantity 50 adds 50, -3 removes 3; it is not a target level). For in/out/move give each line a positive quantity (the tool applies the sign); for adjust it is signed and non-zero. Each line names an item by item_id or item_sku. to_location_id may be omitted only when the team has exactly one active location. Repeating the call records the movement again. Transactions can be edited or deleted only in the BoxHero app. POST /transactions."
+          "description": "WRITE: record a stock movement that CHANGES stock levels. type 'in' adds stock at to_location_id (optional supplier partner_id), 'out' removes stock at to_location_id (optional customer partner_id; stock may go negative), 'move' transfers from from_location_id to to_location_id, 'adjust' applies a signed RELATIVE correction at to_location_id (quantity 50 adds 50, -3 removes 3; it is not a target level). For in/out/move give each line a positive quantity (the tool applies the sign); for adjust it is signed and non-zero. Each line names an item by item_id or item_sku. to_location_id may be omitted only when the team has exactly one active location. Repeating the call records the movement again. Use boxhero_update_stock_transaction to correct an existing transaction. POST /transactions."
+        },
+        {
+          "name": "boxhero_update_stock_transaction",
+          "type": "write",
+          "title": "Update stock transaction",
+          "description": "WRITE: correct an existing stock transaction. Read the latest revision with boxhero_get_transaction. Omitted fields stay as they are; passing items replaces all lines and may recalculate stock. Preview with confirm=false and ask the user before sending the same changes and revision with confirm=true. If the revision is stale, fetch the transaction again and get fresh confirmation. PUT /transactions/{tx_id}."
         },
         {
           "name": "boxhero_list_purchase_orders",

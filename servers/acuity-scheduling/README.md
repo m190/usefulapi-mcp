@@ -49,6 +49,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `acuity_list_products` | read | List products |
 | `acuity_list_orders` | read | List orders |
 | `acuity_list_blocks` | read | List blocked-off times |
+| `acuity_block_off_time` | **write** | Block off calendar time |
 | `acuity_list_labels` | read | List labels |
 | `acuity_get_me` | read | Get account info |
 | `acuity_inspect_class` | read | Check class or camp capabilities |
