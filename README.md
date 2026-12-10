@@ -1980,6 +1980,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Viafirma](servers/viafirma/) | esignature | 10 | API token | [servers/viafirma/](servers/viafirma/) |
 | [Scalapay](servers/scalapay/) | payment-operations | 7 | API token | [servers/scalapay/](servers/scalapay/) |
 | [ACS Courier](servers/acs-courier/) | shipping | 15 | API token | [servers/acs-courier/](servers/acs-courier/) |
+| [Bankart](servers/bankart/) | payments | 6 | API token | [servers/bankart/](servers/bankart/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

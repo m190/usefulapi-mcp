@@ -321867,6 +321867,95 @@
         "Calculate the price for a 0.5 kg shipment from ΑΘ to ΧΝ.",
         "Create one confirmed ACS shipment voucher for this recipient."
       ]
+    },
+    {
+      "slug": "bankart",
+      "name": "Bankart",
+      "category": "payments",
+      "description": "Read transaction statuses by merchant transaction ID or UUID in Bankart.",
+      "endpoint": "https://bankart.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Bankart API username"
+          },
+          {
+            "label": "Bankart API password"
+          },
+          {
+            "label": "Connector API key"
+          },
+          {
+            "label": "Shared secret (only if request signing is enabled)",
+            "optional": true
+          }
+        ],
+        "hint": "These credentials are issued for your merchant connector through your acquiring bank. A shared secret is needed only if request signing is enabled in your Gateway configuration."
+      },
+      "tools": [
+        {
+          "name": "bankart_get_transaction_status",
+          "type": "read",
+          "title": "Get transaction status",
+          "description": "Read one Bankart Gateway V3 transaction by the merchant's transaction ID. Returns status, transaction type, amount and currency, while omitting customer and payment-instrument details. Bankart documents at most 5 status lookups per transaction ID per minute. This tool cannot initiate or change a payment."
+        },
+        {
+          "name": "bankart_get_transaction_status_by_uuid",
+          "type": "read",
+          "title": "Get transaction status by UUID",
+          "description": "Read one Bankart Gateway V3 transaction by Bankart's transaction UUID. Returns status, transaction type, amount and currency, while omitting customer and payment-instrument details. Bankart documents at most 5 status lookups per transaction ID per minute. This tool cannot initiate or change a payment."
+        },
+        {
+          "name": "bankart_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "bankart_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Bankart tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "bankart_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Bankart (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "bankart_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Bankart subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run bankart_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Check the status of transaction 12345",
+        "Look up Bankart transaction UUID abc123"
+      ]
     }
   ]
 }
