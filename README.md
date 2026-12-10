@@ -1970,6 +1970,10 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [eFaktura SEF](servers/efaktura-sef/) | accounting | 11 | API token | [servers/efaktura-sef/](servers/efaktura-sef/) |
 | [onOffice](servers/onoffice/) | property-management | 9 | API token | [servers/onoffice/](servers/onoffice/) |
 | [Unzer](servers/unzer/) | payments | 8 | API token | [servers/unzer/](servers/unzer/) |
+| [hobex](servers/hobex/) | payments | 6 | API token | [servers/hobex/](servers/hobex/) |
+| [Tixly](servers/tixly/) | digital-commerce | 12 | API token | [servers/tixly/](servers/tixly/) |
+| [CM.com](servers/cm-com/) | communications | 6 | API token | [servers/cm-com/](servers/cm-com/) |
+| [Actito](servers/actito/) | email-marketing | 11 | API token | [servers/actito/](servers/actito/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
