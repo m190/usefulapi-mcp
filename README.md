@@ -827,7 +827,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Bob Go](servers/bob-go/) | shipping | 16 | API token | [servers/bob-go/](servers/bob-go/) |
 | [Giftbit](servers/giftbit/) | digital-commerce | 18 | API token | [servers/giftbit/](servers/giftbit/) |
 | [CultureMonkey](servers/culturemonkey/) | hr | 9 | API token | [servers/culturemonkey/](servers/culturemonkey/) |
-| [Encircle](servers/encircle/) | property-management | 14 | API token | [servers/encircle/](servers/encircle/) |
+| [Encircle](servers/encircle/) | property-management | 17 | API token | [servers/encircle/](servers/encircle/) |
 | [ShipSlip](servers/shipslip/) | shipping | 7 | API token | [servers/shipslip/](servers/shipslip/) |
 | [Spektrix](servers/spektrix/) | commerce | 9 | API token | [servers/spektrix/](servers/spektrix/) |
 | [Good Grants](servers/good-grants/) | fundraising | 24 | API token | [servers/good-grants/](servers/good-grants/) |

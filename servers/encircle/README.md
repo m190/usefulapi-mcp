@@ -42,6 +42,9 @@ On first connect you provide an **Encircle API bearer token** (created in your E
 | `encircle_list_material_readings` | read | List moisture readings |
 | `encircle_list_dehumidifier_readings` | read | List dehumidifier readings |
 | `encircle_list_claim_notes` | read | List claim notes |
+| `encircle_list_equipment` | read | List equipment |
+| `encircle_list_equipment_specs` | read | List equipment specifications |
+| `encircle_list_equipment_placements` | read | List claim equipment placements |
 | `encircle_create_claim_note` | **write** | Create a claim note |
 | `encircle_usage_status` | meta | Usage status (free-tier meter) |
 | `encircle_request_feature` | meta | Request a missing feature |
