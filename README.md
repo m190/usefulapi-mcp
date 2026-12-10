@@ -1976,6 +1976,10 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Actito](servers/actito/) | email-marketing | 11 | API token | [servers/actito/](servers/actito/) |
 | [Back Market](servers/back-market/) | ecommerce | 10 | API token | [servers/back-market/](servers/back-market/) |
 | [Rivile GAMA](servers/rivile-gama/) | accounting | 7 | API token | [servers/rivile-gama/](servers/rivile-gama/) |
+| [SalesAutopilot](servers/salesautopilot/) | email-marketing | 9 | API token | [servers/salesautopilot/](servers/salesautopilot/) |
+| [Viafirma](servers/viafirma/) | esignature | 10 | API token | [servers/viafirma/](servers/viafirma/) |
+| [Scalapay](servers/scalapay/) | payment-operations | 7 | API token | [servers/scalapay/](servers/scalapay/) |
+| [ACS Courier](servers/acs-courier/) | shipping | 15 | API token | [servers/acs-courier/](servers/acs-courier/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
