@@ -45,6 +45,8 @@ On first connect you paste your HDPhotoHub **business API key** (Business → We
 | `hdphotohub_list_groups` | read | List groups |
 | `hdphotohub_get_group` | read | Get a group |
 | `hdphotohub_list_team_members` | read | List team members |
+| `hdphotohub_list_order_tags` | read | List order tags |
+| `hdphotohub_add_order_tag` | **write** | Add tag to order |
 | `hdphotohub_update_site` | **write** | Update a site |
 | `hdphotohub_set_site_status` | **write** | Set site status |
 | `hdphotohub_update_media` | **write** | Update a media item |

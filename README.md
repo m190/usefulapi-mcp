@@ -11,7 +11,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 |--------|----------|------:|------|------|
 | [Ably](servers/ably/) | realtime | 20 | API token | [servers/ably/](servers/ably/) |
 | [Accelo](servers/accelo/) | project-management | 27 | API token | [servers/accelo/](servers/accelo/) |
-| [Acuity Scheduling](servers/acuity-scheduling/) | calendar | 27 | API token | [servers/acuity-scheduling/](servers/acuity-scheduling/) |
+| [Acuity Scheduling](servers/acuity-scheduling/) | calendar | 28 | API token | [servers/acuity-scheduling/](servers/acuity-scheduling/) |
 | [Aircall](servers/aircall/) | communications | 31 | API token | [servers/aircall/](servers/aircall/) |
 | [All Quiet](servers/all-quiet/) | observability | 15 | API token | [servers/all-quiet/](servers/all-quiet/) |
 | [Amberflo](servers/amberflo/) | usage-metering | 18 | API token | [servers/amberflo/](servers/amberflo/) |
@@ -199,7 +199,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [OptimoRoute](servers/optimoroute/) | shipping | 19 | API token | [servers/optimoroute/](servers/optimoroute/) |
 | [Paymo](servers/paymo/) | project-management | 25 | API token | [servers/paymo/](servers/paymo/) |
 | [Printful](servers/printful/) | ecommerce | 25 | API token | [servers/printful/](servers/printful/) |
-| [Recruitee](servers/recruitee/) | recruiting | 29 | API token | [servers/recruitee/](servers/recruitee/) |
+| [Recruitee](servers/recruitee/) | recruiting | 31 | API token | [servers/recruitee/](servers/recruitee/) |
 | [Rewardful](servers/rewardful/) | marketing | 24 | API token | [servers/rewardful/](servers/rewardful/) |
 | [sevdesk](servers/sevdesk/) | billing | 44 | API token | [servers/sevdesk/](servers/sevdesk/) |
 | [Shopmonkey](servers/shopmonkey/) | repair-shop | 51 | API token | [servers/shopmonkey/](servers/shopmonkey/) |
@@ -565,7 +565,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Gladly](servers/gladly/) | support | 20 | API token | [servers/gladly/](servers/gladly/) |
 | [TextUs](servers/textus/) | messaging | 28 | API token | [servers/textus/](servers/textus/) |
 | [DoorLoop](servers/doorloop/) | property-management | 25 | API token | [servers/doorloop/](servers/doorloop/) |
-| [HDPhotoHub](servers/hdphotohub/) | real-estate | 20 | API token | [servers/hdphotohub/](servers/hdphotohub/) |
+| [HDPhotoHub](servers/hdphotohub/) | real-estate | 22 | API token | [servers/hdphotohub/](servers/hdphotohub/) |
 | [ThinkReservations](servers/thinkreservations/) | vacation-rental | 15 | API token | [servers/thinkreservations/](servers/thinkreservations/) |
 | [Gripp](servers/gripp/) | project-management | 18 | API token | [servers/gripp/](servers/gripp/) |
 | [Universe](servers/universe/) | ecommerce | 13 | OAuth | [servers/universe/](servers/universe/) |

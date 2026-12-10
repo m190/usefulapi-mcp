@@ -41,6 +41,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `recruitee_list_candidates` | read | List candidates |
 | `recruitee_get_candidate` | read | Get one candidate |
 | `recruitee_list_candidate_notes` | read | List a candidate's notes |
+| `recruitee_list_candidate_email_threads` | read | List candidate email threads |
+| `recruitee_get_email_thread` | read | Get candidate email thread |
 | `recruitee_list_offers` | read | List jobs |
 | `recruitee_get_offer` | read | Get one job |
 | `recruitee_get_pipeline_template` | read | Get a hiring pipeline |
