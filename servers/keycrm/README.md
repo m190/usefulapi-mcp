@@ -46,6 +46,7 @@ On first connect you provide a **keyCRM API key**, created in keyCRM under **Set
 | `keycrm_list_stock_levels` | read | List stock levels |
 | `keycrm_list_pipeline_cards` | read | List pipeline cards |
 | `keycrm_list_users` | read | List users |
+| `keycrm_create_order` | **write** | Create a sales order |
 | `keycrm_add_order_tag` | **write** | Add a tag to an order |
 | `keycrm_remove_order_tag` | **write** | Remove a tag from an order |
 | `keycrm_usage_status` | meta | Usage status (free-tier meter) |

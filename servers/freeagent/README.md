@@ -60,6 +60,8 @@ revoke access any time in FreeAgent (Settings → Approved apps).
 | `freeagent_get_trial_balance` | read | Get the trial balance |
 | `freeagent_create_contact` | **write** | Create a contact |
 | `freeagent_update_contact` | **write** | Update a contact |
+| `freeagent_list_estimates` | read | List estimates |
+| `freeagent_create_draft_estimate` | **write** | Create a draft estimate |
 | `freeagent_create_draft_invoice` | **write** | Create a draft invoice |
 | `freeagent_create_timeslip` | **write** | Log a timeslip |
 | `freeagent_start_timer` | **write** | Start a timeslip timer |

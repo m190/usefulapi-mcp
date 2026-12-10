@@ -61,6 +61,7 @@ per-user, and scoped to you — no keys in config files.
 | `copper_update_person` | **write** | Update person |
 | `copper_create_company` | **write** | Create company |
 | `copper_create_opportunity` | **write** | Create opportunity |
+| `copper_update_opportunity` | **write** | Update an opportunity |
 | `copper_create_lead` | **write** | Create lead |
 | `copper_create_task` | **write** | Create task |
 | `copper_log_activity` | **write** | Log activity |

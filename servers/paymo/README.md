@@ -48,6 +48,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `paymo_list_invoices` | read | List invoices |
 | `paymo_get_invoice` | read | Get an invoice |
 | `paymo_list_expenses` | read | List expenses |
+| `paymo_create_client` | **write** | Create a client |
 | `paymo_create_project` | **write** | Create a project |
 | `paymo_create_task` | **write** | Create a task |
 | `paymo_update_task` | **write** | Update a task |

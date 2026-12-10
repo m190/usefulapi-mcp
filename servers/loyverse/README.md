@@ -53,6 +53,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `loyverse_list_taxes` | read | List taxes |
 | `loyverse_list_suppliers` | read | List suppliers |
 | `loyverse_upsert_customer` | **write** | Create or update a customer |
+| `loyverse_upsert_item` | **write** | Create or update a catalog item |
 | `loyverse_upsert_category` | **write** | Create or update a category |
 | `loyverse_upsert_supplier` | **write** | Create or update a supplier |
 | `loyverse_set_inventory_levels` | **write** | Set inventory levels |

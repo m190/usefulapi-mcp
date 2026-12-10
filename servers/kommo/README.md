@@ -85,6 +85,7 @@ On first connect you provide your **account subdomain** (the `yourcompany` part 
 | `kommo_update_tasks` | **write** | Update tasks |
 | `kommo_link_records` | **write** | Link records |
 | `kommo_unlink_records` | **write** | Unlink records |
+| `kommo_list_catalogs` | read | List CRM catalogs |
 | `kommo_search_products` | read | Search products |
 | `kommo_create_product` | **write** | Create product |
 | `kommo_update_product` | **write** | Update product |

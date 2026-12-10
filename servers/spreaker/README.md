@@ -45,6 +45,7 @@ On first connect you sign in to Spreaker and approve access. The server validate
 | `spreaker_get_play_statistics` | read | Get plays over time |
 | `spreaker_get_episode_totals` | read | Get plays per episode |
 | `spreaker_get_audience_statistics` | read | Get audience breakdown |
+| `spreaker_create_episode_draft` | **write** | Create an episode draft |
 | `spreaker_update_episode` | **write** | Update episode details |
 | `spreaker_usage_status` | meta | Usage status (free-tier meter) |
 | `spreaker_request_feature` | meta | Request a missing feature |

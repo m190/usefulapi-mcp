@@ -55,6 +55,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `neon_list_properties` | read | List lookup values |
 | `neon_create_account` | **write** | Create an account |
 | `neon_update_account` | **write** | Update an account |
+| `neon_record_cash_donation` | **write** | Record an offline cash donation |
 | `neon_create_activity` | **write** | Log an activity |
 | `neon_update_activity` | **write** | Update an activity |
 | `neon_usage_status` | meta | Usage status (free-tier meter) |

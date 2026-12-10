@@ -65,6 +65,7 @@ Your credentials are validated, stored per-user, and scoped to you — no keys i
 | `rotacloud_deny_leave_request` | **write** | Deny leave request |
 | `rotacloud_create_location` | **write** | Create location |
 | `rotacloud_create_role` | **write** | Create role |
+| `rotacloud_update_user` | **write** | Update an employee profile |
 | `rotacloud_create_user` | **write** | Create user |
 | `rotacloud_assign_user` | **write** | Assign user to locations and roles |
 | `rotacloud_labor_report` | read | Labor report: scheduled vs worked hours |

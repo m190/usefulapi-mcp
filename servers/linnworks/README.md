@@ -35,6 +35,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `linnworks_list_stock_locations` | read | List stock locations |
 | `linnworks_search_inventory` | read | Search inventory |
 | `linnworks_get_inventory_item` | read | Get inventory item |
+| `linnworks_get_inventory_item_extended_properties` | read | Get inventory item extended properties |
 | `linnworks_get_stock_levels` | read | Get stock levels |
 | `linnworks_get_stock_history` | read | Get stock change history |
 | `linnworks_list_categories` | read | List categories |

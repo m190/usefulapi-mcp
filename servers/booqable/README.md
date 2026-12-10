@@ -40,6 +40,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `booqable_get_order` | read | Get one order |
 | `booqable_list_customers` | read | List customers |
 | `booqable_get_customer` | read | Get one customer |
+| `booqable_list_collections` | read | List product collections |
+| `booqable_get_collection` | read | Get a product collection |
 | `booqable_list_product_groups` | read | List product groups |
 | `booqable_list_products` | read | List products |
 | `booqable_check_inventory_availability` | read | Check inventory availability |

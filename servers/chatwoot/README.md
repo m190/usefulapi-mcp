@@ -51,6 +51,7 @@ On first connect you provide a **Chatwoot access token** (Profile Settings → A
 | `chatwoot_list_canned_responses` | read | List canned responses |
 | `chatwoot_send_message` | **write** | Send message or private note |
 | `chatwoot_set_conversation_status` | **write** | Set conversation status |
+| `chatwoot_set_conversation_labels` | **write** | Set conversation labels |
 | `chatwoot_set_conversation_priority` | **write** | Set conversation priority |
 | `chatwoot_assign_conversation` | **write** | Assign conversation |
 | `chatwoot_usage_status` | meta | Usage status (free-tier meter) |

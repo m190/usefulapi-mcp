@@ -51,6 +51,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `wheniwork_list_shift_swaps` | read | List shift swaps and drops |
 | `wheniwork_list_availability` | read | List availability |
 | `wheniwork_list_annotations` | read | List schedule annotations |
+| `wheniwork_create_employee` | **write** | Create an employee record |
 | `wheniwork_create_shift` | **write** | Create a shift |
 | `wheniwork_update_shift` | **write** | Update a shift |
 | `wheniwork_publish_shifts` | **write** | Publish shifts |

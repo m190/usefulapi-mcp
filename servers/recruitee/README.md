@@ -60,6 +60,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `recruitee_assign_candidate_to_offer` | **write** | Add a candidate to a job |
 | `recruitee_move_candidate_stage` | **write** | Move a candidate to another stage |
 | `recruitee_create_task` | **write** | Create a task |
+| `recruitee_create_talent_pool` | **write** | Create a talent pool |
 | `recruitee_create_job` | **write** | Create a job |
 | `recruitee_hiring_report` | read | Hiring report: candidates per job and stage |
 | `recruitee_usage_status` | meta | Usage status (free-tier meter) |

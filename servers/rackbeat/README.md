@@ -38,6 +38,7 @@ Connect your own Rackbeat credentials through the hosted sign-in page.
 | `rackbeat_orders` | read | Search Rackbeat sales orders |
 | `rackbeat_get_order` | read | Read Rackbeat sales order |
 | `rackbeat_customers` | read | Search Rackbeat customers |
+| `rackbeat_create_purchase_order_draft` | **write** | Create a purchase order draft |
 | `rackbeat_usage_status` | meta | Usage status (free-tier meter) |
 | `rackbeat_request_feature` | meta | Request a missing feature |
 | `rackbeat_upgrade` | meta | Upgrade to Pro, Pro+ or Max |

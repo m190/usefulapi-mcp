@@ -46,6 +46,7 @@ On first connect you provide four fields: the **Region** (app.raynet.cz, app.ray
 | `raynetcrm_get_task` | read | Get a task |
 | `raynetcrm_list_products` | read | List products |
 | `raynetcrm_list_users` | read | List user accounts |
+| `raynetcrm_create_company` | **write** | Create a company |
 | `raynetcrm_create_lead` | **write** | Create a lead |
 | `raynetcrm_create_task` | **write** | Create a task |
 | `raynetcrm_usage_status` | meta | Usage status (free-tier meter) |
