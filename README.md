@@ -1950,6 +1950,12 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [QuickBooks Time](servers/quickbooks-time/) | time-tracking | 13 | OAuth | [servers/quickbooks-time/](servers/quickbooks-time/) |
 | [Exact Officient](servers/officient/) | hr | 32 | OAuth | [servers/officient/](servers/officient/) |
 | [Sage Accounting](servers/sage-accounting/) | accounting | 20 | OAuth | [servers/sage-accounting/](servers/sage-accounting/) |
+| [Shoptet](servers/shoptet/) | ecommerce | 15 | API token | [servers/shoptet/](servers/shoptet/) |
+| [Costlocker](servers/costlocker/) | time-tracking | 13 | API token | [servers/costlocker/](servers/costlocker/) |
+| [Mergado](servers/mergado/) | marketing | 21 | API token | [servers/mergado/](servers/mergado/) |
+| [Balíkobot](servers/balikobot/) | shipping | 16 | API token | [servers/balikobot/](servers/balikobot/) |
+| [Sloneek](servers/sloneek/) | hr | 10 | API token | [servers/sloneek/](servers/sloneek/) |
+| [Alveno](servers/alveno/) | hr | 17 | API token | [servers/alveno/](servers/alveno/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

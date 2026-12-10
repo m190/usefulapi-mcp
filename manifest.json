@@ -318178,6 +318178,838 @@
         "List my ledger accounts for the expense categories.",
         "Create a customer contact named Joe Bloggs."
       ]
+    },
+    {
+      "slug": "shoptet",
+      "name": "Shoptet",
+      "category": "ecommerce",
+      "description": "Read orders, products, customers, stock and sales reports; change order status in Shoptet.",
+      "endpoint": "https://shoptet.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Shoptet private API token"
+          }
+        ],
+        "hint": "Create it in your e-shop administration: **Connections → Private API** (Shoptet Premium e-shops only). Shoptet shows the full token after you repeat your password. A token can read all of the e-shop's data, so keep it private; you can deactivate or delete it there at any time. Your token is used only to call the Shoptet API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "shoptet_get_eshop",
+          "type": "read",
+          "title": "Get e-shop information",
+          "description": "Read the e-shop's contact information (name, URL, e-mail), template and settings. The same call login uses to check the token. Shoptet: GET /api/eshop."
+        },
+        {
+          "name": "shoptet_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List orders, newest first, with status, source, customer, payment and price (price.withVat is the total with VAT). Filter by creation or change time, status id, e-mail, customer guid, product code, or up to 50 order codes (order_codes: other filters are then ignored). At most 50 per page. Shoptet: GET /api/orders."
+        },
+        {
+          "name": "shoptet_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Read one order by its code: customer, billing and delivery addresses, items, shipping, payment, status and price. Shoptet: GET /api/orders/{code}."
+        },
+        {
+          "name": "shoptet_list_order_statuses",
+          "type": "read",
+          "title": "List order statuses",
+          "description": "List the order statuses of this e-shop with their ids. Use an id with shoptet_list_orders or shoptet_update_order_status. Shoptet: GET /api/orders/statuses."
+        },
+        {
+          "name": "shoptet_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products with code, name, visibility, brand and category. Filter by product codes (comma-separated, at most 50; no other filter applies then), or by brand or change time. At most 1,000 per page. Shoptet: GET /api/products."
+        },
+        {
+          "name": "shoptet_get_product",
+          "type": "read",
+          "title": "Get a product",
+          "description": "Read one product by its guid: names, codes, prices and stock. Sections such as images, variant parameters or categories come only when named in include. Shoptet: GET /api/products/{guid}."
+        },
+        {
+          "name": "shoptet_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List registered customers, filtered by e-mail or change time. At most 1,000 per page. Shoptet: GET /api/customers."
+        },
+        {
+          "name": "shoptet_get_customer",
+          "type": "read",
+          "title": "Get a customer",
+          "description": "Read one registered customer by guid: name, company, e-mail, phone, group and addresses. Shoptet: GET /api/customers/{guid}."
+        },
+        {
+          "name": "shoptet_list_stocks",
+          "type": "read",
+          "title": "List stocks",
+          "description": "List the stock locations of this e-shop with their ids (all of them, no paging). Shoptet: GET /api/stocks."
+        },
+        {
+          "name": "shoptet_update_order_status",
+          "type": "write",
+          "title": "Change one order's status",
+          "description": "Set the status of ONE order (by its code) and, optionally, its paid flag. Get status ids from shoptet_list_order_statuses. A status set up to mark orders as paid can set the paid flag too, even when paid is omitted. Calling it again can send the status e-mail again. Any errors Shoptet returns (for example a failed invoice) come with the reply. Shoptet: PATCH /api/orders/{code}/status."
+        },
+        {
+          "name": "shoptet_sales_report",
+          "type": "read",
+          "title": "Sales report",
+          "description": "Sales for a date range (at most 366 days), computed here from up to 1,000 orders in ONE call: per status, per source or per month, with the order count, paid orders, revenue (order price with VAT, in cents) and the average order, per currency, plus totals per currency. Every order counts whatever its status, so group by status to see cancelled or open orders apart. Rows: most revenue first (by status or source), date order (by month). Orders without a price are left out and counted in left_out. The read covers the range plus one day on each side: complete is false when that window has more than 1,000 orders, so a busy range needs a shorter period. Shoptet: GET /api/orders (paged). Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "shoptet_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "shoptet_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Shoptet tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "shoptet_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Shoptet (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "shoptet_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Shoptet subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run shoptet_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which orders came in today, and which are still waiting to be sent?",
+        "Find order 2026123456 and show its items and payment status.",
+        "How many units of product ABC-123 are in stock?",
+        "Show the sales for last month by order status.",
+        "Set order 2026123456 to the shipped status."
+      ]
+    },
+    {
+      "slug": "costlocker",
+      "name": "Costlocker",
+      "category": "time-tracking",
+      "description": "Read projects, time entries, people, clients, costs and activities in Costlocker.",
+      "endpoint": "https://costlocker.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Costlocker personal API token"
+          }
+        ],
+        "hint": "Find it in Costlocker → **Settings → API** → Generate Token. Your token is used only to call the Costlocker API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "costlocker_get_current_person",
+          "type": "read",
+          "title": "Get the current user",
+          "description": "Get the person (user) this API token belongs to, with name, email and role. Good first call to check the connection."
+        },
+        {
+          "name": "costlocker_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List projects (budgets) with state, dates, client and metrics: tracked seconds, billable hours, costs, revenue and profit margin. Filter by state, client ids or name. Costlocker API: budgets query."
+        },
+        {
+          "name": "costlocker_get_project",
+          "type": "read",
+          "title": "Get a project",
+          "description": "Get one project (budget) by id with its state, dates, client and metrics. Costlocker API: getBudget query."
+        },
+        {
+          "name": "costlocker_list_time_entries",
+          "type": "read",
+          "title": "List time entries",
+          "description": "List logged time entries in a date range, with person, project, activity, duration and billable seconds. The date range is required. Costlocker API: timeEntries query."
+        },
+        {
+          "name": "costlocker_list_people",
+          "type": "read",
+          "title": "List people",
+          "description": "List people (team members) with role, email and whether they are disabled. Costlocker API: people query."
+        },
+        {
+          "name": "costlocker_list_clients",
+          "type": "read",
+          "title": "List clients",
+          "description": "List clients (companies) with type, currency and whether they are disabled. Costlocker API: companies query."
+        },
+        {
+          "name": "costlocker_get_client",
+          "type": "read",
+          "title": "Get a client",
+          "description": "Get one client (company) by id. Costlocker API: companyById query."
+        },
+        {
+          "name": "costlocker_list_costs",
+          "type": "read",
+          "title": "List costs",
+          "description": "List recorded costs (for example supplier invoices) with number, description, issue date, amount, sell value, profit and the amount not yet allocated to projects. Costlocker API: costs query."
+        },
+        {
+          "name": "costlocker_list_activities",
+          "type": "read",
+          "title": "List activities",
+          "description": "List activities (work types that time is logged against), with whether they are disabled. Costlocker API: activities query."
+        },
+        {
+          "name": "costlocker_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "costlocker_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Costlocker tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "costlocker_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Costlocker (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "costlocker_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Costlocker subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run costlocker_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of our projects are over budget this month?",
+        "How many hours did each person log last week?",
+        "List our active clients and their open projects.",
+        "What costs were issued in November and how much is still not allocated to projects?"
+      ]
+    },
+    {
+      "slug": "mergado",
+      "name": "Mergado",
+      "category": "marketing",
+      "description": "Read stores, products, rules, import logs and feed audits; mark products for re-run in Mergado.",
+      "endpoint": "https://mergado.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Mergado personal access token"
+          }
+        ],
+        "hint": "Create it in Mergado Editor: your profile → **API and Access** → Create token. Give it the **Read user data** permission and the permissions and online stores this server needs. Your token is used only to call the Mergado API on your behalf; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "mergado_get_user",
+          "type": "read",
+          "title": "Get my Mergado user",
+          "description": "Return the user who owns the token (name, company, country, timezone, registration date). Mergado API: GET /me."
+        },
+        {
+          "name": "mergado_list_eshops",
+          "type": "read",
+          "title": "List online stores",
+          "description": "List the online stores (e-shops) the token can access, with their ids. Use the id in the other tools. Mergado API: GET /users/{user_id}/shops/."
+        },
+        {
+          "name": "mergado_get_eshop",
+          "type": "read",
+          "title": "Get online store",
+          "description": "Return one online store (e-shop): name, URL, platform and settings. Mergado API: GET /shops/{id}/."
+        },
+        {
+          "name": "mergado_get_eshop_stats",
+          "type": "read",
+          "title": "Get online store statistics",
+          "description": "Return the latest summarized statistics of one online store (date of collection and counters). Mergado API: GET /shops/{id}/stats/."
+        },
+        {
+          "name": "mergado_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List the projects (feed setups) of one online store. A project holds products, rules and feed audits. Mergado API: GET /shops/{id}/projects/."
+        },
+        {
+          "name": "mergado_get_project",
+          "type": "read",
+          "title": "Get project",
+          "description": "Return one project: name, status, feed formats and last update. Mergado API: GET /projects/{id}/."
+        },
+        {
+          "name": "mergado_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List the products of one project. Filter with MQL (mql, e.g. PRICE_VAT < 100), is_hidden, or filter. values_to_extract returns element or variable values per product. Mergado API: GET /projects/{id}/products."
+        },
+        {
+          "name": "mergado_get_product",
+          "type": "read",
+          "title": "Get product",
+          "description": "Return one product of a project with its elements and values. Mergado API: GET /products/{id}/."
+        },
+        {
+          "name": "mergado_get_product_stats",
+          "type": "read",
+          "title": "Get product statistics",
+          "description": "Return the daily statistics of one product for a date or a date range (the stats are collected daily). For a long reply, pass a shorter start_date and end_date range. Mergado API: GET /products/{id}/stats/."
+        },
+        {
+          "name": "mergado_mark_product_dirty",
+          "type": "write",
+          "title": "Mark product for rule re-run",
+          "description": "Set is_dirty on one product so Mergado applies its rules again at the next rebuild. This is the only field the API can change, and it changes feed output only after the rebuild. Mergado API: PATCH /products/{id}/."
+        },
+        {
+          "name": "mergado_list_rules",
+          "type": "read",
+          "title": "List rules",
+          "description": "List the rule instances of one project (the transformations applied to products). Mergado API: GET /projects/{id}/rules/."
+        },
+        {
+          "name": "mergado_get_rule",
+          "type": "read",
+          "title": "Get rule",
+          "description": "Return one rule instance: its type, settings and the queries it uses. Mergado API: GET /rules/{id}/."
+        },
+        {
+          "name": "mergado_list_import_logs",
+          "type": "read",
+          "title": "List import logs",
+          "description": "List the import logs of a project: when each import ran, its duration, finished_at and the item counts it created, processed and removed. Mergado API: GET /projects/{id}/importlogs/."
+        },
+        {
+          "name": "mergado_list_feed_audits",
+          "type": "read",
+          "title": "List feed audits",
+          "description": "List the feed audits of one project: each audit checks the output feed against a marketplace's rules. Mergado API: GET /projects/{id}/feedaudits/."
+        },
+        {
+          "name": "mergado_get_feed_audit",
+          "type": "read",
+          "title": "Get feed audit",
+          "description": "Return one feed audit: status, product count and the feed URL it checked. Mergado API: GET /feedaudits/{id}/."
+        },
+        {
+          "name": "mergado_list_feed_audit_issues",
+          "type": "read",
+          "title": "List feed audit issues",
+          "description": "List the issues of one feed audit: each row names the validator that failed, its level and its verdict. product_id is set only for product issues. Mergado API: GET /feedaudits/{id}/issues/."
+        },
+        {
+          "name": "mergado_feed_issues_report",
+          "type": "read",
+          "title": "Feed issues report",
+          "description": "Count the issues of one feed audit by validator, level and verdict: error verdicts first, most frequent first. Reads up to 2000 issues (20 pages of 100); complete is true only when the audit is finished and every issue was read. Each issue counts once. rows_left_out counts rows cut by the limit argument only. Mergado API: GET /feedaudits/{id}/ and GET /feedaudits/{id}/issues/ (paged). Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "mergado_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "mergado_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Mergado tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "mergado_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Mergado (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "mergado_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Mergado subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run mergado_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which validator fails most often in the latest feed audit of project 1234?",
+        "List the products that cost more than 100 EUR including VAT in project 1234.",
+        "When did the last import of our main project run, and how many items did it process?",
+        "Mark product 987 for a rule re-run after I changed its price rule."
+      ]
+    },
+    {
+      "slug": "balikobot",
+      "name": "Balíkobot",
+      "category": "shipping",
+      "description": "Track parcels, list carriers and pickup points; create, label and submit shipments in Balíkobot.",
+      "endpoint": "https://balikobot.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Balíkobot API login"
+          },
+          {
+            "label": "Balíkobot API key"
+          }
+        ],
+        "hint": "Find both in the Balíkobot **client zone** (API access). Use the **test** key first: test and production keys are different. A test key returns mock data or uses the carrier's test environment, depending on the carrier. Your key is used only to call the Balíkobot API on your behalf. Your account id comes from the API login, so a new key keeps your subscription. The key is never shown to anyone. Client-zone access is arranged with Balíkobot (balikobot@balikobot.cz). Creating and submitting shipments acts on your carrier accounts."
+      },
+      "tools": [
+        {
+          "name": "balikobot_whoami",
+          "type": "read",
+          "title": "Check login and account",
+          "description": "Show the account behind the API login: sender data, whether the keys are test or production, and the carriers active for these keys. Use it first to confirm the connection. Balíkobot API: GET /info/whoami."
+        },
+        {
+          "name": "balikobot_list_carriers",
+          "type": "read",
+          "title": "List carriers",
+          "description": "List every carrier implemented in Balíkobot, with its slug (use it as the carrier in other tools). Balíkobot API: GET /info/carriers."
+        },
+        {
+          "name": "balikobot_list_services",
+          "type": "read",
+          "title": "List services of a carrier",
+          "description": "List the service types of one carrier. Use the returned service_type value in balikobot_create_shipment. Balíkobot API: GET /{carrier}/services."
+        },
+        {
+          "name": "balikobot_get_activated_services",
+          "type": "read",
+          "title": "Get activated services of a carrier",
+          "description": "Show whether a carrier is active for this account and which service types are activated (with home, box and pickup delivery flags where the carrier sends them). Balíkobot API: GET /{carrier}/activatedservices."
+        },
+        {
+          "name": "balikobot_list_pickup_points",
+          "type": "read",
+          "title": "List pickup points",
+          "description": "List the pickup branches, parcel boxes or delivery points of a carrier for one service and country. Use the id as branch_id in balikobot_create_shipment. Balíkobot API: GET /{carrier}/branches/service/{service_type}/country/{country}."
+        },
+        {
+          "name": "balikobot_list_unsent_packages",
+          "type": "read",
+          "title": "List packages not yet sent",
+          "description": "List the packages of one carrier that were created but not yet submitted to the carrier (order), with their basic data. Use it to see what still needs balikobot_order_package. Balíkobot API: GET /{carrier}/overview."
+        },
+        {
+          "name": "balikobot_get_package",
+          "type": "read",
+          "title": "Get a package",
+          "description": "Show the complete data of one package by its Balíkobot package id: recipient, weights, status and labels. Balíkobot API: GET /{carrier}/package/package_id/{package_id}."
+        },
+        {
+          "name": "balikobot_get_pickup_order",
+          "type": "read",
+          "title": "Get a pickup order",
+          "description": "Show one submitted order (the batch sent to the carrier): its package ids, the label file and the handover document. Balíkobot API: GET /{carrier}/orderview/{order_id}."
+        },
+        {
+          "name": "balikobot_track_packages",
+          "type": "read",
+          "title": "Track packages",
+          "description": "Return the full tracking history of up to 4 shipments, by Balíkobot package ids or by carrier shipment ids (send one kind, not both). Balíkobot API: POST /v2/{carrier}/track."
+        },
+        {
+          "name": "balikobot_create_shipment",
+          "type": "write",
+          "title": "Create a shipment",
+          "description": "Create one shipment with a carrier: one or more pieces that share one eid, in one call. It only creates the shipment in Balíkobot; it is not submitted to the carrier until balikobot_order_package runs. Use balikobot_list_services and balikobot_get_activated_services first. Balíkobot API: POST /{carrier}/add."
+        },
+        {
+          "name": "balikobot_get_labels",
+          "type": "write",
+          "title": "Make labels",
+          "description": "Make the shipping labels (one PDF) for up to 20 packages of one carrier. Re-making labels does not change the shipment. Balíkobot API: POST /{carrier}/labels."
+        },
+        {
+          "name": "balikobot_order_package",
+          "type": "write",
+          "title": "Submit a package to the carrier",
+          "description": "Submit one package to the carrier's system (the order step; mandatory for every shipment). This does not book a physical pickup. Submit each package once; a repeat may be refused. Balíkobot API: POST /{carrier}/order."
+        },
+        {
+          "name": "balikobot_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "balikobot_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Balíkobot tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "balikobot_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Balíkobot (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "balikobot_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Balíkobot subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run balikobot_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which carriers are active on my Balíkobot account, and which services can I use with DPD?",
+        "Create a DPD shipment for order 1234 to Jan Novák in Brno, 2.5 kg, and make its label.",
+        "Show the tracking history of these three packages and tell me which ones were delivered.",
+        "List the Zásilkovna pickup points in Prague that accept parcels."
+      ]
+    },
+    {
+      "slug": "sloneek",
+      "name": "Sloneek",
+      "category": "hr",
+      "description": "Read users, attendance summaries, absence options, countries, projects and documents in Sloneek.",
+      "endpoint": "https://sloneek.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Sloneek personal API token"
+          }
+        ],
+        "hint": "Create it in Sloneek under your profile → **Personal API tokens**. Sloneek shows the token once. It is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "sloneek_list_users",
+          "type": "read",
+          "title": "List company users",
+          "description": "List company users with name, e-mail, teams, roles and enabled state. Filter by text, e-mail, name or enabled state. Only the account owner and administrators can use it; other roles get an authorization error. API: GET /v1/module-core/company-management/users."
+        },
+        {
+          "name": "sloneek_get_monthly_attendance_summary",
+          "type": "read",
+          "title": "Get monthly attendance summary",
+          "description": "Get the attendance summary of one user for one month: worked hours and balances. Omit user_uuid to use the token's own user. API: GET /v1/module-attendance-v2/attendance-report/monthly-summary-user."
+        },
+        {
+          "name": "sloneek_list_absence_options",
+          "type": "read",
+          "title": "List absence options",
+          "description": "List the absence options for the token's user (or a given user): the users and their absence events, with their uuids. Any role may call it. Country options come from sloneek_list_countries. API: GET /v1/module-absence/absence/options."
+        },
+        {
+          "name": "sloneek_list_countries",
+          "type": "read",
+          "title": "List allowed countries",
+          "description": "List the countries that the company may use, with their uuids. API: GET /v1/module-core/options/country."
+        },
+        {
+          "name": "sloneek_list_client_projects",
+          "type": "read",
+          "title": "List client projects",
+          "description": "List client projects (the clients and their projects used for planning and time tracking) as a paginated list. Only the account owner and administrators can use it; other roles get an authorization error. API: GET /v2/module-planning/client-projects."
+        },
+        {
+          "name": "sloneek_list_documents",
+          "type": "read",
+          "title": "List documents",
+          "description": "List HR documents the token's user may see, with their type, approval status and archive state. Only administrators, document managers and users with permission on a document folder can use it; others get an authorization error. API: GET /v1/module-document-2/document."
+        },
+        {
+          "name": "sloneek_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "sloneek_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Sloneek tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "sloneek_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Sloneek (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "sloneek_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Sloneek subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run sloneek_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show the monthly attendance summary for me in March.",
+        "Which absence events can I use for my leave requests?",
+        "List the countries our company may use.",
+        "List the active HR documents I can see."
+      ]
+    },
+    {
+      "slug": "alveno",
+      "name": "Alveno",
+      "category": "hr",
+      "description": "Read employees, records and headcount; disable or enable employees in Alveno.",
+      "endpoint": "https://alveno.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Alveno instance ID"
+          },
+          {
+            "label": "Alveno region"
+          },
+          {
+            "label": "Alveno access token"
+          }
+        ],
+        "hint": "Your administrator creates the token in Alveno HR → **Settings → Instance → Alveno HR system API**. The instance ID is shown in the Instance section (often your company ID). Your token is used only to call the API on your behalf and to derive a private account id."
+      },
+      "tools": [
+        {
+          "name": "alveno_status",
+          "type": "read",
+          "title": "Instance status",
+          "description": "Show the Alveno HR instance status and details (GET /v1/{tenant}/status). A first call to check the connection."
+        },
+        {
+          "name": "alveno_get_employee_fields",
+          "type": "read",
+          "title": "Employee fields",
+          "description": "Show the configured employee data fields (the enhanced employee structure). Use it to read the values of alveno_get_employee. GET /v1/{tenant}/employees/record-definition."
+        },
+        {
+          "name": "alveno_list_employees",
+          "type": "read",
+          "title": "List employees",
+          "description": "List employees (name, job title, workgroup, start and termination dates, email, activity flags). Returns active employees by default. GET /v1/{tenant}/employees."
+        },
+        {
+          "name": "alveno_get_employee",
+          "type": "read",
+          "title": "Get employee",
+          "description": "Show one employee with all standard fields and enhanced data values. GET /v1/{tenant}/employees/{employee_id}."
+        },
+        {
+          "name": "alveno_disable_employee",
+          "type": "write",
+          "title": "Disable employee",
+          "description": "Deactivate one employee (the employee stops appearing in lists by default). Reversible with alveno_enable_employee. POST /v1/{tenant}/employees/{employee_id}/disable."
+        },
+        {
+          "name": "alveno_enable_employee",
+          "type": "write",
+          "title": "Enable employee",
+          "description": "Activate a disabled employee again. POST /v1/{tenant}/employees/{employee_id}/enable."
+        },
+        {
+          "name": "alveno_list_record_definitions",
+          "type": "read",
+          "title": "List record definitions",
+          "description": "List the record types (for example documents, contracts, or certificates) configured in the instance. GET /v1/{tenant}/record_definitions."
+        },
+        {
+          "name": "alveno_get_record_definition",
+          "type": "read",
+          "title": "Get record definition",
+          "description": "Show one record type with its data structure (its fields). GET /v1/{tenant}/record_definitions/{record_definition_id}."
+        },
+        {
+          "name": "alveno_list_definition_records",
+          "type": "read",
+          "title": "List records of a type",
+          "description": "List the records of one record type (for example all contracts). GET /v1/{tenant}/record_definitions/{record_definition_id}/records."
+        },
+        {
+          "name": "alveno_list_employee_records",
+          "type": "read",
+          "title": "List records of an employee",
+          "description": "List the records linked to one employee or mentioned with them (archived records are included). GET /v1/{tenant}/records?forEmployee[eq]=."
+        },
+        {
+          "name": "alveno_get_record",
+          "type": "read",
+          "title": "Get record",
+          "description": "Show one record with its field values. GET /v1/{tenant}/records/{record_id}."
+        },
+        {
+          "name": "alveno_list_operations",
+          "type": "read",
+          "title": "List operations",
+          "description": "List the operations (the audit trail of changes) in the instance. GET /v1/{tenant}/operations."
+        },
+        {
+          "name": "alveno_headcount_report",
+          "type": "read",
+          "title": "Headcount report",
+          "description": "Headcount per workgroup from the employee list: counts active employees, the number with a termination date, and the skipped inactive ones. Rows are sorted by headcount, largest first. Reads at most 2,000 employees; complete = false when the list is longer. A list that changes while it is read can shift rows, so an employee is counted once by id. GET /v1/{tenant}/employees, paged. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "alveno_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "alveno_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Alveno tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "alveno_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Alveno (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "alveno_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Alveno subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run alveno_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "How many active employees do we have in each workgroup, and how many have a termination date?",
+        "Show the employee record for Jane Smith, including her job title and start date.",
+        "List the contracts stored for employee number 1042.",
+        "Disable the employee who left the company last week."
+      ]
     }
   ]
 }
