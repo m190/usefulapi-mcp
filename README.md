@@ -2011,6 +2011,8 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Easypay](servers/easypay-pt/) | payments | 7 | API token | [servers/easypay-pt/](servers/easypay-pt/) |
 | [Bring/Posten](servers/bring-posten/) | logistics | 6 | API token | [servers/bring-posten/](servers/bring-posten/) |
 | [lemlist](servers/lemlist/) | email-marketing | 9 | API token | [servers/lemlist/](servers/lemlist/) |
+| [Dojo](servers/dojo-payments/) | payments | 8 | API token | [servers/dojo-payments/](servers/dojo-payments/) |
+| [Playground](servers/playground-childcare/) | childcare-administration | 7 | API token | [servers/playground-childcare/](servers/playground-childcare/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
