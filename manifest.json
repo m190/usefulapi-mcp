@@ -328180,6 +328180,408 @@
         "Summarize the turnover report for this quarter.",
         "List the vouchers booked this month."
       ]
+    },
+    {
+      "slug": "erply",
+      "name": "Erply",
+      "category": "retail",
+      "description": "Read products, stock, sales and customers; save products, customers, orders and offers in Erply.",
+      "endpoint": "https://erply.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Erply customer code"
+          },
+          {
+            "label": "Erply user name"
+          },
+          {
+            "label": "Erply password"
+          }
+        ],
+        "hint": "The customer code is the number in your Erply address (`https://**12345**.erply.com`). Erply's API guide recommends giving an external application its own user: ask the account owner to create one for this integration, with API access enabled (and access to customer data if you want customers). This server acts with that user's rights, so a read-only user gives read-only tools. The user name and password are used only to log in to the Erply API on your behalf (Erply sessions last one hour, so every call logs in again); they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "erply_get_company_info",
+          "type": "read",
+          "title": "Get company info",
+          "description": "The company that runs this Erply account: name, registry code, VAT number, phone, e-mail, web address and default address. getCompanyInfo."
+        },
+        {
+          "name": "erply_list_warehouses",
+          "type": "read",
+          "title": "List warehouses (stores)",
+          "description": "List warehouses / stores / locations with code, address, phone and e-mail. Use the ids as warehouse_id in stock and sales document tools. getWarehouses."
+        },
+        {
+          "name": "erply_list_employees",
+          "type": "read",
+          "title": "List employees",
+          "description": "List employees (staff) with name, e-mail, phone, user group and the user name they log in with. Passwords and PINs are never returned. getEmployees."
+        },
+        {
+          "name": "erply_list_points_of_sale",
+          "type": "read",
+          "title": "List points of sale (registers)",
+          "description": "List registers / points of sale, with the warehouse each belongs to. getPointsOfSale."
+        },
+        {
+          "name": "erply_list_vat_rates",
+          "type": "read",
+          "title": "List VAT rates",
+          "description": "List the VAT / sales tax rates defined in the account. Use the ids as vat_rate_id when saving products or sales document rows. getVatRates."
+        },
+        {
+          "name": "erply_list_payment_types",
+          "type": "read",
+          "title": "List payment types",
+          "description": "List the payment types (cash, card, transfer, custom ones) with id and code name. getPaymentTypes."
+        },
+        {
+          "name": "erply_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "Search and list customers (companies and persons): name, e-mail, phone, customer group, VAT number, credit terms and more. This returns personal data; in the EU the GDPR makes the operator responsible for logging what is done with it. getCustomers."
+        },
+        {
+          "name": "erply_list_customer_groups",
+          "type": "read",
+          "title": "List customer groups",
+          "description": "List customer groups (hierarchical: parent_id points to the parent group) with their price list. getCustomerGroups."
+        },
+        {
+          "name": "erply_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "Search and list products: code, EAN, name, group, price, VAT rate, status and more. include_stock adds the quantity on hand per warehouse. getProducts."
+        },
+        {
+          "name": "erply_list_product_groups",
+          "type": "read",
+          "title": "List product groups",
+          "description": "List product groups (hierarchical: parentID points to the parent group). Use the ids to filter products and to save new ones. getProductGroups."
+        },
+        {
+          "name": "erply_get_product_stock",
+          "type": "read",
+          "title": "Get product stock",
+          "description": "Quantity on hand per product (amountInStock), for one warehouse or in total. include_reserved adds the amount reserved by open orders (available = on hand minus reserved). Use it to find low stock or check an item. getProductStock."
+        },
+        {
+          "name": "erply_list_sales_documents",
+          "type": "read",
+          "title": "List sales documents",
+          "description": "List sales documents (invoices, cash receipts, orders, offers, credit invoices) with number, date, customer, totals, payment status and warehouse. include_rows adds the line items. Filter by customer, date range, payment status or type. getSalesDocuments."
+        },
+        {
+          "name": "erply_list_payments",
+          "type": "read",
+          "title": "List payments",
+          "description": "List payments received (cash, card, transfer, store credit) with amount, date, type, customer and the document they belong to. getPayments."
+        },
+        {
+          "name": "erply_list_purchase_documents",
+          "type": "read",
+          "title": "List purchase documents",
+          "description": "List purchase documents (purchase orders, purchase invoices, returns) with supplier, date, totals, status and warehouse. include_rows adds the line items. getPurchaseDocuments."
+        },
+        {
+          "name": "erply_save_customer",
+          "type": "write",
+          "title": "Create or update customer",
+          "description": "WRITE: create a customer, or update one when customer_id is given (only the fields you pass change). To create a company give company_name; to create a person give first_name and last_name. Nothing is sent to the customer. saveCustomer."
+        },
+        {
+          "name": "erply_save_product",
+          "type": "write",
+          "title": "Create or update product",
+          "description": "WRITE: create a product, or update one when product_id is given (only the fields you pass change). Creating needs name and group_id. Changing price, status or webshop visibility changes what is sold, so confirm with the user first. saveProduct."
+        },
+        {
+          "name": "erply_create_sales_order",
+          "type": "write",
+          "title": "Create sales order or offer",
+          "description": "WRITE: create a customer ORDER or an OFFER (quote) with line items. It does not change stock, take payment or send anything to the customer. By default it is saved as an unconfirmed draft (confirm: false) so a person can review it in Erply; confirm: true confirms it (a confirmed document gets a number and can no longer be freely edited). Invoices and receipts are not created here. saveSalesDocument."
+        },
+        {
+          "name": "erply_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "erply_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Erply tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "erply_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Erply (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "erply_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Erply subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run erply_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which products are low on stock in my main store?",
+        "Show yesterday's sales documents and the total per payment type.",
+        "Which customer invoices are unpaid and past due?",
+        "Create an offer for customer Acme Ltd for 10 units of product 1234."
+      ]
+    },
+    {
+      "slug": "prestashop",
+      "name": "PrestaShop",
+      "category": "ecommerce",
+      "description": "Read products, orders, customers and stock, and compute order value reports in PrestaShop.",
+      "endpoint": "https://prestashop.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "HTTPS PrestaShop shop URL"
+          },
+          {
+            "label": "PrestaShop Webservice API key"
+          }
+        ],
+        "hint": "Use the HTTPS shop address you own, including its installation path if it is in a subdirectory (for example https://shop.example.com/store). Enable the Webservice in Advanced Parameters → Webservice, then create a key with GET access to products (required for login) and the other resources you want to use. The order value report also needs GET access to currencies. Webservice permissions apply to whole resources, so GET on customers permits access to the selected customer fields, including email. Your URL and key are used only to call your shop's API."
+      },
+      "tools": [
+        {
+          "name": "prestashop_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products with catalog details and prices. This reads GET /api/products; enable read permission for products on the Webservice key."
+        },
+        {
+          "name": "prestashop_get_product",
+          "type": "read",
+          "title": "Get a product",
+          "description": "Get one product's catalog fields by ID. This reads GET /api/products/{id}."
+        },
+        {
+          "name": "prestashop_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List orders with date, customer ID, current state ID, currency, reference and tax-inclusive order total. This reads GET /api/orders. The Webservice does not provide a reliable sort for orders on all versions, so rows across separate pages may overlap or shift while the shop changes."
+        },
+        {
+          "name": "prestashop_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Get one order's summary by ID, including its current state ID, customer, currency and totals. This reads GET /api/orders/{id}."
+        },
+        {
+          "name": "prestashop_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customer names, email, account date and newsletter status. This reads GET /api/customers. PrestaShop permissions apply to the whole customers resource; a key with GET access can read the selected fields, including email."
+        },
+        {
+          "name": "prestashop_list_categories",
+          "type": "read",
+          "title": "List categories",
+          "description": "List product categories and their parent IDs. This reads GET /api/categories."
+        },
+        {
+          "name": "prestashop_list_stock",
+          "type": "read",
+          "title": "List stock quantities",
+          "description": "List stock rows with product, combination and quantity IDs. This reads GET /api/stock_availables."
+        },
+        {
+          "name": "prestashop_order_value_report",
+          "type": "read",
+          "title": "Order value report",
+          "description": "Compute order counts and tax-inclusive order value by day or month, grouped by currency so currencies are never added together. This includes orders in every payment state and is not collected revenue. Reads GET /api/orders with a date_add filter and bounded offset pages (maximum 2,020 orders), plus GET /api/currencies for each currency's ISO code and decimal precision. PrestaShop does not provide a reliable sort for orders on all versions, so any report that needs multiple pages is marked complete=false. Rows with invalid dates, totals, or missing currency metadata are left out; records can also change while pages are read. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "prestashop_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "prestashop_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the PrestaShop tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "prestashop_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for PrestaShop (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "prestashop_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid PrestaShop subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run prestashop_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which products are active in my catalog, and what are their prices?",
+        "List orders in a date range and show their current state IDs.",
+        "What were our tax-inclusive order totals each month this year, by currency?",
+        "Show me current stock quantities for each product combination."
+      ]
+    },
+    {
+      "slug": "regla-is",
+      "name": "Regla",
+      "category": "accounting",
+      "description": "Read account keys, transactions, balances, customers, products and invoice headers in Regla.",
+      "endpoint": "https://regla-is.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Regla API key"
+          }
+        ],
+        "hint": "In Regla, open Management → Company and create an API key. The REST API is a paid add-on. The key is sent to Regla as X-API-KEY and is used only for your requests."
+      },
+      "tools": [
+        {
+          "name": "reglais_search_account_keys",
+          "type": "read",
+          "title": "Search account keys",
+          "description": "Search the company's accounting account keys. Supports SearchValue, StartRowIndex, and MaximumRows. Regla REST API: GET /Accounting/search-account-keys."
+        },
+        {
+          "name": "reglais_list_transactions",
+          "type": "read",
+          "title": "List accounting transactions",
+          "description": "List transactions for a date interval. Supports StartTime, EndTime, PageNumber, and RowsOfPage. Regla REST API: GET /Accounting/transactions."
+        },
+        {
+          "name": "reglais_get_balance_at_date",
+          "type": "read",
+          "title": "Get balance at date",
+          "description": "Get the vendor-provided account balance report for a date and optional account-key range. Supports StartTime, EndTime, AccountKeyFrom, AccountKeyTo, LanguageID, and ShowSaldo. Regla REST API: GET /Accounting/balance-at-date."
+        },
+        {
+          "name": "reglais_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "Search company customers with offset pagination. Supports Search, MaximumRows, and StartIndex. Regla REST API: GET /Customers."
+        },
+        {
+          "name": "reglais_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "Search products and choose which fields to match. Supports Search, MaximumRows, StartIndex, SearchProductNumber, SearchProductName, SearchProductGroupNumber, SearchProductGroupName, and SearchProductBarcode. Regla REST API: GET /Products."
+        },
+        {
+          "name": "reglais_search_invoices",
+          "type": "read",
+          "title": "Search invoices",
+          "description": "Search invoice headers by text, type, and date range. Invoice entries are excluded to keep each result compact. Supports Search, IncludeType (0–10), IndexFrom, MaxRecordCount, StartTime, and EndTime. Regla REST API: GET /Sales/search-invoices."
+        },
+        {
+          "name": "reglais_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "reglais_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Regla tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "reglais_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Regla (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "reglais_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Regla subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run reglais_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Find Regla customers matching this company name",
+        "Show transactions for last month",
+        "Get our balance by account key",
+        "Search invoices for this customer"
+      ]
     }
   ]
 }

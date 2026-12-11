@@ -2040,6 +2040,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Silae](servers/silae/) | hr | 7 | API token | [servers/silae/](servers/silae/) |
 | [Trendyol Marketplace](servers/trendyol-marketplace/) | ecommerce | 7 | API token | [servers/trendyol-marketplace/](servers/trendyol-marketplace/) |
 | [Wint](servers/wint-se/) | accounting | 11 | API token | [servers/wint-se/](servers/wint-se/) |
+| [Erply](servers/erply/) | retail | 21 | API token | [servers/erply/](servers/erply/) |
+| [PrestaShop](servers/prestashop/) | ecommerce | 12 | API token | [servers/prestashop/](servers/prestashop/) |
+| [Regla](servers/regla-is/) | accounting | 10 | API token | [servers/regla-is/](servers/regla-is/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
