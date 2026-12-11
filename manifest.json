@@ -326842,6 +326842,1344 @@
         "Look up transaction 123456789.",
         "Summarize recent payment activity in EUR."
       ]
+    },
+    {
+      "slug": "authorize-net",
+      "name": "Authorize.Net",
+      "category": "payments",
+      "description": "Read settlement batches, transactions, customer profile IDs and daily totals in Authorize.Net.",
+      "endpoint": "https://authorize-net.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "API Login ID"
+          },
+          {
+            "label": "Transaction Key"
+          },
+          {
+            "label": "Environment"
+          }
+        ],
+        "hint": "Generate API credentials in the Authorize.Net Merchant Interface under Account → Settings → Security Settings → General Security Settings → API Credentials and Keys. Use sandbox credentials with Sandbox, production credentials with Production. These credentials authorize access to your payment gateway account; keep them secure and use this integration only with accounts you control."
+      },
+      "tools": [
+        {
+          "name": "authorize_net_list_settled_batches",
+          "type": "read",
+          "title": "List settled batches",
+          "description": "List settlement batches for a date range (maximum 31 days per call). Authorize.Net API: getSettledBatchListRequest."
+        },
+        {
+          "name": "authorize_net_list_batch_transactions",
+          "type": "read",
+          "title": "List transactions in a batch",
+          "description": "Read one page of transaction summaries in a settlement batch. Page size is at most 1000; offset is a 1-based page number. Authorize.Net API: getTransactionListRequest."
+        },
+        {
+          "name": "authorize_net_get_transaction_details",
+          "type": "read",
+          "title": "Get transaction details",
+          "description": "Get details for one transaction ID, including its status, amounts, order, masked payment summary, and related customer. Authorize.Net API: getTransactionDetailsRequest."
+        },
+        {
+          "name": "authorize_net_list_customer_profile_ids",
+          "type": "read",
+          "title": "List customer profile IDs",
+          "description": "Read the vendor's complete customer profile ID list, then return one local page. Use next_offset until it is null; this prevents a large account's IDs from being silently truncated. Authorize.Net API: getCustomerProfileIdsRequest."
+        },
+        {
+          "name": "authorize_net_settled_transactions_report",
+          "type": "read",
+          "title": "Settled transactions report",
+          "description": "Compute daily settlement totals from the merchant's batches. Reads batches and transaction pages over at most 366 calendar dates. Groups by batch settlementTimeUTC, counts settledSuccessfully rows with a valid settlement date, and sums valid settleAmount (or amount if absent) values in integer cents; rows with missing dates are excluded and rows with missing amounts count but add no cents. This gross settled amount is not net sales and does not subtract refunds; rows are sorted by amount, highest first. API transaction summaries do not return a currency field, so the report labels amounts as the merchant account currency. Pro+ computes across all matching records; output is capped by limit (default 100, maximum 500), with rows_left_out showing omitted daily rows. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "authorize_net_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "authorize_net_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Authorize.Net tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "authorize_net_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Authorize.Net (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "authorize_net_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Authorize.Net subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run authorize_net_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show me yesterday's settled batches and their transaction counts.",
+        "Summarize gross settled transaction amounts by settlement day for the last month.",
+        "Look up transaction 123456789 and explain its current status.",
+        "List the customer profile IDs in my account."
+      ]
+    },
+    {
+      "slug": "box-now",
+      "name": "BOX NOW",
+      "category": "shipping",
+      "description": "List destinations, origins and parcels, and summarize parcel statuses in BOX NOW.",
+      "endpoint": "https://box-now.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "BOX NOW API URL"
+          },
+          {
+            "label": "Partner API client ID"
+          },
+          {
+            "label": "Partner API client secret"
+          }
+        ],
+        "hint": "BOX NOW issues a client ID, client secret, and API URL after registering your company. Use credentials for the matching sandbox or production environment. Your client secret is stored as an encrypted connection credential and is sent only to your BOX NOW API host."
+      },
+      "tools": [
+        {
+          "name": "boxnow_list_destinations",
+          "type": "read",
+          "title": "List BOX NOW destinations",
+          "description": "List available BOX NOW parcel lockers and delivery destinations. Use partner_id when the account can manage multiple partners."
+        },
+        {
+          "name": "boxnow_list_origins",
+          "type": "read",
+          "title": "List BOX NOW origins",
+          "description": "List pickup locations available to the connected BOX NOW account. Use partner_id when the account can manage multiple partners."
+        },
+        {
+          "name": "boxnow_list_parcels",
+          "type": "read",
+          "title": "List BOX NOW parcels",
+          "description": "List parcels for the connected account. Use the returned pagination.next value as page_token to continue; the API caps page size at 100."
+        },
+        {
+          "name": "boxnow_get_parcel",
+          "type": "read",
+          "title": "Get BOX NOW parcel",
+          "description": "Find a parcel by its BOX NOW parcel ID using the documented parcel filter."
+        },
+        {
+          "name": "boxnow_parcel_status_report",
+          "type": "read",
+          "title": "Summarize BOX NOW parcel statuses",
+          "description": "Build a status summary from up to five pages of parcels, counting states and reporting whether the scan is complete. Sorts states by count, highest first. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "boxnow_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "boxnow_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the BOX NOW tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "boxnow_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for BOX NOW (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "boxnow_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid BOX NOW subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run boxnow_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List available BOX NOW parcel lockers in this region.",
+        "Show me the parcels for order 2026-001.",
+        "Summarize parcel statuses across my recent shipments."
+      ]
+    },
+    {
+      "slug": "condo-control",
+      "name": "Condo Control",
+      "category": "property-management",
+      "description": "List workspaces, units and residents, and summarize occupancy in Condo Control.",
+      "endpoint": "https://condo-control.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Condo Control username"
+          },
+          {
+            "label": "Condo Control password"
+          },
+          {
+            "label": "Workspace ID"
+          }
+        ],
+        "hint": "Use an account with API access. Condo Control's API guide says to request API access and your workspace ID from its team. The server obtains a bearer token when it calls the API and does not keep a token cache."
+      },
+      "tools": [
+        {
+          "name": "condocontrol_list_workspaces",
+          "type": "read",
+          "title": "List Condo Control workspaces",
+          "description": "List the workspaces available to the connected Condo Control account, including their IDs and property titles. GET /api/Users/Workspaces."
+        },
+        {
+          "name": "condocontrol_list_units",
+          "type": "read",
+          "title": "List units",
+          "description": "List unit IDs and unit names for the connected Condo Control account. GET /api/Units."
+        },
+        {
+          "name": "condocontrol_list_residents",
+          "type": "read",
+          "title": "List residents",
+          "description": "List onsite occupants for the connected workspace, including unit, name, contact details, and role. GET /api/Units/GetByWorkspaceID?id=<workspace ID>."
+        },
+        {
+          "name": "condocontrol_occupancy_report",
+          "type": "read",
+          "title": "Workspace occupancy report",
+          "description": "Summarize current unit occupancy from the units and onsite occupants endpoints: occupied and vacant units, occupancy rate, and occupants per unit. This is a current snapshot, not a historical or vendor-generated report. Totals cover all returned units; rows default to 100 and can be increased to 500 with limit. When unit names are unmatched or ambiguous, affected occupancy or resident counts are unknown. Rows with the most known occupants appear first. GET /api/Units and GET /api/Units/GetByWorkspaceID. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "condocontrol_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "condocontrol_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Condo Control tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "condocontrol_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Condo Control (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "condocontrol_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Condo Control subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run condocontrol_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show me the workspaces available in Condo Control.",
+        "List the units in my property.",
+        "Which residents are associated with each unit?",
+        "Give me the current occupancy summary for this workspace."
+      ]
+    },
+    {
+      "slug": "dkplus",
+      "name": "dkPlus",
+      "category": "accounting",
+      "description": "Search customers, list invoices and ledger accounts, and report monthly sales in dkPlus.",
+      "endpoint": "https://dkplus.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "dkPlus API token"
+          }
+        ],
+        "hint": "In dkPlus, open your user settings and create an API access token. The token inherits that user's dkPlus permissions. API use is a paid add-on and data-volume charges may apply. We use your token only to call dkPlus on your behalf and derive a private account id."
+      },
+      "tools": [
+        {
+          "name": "dkplus_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List dkPlus customer records using GET /customer/page/{page}/{count}. The token's dkPlus permissions apply; returned customer records may contain personal data. Request only the page size you need because API charges depend on data volume."
+        },
+        {
+          "name": "dkplus_search_customers",
+          "type": "read",
+          "title": "Search customers",
+          "description": "Search dkPlus customers by the documented search string path GET /customer/search/{searchstring}."
+        },
+        {
+          "name": "dkplus_list_vendors",
+          "type": "read",
+          "title": "List suppliers",
+          "description": "List supplier records from GET /vendor/page/{page}/{size}."
+        },
+        {
+          "name": "dkplus_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List product and inventory records from GET /Product/page/{page}/{count}. Optional filters are passed through to dkPlus."
+        },
+        {
+          "name": "dkplus_list_sales_invoices",
+          "type": "read",
+          "title": "List sales invoices",
+          "description": "List sales invoice records from GET /sales/invoice/page/{page}/{size}; dkPlus uses createdAfter and createdBefore query params to filter InvoiceDate. Includes invoice totals, settled amounts, customer details, currency, and invoice date where available."
+        },
+        {
+          "name": "dkplus_get_sales_invoice",
+          "type": "read",
+          "title": "Get a sales invoice",
+          "description": "Fetch a single sales invoice by its dkPlus invoice number using GET /sales/invoice/{number}."
+        },
+        {
+          "name": "dkplus_general_ledger_accounts",
+          "type": "read",
+          "title": "List general ledger accounts",
+          "description": "List the chart of accounts from GET /generalLedger/account."
+        },
+        {
+          "name": "dkplus_sales_by_month_report",
+          "type": "read",
+          "title": "Sales by month report",
+          "description": "Compute monthly sales totals per currency from dkPlus sales invoices. Reads at most 20 pages of 200 invoices, filtered by InvoiceDate using dkPlus createdAfter/createdBefore parameters; groups by InvoiceDate. Totals use TotalAmountWithTax and SettledAmount, unknown values are excluded, and currencies are never combined. Date range is at most 366 days. Results are chronological; API data-transfer charges may apply. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "dkplus_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "dkplus_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the dkPlus tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "dkplus_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for dkPlus (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "dkplus_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid dkPlus subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run dkplus_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List my dkPlus customers",
+        "Show sales invoices from last month",
+        "Summarize monthly sales and settled totals by currency",
+        "Show my general ledger accounts"
+      ]
+    },
+    {
+      "slug": "evrotrust",
+      "name": "Evrotrust",
+      "category": "esignature",
+      "description": "Check a person's signing readiness and the status of a signing transaction in Evrotrust.",
+      "endpoint": "https://evrotrust.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Evrotrust environment"
+          },
+          {
+            "label": "Evrotrust API key"
+          },
+          {
+            "label": "Evrotrust vendor number"
+          }
+        ],
+        "hint": "Request the API key and vendor number for your Evrotrust account and chosen environment from technical_support@evrotrust.com. Sandbox and production credentials are separate. They are used to sign API requests and are never shown to other users."
+      },
+      "tools": [
+        {
+          "name": "evrotrust_check_user_status",
+          "type": "read",
+          "title": "Check Evrotrust user status",
+          "description": "Check registration and signing readiness for one user by email. Returns Evrotrust status fields; it does not start an identification request. Evrotrust warns that an unverified email may return a negative result even for a registered person, so do not treat a negative email lookup as conclusive."
+        },
+        {
+          "name": "evrotrust_get_document_status",
+          "type": "read",
+          "title": "Get Evrotrust document status",
+          "description": "Read the signing status for one transaction ID returned by Evrotrust. Status values include pending, signed, rejected, expired, failed, withdrawn, and undeliverable. When status is 2 (signed), check isProcessing too: true means Evrotrust is still processing the signature."
+        },
+        {
+          "name": "evrotrust_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "evrotrust_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Evrotrust tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "evrotrust_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Evrotrust (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "evrotrust_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Evrotrust subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run evrotrust_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Check Evrotrust's status for person@example.com. If the email lookup is negative, remember unverified emails can return false negatives.",
+        "What is the current status of transaction 123456?"
+      ]
+    },
+    {
+      "slug": "inxmail",
+      "name": "Inxmail",
+      "category": "email-marketing",
+      "description": "List mailing lists, mailings and recipients, and report campaign performance in Inxmail.",
+      "endpoint": "https://inxmail.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Inxmail account alias"
+          },
+          {
+            "label": "API key"
+          },
+          {
+            "label": "API secret"
+          }
+        ],
+        "hint": "This version supports legacy Inxmail Professional API credentials only. Use the customer alias and API key/secret issued for the legacy Professional REST API; newer Inxmail Platform credentials use a different host and are not compatible. Inxmail directs customers who need legacy Professional API credentials to contact Inxmail support. Your credentials are used only to call Inxmail on your behalf."
+      },
+      "tools": [
+        {
+          "name": "inxmail_list_lists",
+          "type": "read",
+          "title": "List Inxmail mailing lists",
+          "description": "List standard and dynamic mailing lists. Optional recipientCount includes each list's audience size. Inxmail Professional REST API: GET /lists."
+        },
+        {
+          "name": "inxmail_list_mailings",
+          "type": "read",
+          "title": "List Inxmail mailings",
+          "description": "List mailings, optionally by list, type, sent status, and creation period. Embedded vendor statistics are available for regular mailings. Inxmail Professional REST API: GET /mailings."
+        },
+        {
+          "name": "inxmail_list_recipients",
+          "type": "read",
+          "title": "List Inxmail recipients",
+          "description": "Search recipients by list subscription or email text. Only request recipient data when needed. Inxmail Professional REST API: GET /recipients."
+        },
+        {
+          "name": "inxmail_campaign_performance_report",
+          "type": "read",
+          "title": "Inxmail campaign performance report",
+          "description": "Summarize regular mailings created in a UTC date range using Inxmail's embedded sending and response statistics. Reads up to 25 pages of 100; complete is false if pages or grouped rows are omitted. Monthly rows are sorted chronologically; individual mailings are sorted by unique clickers, then delivered mail. Inxmail Professional REST API: GET /mailings with embedded statistics. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "inxmail_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "inxmail_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Inxmail tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "inxmail_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Inxmail (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "inxmail_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Inxmail subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run inxmail_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List the Inxmail mailing lists and their recipient counts.",
+        "Show me the last regular mailings and their delivery and click statistics.",
+        "Find recipients subscribed to list 42 with an email address containing example.",
+        "Summarize campaign performance by month for the last quarter."
+      ]
+    },
+    {
+      "slug": "klara-ch",
+      "name": "KLARA",
+      "category": "accounting",
+      "description": "List customers, invoices, bookings and VAT rates, and get one invoice in KLARA.",
+      "endpoint": "https://klara-ch.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "KLARA API key"
+          }
+        ],
+        "hint": "In KLARA, open Users, create an API key, and assign only the roles needed for your tasks. Paste that key here. KLARA passwords are not accepted. The key is used only for your API requests and is stored encrypted by UsefulAPI."
+      },
+      "tools": [
+        {
+          "name": "klarach_list_customers",
+          "type": "read",
+          "title": "List KLARA customers",
+          "description": "Search and page customers for the company connected to this API key. Returns customer records with their available company or person fields. KLARA API: GET /core/v1/customers."
+        },
+        {
+          "name": "klarach_list_invoices",
+          "type": "read",
+          "title": "List KLARA invoices",
+          "description": "Search and page invoices for the connected company. KLARA’s invoice-overview `status` filter combines document and payment state: `PAID` includes fully and partly paid invoices, while `OPEN` is applied after paging and can return a short page even when more matches remain. Use `booking_status` for an exact payment-state filter (including partial states). KLARA API: GET /core/v1/invoices."
+        },
+        {
+          "name": "klarach_get_invoice",
+          "type": "read",
+          "title": "Get a KLARA invoice",
+          "description": "Retrieve one invoice by its numeric KLARA id, including the full invoice document and line items. KLARA API: GET /core/v1/invoices/{id}."
+        },
+        {
+          "name": "klarach_list_bookings",
+          "type": "read",
+          "title": "List KLARA journal bookings",
+          "description": "Search the accounting journal by text, booking date, individual line amount, or tag. Amount filters apply to each line in CHF, not the booking total. Results include booking headers (not debit or credit lines), plus `total_count` from KLARA’s X-Total-Count header for the full filtered collection. KLARA returns fixed descending booking-date order. KLARA API: GET /core/v1/bookings."
+        },
+        {
+          "name": "klarach_list_current_vat_rates",
+          "type": "read",
+          "title": "List current KLARA VAT rates",
+          "description": "List master VAT rates valid for the current day. KLARA API: GET /core/v1/accounting/master-vats/current."
+        },
+        {
+          "name": "klarach_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "klarach_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the KLARA tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "klarach_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for KLARA (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "klarach_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid KLARA subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run klarach_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Find the latest unpaid invoices in KLARA.",
+        "Search KLARA customers for Müller.",
+        "Show me journal bookings from this month.",
+        "List the VAT rates currently valid in KLARA."
+      ]
+    },
+    {
+      "slug": "mondial-relay",
+      "name": "Mondial Relay",
+      "category": "shipping",
+      "description": "Search pickup points, track parcels and summarize pickup point coverage in Mondial Relay.",
+      "endpoint": "https://mondial-relay.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Merchant code (Enseigne)"
+          },
+          {
+            "label": "API private key"
+          }
+        ],
+        "hint": "Find the API security parameters in Mondial Relay Connect under your profile's connection settings. Your credentials are used to sign API requests on your behalf and to identify your account."
+      },
+      "tools": [
+        {
+          "name": "mondialrelay_search_pickup_points",
+          "type": "read",
+          "title": "Search pickup points",
+          "description": "Find up to 30 Mondial Relay pickup points near a postal code or coordinates. Results include distance, address, service activity and opening-hour slots. Coordinates take precedence when supplied. Uses WSI4_PointRelais_Recherche."
+        },
+        {
+          "name": "mondialrelay_get_pickup_point",
+          "type": "read",
+          "title": "Get a pickup point",
+          "description": "Look up one Mondial Relay pickup point by its six-digit point number and country using WSI4_PointRelais_Recherche."
+        },
+        {
+          "name": "mondialrelay_track_parcel",
+          "type": "read",
+          "title": "Track a parcel",
+          "description": "Fetch the tracking status and event history for one Mondial Relay shipment number. Tracking status codes 80–83 are returned as shipment states, not API errors. Uses WSI2_TracingColisDetaille."
+        },
+        {
+          "name": "mondialrelay_pickup_coverage_report",
+          "type": "read",
+          "title": "Pickup coverage report",
+          "description": "Summarize pickup-point coverage for one search origin from a single WSI4 lookup (maximum 30 points). Groups returned points by city and ranks cities by nearest point; this is a snapshot, not an availability guarantee. A 30-point response may omit further matches. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "mondialrelay_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "mondialrelay_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Mondial Relay tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "mondialrelay_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Mondial Relay (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "mondialrelay_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Mondial Relay subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run mondialrelay_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Find pickup points near postal code 75001 in France.",
+        "Show me the opening hours and distance for pickup point 123456.",
+        "Track Mondial Relay shipment 12345678.",
+        "Summarize pickup point coverage near 75001."
+      ]
+    },
+    {
+      "slug": "neto-maropost",
+      "name": "Neto by Maropost",
+      "category": "ecommerce",
+      "description": "List orders and products, search customers, and report sales activity in Neto by Maropost.",
+      "endpoint": "https://neto-maropost.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Neto store host"
+          },
+          {
+            "label": "API staff username"
+          },
+          {
+            "label": "User-based API key"
+          }
+        ],
+        "hint": "In Neto, create a staff user for API access with only the permissions you need. The key must be permitted to run GetItem for the connection check, plus the GetOrder, GetItem, and GetCustomer actions you plan to use. Enter that user's username, API key, and your store host (for example: www.example.com.au). Neto recommends user-based API keys over the global key. Your credentials are used only to call your store's Neto API; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "netomaropost_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "Read Neto orders with date, status, type and total. Supply at least one filter (order_id, status, or date range); each request returns one page. Neto: POST /do/WS/NetoAPI, action GetOrder, Filter fields OrderID, OrderStatus, DatePlacedFrom/To, Page, Limit, OutputSelector."
+        },
+        {
+          "name": "netomaropost_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Read one Neto order by its ID, including line items, customer, shipping and payment details. Neto: POST /do/WS/NetoAPI, action GetOrder, Filter.OrderID."
+        },
+        {
+          "name": "netomaropost_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "Read Neto products filtered by SKU, name, or brand, with inventory state and pricing fields. Provide at least one filter. Neto: POST /do/WS/NetoAPI, action GetItem."
+        },
+        {
+          "name": "netomaropost_search_customers",
+          "type": "read",
+          "title": "Search customers",
+          "description": "Search Neto customer records by email, username, or company. Returns selected identity and subscription fields only. Provide at least one search filter. Neto: POST /do/WS/NetoAPI, action GetCustomer."
+        },
+        {
+          "name": "netomaropost_sales_activity_report",
+          "type": "read",
+          "title": "Sales activity report",
+          "description": "Compute order counts by status or month over a date range, using at most 1,000 orders. The report does not total monetary values; `complete: false` means Neto returned a full final page at the 1,000-order cap, so more records may exist. Neto: read-only GetOrder pages filtered by DatePlacedFrom/To. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "netomaropost_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "netomaropost_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Neto by Maropost tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "netomaropost_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Neto by Maropost (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "netomaropost_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Neto by Maropost subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run netomaropost_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which Neto orders are waiting to be dispatched?",
+        "Find order N001001 and show its items and payment status.",
+        "Find products with SKU SAMPLE_P1 and show their stock and price.",
+        "Summarize orders by status for the last month."
+      ]
+    },
+    {
+      "slug": "odoo",
+      "name": "Odoo",
+      "category": "business-operations",
+      "description": "Read contacts, invoices and products, create draft invoices, and report receivables in Odoo.",
+      "endpoint": "https://odoo.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Odoo Online host"
+          },
+          {
+            "label": "Database name (optional)"
+          },
+          {
+            "label": "Odoo API key"
+          }
+        ],
+        "hint": "Use an Odoo 19+ database on the Custom plan. Create a key in Preferences → Account Security → New API Key. An API key has the same access as its user, so use a dedicated user with only the permissions needed. The database name is optional; Odoo can resolve it from the instance host."
+      },
+      "tools": [
+        {
+          "name": "odoo_list_partners",
+          "type": "read",
+          "title": "List contacts",
+          "description": "Search Odoo contacts and companies. Results follow Odoo's contact access rules. JSON-2: res.partner/search_read."
+        },
+        {
+          "name": "odoo_get_partner",
+          "type": "read",
+          "title": "Get contact",
+          "description": "Read one Odoo contact or company by id, including its basic contact details."
+        },
+        {
+          "name": "odoo_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List customer invoices and vendor bills visible to the connected Odoo user, newest first. Does not post or send documents."
+        },
+        {
+          "name": "odoo_get_invoice",
+          "type": "read",
+          "title": "Get invoice",
+          "description": "Read one invoice or vendor bill with its line ids and payment status. This tool does not post, pay, or email the document."
+        },
+        {
+          "name": "odoo_list_invoice_lines",
+          "type": "read",
+          "title": "List invoice lines",
+          "description": "Read product lines, sections, subsections, and notes for one invoice or vendor bill, including product, quantity, unit price, taxes, and subtotal. Start at offset 0; continue with `pagination.next_offset` when present. Up to 100 lines per call."
+        },
+        {
+          "name": "odoo_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List active Odoo product variants, including their variant-specific sales price and unit of measure."
+        },
+        {
+          "name": "odoo_list_sales_orders",
+          "type": "read",
+          "title": "List sales orders",
+          "description": "List Odoo quotations and sales orders with customer, state, date, and total."
+        },
+        {
+          "name": "odoo_create_draft_invoice",
+          "type": "write",
+          "title": "Create draft invoice",
+          "description": "Create one customer invoice in draft state. It is not posted, sent, or submitted to a tax authority; review and post it in Odoo."
+        },
+        {
+          "name": "odoo_receivables_aging_report",
+          "type": "read",
+          "title": "Receivables aging report",
+          "description": "Compute current open customer invoice balances by customer and aging bucket as of today (UTC). The date range selects invoice issue dates; it does not reconstruct historical balances. Uses each receivable payment-term line, keeps currencies separate, and sorts largest balances first within each currency. Reads at most 2,000 receivable lines; `complete` reports whether the cap was reached. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "odoo_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "odoo_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Odoo tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "odoo_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Odoo (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "odoo_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Odoo subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run odoo_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show me our five largest overdue customer invoices.",
+        "Find the Odoo contact for Northwind and show me its contact details.",
+        "Create a draft invoice for partner 42 with these two line items."
+      ]
+    },
+    {
+      "slug": "silae",
+      "name": "Silae",
+      "category": "hr",
+      "description": "List payroll dossiers and employees, and summarize headcount in Silae.",
+      "endpoint": "https://silae.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.1",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Silae Client ID"
+          },
+          {
+            "label": "Silae ClientSecret"
+          },
+          {
+            "label": "Access-configuration Subscription Key"
+          }
+        ],
+        "hint": "Use the Client ID and ClientSecret from your Silae API portal and the Subscription Key for the dossier's access configuration. A Silae partner provisions client access through its Model 2 API account. UsefulAPI checks access by requesting the authorized dossier list. The credentials are stored encrypted and used only for Silae API calls on your behalf."
+      },
+      "tools": [
+        {
+          "name": "silae_list_dossiers",
+          "type": "read",
+          "title": "List payroll dossiers",
+          "description": "List the Silae payroll dossiers available to this API configuration. POST /payroll/v1/InfosTechniquesDossiers/ListeDossiers."
+        },
+        {
+          "name": "silae_list_employees",
+          "type": "read",
+          "title": "List dossier employees",
+          "description": "List employees in one directly accessible Silae payroll dossier. Password-protected dossiers are not supported yet. Returns only matricule, display name and work email; social-security numbers are removed. POST /payroll/v1/InfosSalaries/ListeSalaries."
+        },
+        {
+          "name": "silae_workforce_snapshot",
+          "type": "read",
+          "title": "Workforce snapshot report",
+          "description": "Compute a compact headcount snapshot and month-over-month change for a directly accessible Silae payroll dossier. Password-protected dossiers are not supported yet. This aggregates the employee roster and returns counts only. Pro+ report. POST /payroll/v1/InfosSalaries/ListeSalaries twice. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "silae_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "silae_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Silae tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "silae_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Silae (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "silae_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Silae subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run silae_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List payroll dossiers available to this API account.",
+        "Show the employees in dossier 100, without exposing social-security numbers.",
+        "Compare this month's Silae dossier headcount with the previous month."
+      ]
+    },
+    {
+      "slug": "trendyol-marketplace",
+      "name": "Trendyol Marketplace",
+      "category": "ecommerce",
+      "description": "List and look up order packages, and count packages by status in Trendyol Marketplace.",
+      "endpoint": "https://trendyol-marketplace.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Seller ID (supplier ID)"
+          },
+          {
+            "label": "Storefront code"
+          },
+          {
+            "label": "Trendyol API key"
+          },
+          {
+            "label": "Trendyol API secret"
+          }
+        ],
+        "hint": "Find the credentials in **Seller Center → My Account Information → Integration Information** (master user access). UsefulAPI sends the seller ID and API key/secret to Trendyol using Basic authentication. Requests identify UsefulAPI as the integrator in the required User-Agent. Revoke or rotate the credentials in Seller Center to stop access."
+      },
+      "tools": [
+        {
+          "name": "trendyolmarketplace_list_orders",
+          "type": "read",
+          "title": "List Trendyol order packages",
+          "description": "Read order packages from the current Order V2 endpoint. Results default to the vendor's recent-order window. Provide paired YYYY-MM-DD dates within the most recent month, spanning no more than 14 days; the tool converts them to epoch milliseconds. V2 exposes up to 10,000 matching packages. Orders in Awaiting or Verified status are for stock planning only. Use UnPacked for split packages or Cancelled,UnSupplied for both cancellation statuses."
+        },
+        {
+          "name": "trendyolmarketplace_get_order",
+          "type": "read",
+          "title": "Get Trendyol order by number",
+          "description": "Read package data matching one Trendyol order number. The API returns at most the last week when no dates are given; use paired start_date and end_date for older orders (up to 14 days per request and one month of history). An order may match multiple packages when split."
+        },
+        {
+          "name": "trendyolmarketplace_order_status_report",
+          "type": "read",
+          "title": "Summarize Trendyol orders by status",
+          "description": "Compute order-package counts by status within the most recent month; the API limits each query to 14 days. Reads up to 25 pages (5,000 packages) from Order V2. Multi-page reads are marked incomplete because the vendor API has no stable snapshot across pages; results may change while pages are read. Rows are ordered by package count, highest first. This reports counts only; it does not calculate sales or revenue. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "trendyolmarketplace_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "trendyolmarketplace_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Trendyol Marketplace tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "trendyolmarketplace_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Trendyol Marketplace (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "trendyolmarketplace_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Trendyol Marketplace subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run trendyolmarketplace_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show me the latest Trendyol order packages.",
+        "Find Trendyol order 123456789 and show its packages.",
+        "Summarize order package counts by status for the last two weeks."
+      ]
+    },
+    {
+      "slug": "wint-se",
+      "name": "Wint",
+      "category": "accounting",
+      "description": "List invoices, customers, vouchers and accounts, and get the financial report in Wint.",
+      "endpoint": "https://wint-se.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Wint account email"
+          },
+          {
+            "label": "Wint account password"
+          }
+        ],
+        "hint": "Your credentials are used to sign in to Wint's API on your behalf. A Wint account that requires BankID only may need password sign-in enabled first. The connection is read-only."
+      },
+      "tools": [
+        {
+          "name": "wintse_get_company",
+          "type": "read",
+          "title": "Get company details",
+          "description": "Return the Wint company associated with the connected user, including available accounting and invoice permissions. GET /api/Auth."
+        },
+        {
+          "name": "wintse_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List Wint invoice customers. Filter by name, inactive status or last update. GET /api/Customer."
+        },
+        {
+          "name": "wintse_list_invoices",
+          "type": "read",
+          "title": "List customer invoices",
+          "description": "List Wint customer invoices with optional invoice-date, due-date and unpaid-amount filters. This reads invoice records and does not send or change them. GET /api/Invoice."
+        },
+        {
+          "name": "wintse_list_receipts",
+          "type": "read",
+          "title": "List receipts",
+          "description": "List Wint receipts with optional creation-date filters. GET /api/Receipt."
+        },
+        {
+          "name": "wintse_list_accounts",
+          "type": "read",
+          "title": "List ledger accounts",
+          "description": "List accounts in the company's chart of accounts. GET /api/Account."
+        },
+        {
+          "name": "wintse_list_vouchers",
+          "type": "read",
+          "title": "List vouchers",
+          "description": "List bookkeeping vouchers, optionally filtered by booking date. Transactions can be included with each voucher. GET /api/Voucher."
+        },
+        {
+          "name": "wintse_get_financial_report",
+          "type": "read",
+          "title": "Get financial report",
+          "description": "Fetch Wint's own accounting report for a date range, optionally including monthly turnover, daily turnover and opening balances. GET /api/Report."
+        },
+        {
+          "name": "wintse_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "wintse_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Wint tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "wintse_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Wint (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "wintse_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Wint subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run wintse_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List invoices that are due next month.",
+        "Show me the customers with unpaid balances.",
+        "Summarize the turnover report for this quarter.",
+        "List the vouchers booked this month."
+      ]
     }
   ]
 }

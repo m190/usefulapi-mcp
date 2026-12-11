@@ -1,0 +1,61 @@
+# Condo Control MCP by usefulapi
+
+Use your [Condo Control](https://www.condocontrol.com) account from Claude, Cursor, or any MCP client. Read workspaces, units and onsite residents, and get a current occupancy summary. Hosted, no local install: connect with your own credentials.
+
+**Live endpoint:** `https://condo-control.usefulapi.io/mcp` · **Homepage:** https://usefulapi.io
+
+## Connect
+
+- **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://condo-control.usefulapi.io/mcp`.
+- **Claude Code:** `claude mcp add --transport http condo-control https://condo-control.usefulapi.io/mcp`, then run `/mcp` to log in.
+- **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=condo-control&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fcondo-control.usefulapi.io%2Fmcp%22%7D).
+- **Cursor and other clients:** add the URL as a remote MCP server:
+
+```json
+{
+  "mcpServers": {
+    "condo-control": {
+      "url": "https://condo-control.usefulapi.io/mcp"
+    }
+  }
+}
+```
+
+Add only the URL. Do not add an `Authorization` header or an API key to the client config: the server signs you in with OAuth, and the login page asks for your Condo Control credentials.
+
+Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.io/condo-control/
+
+<!-- connect:end (generated above, edit below) -->
+
+On first connect you provide your **Condo Control username**, **password** and property **workspace ID**, which Condo Control's team issues for accounts with API access. The server validates it and stores it per user. No keys go in config files.
+
+## Tools
+
+| Tool | Type | What it does |
+|------|------|--------------|
+| `condocontrol_list_workspaces` | read | List Condo Control workspaces |
+| `condocontrol_list_units` | read | List units |
+| `condocontrol_list_residents` | read | List residents |
+| `condocontrol_occupancy_report` | read | Workspace occupancy report |
+| `condocontrol_usage_status` | meta | Usage status (free-tier meter) |
+| `condocontrol_request_feature` | meta | Request a missing feature |
+| `condocontrol_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `condocontrol_cancel_subscription` | meta | Cancel the paid plan |
+
+`read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
+
+## Pricing
+
+| Plan | Limit |
+|------|-------|
+| **Free** | 50 tool calls / month |
+| **Pro** (per user) | 10,000 tool calls / month |
+| **Pro+** (per user) | 100,000 tool calls / month |
+
+Free has no charge. Pro and Pro+ are billed monthly or yearly; the prices are on [the server's page](https://usefulapi.io/condo-control/#pricing) and on [usefulapi.io/pricing](https://usefulapi.io/pricing/).
+
+Each paid plan covers this server only. Ask your AI to run `condocontrol_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `condocontrol_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `condocontrol_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
+
+## License
+
+MIT — see [LICENSE](../LICENSE). Documentation only; the server is hosted.

@@ -2027,6 +2027,19 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [SMSHosting](servers/smshosting/) | messaging | 8 | API token | [servers/smshosting/](servers/smshosting/) |
 | [SoftOne](servers/softone/) | business-operations | 9 | API token | [servers/softone/](servers/softone/) |
 | [Wallee](servers/wallee/) | payments | 9 | API token | [servers/wallee/](servers/wallee/) |
+| [Authorize.Net](servers/authorize-net/) | payments | 9 | API token | [servers/authorize-net/](servers/authorize-net/) |
+| [BOX NOW](servers/box-now/) | shipping | 9 | API token | [servers/box-now/](servers/box-now/) |
+| [Condo Control](servers/condo-control/) | property-management | 8 | API token | [servers/condo-control/](servers/condo-control/) |
+| [dkPlus](servers/dkplus/) | accounting | 12 | API token | [servers/dkplus/](servers/dkplus/) |
+| [Evrotrust](servers/evrotrust/) | esignature | 6 | API token | [servers/evrotrust/](servers/evrotrust/) |
+| [Inxmail](servers/inxmail/) | email-marketing | 8 | API token | [servers/inxmail/](servers/inxmail/) |
+| [KLARA](servers/klara-ch/) | accounting | 9 | API token | [servers/klara-ch/](servers/klara-ch/) |
+| [Mondial Relay](servers/mondial-relay/) | shipping | 8 | API token | [servers/mondial-relay/](servers/mondial-relay/) |
+| [Neto by Maropost](servers/neto-maropost/) | ecommerce | 9 | API token | [servers/neto-maropost/](servers/neto-maropost/) |
+| [Odoo](servers/odoo/) | business-operations | 13 | API token | [servers/odoo/](servers/odoo/) |
+| [Silae](servers/silae/) | hr | 7 | API token | [servers/silae/](servers/silae/) |
+| [Trendyol Marketplace](servers/trendyol-marketplace/) | ecommerce | 7 | API token | [servers/trendyol-marketplace/](servers/trendyol-marketplace/) |
+| [Wint](servers/wint-se/) | accounting | 11 | API token | [servers/wint-se/](servers/wint-se/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
