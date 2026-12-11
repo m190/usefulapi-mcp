@@ -2045,6 +2045,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Regla](servers/regla-is/) | accounting | 10 | API token | [servers/regla-is/](servers/regla-is/) |
 | [Furgonetka](servers/furgonetka/) | shipping | 13 | OAuth | [servers/furgonetka/](servers/furgonetka/) |
 | [SportsEngine](servers/sportsengine/) | sports | 13 | OAuth | [servers/sportsengine/](servers/sportsengine/) |
+| [Dotdigital](servers/dotdigital/) | email-marketing | 21 | API token | [servers/dotdigital/](servers/dotdigital/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
