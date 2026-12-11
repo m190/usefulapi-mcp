@@ -329098,6 +329098,169 @@
         "Show me the FAN Courier shipping slip for 2026-12-10.",
         "Which delivery services are available on my FAN Courier account?"
       ]
+    },
+    {
+      "slug": "money-s5",
+      "name": "Money S3",
+      "category": "accounting",
+      "description": "Read invoices, receivables, stock and bank documents; add address-book entries in Money S3.",
+      "endpoint": "https://money-s5.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Money S3 API domain"
+          },
+          {
+            "label": "Client ID"
+          },
+          {
+            "label": "Client Secret"
+          },
+          {
+            "label": "Agenda GUID (only if the key sees several agendas)",
+            "optional": true
+          }
+        ],
+        "hint": "Money S3 → **Tools → S3Api → API keys** (the API module must be bought). Create one key for this connection. Your key is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "moneys5_list_agendas",
+          "type": "read",
+          "title": "List agendas",
+          "description": "List the agendas (company files) that the API key can see, with their GUIDs. Use a GUID as the agenda for the other tools. No agenda is needed for this call."
+        },
+        {
+          "name": "moneys5_list_issued_invoices",
+          "type": "read",
+          "title": "List issued invoices",
+          "description": "List issued invoices (vydané faktury) of the agenda. Filter by issue date range or document number. Read only."
+        },
+        {
+          "name": "moneys5_get_issued_invoice",
+          "type": "read",
+          "title": "Get issued invoice",
+          "description": "Get one issued invoice by its document number: header and line items. Give year when the number repeats across accounting years. Long invoices come in parts: use next_item_skip. Read only."
+        },
+        {
+          "name": "moneys5_list_received_invoices",
+          "type": "read",
+          "title": "List received invoices",
+          "description": "List received invoices (přijaté faktury, supplier invoices) of the agenda. Filter by issue date range. Read only."
+        },
+        {
+          "name": "moneys5_list_receivables",
+          "type": "read",
+          "title": "List receivables",
+          "description": "List receivables (pohledávky: what customers owe the agenda). Set open_only to see only amounts still unpaid. Read only."
+        },
+        {
+          "name": "moneys5_list_liabilities",
+          "type": "read",
+          "title": "List liabilities",
+          "description": "List liabilities (závazky: what the agenda owes suppliers). Set open_only to see only amounts still unpaid. Read only."
+        },
+        {
+          "name": "moneys5_list_companies",
+          "type": "read",
+          "title": "List companies",
+          "description": "List the address book (adresář): customers and suppliers, with identification numbers and contact fields. Read only."
+        },
+        {
+          "name": "moneys5_list_articles",
+          "type": "read",
+          "title": "List stock cards",
+          "description": "List article stock cards (skladové karty): codes, names, units and VAT rates. Read only."
+        },
+        {
+          "name": "moneys5_list_warehouse_stocks",
+          "type": "read",
+          "title": "List warehouse stock levels",
+          "description": "List stock levels per warehouse item: quantity in stock, reserved, ordered and purchase price. Filter by PLU code. Read only."
+        },
+        {
+          "name": "moneys5_list_bank_statements",
+          "type": "read",
+          "title": "List bank documents",
+          "description": "List bank documents (bankovní doklady: bank payments in and out) by issue date range. Read only."
+        },
+        {
+          "name": "moneys5_list_cash_vouchers",
+          "type": "read",
+          "title": "List cash vouchers",
+          "description": "List cash vouchers (pokladní doklady: cash in and out) by issue date range. Read only."
+        },
+        {
+          "name": "moneys5_get_import_status",
+          "type": "read",
+          "title": "Get import status",
+          "description": "Check a queued write (the GUID returned by a create tool): state, message and whether Money S3 accepted it. Read only."
+        },
+        {
+          "name": "moneys5_create_company",
+          "type": "write",
+          "title": "Create company",
+          "description": "Create one address-book entry (customer or supplier). The write is queued in Money S3 (import queue); check it with moneys5_get_import_status using the returned GUID. Creates a new entry each call."
+        },
+        {
+          "name": "moneys5_receivables_aging_report",
+          "type": "read",
+          "title": "Receivables aging report",
+          "description": "Aging report of what customers still owe: open issued invoices per partner, in home-currency cents, using the CURRENT open balances. Credit notes, cancelled and deleted invoices are left out. Buckets: not yet due, 1-30, 31-60, 61-90, over 90 days past the due date, and no_due_date. Partners are matched by identification number (IČO). Reads up to 2000 open invoices; complete is false when more exist. Rows are sorted by the money owed, most first. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "moneys5_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "moneys5_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Money S3 tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "moneys5_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Money S3 (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "moneys5_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Money S3 subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run moneys5_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which customers owe us money, and how long have their invoices been overdue?",
+        "List the invoices we issued in November and their remaining amounts.",
+        "Show the stock level of the item with PLU 1001 in our warehouse.",
+        "Add the new customer Acme s.r.o. with its company ID to the address book."
+      ]
     }
   ]
 }

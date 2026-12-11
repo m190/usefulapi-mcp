@@ -2047,6 +2047,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [SportsEngine](servers/sportsengine/) | sports | 13 | OAuth | [servers/sportsengine/](servers/sportsengine/) |
 | [Dotdigital](servers/dotdigital/) | email-marketing | 21 | API token | [servers/dotdigital/](servers/dotdigital/) |
 | [FAN Courier](servers/fan-courier/) | shipping | 7 | API token | [servers/fan-courier/](servers/fan-courier/) |
+| [Money S3](servers/money-s5/) | accounting | 18 | API token | [servers/money-s5/](servers/money-s5/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
