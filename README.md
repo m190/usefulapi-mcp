@@ -2009,6 +2009,8 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [PayPlug](servers/payplug/) | payments | 9 | API token | [servers/payplug/](servers/payplug/) |
 | [Scrive](servers/scrive/) | esignature | 8 | API token | [servers/scrive/](servers/scrive/) |
 | [Easypay](servers/easypay-pt/) | payments | 7 | API token | [servers/easypay-pt/](servers/easypay-pt/) |
+| [Bring/Posten](servers/bring-posten/) | logistics | 6 | API token | [servers/bring-posten/](servers/bring-posten/) |
+| [lemlist](servers/lemlist/) | email-marketing | 9 | API token | [servers/lemlist/](servers/lemlist/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
