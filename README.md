@@ -2013,6 +2013,20 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [lemlist](servers/lemlist/) | email-marketing | 9 | API token | [servers/lemlist/](servers/lemlist/) |
 | [Dojo](servers/dojo-payments/) | payments | 8 | API token | [servers/dojo-payments/](servers/dojo-payments/) |
 | [Playground](servers/playground-childcare/) | childcare-administration | 7 | API token | [servers/playground-childcare/](servers/playground-childcare/) |
+| [Amiqus](servers/amiqus/) | legal | 18 | API token | [servers/amiqus/](servers/amiqus/) |
+| [Annature](servers/annature/) | esignature | 11 | API token | [servers/annature/](servers/annature/) |
+| [Buckaroo](servers/buckaroo/) | payments | 11 | API token | [servers/buckaroo/](servers/buckaroo/) |
+| [Epsilon Smart](servers/epsilon-smart/) | inventory | 6 | API token | [servers/epsilon-smart/](servers/epsilon-smart/) |
+| [EROAD](servers/eroad/) | logistics | 10 | API token | [servers/eroad/](servers/eroad/) |
+| [Pay.nl](servers/pay-nl/) | payments | 8 | API token | [servers/pay-nl/](servers/pay-nl/) |
+| [Penneo](servers/penneo/) | esignature | 6 | API token | [servers/penneo/](servers/penneo/) |
+| [Planio](servers/planio/) | project-management | 12 | API token | [servers/planio/](servers/planio/) |
+| [Rotessa](servers/rotessa/) | payment-operations | 7 | API token | [servers/rotessa/](servers/rotessa/) |
+| [Signority](servers/signority/) | esignature | 7 | API token | [servers/signority/](servers/signority/) |
+| [Skroutz](servers/skroutz/) | ecommerce | 16 | API token | [servers/skroutz/](servers/skroutz/) |
+| [SMSHosting](servers/smshosting/) | messaging | 8 | API token | [servers/smshosting/](servers/smshosting/) |
+| [SoftOne](servers/softone/) | business-operations | 9 | API token | [servers/softone/](servers/softone/) |
+| [Wallee](servers/wallee/) | payments | 9 | API token | [servers/wallee/](servers/wallee/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

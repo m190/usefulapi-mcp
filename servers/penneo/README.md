@@ -1,0 +1,59 @@
+# Penneo MCP by usefulapi
+
+Use your [Penneo](https://penneo.com) account from Claude, Cursor, or any MCP client. Create unsent case-file drafts from a PDF and check their queued jobs. Hosted, no local install: connect with your own credentials.
+
+**Live endpoint:** `https://penneo.usefulapi.io/mcp` · **Homepage:** https://usefulapi.io
+
+## Connect
+
+- **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://penneo.usefulapi.io/mcp`.
+- **Claude Code:** `claude mcp add --transport http penneo https://penneo.usefulapi.io/mcp`, then run `/mcp` to log in.
+- **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=penneo&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpenneo.usefulapi.io%2Fmcp%22%7D).
+- **Cursor and other clients:** add the URL as a remote MCP server:
+
+```json
+{
+  "mcpServers": {
+    "penneo": {
+      "url": "https://penneo.usefulapi.io/mcp"
+    }
+  }
+}
+```
+
+Add only the URL. Do not add an `Authorization` header or an API key to the client config: the server signs you in with OAuth, and the login page asks for your Penneo credentials.
+
+Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.io/penneo/
+
+<!-- connect:end (generated above, edit below) -->
+
+On first connect you provide the **Penneo environment** (Production or Sandbox), the **OAuth client ID**, **OAuth client secret**, **API key** and **API secret** from that environment (an administrator creates the OAuth client under Configure → OAuth Clients). The server validates them and stores them per user. No keys go in config files.
+
+## Tools
+
+| Tool | Type | What it does |
+|------|------|--------------|
+| `penneo_check_job_status` | read | Check case file job status |
+| `penneo_create_draft_casefile` | **write** | Create an unsent case file draft |
+| `penneo_usage_status` | meta | Usage status (free-tier meter) |
+| `penneo_request_feature` | meta | Request a missing feature |
+| `penneo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `penneo_cancel_subscription` | meta | Cancel the paid plan |
+
+`read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
+
+## Pricing
+
+| Plan | Limit |
+|------|-------|
+| **Free** | 50 tool calls / month |
+| **Pro** (per user) | 10,000 tool calls / month |
+| **Pro+** (per user) | 100,000 tool calls / month |
+
+Free has no charge. Pro and Pro+ are billed monthly or yearly; the prices are on [the server's page](https://usefulapi.io/penneo/#pricing) and on [usefulapi.io/pricing](https://usefulapi.io/pricing/).
+
+Each paid plan covers this server only. Ask your AI to run `penneo_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `penneo_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `penneo_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
+
+## License
+
+MIT — see [LICENSE](../LICENSE). Documentation only; the server is hosted.
