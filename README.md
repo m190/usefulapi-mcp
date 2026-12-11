@@ -2046,6 +2046,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Furgonetka](servers/furgonetka/) | shipping | 13 | OAuth | [servers/furgonetka/](servers/furgonetka/) |
 | [SportsEngine](servers/sportsengine/) | sports | 13 | OAuth | [servers/sportsengine/](servers/sportsengine/) |
 | [Dotdigital](servers/dotdigital/) | email-marketing | 21 | API token | [servers/dotdigital/](servers/dotdigital/) |
+| [FAN Courier](servers/fan-courier/) | shipping | 7 | API token | [servers/fan-courier/](servers/fan-courier/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
