@@ -1982,6 +1982,11 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [ACS Courier](servers/acs-courier/) | shipping | 15 | API token | [servers/acs-courier/](servers/acs-courier/) |
 | [Bankart](servers/bankart/) | payments | 6 | API token | [servers/bankart/](servers/bankart/) |
 | [Phorest](servers/phorest/) | scheduling | 26 | API token | [servers/phorest/](servers/phorest/) |
+| [PAYONE](servers/payone/) | payments | 9 | API token | [servers/payone/](servers/payone/) |
+| [Big Red Cloud](servers/big-red-cloud/) | accounting | 11 | API token | [servers/big-red-cloud/](servers/big-red-cloud/) |
+| [Nexi XPay](servers/nexi-xpay/) | payments | 8 | API token | [servers/nexi-xpay/](servers/nexi-xpay/) |
+| [Vchasno](servers/vchasno/) | documents | 6 | API token | [servers/vchasno/](servers/vchasno/) |
+| [PostNL](servers/postnl/) | shipping | 9 | API token | [servers/postnl/](servers/postnl/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
