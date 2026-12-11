@@ -1992,6 +1992,10 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [DocuWare](servers/docuware/) | documents | 8 | API token | [servers/docuware/](servers/docuware/) |
 | [iyzico](servers/iyzico/) | payments | 7 | API token | [servers/iyzico/](servers/iyzico/) |
 | [46elks](servers/46elks/) | communications | 12 | API token | [servers/46elks/](servers/46elks/) |
+| [Ukrposhta](servers/ukrposhta/) | shipping | 11 | API token | [servers/ukrposhta/](servers/ukrposhta/) |
+| [Fennoa](servers/fennoa/) | accounting | 11 | API token | [servers/fennoa/](servers/fennoa/) |
+| [n11](servers/n11-marketplace/) | commerce | 8 | API token | [servers/n11-marketplace/](servers/n11-marketplace/) |
+| [Informer](servers/informer/) | accounting | 16 | API token | [servers/informer/](servers/informer/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

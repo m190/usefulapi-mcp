@@ -323141,6 +323141,474 @@
         "Check which phone numbers are on my 46elks account",
         "Send a test SMS to one number"
       ]
+    },
+    {
+      "slug": "ukrposhta",
+      "name": "Ukrposhta",
+      "category": "shipping",
+      "description": "Check postal routes, read clients and shipment status, create shipments in Ukrposhta.",
+      "endpoint": "https://ukrposhta.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Production eCom bearer"
+          },
+          {
+            "label": "Counterparty user token"
+          }
+        ],
+        "hint": "Ukrposhta issues a production eCom bearer and counterparty user token to the customer after its contract is signed. Both must belong to the same account. Your credentials are used only for requests on your behalf."
+      },
+      "tools": [
+        {
+          "name": "ukrposhta_check_address_route",
+          "type": "read",
+          "title": "Check a postal route",
+          "description": "Check whether Ukrposhta has a delivery route between two Ukrainian postcodes. Uses the documented GET /addresses/availability-checking/from/{senderPostcode}/to/{recipientPostcode} endpoint."
+        },
+        {
+          "name": "ukrposhta_list_clients",
+          "type": "read",
+          "title": "List shipping clients",
+          "description": "List the customer account's sender and recipient clients from Ukrposhta eCom. Requires the counterparty token. GET /clients?token=…"
+        },
+        {
+          "name": "ukrposhta_get_client",
+          "type": "read",
+          "title": "Get a shipping client",
+          "description": "Get one sender or recipient client by its Ukrposhta UUID, including its registered addresses and phone details. GET /clients/{clientUuid}?token=…"
+        },
+        {
+          "name": "ukrposhta_get_shipment",
+          "type": "read",
+          "title": "Get a shipment",
+          "description": "Get a shipment by Ukrposhta UUID. The response includes its barcode, sender and recipient, parcel details, price and lifecycle. GET /shipments/{shipmentUuid}?token=…"
+        },
+        {
+          "name": "ukrposhta_get_shipment_status",
+          "type": "read",
+          "title": "Get shipment status",
+          "description": "Get the current eCom lifecycle status and timestamp for a shipment UUID or barcode. GET /shipments/{barcodeOrUuid}/lifecycle?token=…"
+        },
+        {
+          "name": "ukrposhta_create_shipment",
+          "type": "write",
+          "title": "Create one shipment",
+          "description": "Create a single domestic Ukrposhta shipment between existing clients. This registers a shipment and may incur postage charges under the customer's contract. Review addresses, delivery type and parcel measurements before calling. If the response is lost, check your shipments before retrying to avoid duplicates. POST /shipments?token=…"
+        },
+        {
+          "name": "ukrposhta_shipment_group_report",
+          "type": "read",
+          "title": "Shipment group cost and status report",
+          "description": "Compute a read-only summary from all shipment pages in one Ukrposhta group. Groups shipments by status or estimated delivery month, totals known delivery prices in UAH, and reports missing or out-of-period rows. Ukrposhta documents deliveryDate as an estimated delivery date, not shipment creation time. Reads at most 20 pages of 100 shipments, deduplicates by UUID or barcode, and marks completeness false for paging inconsistencies; the source can change while pages are read, so this is a best-effort snapshot. The API has no native report endpoint; this combines GET /shipment-groups/{uuid}/shipments-count and paged /shipments?size=&page=. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "ukrposhta_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "ukrposhta_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Ukrposhta tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "ukrposhta_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Ukrposhta (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "ukrposhta_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Ukrposhta subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run ukrposhta_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Check whether Ukrposhta delivers from postcode 04071 to 79013.",
+        "Show me the current status of shipment 0503315033383.",
+        "Create a shipment for this recipient using our saved Ukrposhta clients.",
+        "Summarize costs and status for this shipment group this month."
+      ]
+    },
+    {
+      "slug": "fennoa",
+      "name": "Fennoa",
+      "category": "accounting",
+      "description": "Read accounting periods, ledger entries, VAT codes and budgets in Fennoa.",
+      "endpoint": "https://fennoa.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Fennoa API user"
+          },
+          {
+            "label": "Fennoa API key"
+          }
+        ],
+        "hint": "Create an API user in the Fennoa company you want to connect and copy both the API user and key when Fennoa displays them. They are used only for your Fennoa API requests and are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "fennoa_list_periods",
+          "type": "read",
+          "title": "List accounting periods",
+          "description": "List accounting periods with their IDs and start/end dates. Fennoa Accounting API: GET /accounting_api/get/periods."
+        },
+        {
+          "name": "fennoa_list_accounts",
+          "type": "read",
+          "title": "List ledger accounts",
+          "description": "List configured accounting accounts, with optional comma-separated account codes. Fennoa Accounting API: GET /accounting_api/get/accounts[/<codes>]."
+        },
+        {
+          "name": "fennoa_list_vat_codes",
+          "type": "read",
+          "title": "List VAT codes",
+          "description": "List configured VAT handling codes and whether each is for sales or purchases. Fennoa Accounting API: GET /accounting_api/get/vatcodes."
+        },
+        {
+          "name": "fennoa_get_ledger",
+          "type": "read",
+          "title": "Get general ledger entries",
+          "description": "Fetch one page of ledger statement records for an inclusive date range. Pagination requires both page and limit; maximum limit is 500 statement records. If the hosted result is shortened, use its _continue_with page and limit to retrieve the remaining complete records. Fennoa Accounting API: GET /accounting_api/get/ledger/{start_date}/{end_date}."
+        },
+        {
+          "name": "fennoa_get_opening_balances",
+          "type": "read",
+          "title": "Get opening balances",
+          "description": "Fetch opening balances for an accounting period, optionally filtered to comma-separated account codes. Fennoa Accounting API: GET /accounting_api/get/opening_balances/{period_id}."
+        },
+        {
+          "name": "fennoa_get_locking_periods",
+          "type": "read",
+          "title": "Get period closing dates",
+          "description": "Get Fennoa's configured closing-date values for accounting, sales, and purchase periods. This tool returns the vendor's date values without interpreting which side of a date is closed. Fennoa Accounting API: GET /accounting_api/get/locking_periods."
+        },
+        {
+          "name": "fennoa_list_budgets",
+          "type": "read",
+          "title": "List budgets",
+          "description": "List budget account allocations for one accounting period. Fennoa has no native budget paging, so the tool returns a local page of complete account allocations, including monthly and dimension data; use _continue_with for the next page if the hosted result is shortened. Fennoa Accounting API: GET /accounting_api/get/budgets?accountingPeriodId={id}."
+        },
+        {
+          "name": "fennoa_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "fennoa_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Fennoa tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "fennoa_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Fennoa (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "fennoa_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Fennoa subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run fennoa_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List our accounting periods and closing dates.",
+        "Show ledger entries for account 1900 from 2026-01-01 through 2026-03-31.",
+        "Which VAT codes and opening balances are available for this period?",
+        "List the budgets for accounting period 2."
+      ]
+    },
+    {
+      "slug": "n11-marketplace",
+      "name": "n11",
+      "category": "commerce",
+      "description": "Read products and shipment packages, confirm order lines in n11.",
+      "endpoint": "https://n11-marketplace.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "n11 API Key"
+          },
+          {
+            "label": "n11 API Secret"
+          }
+        ],
+        "hint": "Create API credentials in n11 Seller Office → Account → API Accounts. n11 issues the API Secret to your seller account email. Your credentials are used only to access your own seller account and are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "n11marketplace_list_products",
+          "type": "read",
+          "title": "List seller products",
+          "description": "List products from the connected n11 seller account. Supports product id, seller stock code, status, category and brand filters. n11: GET /ms/product-query."
+        },
+        {
+          "name": "n11marketplace_list_shipment_packages",
+          "type": "read",
+          "title": "List shipment packages",
+          "description": "Read the seller's n11 order packages, including package status, shipping and billing fields, buyer contact/address fields, product lines and amounts. By default n11 returns sender=SELLER; choose sender=n11 or ALL to include n11depom warehouse packages. A single date window must be no wider than 14 days because n11 may truncate wider date ranges to 15 days before endDate. n11: GET /rest/delivery/v1/shipmentPackages. Dates are Unix milliseconds in GMT+3; the API supports at most 600 calls per minute."
+        },
+        {
+          "name": "n11marketplace_confirm_order_line",
+          "type": "write",
+          "title": "Confirm one order line",
+          "description": "Confirm exactly one n11 order line by moving it to Picking. n11 only accepts eligible lines whose item-level status is Created (lines[].orderItemLineItemStatusName), even when the package status differs. This accepts the item for fulfillment and changes its status. The line id comes from lines[].orderLineId in n11marketplace_list_shipment_packages. n11: PUT /rest/order/v1/update."
+        },
+        {
+          "name": "n11marketplace_order_report",
+          "type": "read",
+          "title": "Order activity report",
+          "description": "Compute order package counts and item quantities by status or month from all n11 sender types, for a real date range up to 280 days. n11 can truncate wide date windows, so the report reads disjoint 14-day windows, up to 20 pages of 100 packages across the whole report. If the page cap or a paging shift prevents full coverage, complete is false and read_period shows the last fully covered date; unread_from identifies where to continue. Rows are sorted by package count, then item quantity, so the Free preview surfaces busiest groups. Does not sum money or combine currencies. n11: GET /rest/delivery/v1/shipmentPackages. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "n11marketplace_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "n11marketplace_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the n11 tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "n11marketplace_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for n11 (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "n11marketplace_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid n11 subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run n11marketplace_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List my n11 products that are out of stock.",
+        "Show me today's shipment packages that are waiting for confirmation.",
+        "Confirm order line 426659152 for fulfillment.",
+        "Summarize package activity by status for the last 30 days."
+      ]
+    },
+    {
+      "slug": "informer",
+      "name": "Informer",
+      "category": "accounting",
+      "description": "Read invoices, relations and financial reports; create relations in Informer.",
+      "endpoint": "https://informer.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Informer API key"
+          },
+          {
+            "label": "Administration security code"
+          }
+        ],
+        "hint": "Create an API key in Informer under Settings → API keys, choose its module permissions, and copy the administration security code from company settings. API access requires an eligible paid plan. Leave the key's optional IP restriction open to the hosted service's egress."
+      },
+      "tools": [
+        {
+          "name": "informer_get_administration",
+          "type": "read",
+          "title": "Get administration",
+          "description": "Get the company, contact and enabled-module details for the administration linked to these credentials. GET /administration."
+        },
+        {
+          "name": "informer_list_relations",
+          "type": "read",
+          "title": "List relations",
+          "description": "List customers, suppliers and other relations, including contacts, tags and subtypes. Use search or last_edit to narrow results. GET /relations."
+        },
+        {
+          "name": "informer_get_relation",
+          "type": "read",
+          "title": "Get relation",
+          "description": "Get one relation by its numeric ID, including contacts, tags and custom fields. GET /relations/{id}."
+        },
+        {
+          "name": "informer_create_relation",
+          "type": "write",
+          "title": "Create relation",
+          "description": "Create one company or private-person relation in the linked administration. Requires an API key with relation edit permission. This creates a persistent accounting record; check for an existing relation first. POST /relations."
+        },
+        {
+          "name": "informer_list_sales_invoices",
+          "type": "read",
+          "title": "List sales invoices",
+          "description": "List sales invoice summaries without line items, to keep list results compact. Get one invoice for its lines, totals and payment details. The API returns at most 100 records per page; page is zero-based. Optional filters include concept, open, collection and relation ID. GET /invoices/sales."
+        },
+        {
+          "name": "informer_get_sales_invoice",
+          "type": "read",
+          "title": "Get sales invoice",
+          "description": "Get one sales invoice by its numeric ID, including line items, totals, payment status and send options. GET /invoices/sales/{id}."
+        },
+        {
+          "name": "informer_list_purchase_invoices",
+          "type": "read",
+          "title": "List purchase invoices",
+          "description": "List supplier invoice summaries without line items, to keep list results compact. Get one invoice for its line items and totals. The API returns at most 100 records per page; page is zero-based. Optional filters include open, expired, process and approve. GET /invoices/purchase."
+        },
+        {
+          "name": "informer_get_purchase_invoice",
+          "type": "read",
+          "title": "Get purchase invoice",
+          "description": "Get one purchase invoice by its numeric ID, including line items and totals. GET /invoices/purchase/{id}."
+        },
+        {
+          "name": "informer_get_balance_sheet",
+          "type": "read",
+          "title": "Get balance sheet",
+          "description": "Get Informer's balance sheet for a year range, grouped by year, quarter or month. This is the vendor report endpoint, returned in Informer's row and column format. GET /reports/balance."
+        },
+        {
+          "name": "informer_get_profit_and_loss",
+          "type": "read",
+          "title": "Get profit and loss",
+          "description": "Get Informer's profit and loss report, split by year, quarter or month. Amounts and totals follow the accounting system configured for the administration. period_from and period_to are month numbers even for quarterly reports. The API rounds bounds outward: months 5–8 include the full Q2 and Q3 periods. GET /reports/profit-loss."
+        },
+        {
+          "name": "informer_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products and supplier information. Informer requires the trade module to be active for this endpoint. GET /products."
+        },
+        {
+          "name": "informer_list_ledger_accounts",
+          "type": "read",
+          "title": "List ledger accounts",
+          "description": "List the administration's ledger accounts, optionally filtered by a search term. GET /ledgers."
+        },
+        {
+          "name": "informer_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "informer_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Informer tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "informer_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Informer (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "informer_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Informer subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run informer_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show me our open sales invoices.",
+        "Which suppliers had the most recently edited purchase invoices?",
+        "Get the balance sheet by month for this year.",
+        "Create a relation for a new customer."
+      ]
     }
   ]
 }
