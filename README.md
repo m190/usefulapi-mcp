@@ -1987,6 +1987,11 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Nexi XPay](servers/nexi-xpay/) | payments | 8 | API token | [servers/nexi-xpay/](servers/nexi-xpay/) |
 | [Vchasno](servers/vchasno/) | documents | 6 | API token | [servers/vchasno/](servers/vchasno/) |
 | [PostNL](servers/postnl/) | shipping | 9 | API token | [servers/postnl/](servers/postnl/) |
+| [QuickPay](servers/quickpay/) | payments | 6 | API token | [servers/quickpay/](servers/quickpay/) |
+| [Poster POS](servers/poster-pos/) | retail | 8 | API token | [servers/poster-pos/](servers/poster-pos/) |
+| [DocuWare](servers/docuware/) | documents | 8 | API token | [servers/docuware/](servers/docuware/) |
+| [iyzico](servers/iyzico/) | payments | 7 | API token | [servers/iyzico/](servers/iyzico/) |
+| [46elks](servers/46elks/) | communications | 12 | API token | [servers/46elks/](servers/46elks/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

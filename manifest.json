@@ -322656,6 +322656,491 @@
         "Find the latest shipment status for my customer reference REF-12345.",
         "How many shipments changed status in the last hour?"
       ]
+    },
+    {
+      "slug": "quickpay",
+      "name": "QuickPay",
+      "category": "payments",
+      "description": "List payment links and create hosted checkout links in QuickPay.",
+      "endpoint": "https://quickpay.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "QuickPay merchant API key"
+          }
+        ],
+        "hint": "Create a key in QuickPay → Integraciones → Llaves de API. Keys use comercio:sk_test_… or comercio:sk_live_… format. The test key creates simulated payment links; a live key creates links that can collect real money only after the payer completes QuickPay checkout. Your key is used only for API calls on your behalf."
+      },
+      "tools": [
+        {
+          "name": "quickpay_list_payment_links",
+          "type": "read",
+          "title": "List payment links",
+          "description": "List the merchant's hosted payment links, newest first. Filter by state, date, amount, mode, origin, or text. The payer completes any payment on QuickPay's hosted checkout; this call only reads. GET /switch/v1/links."
+        },
+        {
+          "name": "quickpay_create_payment_link",
+          "type": "write",
+          "title": "Create a payment link",
+          "description": "Create one hosted checkout link for the merchant's customer. This does not debit anyone: the customer must open the QuickPay page and complete the payment. A live API key creates a link that can collect real money. Does not send, transfer, refund, or directly debit money. POST /switch/v1/links."
+        },
+        {
+          "name": "quickpay_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "quickpay_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the QuickPay tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "quickpay_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for QuickPay (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "quickpay_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid QuickPay subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run quickpay_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List my recent QuickPay payment links and show which are paid.",
+        "Create a test payment link for this order."
+      ]
+    },
+    {
+      "slug": "poster-pos",
+      "name": "Poster POS",
+      "category": "retail",
+      "description": "Read menus, transactions, and product sales reports in Poster POS.",
+      "endpoint": "https://poster-pos.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Poster Personal Integration token"
+          }
+        ],
+        "hint": "In Poster, open Access → Integrations → Personal integration and copy the token. The token is sent to Poster's API in the required query parameter and is used only for your account requests. You can revoke it in Poster."
+      },
+      "tools": [
+        {
+          "name": "posterpos_get_account_settings",
+          "type": "read",
+          "title": "Get account settings",
+          "description": "Read account settings from Poster POS, including company name, currency, time zone and feature flags. Read-only."
+        },
+        {
+          "name": "posterpos_list_products",
+          "type": "read",
+          "title": "List products and dishes",
+          "description": "List menu products and dishes, optionally filtered by category and entity type. Returns Poster's raw fields without currency conversion. Read-only."
+        },
+        {
+          "name": "posterpos_list_transactions",
+          "type": "read",
+          "title": "List transactions",
+          "description": "List POS transactions for a date range. Dates use YYYYMMDD and are inclusive. The API defaults to one month before today through today when dates are omitted. Narrow the date range if the result is too large. Read-only."
+        },
+        {
+          "name": "posterpos_get_product_sales",
+          "type": "read",
+          "title": "Get product sales report",
+          "description": "Return Poster's native product sales report for an inclusive date range, optionally for one location. Returns raw vendor fields without currency conversion. Read-only."
+        },
+        {
+          "name": "posterpos_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "posterpos_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Poster POS tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "posterpos_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Poster POS (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "posterpos_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Poster POS subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run posterpos_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List the products in my Poster POS menu.",
+        "Show me yesterday's transactions.",
+        "Which products sold the most this month?",
+        "What currency and time zone does this Poster account use?"
+      ]
+    },
+    {
+      "slug": "docuware",
+      "name": "DocuWare",
+      "category": "documents",
+      "description": "List cabinets and documents, and read document metadata and index fields in DocuWare.",
+      "endpoint": "https://docuware.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "DocuWare Cloud name"
+          },
+          {
+            "label": "DocuWare username"
+          },
+          {
+            "label": "DocuWare password"
+          }
+        ],
+        "hint": "Enter the cloud name from your DocuWare URL (the part before .docuware.cloud), your username and password. DocuWare's API permissions for your user determine which records are available. If your organization enforces SSO or requires two-step verification, use an account or service account excluded from that requirement so password-based API authentication can work. Passwords with meaningful leading or trailing whitespace are not preserved by the shared login form."
+      },
+      "tools": [
+        {
+          "name": "docuware_list_file_cabinets",
+          "type": "read",
+          "title": "List DocuWare file cabinets",
+          "description": "List the file cabinets and document trays accessible to the connected DocuWare user."
+        },
+        {
+          "name": "docuware_list_documents",
+          "type": "read",
+          "title": "List documents in a DocuWare cabinet",
+          "description": "List a page of documents from a file cabinet. Use Fields to limit returned index data and Count to cap the result size."
+        },
+        {
+          "name": "docuware_index_field_distribution_report",
+          "type": "read",
+          "title": "Summarize a DocuWare index field",
+          "description": "Count values for one index field across the first current page of up to 100 documents in a cabinet. This is a bounded one-page snapshot, not a full-cabinet export; complete is true only when DocuWare reports no more results and the reported count does not exceed the documents read. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "docuware_get_document",
+          "type": "read",
+          "title": "Get a DocuWare document record",
+          "description": "Get the document metadata and index fields for one document. This does not download the document's file contents."
+        },
+        {
+          "name": "docuware_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "docuware_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the DocuWare tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "docuware_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for DocuWare (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "docuware_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid DocuWare subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run docuware_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List my DocuWare file cabinets",
+        "Show documents in my contracts cabinet",
+        "Get the index fields for document 123"
+      ]
+    },
+    {
+      "slug": "iyzico",
+      "name": "iyzico",
+      "category": "payments",
+      "description": "Read payment and refund results, and check card BIN information in iyzico.",
+      "endpoint": "https://iyzico.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "iyzico API Key"
+          },
+          {
+            "label": "iyzico Secret Key"
+          },
+          {
+            "label": "Existing payment ID for access check"
+          },
+          {
+            "label": "Environment"
+          }
+        ],
+        "hint": "Find your API Key and Secret Key in the iyzico Control Panel under Settings → Merchant Settings → API Keys. Choose the same environment as those credentials. Provide a payment ID that exists in that account to verify access. The connector uses credentials only for requests to your iyzico account."
+      },
+      "tools": [
+        {
+          "name": "iyzico_get_payment",
+          "type": "read",
+          "title": "Get payment details",
+          "description": "Retrieve the details and current result of one payment in your iyzico merchant account. Uses POST /payment/detail as a read-only query."
+        },
+        {
+          "name": "iyzico_get_reporting_detail",
+          "type": "read",
+          "title": "Get transaction reporting detail",
+          "description": "Retrieve the latest payment status, refund result, and fraud status for one transaction. Provide a payment ID or payment conversation ID. Reporting history is available for up to two years. Uses GET /v2/reporting/payment/details."
+        },
+        {
+          "name": "iyzico_check_bin",
+          "type": "read",
+          "title": "Check card BIN information",
+          "description": "Look up card type, association, bank, and card family from an 8-digit card BIN. Pass only the BIN, never a full card number. Uses POST /payment/bin/check."
+        },
+        {
+          "name": "iyzico_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "iyzico_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the iyzico tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "iyzico_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for iyzico (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "iyzico_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid iyzico subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run iyzico_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show me the latest status and details for payment 12345678.",
+        "Check the refund and fraud status for conversation order-1042.",
+        "Which card network and issuing bank match BIN 53580500?"
+      ]
+    },
+    {
+      "slug": "46elks",
+      "name": "46elks",
+      "category": "communications",
+      "description": "Read SMS and call records, report SMS activity, and send one SMS in 46elks.",
+      "endpoint": "https://46elks.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "46elks API username"
+          },
+          {
+            "label": "46elks API password"
+          }
+        ],
+        "hint": "Use the API credentials created for integrations, not your 46elks website login password. They are sent to the 46elks API on your behalf and are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "46elks_get_account",
+          "type": "read",
+          "title": "Get account details",
+          "description": "Get the authenticated 46elks account's basic details, balance, and currency. GET /me."
+        },
+        {
+          "name": "46elks_list_numbers",
+          "type": "read",
+          "title": "List phone numbers",
+          "description": "List up to 100 virtual phone numbers allocated to this 46elks account, including active and inactive numbers. Use the returned `next` timestamp as older_than to fetch the next page. GET /numbers."
+        },
+        {
+          "name": "46elks_list_sms",
+          "type": "read",
+          "title": "List SMS history",
+          "description": "List up to the requested number of SMS messages, optionally bounded by vendor start/end timestamps. Each result can include message text and phone numbers. Pass the exact `next` cursor as older_than to fetch another page. GET /SMS."
+        },
+        {
+          "name": "46elks_get_sms",
+          "type": "read",
+          "title": "Get an SMS",
+          "description": "Get one SMS record, including its body, status, and delivery fields when available. GET /SMS/{id}."
+        },
+        {
+          "name": "46elks_list_calls",
+          "type": "read",
+          "title": "List call history",
+          "description": "List up to the requested number of calls with state, direction, duration, and cost when available. Pass the exact `next` cursor as older_than to fetch another page. GET /Calls."
+        },
+        {
+          "name": "46elks_get_call",
+          "type": "read",
+          "title": "Get a call",
+          "description": "Get details for one call, including state, duration, legs, and cost when available. GET /Calls/{id}."
+        },
+        {
+          "name": "46elks_send_sms",
+          "type": "write",
+          "title": "Send one SMS",
+          "description": "Send an SMS to exactly one recipient through 46elks. A real send incurs vendor charges and cannot be recalled; dry_run defaults to true for a cost/parameter check. Do not use for bulk messaging. The vendor queues traffic above 100 SMS/minute. POST /SMS."
+        },
+        {
+          "name": "46elks_sms_activity_report",
+          "type": "read",
+          "title": "SMS activity report",
+          "description": "Summarize SMS history by UTC day, direction, or status for a UTC date range up to 366 days. The endpoint returns at most 100 SMS per page; the report follows `next` for up to 20 pages and sets complete=false if pagination cannot finish. `complete` means all available pages were read; 46elks retention settings can remove older data (90 days by default), so requested periods may be only partially covered. Counts rows only and includes failure and in-flight counts; no message bodies or phone numbers are included. Uses GET /SMS. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "46elks_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "46elks_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the 46elks tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "46elks_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for 46elks (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "46elks_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid 46elks subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run 46elks_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List my latest SMS messages",
+        "Show the SMS activity report for last month",
+        "Check which phone numbers are on my 46elks account",
+        "Send a test SMS to one number"
+      ]
     }
   ]
 }
