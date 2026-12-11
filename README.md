@@ -1996,6 +1996,12 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Fennoa](servers/fennoa/) | accounting | 11 | API token | [servers/fennoa/](servers/fennoa/) |
 | [n11](servers/n11-marketplace/) | commerce | 8 | API token | [servers/n11-marketplace/](servers/n11-marketplace/) |
 | [Informer](servers/informer/) | accounting | 16 | API token | [servers/informer/](servers/informer/) |
+| [Klarna](servers/klarna/) | payments | 8 | API token | [servers/klarna/](servers/klarna/) |
+| [Payday](servers/payday-is/) | accounting | 10 | API token | [servers/payday-is/](servers/payday-is/) |
+| [Alma](servers/alma-pay/) | payments | 7 | API token | [servers/alma-pay/](servers/alma-pay/) |
+| [sipgate](servers/sipgate/) | communications | 9 | API token | [servers/sipgate/](servers/sipgate/) |
+| [fiskaly](servers/fiskaly/) | tax | 10 | API token | [servers/fiskaly/](servers/fiskaly/) |
+| [Fature.al](servers/fature-al/) | accounting | 10 | API token | [servers/fature-al/](servers/fature-al/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
