@@ -328582,6 +328582,253 @@
         "Get our balance by account key",
         "Search invoices for this customer"
       ]
+    },
+    {
+      "slug": "furgonetka",
+      "name": "Furgonetka",
+      "category": "shipping",
+      "description": "Check carriers, packages and tracking, price and validate shipments, and save drafts in Furgonetka.",
+      "endpoint": "https://furgonetka.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "upstream",
+        "fields": [],
+        "hint": "Register a Furgonetka OAuth application for UsefulAPI and set its redirect URI to exactly https://furgonetka.usefulapi.io/callback. Furgonetka's authorization-code flow requires that URI to match the registered value. Provide the client ID and secret during launch. Furgonetka access tokens last 30 days; this connector does not retain the rotating vendor refresh token, so reconnect when the access expires. You can revoke access in your Furgonetka authorized applications."
+      },
+      "tools": [
+        {
+          "name": "furgonetka_list_carriers",
+          "type": "read",
+          "title": "List configured carriers",
+          "description": "List carriers configured on the connected Furgonetka account, including service id, owner and service name. GET /account/services."
+        },
+        {
+          "name": "furgonetka_list_packages",
+          "type": "read",
+          "title": "List packages",
+          "description": "List packages from the connected account. Use last_package_id from the prior page to continue; the API returns records with smaller ids. GET /packages."
+        },
+        {
+          "name": "furgonetka_get_package",
+          "type": "read",
+          "title": "Get package details",
+          "description": "Get details for one package by its id or tracking number. GET /packages/{package_id}."
+        },
+        {
+          "name": "furgonetka_get_tracking",
+          "type": "read",
+          "title": "Get package tracking",
+          "description": "Get the tracking event history using a Furgonetka package id (not the carrier's tracking number). GET /packages/{package_id}/tracking."
+        },
+        {
+          "name": "furgonetka_list_allowed_countries",
+          "type": "read",
+          "title": "List allowed countries",
+          "description": "List countries supported for shipment origin and delivery. GET /configuration/allowed-countries."
+        },
+        {
+          "name": "furgonetka_validate_package",
+          "type": "read",
+          "title": "Validate a package draft",
+          "description": "Validate a shipment payload before saving it. This endpoint checks fields and creates no package. POST /packages/validate."
+        },
+        {
+          "name": "furgonetka_calculate_price",
+          "type": "read",
+          "title": "Calculate shipment prices",
+          "description": "Calculate prices for selected carriers using a shipment payload. This is a quote only and creates no package. POST /packages/calculate-price expects {package, services}; services selects carrier types or configured service ids."
+        },
+        {
+          "name": "furgonetka_create_package",
+          "type": "write",
+          "title": "Save package draft",
+          "description": "Create one shipment in the connected account's 'waiting to send' basket. This saves a draft only; it does not order shipment or dispatch a courier. Confirm the returned package id and details in Furgonetka before ordering. POST /packages."
+        },
+        {
+          "name": "furgonetka_shipping_activity_report",
+          "type": "read",
+          "title": "Shipping activity report",
+          "description": "Compute package counts by carrier and status over a date range. Reads up to 20 pages of 100 packages from GET /packages (list_type=sent), grouped from the returned package service/state fields. `complete=false` means the page cap or a non-advancing cursor left records unscanned. No money or delivery estimates are inferred. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "furgonetka_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "furgonetka_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Furgonetka tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "furgonetka_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Furgonetka (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "furgonetka_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Furgonetka subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run furgonetka_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which carriers are configured for my Furgonetka account?",
+        "Show me packages waiting to be sent.",
+        "Track package 1234567890.",
+        "Estimate the price for this shipment before creating it."
+      ]
+    },
+    {
+      "slug": "sportsengine",
+      "name": "SportsEngine",
+      "category": "sports",
+      "description": "Read teams, rosters, events and registrations, and update event details or scores in SportsEngine.",
+      "endpoint": "https://sportsengine.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "upstream",
+        "fields": [
+          {
+            "label": "SportsEngine Client ID"
+          },
+          {
+            "label": "SportsEngine Client Secret"
+          }
+        ],
+        "hint": "This server reads organizations, teams, events and registrations, and can change an event's details or score when you ask it to. Organization admins can revoke access any time in SportsEngine.",
+        "customerClient": true,
+        "appHint": "An organization admin gets the Client ID and Client Secret from **API Settings** in the SportsEngine account (request them there if none exist) and adds **https://sportsengine.usefulapi.io/callback** there as a redirect URI. The secret is stored encrypted and is used only to sign you in and refresh your SportsEngine access."
+      },
+      "tools": [
+        {
+          "name": "sportsengine_list_organizations",
+          "type": "read",
+          "title": "List SportsEngine organizations",
+          "description": "List the organizations this connection can access, with their IDs, names and sports. Start here: most other tools need an organization ID."
+        },
+        {
+          "name": "sportsengine_get_organization",
+          "type": "read",
+          "title": "Get a SportsEngine organization",
+          "description": "Get one organization by ID: its acronym, name and sports."
+        },
+        {
+          "name": "sportsengine_list_teams",
+          "type": "read",
+          "title": "List teams of an organization",
+          "description": "List the teams of an organization with their sport, status, roster status and program (season and division names)."
+        },
+        {
+          "name": "sportsengine_get_team",
+          "type": "read",
+          "title": "Get a team with its roster",
+          "description": "Get one team by its SportsEngine team ID (a UUID), with the players and staff on its official roster. Roster lists are not paginated."
+        },
+        {
+          "name": "sportsengine_list_events",
+          "type": "read",
+          "title": "List events of an organization",
+          "description": "List the events (games, practices, meetings) of an organization with their time, location, status and team scores."
+        },
+        {
+          "name": "sportsengine_list_registrations",
+          "type": "read",
+          "title": "List registrations of an organization",
+          "description": "List the sign-up registrations of an organization: name, status, open and close dates, results count and the sign-up URL."
+        },
+        {
+          "name": "sportsengine_get_registration",
+          "type": "read",
+          "title": "Get a registration",
+          "description": "Get one registration by its SportsEngine ID: name, status, open and close dates, monetary flag, results count and sign-up URL."
+        },
+        {
+          "name": "sportsengine_update_event",
+          "type": "write",
+          "title": "Update an event",
+          "description": "Change the name, description, start or end time of one event. Only the given fields change. Times are UTC, like 2026-09-12T18:00:00.000Z."
+        },
+        {
+          "name": "sportsengine_update_event_score",
+          "type": "write",
+          "title": "Update an event score",
+          "description": "Set the score of one game event. Only game events that have two teams assigned can be scored."
+        },
+        {
+          "name": "sportsengine_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "sportsengine_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the SportsEngine tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "sportsengine_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for SportsEngine (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "sportsengine_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid SportsEngine subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run sportsengine_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which SportsEngine organizations can this connection see?",
+        "What games are scheduled for my organization next week?",
+        "Show the roster and rostering status of our 12U team.",
+        "Set the score of tonight's game to 3-1."
+      ]
     }
   ]
 }
