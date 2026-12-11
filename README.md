@@ -2002,6 +2002,13 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [sipgate](servers/sipgate/) | communications | 9 | API token | [servers/sipgate/](servers/sipgate/) |
 | [fiskaly](servers/fiskaly/) | tax | 10 | API token | [servers/fiskaly/](servers/fiskaly/) |
 | [Fature.al](servers/fature-al/) | accounting | 10 | API token | [servers/fature-al/](servers/fature-al/) |
+| [MONEI](servers/monei/) | payments | 11 | API token | [servers/monei/](servers/monei/) |
+| [ifthenpay](servers/ifthenpay/) | payments | 6 | API token | [servers/ifthenpay/](servers/ifthenpay/) |
+| [Checkbox Ukraine](servers/checkbox-ua/) | accounting | 10 | API token | [servers/checkbox-ua/](servers/checkbox-ua/) |
+| [B2Brouter](servers/b2brouter/) | accounting | 16 | API token | [servers/b2brouter/](servers/b2brouter/) |
+| [PayPlug](servers/payplug/) | payments | 9 | API token | [servers/payplug/](servers/payplug/) |
+| [Scrive](servers/scrive/) | esignature | 8 | API token | [servers/scrive/](servers/scrive/) |
+| [Easypay](servers/easypay-pt/) | payments | 7 | API token | [servers/easypay-pt/](servers/easypay-pt/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

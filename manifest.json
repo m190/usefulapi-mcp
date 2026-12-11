@@ -324220,6 +324220,737 @@
         "Summarize sales from the first quarter by day and VAT rate.",
         "Find the product with this name in my catalog."
       ]
+    },
+    {
+      "slug": "monei",
+      "name": "MONEI",
+      "category": "payments",
+      "description": "Read products, prices, customers, and payment status in MONEI.",
+      "endpoint": "https://monei.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "MONEI API key"
+          }
+        ],
+        "hint": "Find or create a key in MONEI Dashboard → Settings → API Access. The connection check requires products:read; add the read permissions for any other resources you want to use. The key is stored privately and used only to call MONEI on your behalf."
+      },
+      "tools": [
+        {
+          "name": "monei_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List MONEI products, newest first. If the response has nextCursor, pass it as cursor for the next page; the last page may still have a cursor and the following call can return no items. If the result is shortened or cut, retry the same cursor with a smaller limit before advancing so no products are skipped. GET /products."
+        },
+        {
+          "name": "monei_get_product",
+          "type": "read",
+          "title": "Get product",
+          "description": "Get a MONEI product by ID. Prices are separate; use monei_list_prices for them. GET /products/{id}."
+        },
+        {
+          "name": "monei_list_prices",
+          "type": "read",
+          "title": "List product prices",
+          "description": "List prices for one product, newest first. Requires the product ID. If the response has nextCursor, pass it as cursor for the next page; the last page may still have a cursor and the following call can return no items. If the result is shortened or cut, retry the same cursor with a smaller limit before advancing so no prices are skipped. GET /prices."
+        },
+        {
+          "name": "monei_get_price",
+          "type": "read",
+          "title": "Get price",
+          "description": "Get a MONEI price by ID. GET /prices/{id}."
+        },
+        {
+          "name": "monei_get_customer",
+          "type": "read",
+          "title": "Get customer",
+          "description": "Get a MONEI customer by ID, including contact details and billing/shipping addresses. Saved payment methods are separate. GET /customers/{id}."
+        },
+        {
+          "name": "monei_get_payment",
+          "type": "read",
+          "title": "Get payment",
+          "description": "Get a payment by ID, including its current status, amount, customer details, timestamps, and refund summary fields. Read-only; this does not create, capture, cancel, or refund a payment. GET /payments/{id}."
+        },
+        {
+          "name": "monei_get_allowed_payment_methods",
+          "type": "read",
+          "title": "Get allowed payment methods",
+          "description": "List payment methods available to this account, optionally filtered by transaction details. Country is not inferred; pass country_code when needed. GET /allowed-payment-methods."
+        },
+        {
+          "name": "monei_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "monei_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the MONEI tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "monei_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for MONEI (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "monei_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid MONEI subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run monei_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List my MONEI products and prices",
+        "Check the status and amount of payment pay_123",
+        "Show customer details for cus_123"
+      ]
+    },
+    {
+      "slug": "ifthenpay",
+      "name": "ifthenpay",
+      "category": "payments",
+      "description": "List completed payments and summarize gross amounts in ifthenpay.",
+      "endpoint": "https://ifthenpay.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "ifthenpay Backoffice Key"
+          }
+        ],
+        "hint": "Find the Backoffice Key in your ifthenpay merchant onboarding documents. The key is used only to read payment records from your account; it is not shown to other users."
+      },
+      "tools": [
+        {
+          "name": "ifthenpay_list_payments",
+          "type": "read",
+          "title": "List ifthenpay payments",
+          "description": "List completed payments returned by ifthenpay, with optional date and payment filters. The vendor documents up to 1,000 recent rows for an unfiltered request; pagination is not documented. API: GET /ifmbws/ifmbws.asmx/getPaymentsJsonV2. This reads payment records only."
+        },
+        {
+          "name": "ifthenpay_payments_summary",
+          "type": "read",
+          "title": "Summarize ifthenpay payments",
+          "description": "Summarize completed ifthenpay payments in one currency (EUR), grouped by day or month, for up to 366 calendar dates inclusive (to may be at most 365 days after from). Totals use gross Valor in euro cents; fees and net settlement values are not included. Returns up to limit groups (default 100, maximum 500); rows_left_out counts omitted groups. Paid plans see every row returned up to that limit; Free receives the runtime's five-row preview. The API documents up to 1,000 recent rows for an unfiltered request and no pagination; complete is false if 1,000 rows are returned or any records cannot be included. Rows are sorted by largest amount first. API: GET /ifmbws/ifmbws.asmx/getPaymentsJsonV2. No payment or refund actions are performed. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "ifthenpay_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "ifthenpay_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the ifthenpay tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "ifthenpay_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for ifthenpay (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "ifthenpay_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid ifthenpay subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run ifthenpay_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List my completed ifthenpay payments",
+        "Summarize completed payment volume by month"
+      ]
+    },
+    {
+      "slug": "checkbox-ua",
+      "name": "Checkbox Ukraine",
+      "category": "accounting",
+      "description": "Read cashier shifts, fiscal receipts, and reports in Checkbox Ukraine.",
+      "endpoint": "https://checkbox-ua.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Cash-register license key"
+          },
+          {
+            "label": "Cashier PIN code"
+          }
+        ],
+        "hint": "Use a cashier PIN code and the cash-register license key from your Checkbox account. The customer account must authorize UsefulAPI as an integration or representative. Checkbox allows at most three active tokens per cashier; when that limit is reached, a new connection can replace the oldest token and disrupt another integration. Do not use production credentials for testing."
+      },
+      "tools": [
+        {
+          "name": "checkboxua_get_cashier_profile",
+          "type": "read",
+          "title": "Get cashier profile",
+          "description": "Return the currently authenticated cashier profile. Checkbox API: GET /api/v1/cashier/me."
+        },
+        {
+          "name": "checkboxua_get_current_shift",
+          "type": "read",
+          "title": "Get current shift",
+          "description": "Return the authenticated cashier's active shift and cash register, if any. Checkbox API: GET /api/v1/cashier/shift."
+        },
+        {
+          "name": "checkboxua_list_cash_registers",
+          "type": "read",
+          "title": "List cash registers",
+          "description": "List the customer's cash registers, optionally filtered by use status or fiscal number. Checkbox API: GET /api/v1/cash-registers."
+        },
+        {
+          "name": "checkboxua_list_shifts",
+          "type": "read",
+          "title": "List shifts",
+          "description": "List cashier shifts, optionally filtered by status and a date range. Checkbox API: GET /api/v1/shifts."
+        },
+        {
+          "name": "checkboxua_list_receipts",
+          "type": "read",
+          "title": "List fiscal receipts",
+          "description": "List fiscal receipts visible to this cashier. Use fiscal_code or serial to filter (they cannot be combined). Without an active shift, the Checkbox API may return receipts across the organization. Checkbox API: GET /api/v1/receipts."
+        },
+        {
+          "name": "checkboxua_list_reports",
+          "type": "read",
+          "title": "List fiscal reports",
+          "description": "List Checkbox X and Z reports, optionally filtered by date, shift, serial, or report type. If you omit both date and shift filters, Checkbox defaults to the current shift. This calls the vendor's report endpoint without recomputing totals. Checkbox API: GET /api/v1/reports."
+        },
+        {
+          "name": "checkboxua_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "checkboxua_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Checkbox Ukraine tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "checkboxua_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Checkbox Ukraine (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "checkboxua_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Checkbox Ukraine subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run checkboxua_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show me the current cashier and shift status.",
+        "List recent fiscal receipts available to my cashier.",
+        "Show the Z reports from this week."
+      ]
+    },
+    {
+      "slug": "b2brouter",
+      "name": "B2Brouter",
+      "category": "accounting",
+      "description": "Read invoices, payments, tax reports, and company records in B2Brouter.",
+      "endpoint": "https://b2brouter.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "API environment"
+          },
+          {
+            "label": "B2Brouter API key"
+          }
+        ],
+        "hint": "Create a key in B2Brouter → Developers → API Keys. The key must have read access to Accounts for connection validation, plus read access to the sections you use (including Directory for company lookups). Choose the matching environment. Sandbox keys start with test_. This connector supports API version 2025-10-13 and later; version 2025-01-01 uses different routes. The key is used only for B2Brouter API calls on your behalf."
+      },
+      "tools": [
+        {
+          "name": "b2brouter_list_accounts",
+          "type": "read",
+          "title": "List accounts",
+          "description": "List the B2Brouter accounts in the API key's group. Start here to discover account IDs. GET /accounts."
+        },
+        {
+          "name": "b2brouter_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Get one account by its ID or identifier. GET /accounts/{account}."
+        },
+        {
+          "name": "b2brouter_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List issued or received invoices with vendor-side date, due-date, ACK, number, and status filters. GET /accounts/{account}/invoices. Use the vendor API's offset and limit to page results."
+        },
+        {
+          "name": "b2brouter_get_invoice",
+          "type": "read",
+          "title": "Get invoice",
+          "description": "Get one invoice by ID. GET /invoices/{id}."
+        },
+        {
+          "name": "b2brouter_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List clients and providers in an account. GET /accounts/{account}/contacts."
+        },
+        {
+          "name": "b2brouter_get_contact",
+          "type": "read",
+          "title": "Get contact",
+          "description": "Get one client or provider by ID. GET /contacts/{id}."
+        },
+        {
+          "name": "b2brouter_list_payments",
+          "type": "read",
+          "title": "List payments",
+          "description": "List payment records for an account, optionally for one invoice. GET /accounts/{account}/payments."
+        },
+        {
+          "name": "b2brouter_get_payment",
+          "type": "read",
+          "title": "Get payment",
+          "description": "Get one payment by ID. GET /payments/{id}."
+        },
+        {
+          "name": "b2brouter_list_tax_reports",
+          "type": "read",
+          "title": "List tax reports",
+          "description": "List tax authority reports for an account. GET /accounts/{account}/tax_reports."
+        },
+        {
+          "name": "b2brouter_get_tax_report",
+          "type": "read",
+          "title": "Get tax report",
+          "description": "Get one tax report by ID. GET /tax_reports/{id}."
+        },
+        {
+          "name": "b2brouter_lookup_directory",
+          "type": "read",
+          "title": "Look up company",
+          "description": "Look up a company in B2Brouter's public business directory by country, identifier scheme, and company identifier. GET /directory/{country}/{scheme}/{id}. The lookup is asynchronous: the first call may return pending with a polling URL; call again with the same identifiers until it resolves."
+        },
+        {
+          "name": "b2brouter_invoice_activity_report",
+          "type": "read",
+          "title": "Invoice activity report",
+          "description": "Compute invoice counts and total amounts by month or state for a date range of up to 366 days. Reads all pages, up to 20 pages of 500; complete=false means the cap prevented a full result. Reports one currency at a time; rows_left_out reflects the output limit. Uses GET /accounts/{account}/invoices. A missing amount is omitted from sums and counted in left_out. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "b2brouter_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "b2brouter_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the B2Brouter tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "b2brouter_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for B2Brouter (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "b2brouter_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid B2Brouter subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run b2brouter_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List invoices due this month.",
+        "Show invoice activity by month for this year.",
+        "Which tax reports have been sent for account 123?"
+      ]
+    },
+    {
+      "slug": "payplug",
+      "name": "PayPlug",
+      "category": "payments",
+      "description": "Read API-created payments, refunds, and accounting reports in PayPlug.",
+      "endpoint": "https://payplug.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "PayPlug API key"
+          }
+        ],
+        "hint": "Create an API key in PayPlug Portal → **My account → API keys**. Use the current API key format; legacy sk_live_/sk_test_ secret keys are obsolete. Your key is used only to call PayPlug on your behalf and derive a private account ID."
+      },
+      "tools": [
+        {
+          "name": "payplug_list_payments",
+          "type": "read",
+          "title": "List API payments",
+          "description": "List payments created through PayPlug's API, with pagination. This endpoint does not include payments created through the PayPlug portal. Amounts are in the currency's minor unit (for EUR, cents). Read-only: GET /v1/payments."
+        },
+        {
+          "name": "payplug_get_payment",
+          "type": "read",
+          "title": "Get a payment",
+          "description": "Retrieve one payment by ID, including payment status, amount, billing and shipping details, and card brand/last four digits where available. Amounts are in minor units. Read-only: GET /v1/payments/{payment_id}."
+        },
+        {
+          "name": "payplug_list_refunds",
+          "type": "read",
+          "title": "List payment refunds",
+          "description": "List refunds for one payment, with pagination. This only reads existing refunds; it does not create a refund. Amounts are in minor units. Read-only: GET /v1/payments/{payment_id}/refunds."
+        },
+        {
+          "name": "payplug_get_refund",
+          "type": "read",
+          "title": "Get a refund",
+          "description": "Retrieve one refund by its ID under a payment. This only reads an existing refund; it does not create one. Amounts are in minor units. Read-only: GET /v1/payments/{payment_id}/refunds/{refund_id}."
+        },
+        {
+          "name": "payplug_get_accounting_report",
+          "type": "read",
+          "title": "Get an accounting report",
+          "description": "Retrieve an existing accounting report by ID, including file_available_until and temporary_url when available. This tool does not generate reports. Read-only: GET /v1/accounting_reports/{accounting_report_id}."
+        },
+        {
+          "name": "payplug_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "payplug_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the PayPlug tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "payplug_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for PayPlug (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "payplug_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid PayPlug subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run payplug_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List recent API-created payments in PayPlug.",
+        "Show me the status and amount of this PayPlug payment.",
+        "List the refunds for this payment.",
+        "Retrieve an existing PayPlug accounting report."
+      ]
+    },
+    {
+      "slug": "scrive",
+      "name": "Scrive",
+      "category": "esignature",
+      "description": "Read document metadata and history, and summarize document statuses in Scrive.",
+      "endpoint": "https://scrive.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Scrive consumer key"
+          },
+          {
+            "label": "Scrive consumer secret"
+          },
+          {
+            "label": "Scrive access token"
+          },
+          {
+            "label": "Scrive access secret"
+          }
+        ],
+        "hint": "In Scrive, open **Settings → Integrations** and create or view OAuth 1.0 credentials. Enter the consumer key and secret and the access token and secret. If you use an OAuth client, grant only **DOC_CHECK** if available. Scrive personal API credentials inherit your user privileges and are equivalent to a password; handle them carefully. Do not enter your Scrive password. Scrive's API terms require a human in the loop for MCP integrations; review document details before relying on any AI-generated summary or taking action in Scrive. These credentials are used only to call Scrive on your behalf."
+      },
+      "tools": [
+        {
+          "name": "scrive_list_documents",
+          "type": "read",
+          "title": "List Scrive documents",
+          "description": "List Scrive document metadata using the documented filters and sorting. Without a status filter, explicitly requests all statuses, including `awaiting_start` (which Scrive otherwise omits). Set `is_template` to true to list templates, or filter by status, modified date, or text. This endpoint can return full metadata; use only when you need it and avoid frequent broad polling. GET /api/v2/documents/list. Uses DOC_CHECK."
+        },
+        {
+          "name": "scrive_get_document",
+          "type": "read",
+          "title": "Get a Scrive document",
+          "description": "Get the JSON metadata for one Scrive document by its document ID. GET /api/v2/documents/{document_id}/get. Uses DOC_CHECK."
+        },
+        {
+          "name": "scrive_get_document_history",
+          "type": "read",
+          "title": "Get Scrive document history",
+          "description": "Read the reverse-chronological history for a document. GET /api/v2/documents/{document_id}/history. Uses DOC_CHECK."
+        },
+        {
+          "name": "scrive_document_status_report",
+          "type": "read",
+          "title": "Report on document status",
+          "description": "Compute a status and month breakdown of documents modified in a date range (up to 366 days). Reads at most 2,000 records in 20 pages. `complete` is true only for a single-page result; multi-page reads report `pagination_exhausted` and remain marked incomplete because offset paging is not a point-in-time snapshot. Uses GET /api/v2/documents/list with the documented mtime filter. Do not poll this report repeatedly; Scrive recommends callbacks for recurring change tracking. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "scrive_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "scrive_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Scrive tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "scrive_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Scrive (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "scrive_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Scrive subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run scrive_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show me the pending Scrive documents modified this week.",
+        "Summarize document statuses for the last 30 days by month.",
+        "Show the history for Scrive document 123456789."
+      ]
+    },
+    {
+      "slug": "easypay-pt",
+      "name": "Easypay",
+      "category": "payments",
+      "description": "Read single payments and ledger report entries in Easypay.",
+      "endpoint": "https://easypay-pt.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Easypay Account ID"
+          },
+          {
+            "label": "Easypay API Key"
+          },
+          {
+            "label": "Environment"
+          }
+        ],
+        "hint": "Create or find API credentials in the Easypay Backoffice. Choose the same environment as those credentials. This server uses them only for read-only payment and ledger requests."
+      },
+      "tools": [
+        {
+          "name": "easypaypt_list_single_payments",
+          "type": "read",
+          "title": "List single payments",
+          "description": "List Easypay single payment records with optional filters. This is read-only and does not create, capture, cancel, or refund payments. Sensitive card-detail URLs, IBANs, and SDD mandate objects are omitted. If a response is too large, no rows are returned. Retry page 1 with a smaller records_per_page because changing that value changes the page offset; with the same page size, you can narrow filters and retry the same page. GET /single."
+        },
+        {
+          "name": "easypaypt_get_single_payment",
+          "type": "read",
+          "title": "Get single payment",
+          "description": "Get one single payment by its UUID, including status and transaction details. Read-only. Sensitive card-detail URLs, IBANs, and SDD mandate objects are omitted. If the result is too large, it returns an error without partial fields; this endpoint has no page-size or field filter. GET /single/{id}."
+        },
+        {
+          "name": "easypaypt_get_ledger_report",
+          "type": "read",
+          "title": "Get ledger report page",
+          "description": "Read one page of Easypay ledger entries for reconciliation. This calls the vendor's report endpoint as-is; it does not calculate totals or export all pages. The API accepts up to 100 rows and date ranges of at most 30 days. Sensitive bank identifiers are omitted. If a response is too large, no rows are returned; retry the same cursor with a smaller limit. Stop when metadata.next_cursor is absent, null, or empty. GET /report/ledger."
+        },
+        {
+          "name": "easypaypt_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "easypaypt_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Easypay tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "easypaypt_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Easypay (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "easypaypt_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Easypay subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run easypaypt_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List my recent Easypay payments",
+        "Show the status of an Easypay payment",
+        "Read ledger entries for a date range"
+      ]
     }
   ]
 }
