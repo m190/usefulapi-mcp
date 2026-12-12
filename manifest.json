@@ -329913,6 +329913,319 @@
         "Block the Harbor flat from 20 to 23 December and set a 3-night minimum stay for January.",
         "Create a cleaning task for the Harbor flat on Friday at 10:00 and assign it to Maria."
       ]
+    },
+    {
+      "slug": "gopay",
+      "name": "GoPay",
+      "category": "payments",
+      "description": "Read payments, refunds, payment methods and clearings in GoPay.",
+      "endpoint": "https://gopay.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "GoID (shop id, digits)"
+          },
+          {
+            "label": "Client ID"
+          },
+          {
+            "label": "Client secret"
+          },
+          {
+            "label": "Environment"
+          }
+        ],
+        "hint": "Use the API credentials GoPay issued for your shop. The secret is used only to get short-lived access tokens and is never shown to anyone. This server offers read-only tools: it cannot create, refund or cancel payments."
+      },
+      "tools": [
+        {
+          "name": "gopay_get_payment",
+          "type": "read",
+          "title": "Get a payment",
+          "description": "Get one payment by id: state (for example PAID), amount, currency, order number, payment instrument, payer details and recurrence. Read only. GoPay API: GET /api/payments/payment/{id}."
+        },
+        {
+          "name": "gopay_list_payment_refunds",
+          "type": "read",
+          "title": "List refunds of a payment",
+          "description": "List the refund requests of one payment with their state, amount, currency and dates. Read only. GoPay API: GET /api/payments/payment/{id}/refunds."
+        },
+        {
+          "name": "gopay_list_payment_methods",
+          "type": "read",
+          "title": "List payment methods",
+          "description": "List the payment methods enabled for your GoID in one currency, with their names and logos. Read only. GoPay API: GET /api/eshops/eshop/{goid}/payment-instruments/{currency}."
+        },
+        {
+          "name": "gopay_list_clearings",
+          "type": "read",
+          "title": "List clearings (settlements)",
+          "description": "List the clearings (settlements) of one seller account, including scheduled ones, optionally within a date range. Read only. GoPay API: GET /api/accounts/account/{accountId}/clearings."
+        },
+        {
+          "name": "gopay_get_clearing",
+          "type": "read",
+          "title": "Get a clearing (settlement)",
+          "description": "Get one clearing (settlement) by id: period covered, currency, amounts, and the dates it was performed, sent and cleared. Read only. GoPay API: GET /api/clearings/clearing/{id}."
+        },
+        {
+          "name": "gopay_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "gopay_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the GoPay tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "gopay_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for GoPay (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "gopay_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid GoPay subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run gopay_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Is payment 3123456789 paid, and for what amount?",
+        "Which refunds were requested for payment 3123456789, and what state are they in?",
+        "Which payment methods are enabled for my shop in CZK?",
+        "List the clearings paid out to my account in April 2026."
+      ]
+    },
+    {
+      "slug": "tpay",
+      "name": "Tpay",
+      "category": "payments",
+      "description": "Read transactions and refunds, list payment channels, summarize totals in Tpay.",
+      "endpoint": "https://tpay.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Tpay Open API client ID"
+          },
+          {
+            "label": "Tpay Open API client secret"
+          },
+          {
+            "label": "Environment"
+          }
+        ],
+        "hint": "Create credentials in Merchant Panel → Integration → API → Open API Keys. Choose production or sandbox; credentials are separate for each environment. Use a dedicated API key with read-only scope when available. UsefulAPI uses these credentials only to make the read-only Tpay API calls you request."
+      },
+      "tools": [
+        {
+          "name": "tpay_list_transactions",
+          "type": "read",
+          "title": "List Tpay transactions",
+          "description": "List transactions with optional status, date, and pagination filters. Tpay API: GET /transactions."
+        },
+        {
+          "name": "tpay_get_transaction",
+          "type": "read",
+          "title": "Get a Tpay transaction",
+          "description": "Get transaction details by transaction ID. Tpay API: GET /transactions/{transactionId}."
+        },
+        {
+          "name": "tpay_list_transaction_refunds",
+          "type": "read",
+          "title": "List refunds for a transaction",
+          "description": "List refunds associated with one transaction. Tpay API: GET /transactions/{transactionId}/refunds."
+        },
+        {
+          "name": "tpay_list_refunds",
+          "type": "read",
+          "title": "List Tpay refunds",
+          "description": "List refunds with optional payer email, title, context, token, date, and pagination filters. Without context or a card token, Tpay defaults to transactional refunds only; set context=card to list card refunds. Supplying a card token defaults context to card. Tpay API: GET /refunds."
+        },
+        {
+          "name": "tpay_get_refund",
+          "type": "read",
+          "title": "Get a Tpay refund",
+          "description": "Get refund details by refund ID. Tpay API: GET /refunds/{refundId}."
+        },
+        {
+          "name": "tpay_list_payment_channels",
+          "type": "read",
+          "title": "List available Tpay payment channels",
+          "description": "List only payment channels Tpay marks as available for this account. Tpay API: GET /transactions/channels."
+        },
+        {
+          "name": "tpay_transaction_report",
+          "type": "read",
+          "title": "Summarize Tpay transactions",
+          "description": "Sum transaction requested amounts across all returned statuses, including pending and refunded transactions; this is not settled net revenue. Includes transaction counts for a date range (up to 366 days), grouped by day, month, status, or currency. Each row is kept separate by currency; status labels appear when grouped by status. Reads up to 20 pages of up to 100 transactions and reports incomplete when records remain unread. Amounts use the currency's ISO minor-unit scale, returned with its exponent. Tpay API: GET /transactions. No payment or refund actions are performed. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "tpay_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "tpay_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Tpay tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "tpay_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Tpay (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "tpay_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Tpay subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run tpay_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List my recent Tpay transactions",
+        "Show the refunds for this transaction",
+        "Summarize transaction totals by month and currency"
+      ]
+    },
+    {
+      "slug": "paycomet",
+      "name": "PAYCOMET",
+      "category": "payments",
+      "description": "Read payment methods and operations, and summarize payment activity in PAYCOMET.",
+      "endpoint": "https://paycomet.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "PAYCOMET API key (Query permission)"
+          },
+          {
+            "label": "Terminal number"
+          }
+        ],
+        "hint": "Create a key in PAYCOMET Customer Area → Configuration → Developers → API Keys, with Query permission for the terminal. The key is used only for read-only API requests. PAYCOMET's merchant terms require advance written notice identifying your technical provider and applicable provider security commitments before using this integration."
+      },
+      "tools": [
+        {
+          "name": "paycomet_list_payment_methods",
+          "type": "read",
+          "title": "List payment methods",
+          "description": "List the payment methods configured for the connected terminal. Returns identifiers and basic method details; image data is omitted. Uses PAYCOMET REST POST /v1/methods with Query permission."
+        },
+        {
+          "name": "paycomet_search_operations",
+          "type": "read",
+          "title": "Search payment operations",
+          "description": "Search read-only transaction records for the connected terminal. Date-time values use YYYYMMDDhhmmss; amount bounds use the API's integer minor units for the selected currency; results are capped at 500. The tool removes operator email and original customer IP fields. Uses PAYCOMET REST POST /v1/payments/search with Query permission."
+        },
+        {
+          "name": "paycomet_payment_activity_report",
+          "type": "read",
+          "title": "Payment activity report",
+          "description": "Summarize PAYCOMET operations by outcome over a date range of up to 366 days, including counts, gross integer minor-unit amounts, and success rate. Queries failed, successful, and pending operations separately; complete is false if any state query reaches its 10,000-row cap. Complete only means the query cap was not reached: the API provides no atomic snapshot, so operations changing state during the three requests may be omitted or counted twice (snapshot_consistent is false). Totals reflect the echoed operation-type and amount filters, and use one currency only. Rows are grouped and sorted by highest amount first; limit defaults to 100 (maximum 500), with rows_left_out counting groups beyond that limit. The hosted Free preview shows the first five rows and adds its own preview notice. This is a read-only report over PAYCOMET POST /v1/payments/search. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "paycomet_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "paycomet_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the PAYCOMET tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "paycomet_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for PAYCOMET (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "paycomet_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid PAYCOMET subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run paycomet_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show me the payment methods on my PAYCOMET terminal.",
+        "Find failed PAYCOMET authorizations from yesterday.",
+        "Summarize successful, failed, and pending PAYCOMET transactions this month."
+      ]
     }
   ]
 }
