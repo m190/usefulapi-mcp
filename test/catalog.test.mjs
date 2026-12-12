@@ -137,7 +137,7 @@ test("links inside sentences keep an underline (colour alone is not a link cue)"
 
 test("every page type has the shared top bar with the custom-integration link; the section link is marked current", () => {
   const pages = { "index.html": "", "servers/index.html": "/servers/", "servers/page/2/index.html": "/servers/", "pipedrive/index.html": "",
-    "category/crm-and-sales/index.html": "", "blog/index.html": "/blog/", "services/index.html": "/services/", "pricing/index.html": "", "privacy/index.html": "", "terms/index.html": "", "404.html": "" };
+    "category/crm-and-sales/index.html": "", "blog/index.html": "/blog/", "services/index.html": "/services/", "pricing/index.html": "", "docs/index.html": "", "privacy/index.html": "", "terms/index.html": "", "404.html": "" };
   const post = readdirSync(join(output, "blog"), { withFileTypes: true }).find((d) => d.isDirectory()).name;
   pages[`blog/${post}/index.html`] = "/blog/";
   for (const [path, current] of Object.entries(pages)) {
@@ -156,7 +156,7 @@ test("every page type has the shared top bar with the custom-integration link; t
 
 test("every page type shares one width, one footer and the same base CSS", () => {
   const post = readdirSync(join(output, "blog"), { withFileTypes: true }).find((d) => d.isDirectory()).name;
-  const pages = ["index.html", "servers/index.html", "category/crm-and-sales/index.html", "pipedrive/index.html", "blog/index.html", `blog/${post}/index.html`, "services/index.html", "pricing/index.html", "privacy/index.html", "terms/index.html", "404.html"];
+  const pages = ["index.html", "servers/index.html", "category/crm-and-sales/index.html", "pipedrive/index.html", "blog/index.html", `blog/${post}/index.html`, "services/index.html", "pricing/index.html", "docs/index.html", "privacy/index.html", "terms/index.html", "404.html"];
   for (const path of pages) {
     const html = read(path);
     const css = html.includes('href="/catalog.css?v=') ? read("catalog.css") : html.match(/<style>([\s\S]*?)<\/style>/)[1];
@@ -392,4 +392,20 @@ test("a renamed group's old /category/ page 301-redirects to the new page", () =
   assert.ok(redirects.includes("/category/documents-and-delivery/ /category/documents-and-e-signature/ 301\n"));
   assert.ok(index.groups.some((g) => g.url === "/category/documents-and-e-signature/"));
   assert.ok(!index.groups.some((g) => g.name === "Other"));
+});
+
+test("docs: page, footer link, sitemap, guessed-path redirects and llms-full.txt with absolute links", () => {
+  const html = read("docs/index.html");
+  assert.match(html, /<h1 id="usefulapi-docs">UsefulAPI docs<\/h1>/);
+  for (const h of ["Quick start", "Connect a client", "Sign-in and access", "Plans and limits", "Troubleshooting", "For AI agents and developers"]) assert.ok(html.includes(`>${h}</h2>`), h);
+  assert.ok(html.includes('<link rel="canonical" href="https://usefulapi.io/docs/">'));
+  assert.ok(read("index.html").includes('<a href="/docs/">Docs</a>'));
+  assert.ok(read("sitemap.xml").includes("<loc>https://usefulapi.io/docs/</loc>"));
+  const redirects = read("_redirects");
+  for (const p of ["/api", "/api/", "/help", "/help/", "/documentation", "/documentation/"]) assert.ok(redirects.includes(`\n${p} /docs/ 301\n`), p);
+  const full = read("llms-full.txt");
+  assert.ok(full.startsWith("# UsefulAPI docs\n"));
+  assert.ok(!/\]\(\//.test(full.split("\n---\n")[0]), "docs part of llms-full.txt has only absolute links");
+  assert.ok(full.endsWith(read("llms.txt")), "llms-full.txt ends with the whole catalog");
+  assert.ok(read("llms.txt").includes("(https://usefulapi.io/docs/)"));
 });

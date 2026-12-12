@@ -109,7 +109,7 @@ footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:
 .category-links.collapsible .category-link:nth-child(n+7){display:none}.category-links.collapsible .category-more{display:inline-flex}}`;
 const siteFooter = (lang = "en") => {
   const c = BLOG_LOCALES[lang];
-  return `<footer class="site"><p>${c.footerText}</p><nav aria-label="${c.footer}"><a href="/servers/">${c.allIntegrations}</a><a href="/services/">${c.customPlural}</a><a href="${blogIndexPath(lang)}">Blog</a><a href="/pricing/">${c.pricing}</a><a href="/privacy/">${c.privacy}</a><a href="/terms/">${c.terms}</a><a href="mailto:support@usefulapi.io">support@usefulapi.io</a></nav></footer>`;
+  return `<footer class="site"><p>${c.footerText}</p><nav aria-label="${c.footer}"><a href="/servers/">${c.allIntegrations}</a><a href="/services/">${c.customPlural}</a><a href="${blogIndexPath(lang)}">Blog</a><a href="/pricing/">${c.pricing}</a><a href="/docs/">Docs</a><a href="/privacy/">${c.privacy}</a><a href="/terms/">${c.terms}</a><a href="mailto:support@usefulapi.io">support@usefulapi.io</a></nav></footer>`;
 };
 const SITE_FOOTER = siteFooter();
 // Category pills (homepage, category pages, 404). On phones the script shows the first PILLS_PHONE and a
@@ -1119,6 +1119,97 @@ mkdirSync(`${outDir}${SERVICES_PATH}`, { recursive: true });
 writeFileSync(`${outDir}${SERVICES_PATH}index.html`, servicesPage());
 mkdirSync(`${outDir}${PRICING_PATH}`, { recursive: true });
 writeFileSync(`${outDir}${PRICING_PATH}index.html`, pricingPage());
+// ---- /docs/: how to connect, sign in, plans, tools, troubleshooting. One Markdown source for the page and for
+// /llms-full.txt (AI agents guess docs.usefulapi.io/llms.txt; the zone redirects that host here). Facts come from the
+// manifest and prices.json; MAX_RESULT_TEXT mirrors the runtime's MAX_RESULT_CHARS (fleet packages/runtime/src/core.ts). ----
+const MAX_RESULT_TEXT = "50,000";
+const DOCS_PATH = "/docs/";
+function docsMarkdown() {
+  const { ft, pt, plus } = sharedPlans(manifest.servers);
+  const max = maxPlan();
+  const ex = manifest.servers.find((s) => s.slug === "pipedrive") || manifest.servers[0];
+  const meta = (suffix) => (ex.tools || []).find((t) => t.type === "meta" && t.name.endsWith(suffix))?.name;
+  const up = meta("_upgrade"), cancel = meta("_cancel_subscription"), usage = meta("_usage_status"), feature = meta("_request_feature");
+  if (!up || !cancel || !usage) throw new Error(`/docs/ example server ${ex.slug} lacks an _upgrade, _cancel_subscription or _usage_status tool`);
+  const name = connectorName(ex), url = ex.endpoint;
+  const plans = [ft, pt, plus, max].filter(Boolean).map((p) => `- **${p.plan}:** ${cents(p.monthly) ? `${priceText(p)}, ` : ""}${limitText(p)}.`).join("\n");
+  return `# UsefulAPI docs
+
+UsefulAPI hosts ${manifest.servers.length.toLocaleString("en-US")} remote MCP servers. Each server connects AI assistants (Claude, ChatGPT, Codex, Cursor and other MCP clients) to one business app. UsefulAPI is an independent service: it is not affiliated with or endorsed by the app vendors.
+
+## Quick start
+
+- **1. Find your server.** Search the [integrations](/servers/). Each server has its own URL, for example \`${url}\` for ${ex.name}.
+- **2. Add the URL to your AI client.** The steps for each client are below.
+- **3. Sign in.** The client opens a UsefulAPI sign-in page. Depending on the app, you enter an API key or a username and password, or you sign in with your account at the app. Some apps also need the client ID and secret of your own app at the vendor. A few public-data servers ask only for your email address and a code that we send to it. The server page tells you what you need.
+- **4. Ask.** For example: “${(ex.examples || [`List my ${ex.name} records`])[0]}”
+
+## Connect a client
+
+The server URL is \`https://<server>.usefulapi.io/mcp\`. The examples use ${ex.name}.
+
+- **Claude (claude.ai, Desktop):** open Customize → Connectors → + Add → Add custom connector. Enter the name ${name} and the URL \`${url}\`, then connect and sign in. Turn the connector on in a chat. Each server page also has an Add to Claude button.
+- **Claude Code:** run \`claude mcp add --transport http ${ex.slug} ${url}\`, then run \`/mcp\` to sign in.
+- **ChatGPT (chatgpt.com):** open Plugins → + → Add custom MCP server. Enter the name and the URL, choose OAuth, confirm the warning and create it. Sign in, install it in Plugins, then choose it in a chat.
+- **Codex:** run \`codex mcp add ${ex.slug} --url ${url}\`, then \`codex mcp login ${ex.slug}\`.
+- **Perplexity (Pro, Max, Enterprise):** open Plugins → Add custom → Add MCP connector → Remote. Enter the name and the URL. Under Advanced, choose OAuth and Streamable HTTP. Accept the risk checkbox, click Add, then select the card to sign in. On Enterprise, an admin first adds and turns on the connector under Organization settings → Connectors.
+- **Cursor, VS Code and other MCP clients:** add the URL as a remote MCP server (Streamable HTTP). The client starts the OAuth sign-in.
+
+Each server page has the full steps for its server, with the details for the Mac apps and for workspace admins.
+
+## Sign-in and access
+
+- **Your credentials.** Your API key goes to the server, not to the AI client. If you sign in at the app, you enter your password at the app, and the server gets only the access that the app gives. We keep the credentials encrypted. We use them to make your requests, and we identify your account from them for usage and billing. The [Privacy Policy](/privacy/) gives the details.
+- **Paste only the key.** Copy the whole key and nothing else: no spaces, line breaks, labels or table text before or after it. If the sign-in page says that the app rejected the key, copy it again from the app.
+- **Full access or Read only.** If a server has tools that change data, the sign-in page lets you choose Read only. A Read only connection does not show or run the tools that change data in the app. The usage, upgrade and cancel tools still work.
+- **Disconnect.** Remove the connector in your AI client. To end the access on the app side too: if you signed in with a key, delete or rotate the key in the app; if you signed in at the app, remove the app access in your account there. The app decides how soon the old access stops.
+
+## Plans and limits
+
+Every server has the same plans. Each plan covers one server.
+
+${plans}
+
+- **Limits** count tool calls in each calendar month (UTC). At the limit, the server's tools stop until the next month or until you change to a higher plan. The usage, upgrade, cancel and feature-request tools still work, and so does a stop tool for automatic actions where a server has one.
+- **7-day Pro trial.** When you use all free calls on a server, the server can offer Pro free for 7 days, once per account on each server, if that account had no subscription or trial on it before. Stripe asks for a card. If you do not cancel, the trial continues as monthly Pro. A change to ${max ? "Pro+ or Max" : "Pro+"} during the trial ends the trial and charges the full price of the new plan at once.
+- **Subscribe, check usage, cancel.** Ask your AI assistant. Each server has these tools, for example \`${up}\`, \`${usage}\` and \`${cancel}\`.
+- The full rules are on the [pricing page](${PRICING_PATH}) and in the [Terms](/terms/).
+
+## Tools and results
+
+- **Tool names** usually start with a prefix for the server, for example \`${ex.tools.find((t) => t.type !== "meta")?.name || up}\`.
+- **Large results.** A tool result usually has at most ${MAX_RESULT_TEXT} characters (a few servers allow more). If a JSON result is longer, the server first removes extra spaces. If it is still too long, the server shortens it and says so. Many list tools then give the exact next call (an offset or a page).
+- **Reports and risky actions.** Some servers have report tools and tools that change many records at once. The [pricing page](${PRICING_PATH}#risky-actions) tells which plans run them.
+${feature ? `- **Missing a tool?** Ask your AI assistant to send a feature request with the server's request tool, for example \`${feature}\`.\n` : ""}
+## Troubleshooting
+
+- **The app rejects the key.** Copy the key again from the app. Paste only the key. Check that the key has the permissions that the tool needs.
+- **A tool says that the app's rate limit is reached.** The app limits how many requests an account can make. Wait the time that the message gives, then try again.
+- **The monthly limit is reached.** Run the usage tool. Then wait for the next month (UTC), or change to a higher plan.
+- **The AI client shows old tools.** Disconnect and connect the server again. Some clients keep the tool list from the first connection.
+- **The sign-in page expired.** Go back to your AI client and start the connection again.
+
+## For AI agents and developers
+
+- [/llms.txt](/llms.txt): all servers with their URLs, in Markdown.
+- \`/<server>/llms.txt\`: one server: its tools, sign-in, plans and FAQ. Example: [/${ex.slug}/llms.txt](/${ex.slug}/llms.txt).
+- [/llms-full.txt](/llms-full.txt): these docs and the full server list in one file.
+- [/manifest.json](/manifest.json): all servers as JSON.
+- [/.well-known/ai-catalog.json](/.well-known/ai-catalog.json): the AI catalog. Each server also has a server card at \`https://<server>.usefulapi.io/mcp/server-card\`.
+- MCP registry: the servers are listed under the namespace \`io.usefulapi\`.
+
+## Support
+
+- Email [support@usefulapi.io](mailto:support@usefulapi.io). On a paid plan, write from the address that you paid with.
+- [Custom integrations](${SERVICES_PATH}): new servers, extra tools and private deployments.
+- [Privacy Policy](/privacy/), [Terms of Service](/terms/), [Data Processing Agreement](/dpa/).
+`;
+}
+const DOCS_MD = docsMarkdown();
+mkdirSync(`${outDir}${DOCS_PATH}`, { recursive: true });
+writeFileSync(`${outDir}${DOCS_PATH}index.html`, SHELL("Docs", mdToHtml(DOCS_MD)).replace("</head>", () =>
+  headMeta({ title: "UsefulAPI docs", desc: `How to connect UsefulAPI's ${manifest.servers.length.toLocaleString("en-US")} MCP servers to Claude, ChatGPT, Codex and Cursor: sign-in, plans, tools and troubleshooting.`, url: `${SITE}${DOCS_PATH}` }) +
+  `\n<link rel="alternate" type="text/markdown" href="${SITE}/llms-full.txt" title="UsefulAPI docs (Markdown)">\n</head>`));
 for (const s of manifest.servers) {
   mkdirSync(`${outDir}/${s.slug}`, { recursive: true });
   writeFileSync(`${outDir}/${s.slug}/index.html`, productPage(s));
@@ -1162,7 +1253,7 @@ const productDate = (s) => maxDate([LASTMOD[s.slug]?.hash === pageHash(s, ROOT) 
 const productDates = new Map(manifest.servers.map((s) => [s.slug, productDate(s)]));
 const allDate = maxDate([...productDates.values()]);
 const urls = [[`${base}/`, allDate], ...Array.from({ length: directoryPageCount }, (_, i) => [`${base}${staticPagePath(i + 1)}`, allDate]),
-  [`${base}${SERVICES_PATH}`], [`${base}${PRICING_PATH}`], [`${base}/privacy/`], [`${base}/terms/`], [`${base}/dpa/`], [`${base}/outreach-privacy/`],
+  [`${base}${SERVICES_PATH}`], [`${base}${PRICING_PATH}`], [`${base}${DOCS_PATH}`], [`${base}/privacy/`], [`${base}/terms/`], [`${base}/dpa/`], [`${base}/outreach-privacy/`],
   ...groupsPresent.map((g) => [`${base}${categoryPath(g)}`, maxDate(manifest.servers.filter((x) => groupOf(x) === g).map((x) => productDates.get(x.slug)))]),
   ...manifest.servers.map((s) => [`${base}${pagePath(s)}`, productDates.get(s.slug)]),
   ...(POSTS.length ? [...BLOG_LANGS.map(lang => [`${base}${blogIndexPath(lang)}`, maxDate(POSTS.filter((p) => p.lang === lang).map((p) => p.date))]), ...POSTS.map((p) => [`${base}${postPath(p)}`, p.date])] : [])];
@@ -1187,7 +1278,9 @@ writeFileSync(`${outDir}/llms.txt`,
     .map((x) => `- [${x.name} MCP server](${base}${pagePath(x)}): ${x.description.replace(/^MCP server for [^—]+— */, "").replace(/^./, (c) => c.toUpperCase())} Server URL: ${x.endpoint}`).join("\n")).join("\n\n") +
   (POSTS.length ? `\n\n## Blog\n\n` + POSTS.map((p) => `- [${p.title}](${base}${postPath(p)}): ${p.description}`).join("\n") : "") +
   `\n\n## Custom work\n\n- [Custom integrations and MCP servers](${base}${SERVICES_PATH}): we build new MCP servers, extra tools for an existing server, integrations and connectors between business systems (also without AI), AI assistant setups and private deployments. Contact: support@usefulapi.io, subject "Custom work".` +
-  `\n\n## Optional\n\n- [Terms of Service](${base}/terms/)\n- [Privacy Policy](${base}/privacy/)\n`);
+  `\n\n## Optional\n\n- [Docs: connect, sign in, plans, troubleshooting](${base}${DOCS_PATH})\n- [Terms of Service](${base}/terms/)\n- [Privacy Policy](${base}/privacy/)\n`);
+// /llms-full.txt: the docs, then the whole catalog (llms.txt), in one Markdown file for agents.
+writeFileSync(`${outDir}/llms-full.txt`, DOCS_MD.trim().replace(/\]\(\//g, `](${base}/`) + "\n\n---\n\n" + readFileSync(`${outDir}/llms.txt`, "utf8"));
 
 // Per-server llms.txt at /<slug>/llms.txt: the same facts as the product page (one source: the manifest and the
 // page's own FAQ), as plain Markdown for agents. A zone redirect sends <slug>.usefulapi.io/llms.txt here.
@@ -1345,6 +1438,8 @@ for (const f of htmlFiles(outDir)) {
 }
 writeFileSync(`${outDir}/_src.txt`, "ok\n");
 writeFileSync(`${outDir}/_redirects`, `/_src/* /_src.txt 200\n` +
+  // Guessed docs paths (AI agents, people): the docs page.
+  ["/api", "/help", "/documentation"].map((p) => `${p} ${DOCS_PATH} 301\n${p}/ ${DOCS_PATH} 301\n`).join("") +
   Object.entries(GROUP_RENAMES).map(([from, to]) => `${categoryPath(from)} ${categoryPath(to)} 301\n${categoryPath(from).slice(0, -1)} ${categoryPath(to)} 301\n`).join("") + POSTS.flatMap(p => p.aliases.flatMap(alias => [`${alias} ${postPath(p)} 301`, `${alias.slice(0, -1)} ${postPath(p)} 301`])).join("\n") + "\n");
 // /_build.json: the commit this site was built from. indexnow.mjs --after-push waits for it before it tells search
 // engines about changed pages, so they never fetch the old page. `time` = the commit's committer time (Unix seconds),
