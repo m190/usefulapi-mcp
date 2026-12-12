@@ -193,7 +193,7 @@ function connectSection(s) {
     `- **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste \`${s.endpoint}\`.`,
     `- **Claude Code:** \`claude mcp add --transport http ${s.slug} ${s.endpoint}\`, then run \`/mcp\` to log in.`,
     `- **VS Code:** [Add to VS Code](${vscode}).`,
-    `- **Cursor and other clients:** add the URL as a remote MCP server:`,
+    `- **Grok Build (formerly Cursor) and other clients:** add the URL as a remote MCP server:`,
     "",
     "```json",
     JSON.stringify({ mcpServers: { [s.slug]: { url: s.endpoint } } }, null, 2),

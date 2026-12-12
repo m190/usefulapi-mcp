@@ -478,7 +478,7 @@ function faqFor(s) {
   if (feature) faq.push({ q: `What if a ${n} tool that I need is missing?`, a:
     `Tell the AI what you wanted to do. It can send the request with <code>${esc(feature.name)}</code>. We store the text with the server name, the type of AI client and the tool you tried, not with your account, and read every request when we plan new tools. You can send up to 5 requests per day.` });
   faq.push({ q: `Which AI clients can I use?`, a:
-    `Any client that supports remote MCP servers (Streamable HTTP) with OAuth login: Claude (web and desktop), Claude Code, ChatGPT, Codex, Perplexity, Cursor, VS Code, Windsurf and others.` });
+    `Any client that supports remote MCP servers (Streamable HTTP) with OAuth login: Claude (web and desktop), Claude Code, ChatGPT, Codex, Gemini, Perplexity, Grok Build (Cursor), VS Code, Windsurf and others.` });
   return faq;
 }
 const faqSection = (faq) => `<h2 class="sec">FAQ</h2>\n<div class="faq">${faq.map((f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}</div>`;
@@ -506,6 +506,13 @@ const OPENAI_MCP_GUIDE = "https://help.openai.com/en/articles/12584461-connectin
 const connectorName = (s) => `${s.name} by UsefulAPI`;
 // POSIX single quotes, so names like "Teach 'n Go" survive copy and paste into a shell.
 const shellQuote = (v) => `'${String(v).replace(/'/g, `'\\''`)}'`;
+// Gemini custom apps: no prefill link; Team and Enterprise admins need a client registered with a secret
+// (dynamic registration with client_secret_basic) and Google's callback. The registration lives 90 days and the
+// provider renews it on a token exchange in its second half (clientRegistrationTTL default, fleet worker.ts).
+const GEMINI_APPS = "https://gemini.google.com/apps";
+const GEMINI_ENTERPRISE_GUIDE = "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server";
+const serverOrigin = (s) => new URL(s.endpoint).origin;
+const geminiRegisterCommand = (s) => `curl -s -X POST ${serverOrigin(s)}/register -H 'Content-Type: application/json' -d '${JSON.stringify({ client_name: "Gemini Enterprise", redirect_uris: ["https://vertexaisearch.cloud.google.com/oauth-redirect"], token_endpoint_auth_method: "client_secret_basic", grant_types: ["authorization_code", "refresh_token"], response_types: ["code"] })}'`;
 const claudeAddLink = (s, page = "customize") => `https://claude.ai/${page}/connectors?modal=add-custom-connector&connectorName=${encodeURIComponent(connectorName(s))}&connectorUrl=${encodeURIComponent(s.endpoint)}`;
 
 function productPage(s) {
@@ -533,6 +540,17 @@ ${copyLine(urlShown)}
 <li>${authStepFor(s, "ChatGPT")}.</li>
 <li>In Plugins, install <b>${cname}</b>, then choose it in a chat.</li></ol>
 <p class="lead small">No <b>Add custom MCP server</b> option? It depends on your account or workspace settings: see <a href="${OPENAI_MCP_GUIDE}" rel="nofollow noopener">OpenAI's guide</a>.</p>` },
+    // Path from Google's help article 17209137 (read 2026-12-12); Gemini has no prefill link, so the button opens Connected Apps.
+    { c: "gemini", label: "Gemini", for: "gemini.google.com", html: `<p class="lead"><a class="btn" href="${GEMINI_APPS}" target="_blank" rel="nofollow noopener">Open Gemini Connected Apps</a></p>
+<ol><li>Under <b>Custom apps</b>, paste this URL into the field (or click <b>Add a custom app</b> if you already have one), then click <b>Next</b>:${copyLine(urlShown)}</li>
+<li>${authStepFor(s, "Gemini")}.</li>
+<li>In a chat, type <b>@</b> and choose the app.</li></ol>
+<p class="lead small">Custom apps need a personal Google Account in the US (18 or over), Gemini in English and History on. Add the app on gemini.google.com. After that, it also works in the Gemini mobile app.</p>
+<details class="inline"><summary>Gemini Enterprise or Team: admin steps</summary>
+<div class="fold"><p>An admin adds a custom MCP server with OAuth 2.0. Gemini asks for a client ID and secret: run this command, and copy <code>client_id</code> and <code>client_secret</code> from the reply.</p>
+${copyBlock(esc(geminiRegisterCommand(s)))}
+<p>Gemini Team: in the admin console, open <b>Library → Connectors → Add MCP Server</b>. Enter the name <b>${cname}</b>, the server URL above, the client ID and secret, the authorization URL <code>${esc(serverOrigin(s))}/authorize</code> and the token URL <code>${esc(serverOrigin(s))}/token</code>. Select <b>Enable PKCE Support</b> and <b>Use HTTP Basic Authentication</b>. Click <b>Verify</b> and sign in. When <b>Verified</b> shows, click <b>Create</b>. Gemini Enterprise: use the same values in <a href="${GEMINI_ENTERPRISE_GUIDE}" rel="nofollow noopener">Google's custom MCP server guide</a>, then turn on the connector's actions, which are off at first.</p>
+<p>Each user then connects and signs in. The client is valid for 90 days. Each token refresh in the last 45 days starts a new 90 days, so the client stays valid with regular use. If it expires, run the command again, enter the new ID and secret, and users connect again.</p></div></details>` },
     // Path from Perplexity's help center (articles 13915507 and 11502712, read 2026-11-23); no prefill link exists.
     { c: "perplexity", label: "Perplexity", for: "perplexity.ai · Mac", html: `<ol><li>Open <a href="https://www.perplexity.ai/computer/plugins" rel="nofollow noopener">Plugins</a> in the sidebar, then <b>Add custom → Add MCP connector</b> (Mac app: <b>Add custom → Connector → Add MCP connector</b>) and select <b>Remote</b>.</li>
 <li>Enter the name <b>${cname}</b> and this URL. Under <b>Advanced</b>, choose <b>OAuth</b> and <b>Streamable HTTP</b>:${copyLine(urlShown)}</li>
@@ -548,7 +566,8 @@ ${copyLine(`claude mcp add --web ${esc(shellQuote(connectorName(s)))} ${urlShown
 <div class="fold"><p>Add the UsefulAPI plugin marketplace once, then install <b>${name}</b> from it. Run <code>/mcp</code> to log in.</p>
 ${copyLine(`claude plugin marketplace add ${SITE}/claude/marketplace.json`)}
 ${copyLine(`claude plugin install ${esc(s.slug)}@usefulapi`)}</div></details>` },
-    { c: "cursor", label: "Cursor", html: `<p class="lead"><a class="btn" href="${attr(cursorLink)}">Add to Cursor</a> or add this to <code>~/.cursor/mcp.json</code>:</p>
+    // Cursor is Grok Build since 2026-11-30 (docs.grok.com); the install link, ~/.cursor/mcp.json and the UA "Cursor" did not change.
+    { c: "cursor", label: "Grok Build (Cursor)", html: `<p class="lead"><a class="btn" href="${attr(cursorLink)}">Add to Grok Build</a> or add this to <code>~/.cursor/mcp.json</code>:</p>
 ${copyBlock(`{
   "mcpServers": {
     "${esc(s.slug)}": {
@@ -586,8 +605,9 @@ ${x.html}</div>`).join("\n")}</div>` : `<div class="card"><h2>Launching soon</h2
 <p class="lead-in">Add this URL to your AI client as a custom connector. When you connect, ${loginByOAuth(s)}.</p>
 ${copyLine(urlShown)}
 <ul class="quick"><li><b>Claude</b> (claude.ai, Desktop): <a href="${attr(claudeLink)}" target="_blank" rel="nofollow noopener">Add to Claude</a>, or open <b>Customize → Connectors → + Add → Add custom connector</b> and paste the URL.</li>
-<li><b>ChatGPT</b> (chatgpt.com): open <b>Plugins → + → Add custom MCP server</b>, paste the URL and choose <b>OAuth</b>.</li></ul>
-<p class="hint">${ft ? `Free plan: ${esc(ft.limit)}. ` : ""}<a href="#connect">All steps, also for Claude Code, Cursor, VS Code and Codex →</a></p>` : "";
+<li><b>ChatGPT</b> (chatgpt.com): open <b>Plugins → + → Add custom MCP server</b>, paste the URL and choose <b>OAuth</b>.</li>
+<li><b>Gemini</b> (gemini.google.com, personal Google Account in the US): open <a href="${GEMINI_APPS}" target="_blank" rel="nofollow noopener">Connected Apps</a>, paste the URL under <b>Custom apps</b> and click <b>Next</b>.</li></ul>
+<p class="hint">${ft ? `Free plan: ${esc(ft.limit)}. ` : ""}<a href="#connect">All steps, also for Claude Code, Grok Build (Cursor), VS Code and Codex →</a></p>` : "";
 
   // All tools in one closed section, grouped by what they do. The "GET /path." suffix is for developers only.
   const plainDesc = (d) => String(d || "").replace(ROUTE_SENTENCE, "$1").replace(ROUTE_PAREN, "$1").trim();
@@ -638,7 +658,7 @@ ${fairUseNote}${billingNote}`
     : "";
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">UsefulAPI</a> › <a href="${categoryPath(g)}">${esc(g)}</a></nav>
 <div class="brand"><h1>${esc(s.name)} MCP server</h1></div>
-<p class="sub">${esc(s.description)}<br> Hosted by <strong>UsefulAPI</strong>: connect it to Claude, ChatGPT, Cursor or any MCP client.</p>
+<p class="sub">${esc(s.description)}<br> Hosted by <strong>UsefulAPI</strong>: connect it to Claude, ChatGPT, Gemini, Grok Build (Cursor) or any MCP client.</p>
 <p class="indep">Independent service by UsefulAPI. Not affiliated with or endorsed by ${esc(s.name)}.</p>
 ${facts}
 ${quick}
@@ -658,7 +678,7 @@ ${FOOTER}`;
   // Worded like the question a user asks an AI assistant ("connect Acuity to ChatGPT"): answer engines bring most users.
   // "connector" too: Claude and ChatGPT call these integrations connectors, and Search Console shows "<vendor> connector" queries.
   const title = `${s.name} MCP server & connector for Claude, ChatGPT | UsefulAPI`;
-  const desc = `${s.description.replace(/\.?$/, ".")} Hosted remote MCP server (connector) for Claude, ChatGPT, Cursor & any MCP client — ${n} tools${ft ? `, free plan: ${ft.limit}` : ""}.`;
+  const desc = `${s.description.replace(/\.?$/, ".")} Hosted remote MCP server (connector) for Claude, ChatGPT, Gemini & any MCP client — ${n} tools${ft ? `, free plan: ${ft.limit}` : ""}.`;
   const offers = planRows(s).map((p) => ({
     "@type": "Offer", name: p.plan, priceCurrency: "USD",
     price: String(p.monthly || "$0").replace(/[^0-9.]/g, "") || "0", description: limitText(p)
@@ -866,9 +886,9 @@ function catalogPage({ directory = false, page = 1, category = "" } = {}) {
   const url = `${SITE}${path}`;
   const n = inGroup.length;
   const title = category ? `${category} MCP servers — ${n} hosted servers | UsefulAPI`
-    : directory ? `All ${N} MCP integrations${page > 1 ? ` — page ${page}` : ""} | UsefulAPI` : `UsefulAPI — ${N} hosted MCP servers for Claude, Cursor & any MCP client`;
-  const desc = category ? `${n} hosted ${category} MCP servers: ${inGroup.slice(0, 6).map((s) => s.name).join(", ")}${n > 6 ? " and more" : ""}. Connect from Claude, ChatGPT, Cursor or any MCP client.`
-    : directory ? `Browse ${N} hosted MCP integrations. Search by app, tool or category and connect from Claude, ChatGPT, Cursor or any MCP client.` : `${N} hosted MCP servers for the tools you already use. Find your integration by app or category and connect from Claude, ChatGPT, Cursor or any MCP client.`;
+    : directory ? `All ${N} MCP integrations${page > 1 ? ` — page ${page}` : ""} | UsefulAPI` : `UsefulAPI — ${N} hosted MCP servers for Claude, ChatGPT & any MCP client`;
+  const desc = category ? `${n} hosted ${category} MCP servers: ${inGroup.slice(0, 6).map((s) => s.name).join(", ")}${n > 6 ? " and more" : ""}. Connect from Claude, ChatGPT, Gemini or any MCP client.`
+    : directory ? `Browse ${N} hosted MCP integrations. Search by app, tool or category and connect from Claude, ChatGPT, Gemini or any MCP client.` : `${N} hosted MCP servers for the tools you already use. Find your integration by app or category and connect from Claude, ChatGPT, Gemini or any MCP client.`;
   const visible = category ? inGroup : directory ? slice.items : featured;
   const ld = [
     ...(home ? [
@@ -890,15 +910,15 @@ function catalogPage({ directory = false, page = 1, category = "" } = {}) {
     : `<div class="section-head"><h2 id="results-heading" class="sr-only">${esc(category)} integrations</h2><p class="count">${n} integrations</p><a href="/servers/">All ${N} integrations →</a></div>`;
   const how = `<section class="how" aria-labelledby="how-heading"><h2 id="how-heading">How it works</h2><ol class="steps">` +
     `<li><b>Find your tool</b>Search or browse, open the tool's page and copy its URL, for example <code>https://pipedrive.usefulapi.io/mcp</code>.</li>` +
-    `<li><b>Add it to your AI client</b>Add the URL as a connector in Claude, ChatGPT, Cursor or any MCP client.</li>` +
+    `<li><b>Add it to your AI client</b>Add the URL as a connector in Claude, ChatGPT, Gemini, Grok Build (Cursor) or any MCP client.</li>` +
     `<li><b>Log in and ask</b>Log in to your tool once, then ask in plain words. The AI picks the tools.</li></ol></section>`;
   const markers = {
     "<!-- page-meta -->": headMeta({ title, desc, url }) + "\n" + (home ? `<link rel="alternate" type="text/markdown" href="${SITE}/llms.txt" title="usefulapi.io catalog (Markdown)">\n` : "") + ld.map(jsonLd).join("\n") + (directory ? `${page > 1 ? `<link rel="prev" href="${SITE}${staticPagePath(page - 1)}">` : ""}${page < directoryPageCount ? `<link rel="next" href="${SITE}${staticPagePath(page + 1)}">` : ""}` : ""),
     "<!-- topbar -->": topbar(directory ? "/servers/" : ""),
     "<!-- breadcrumb -->": home ? "" : `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">UsefulAPI</a> › ${directory ? "All integrations" : esc(category)}</nav>`,
     "<!-- heading -->": category ? `${esc(category)} integrations` : directory ? "All integrations" : "Hosted MCP servers for the tools you already use",
-    "<!-- intro -->": category ? `<p class="tagline">${n} hosted MCP servers for ${esc(category)} tools. Add one to Claude, ChatGPT, Cursor or any MCP client, then log in.</p>`
-      : directory ? "" : `<p class="tagline">Connect ${N} business tools to Claude, ChatGPT, Cursor or any MCP client.</p>`,
+    "<!-- intro -->": category ? `<p class="tagline">${n} hosted MCP servers for ${esc(category)} tools. Add one to Claude, ChatGPT, Gemini, Grok Build (Cursor) or any MCP client, then log in.</p>`
+      : directory ? "" : `<p class="tagline">Connect ${N} business tools to Claude, ChatGPT, Gemini, Grok Build (Cursor) or any MCP client.</p>`,
     "<!-- search -->": search,
     "<!-- categories -->": home ? `<section class="categories" id="categories" aria-labelledby="categories-heading"><h2 id="categories-heading">Browse by category</h2>${categoryPills(groups)}</section>` : "",
     "<!-- section-head -->": head,
@@ -926,7 +946,7 @@ function servicesPage() {
 <li><strong>A new MCP server</strong> for a tool that is not in our catalog, including the API of your own product.</li>
 <li><strong>Extra tools on an existing server</strong> for a workflow of your own, for example a bulk change with a preview, or a report that combines several API calls.</li>
 <li><strong>Custom integrations and connectors</strong> between your systems, also without AI: data syncs, webhooks, internal APIs, and connectors for other platforms.</li>
-<li><strong>AI assistant setups</strong> for your team: Claude, ChatGPT, Cursor or another MCP client, connected to the tools you use.</li>
+<li><strong>AI assistant setups</strong> for your team: Claude, ChatGPT, Gemini, Grok Build (Cursor) or another MCP client, connected to the tools you use.</li>
 <li><strong>Private deployments</strong>: a server for your company only. Tell us your hosting, region and data-handling requirements, and we confirm what is possible before we agree the scope.</li>
 <li><strong>Maintenance</strong>: we keep an integration working when the vendor changes its API.</li>
 </ul>
@@ -996,7 +1016,7 @@ ${max ? plan(esc(max.plan), max, [`Everything in ${esc(plus.plan)}`, "For unatte
 <p class="plans-note">Prices are in USD for one server. VAT can be added where it applies.</p>
 <h2 id="subscribe">How to subscribe</h2>
 <ol class="steps">
-<li><strong>Connect a server.</strong> <a href="/servers/">Find your tool</a> and connect it in Claude, ChatGPT, Cursor or another MCP client. The free calls start at once.</li>
+<li><strong>Connect a server.</strong> <a href="/servers/">Find your tool</a> and connect it in Claude, ChatGPT, Gemini, Grok Build (Cursor) or another MCP client. The free calls start at once.</li>
 <li><strong>Ask your AI assistant.</strong> For example: “Upgrade ${esc(ex.name)} to Pro, yearly.” The server's upgrade tool, for example <code>${esc(up)}</code>, returns a Stripe Checkout link.</li>
 <li><strong>Confirm on Stripe.</strong> Choose monthly or yearly${saving ? ` (yearly: ${savingText})` : ""}. Stripe shows the exact charge before you confirm.</li>
 </ol>
@@ -1135,7 +1155,7 @@ function docsMarkdown() {
   const plans = [ft, pt, plus, max].filter(Boolean).map((p) => `- **${p.plan}:** ${cents(p.monthly) ? `${priceText(p)}, ` : ""}${limitText(p)}.`).join("\n");
   return `# UsefulAPI docs
 
-UsefulAPI hosts ${manifest.servers.length.toLocaleString("en-US")} remote MCP servers. Each server connects AI assistants (Claude, ChatGPT, Codex, Cursor and other MCP clients) to one business app. UsefulAPI is an independent service: it is not affiliated with or endorsed by the app vendors.
+UsefulAPI hosts ${manifest.servers.length.toLocaleString("en-US")} remote MCP servers. Each server connects AI assistants (Claude, ChatGPT, Codex, Gemini, Grok Build (Cursor) and other MCP clients) to one business app. UsefulAPI is an independent service: it is not affiliated with or endorsed by the app vendors.
 
 ## Quick start
 
@@ -1153,7 +1173,8 @@ The server URL is \`https://<server>.usefulapi.io/mcp\`. The examples use ${ex.n
 - **ChatGPT (chatgpt.com):** open Plugins → + → Add custom MCP server. Enter the name and the URL, choose OAuth, confirm the warning and create it. Sign in, install it in Plugins, then choose it in a chat.
 - **Codex:** run \`codex mcp add ${ex.slug} --url ${url}\`, then \`codex mcp login ${ex.slug}\`.
 - **Perplexity (Pro, Max, Enterprise):** open Plugins → Add custom → Add MCP connector → Remote. Enter the name and the URL. Under Advanced, choose OAuth and Streamable HTTP. Accept the risk checkbox, click Add, then select the card to sign in. On Enterprise, an admin first adds and turns on the connector under Organization settings → Connectors.
-- **Cursor, VS Code and other MCP clients:** add the URL as a remote MCP server (Streamable HTTP). The client starts the OAuth sign-in.
+- **Gemini (gemini.google.com):** open Settings → [Connected Apps](${GEMINI_APPS}). Under Custom apps, paste the URL (or click Add a custom app), click Next and sign in. This needs a personal Google Account in the US, age 18 or over, Gemini in English and History on. Gemini Enterprise and Team: an admin adds a custom MCP server with OAuth; each server page has the admin steps.
+- **Grok Build (formerly Cursor), VS Code and other MCP clients:** add the URL as a remote MCP server (Streamable HTTP). The client starts the OAuth sign-in.
 
 Each server page has the full steps for its server, with the details for the Mac apps and for workspace admins.
 
@@ -1208,7 +1229,7 @@ ${feature ? `- **Missing a tool?** Ask your AI assistant to send a feature reque
 const DOCS_MD = docsMarkdown();
 mkdirSync(`${outDir}${DOCS_PATH}`, { recursive: true });
 writeFileSync(`${outDir}${DOCS_PATH}index.html`, SHELL("Docs", mdToHtml(DOCS_MD)).replace("</head>", () =>
-  headMeta({ title: "UsefulAPI docs", desc: `How to connect UsefulAPI's ${manifest.servers.length.toLocaleString("en-US")} MCP servers to Claude, ChatGPT, Codex and Cursor: sign-in, plans, tools and troubleshooting.`, url: `${SITE}${DOCS_PATH}` }) +
+  headMeta({ title: "UsefulAPI docs", desc: `How to connect UsefulAPI's ${manifest.servers.length.toLocaleString("en-US")} MCP servers to Claude, ChatGPT, Codex, Gemini and Grok Build (Cursor): sign-in, plans, tools and troubleshooting.`, url: `${SITE}${DOCS_PATH}` }) +
   `\n<link rel="alternate" type="text/markdown" href="${SITE}/llms-full.txt" title="UsefulAPI docs (Markdown)">\n</head>`));
 for (const s of manifest.servers) {
   mkdirSync(`${outDir}/${s.slug}`, { recursive: true });
@@ -1267,7 +1288,7 @@ writeFileSync(`${outDir}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${bas
 const ft0 = freeTier(manifest.servers[0]), pt0 = proTier(manifest.servers[0]), plus0 = plusTier(manifest.servers[0]), max0 = maxTier(manifest.servers[0]);
 writeFileSync(`${outDir}/llms.txt`,
   `# usefulapi.io\n\n` +
-  `> ${manifest.servers.length} hosted MCP servers that connect AI assistants (Claude, ChatGPT, Codex, Cursor and other MCP clients) to business APIs. ` +
+  `> ${manifest.servers.length} hosted MCP servers that connect AI assistants (Claude, ChatGPT, Codex, Gemini, Grok Build (Cursor) and other MCP clients) to business APIs. ` +
   `Each server is a remote MCP endpoint with an OAuth login: add its URL to the client as a custom connector, then sign in ` +
   `with your vendor account or API key (a few public-data servers ask only for an email code). ` +
   (ft0 && pt0 ? `Free: ${ft0.limit}. Pro: ${priceText(pt0)}, ${limitText(pt0)}. ` +
@@ -1356,7 +1377,8 @@ function serverLlms(s) {
     `- Codex: \`codex mcp add ${s.slug} --url ${s.endpoint}\`, then \`codex mcp login ${s.slug}\`.\n` +
     `- ChatGPT (chatgpt.com): Plugins → + → Add custom MCP server, name ${connectorName(s)}, URL ${s.endpoint}, authentication OAuth.\n` +
     `- Perplexity (Pro, Max, Enterprise): Plugins → Add custom → Add MCP connector → Remote, name ${connectorName(s)}, URL ${s.endpoint}, Advanced: OAuth, Streamable HTTP.\n` +
-    `- Cursor, VS Code and other MCP clients: add the URL as a remote MCP server.\n\n` +
+    `- Gemini (gemini.google.com; personal Google Account in the US, 18 or over, English, History on): Settings → Connected Apps (${GEMINI_APPS}) → Custom apps → paste the URL ${s.endpoint} (or Add a custom app) → Next, then sign in.\n` +
+    `- Grok Build (formerly Cursor), VS Code and other MCP clients: add the URL as a remote MCP server.\n\n` +
     `${mdFromHtml(noHeaderText(s), pageUrl)}\n\n` +
     ([s.login?.appHint, s.keyHelp, s.login?.hint, s.login?.notice].some(Boolean) ? `## Before you connect\n\n${[s.login?.appHint, s.keyHelp, s.login?.hint, s.login?.notice].filter(Boolean).map((h) => mdEscapeProse(decodeHint(h).trim(), /[<>`]/g, true)).join("\n\n")}\n\n` : "") +
     ((s.examples || []).length ? `## Example requests\n\n${s.examples.map((e) => `- ${mdText(e)}`).join("\n")}\n\n` : "") +
