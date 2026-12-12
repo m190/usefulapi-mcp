@@ -2053,6 +2053,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Martialytics](servers/martialytics/) | scheduling | 8 | API token | [servers/martialytics/](servers/martialytics/) |
 | [Swum](servers/swum/) | scheduling | 10 | API token | [servers/swum/](servers/swum/) |
 | [Communal](servers/communal/) | education | 9 | API token | [servers/communal/](servers/communal/) |
+| [iGMS](servers/igms/) | vacation-rental | 18 | OAuth | [servers/igms/](servers/igms/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
