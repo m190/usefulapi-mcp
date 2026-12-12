@@ -34,6 +34,7 @@ On first connect you provide your **client ID** and **client secret** from Jumbu
 | Tool | Type | What it does |
 |------|------|--------------|
 | `jumbula_search_orders` | read | Search orders |
+| `jumbula_count_orders_by_program` | read | Count registration orders by program |
 | `jumbula_get_order` | read | Get an order |
 | `jumbula_get_order_forms` | read | Get an order's forms |
 | `jumbula_get_order_waiver` | read | Get a waiver |
