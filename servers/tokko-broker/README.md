@@ -39,6 +39,8 @@ On first connect you provide an **agency API key** (MI EMPRESA → PERMISOS in T
 | `tokkobroker_get_development` | read | Get development |
 | `tokkobroker_list_contacts` | read | List contacts |
 | `tokkobroker_get_contact` | read | Get contact |
+| `tokkobroker_list_users` | read | List users |
+| `tokkobroker_create_lead` | **write** | Create lead |
 | `tokkobroker_usage_status` | meta | Usage status (free-tier meter) |
 | `tokkobroker_request_feature` | meta | Request a missing feature |
 | `tokkobroker_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
