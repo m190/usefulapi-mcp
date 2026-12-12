@@ -9,7 +9,7 @@ Use your [Invoice Maven](https://www.invoice-maven.co.il) account from Claude, C
 - **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://invoice-maven.usefulapi.io/mcp`.
 - **Claude Code:** `claude mcp add --transport http invoice-maven https://invoice-maven.usefulapi.io/mcp`, then run `/mcp` to log in.
 - **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=invoice-maven&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Finvoice-maven.usefulapi.io%2Fmcp%22%7D).
-- **Cursor and other clients:** add the URL as a remote MCP server:
+- **Grok Build (formerly Cursor) and other clients:** add the URL as a remote MCP server:
 
 ```json
 {

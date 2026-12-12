@@ -9,7 +9,7 @@ Use [Funraise](https://www.funraise.com) from Claude, Cursor, or any MCP client 
 - **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://funraise.usefulapi.io/mcp`.
 - **Claude Code:** `claude mcp add --transport http funraise https://funraise.usefulapi.io/mcp`, then run `/mcp` to log in.
 - **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=funraise&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ffunraise.usefulapi.io%2Fmcp%22%7D).
-- **Cursor and other clients:** add the URL as a remote MCP server:
+- **Grok Build (formerly Cursor) and other clients:** add the URL as a remote MCP server:
 
 ```json
 {

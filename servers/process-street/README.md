@@ -9,7 +9,7 @@ Use your [Process Street](https://www.process.st) account from Claude, Cursor, o
 - **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://process-street.usefulapi.io/mcp`.
 - **Claude Code:** `claude mcp add --transport http process-street https://process-street.usefulapi.io/mcp`, then run `/mcp` to log in.
 - **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=process-street&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fprocess-street.usefulapi.io%2Fmcp%22%7D).
-- **Cursor and other clients:** add the URL as a remote MCP server:
+- **Grok Build (formerly Cursor) and other clients:** add the URL as a remote MCP server:
 
 ```json
 {

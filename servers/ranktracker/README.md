@@ -9,7 +9,7 @@ Use your [Ranktracker](https://www.ranktracker.com) account from Claude, Cursor,
 - **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://ranktracker.usefulapi.io/mcp`.
 - **Claude Code:** `claude mcp add --transport http ranktracker https://ranktracker.usefulapi.io/mcp`, then run `/mcp` to log in.
 - **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=ranktracker&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Franktracker.usefulapi.io%2Fmcp%22%7D).
-- **Cursor and other clients:** add the URL as a remote MCP server:
+- **Grok Build (formerly Cursor) and other clients:** add the URL as a remote MCP server:
 
 ```json
 {

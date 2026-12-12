@@ -9,7 +9,7 @@ Use your HOA.to account from Claude, Cursor, or any MCP client. Read the units, 
 - **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://hoa-to.usefulapi.io/mcp`.
 - **Claude Code:** `claude mcp add --transport http hoa-to https://hoa-to.usefulapi.io/mcp`, then run `/mcp` to log in.
 - **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=hoa-to&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fhoa-to.usefulapi.io%2Fmcp%22%7D).
-- **Cursor and other clients:** add the URL as a remote MCP server:
+- **Grok Build (formerly Cursor) and other clients:** add the URL as a remote MCP server:
 
 ```json
 {

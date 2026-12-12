@@ -9,7 +9,7 @@ Use your [Ginesys](https://www.ginesys.in) account from Claude, Cursor, or any M
 - **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://ginesys-erp.usefulapi.io/mcp`.
 - **Claude Code:** `claude mcp add --transport http ginesys-erp https://ginesys-erp.usefulapi.io/mcp`, then run `/mcp` to log in.
 - **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=ginesys-erp&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fginesys-erp.usefulapi.io%2Fmcp%22%7D).
-- **Cursor and other clients:** add the URL as a remote MCP server:
+- **Grok Build (formerly Cursor) and other clients:** add the URL as a remote MCP server:
 
 ```json
 {

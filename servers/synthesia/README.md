@@ -9,7 +9,7 @@ Use your [Synthesia](https://www.synthesia.io) account from Claude, Cursor, or a
 - **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://synthesia.usefulapi.io/mcp`.
 - **Claude Code:** `claude mcp add --transport http synthesia https://synthesia.usefulapi.io/mcp`, then run `/mcp` to log in.
 - **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=synthesia&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fsynthesia.usefulapi.io%2Fmcp%22%7D).
-- **Cursor and other clients:** add the URL as a remote MCP server:
+- **Grok Build (formerly Cursor) and other clients:** add the URL as a remote MCP server:
 
 ```json
 {
