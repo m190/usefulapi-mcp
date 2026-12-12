@@ -330226,6 +330226,141 @@
         "Find failed PAYCOMET authorizations from yesterday.",
         "Summarize successful, failed, and pending PAYCOMET transactions this month."
       ]
+    },
+    {
+      "slug": "thepay",
+      "name": "ThePay",
+      "category": "payments",
+      "description": "Read payments, refunds, balances, account transactions and outgoing payments in ThePay.",
+      "endpoint": "https://thepay.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Merchant ID"
+          },
+          {
+            "label": "API password"
+          },
+          {
+            "label": "Environment"
+          }
+        ],
+        "hint": "Before you connect: in the merchant administration, Implementation section, enter ***** in the list of allowed IP addresses. This connector runs on Cloudflare and has no fixed IP address, so ThePay refuses its calls otherwise. ThePay says that * is fine for development and that it does not recommend it in production: decide if this is acceptable for your account. This server offers read-only tools: it cannot create, refund, cancel or send payments. The API password is stored encrypted and used only to sign your requests."
+      },
+      "tools": [
+        {
+          "name": "thepay_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List the merchant's projects (one per e-shop or website): project id, project URL and the ThePay account IBAN where its payments settle. Most other tools need a project id from here. Read only. ThePay API: GET /v1/projects."
+        },
+        {
+          "name": "thepay_list_payment_methods",
+          "type": "read",
+          "title": "List payment methods",
+          "description": "List the payment methods active for one project (code, title, tags, currencies), optionally only those for some currencies or customer countries. Read only. ThePay API: GET /v1/projects/{project_id}/methods."
+        },
+        {
+          "name": "thepay_list_payments",
+          "type": "read",
+          "title": "List payments",
+          "description": "List incoming payments of the merchant, or of one project, newest data as ThePay returns it, with filters for state, currency, amount, creation or completion date, method and order id. Each payment has uid, state, amount and paid_amount and fee in the smallest currency unit (9950 = 99.50), customer and dates. Paged: has_more says if another page exists. Read only. ThePay API: GET /v1/payments."
+        },
+        {
+          "name": "thepay_get_payment",
+          "type": "read",
+          "title": "Get a payment",
+          "description": "Get one payment of a project: state, amount, paid_amount and fee (smallest currency unit), method, customer, payer account, card details, variable symbol, events and dates. Read only. ThePay API: GET /v1/projects/{project_id}/payments/{payment_uid}."
+        },
+        {
+          "name": "thepay_get_payment_refunds",
+          "type": "read",
+          "title": "Get refunds of a payment",
+          "description": "Get the refund state of one payment: the amount still available to refund and the partial refunds already made (smallest currency unit). Read only: it does not start a refund. ThePay API: GET /v1/projects/{project_id}/payments/{payment_uid}/refund."
+        },
+        {
+          "name": "thepay_list_accounts",
+          "type": "read",
+          "title": "List accounts",
+          "description": "List the merchant's ThePay accounts (IBAN and name), optionally only those of one project. Read only. ThePay API: GET /v1/accounts."
+        },
+        {
+          "name": "thepay_get_balances",
+          "type": "read",
+          "title": "Get account balances",
+          "description": "Get the balance of each ThePay account per currency (smallest currency unit), now or at a past moment, optionally for one project or one account. Read only. ThePay API: GET /v1/balances."
+        },
+        {
+          "name": "thepay_list_transactions",
+          "type": "read",
+          "title": "List account transactions",
+          "description": "List the transactions of one ThePay account in a period: incoming payments, refunds, fees, payouts, sent payments and interest, with amount (smallest currency unit), counterparty account, symbols (vs, ss, ks), note and time. Paged. Read only. ThePay API: GET /v1/transactions/{account_iban}."
+        },
+        {
+          "name": "thepay_list_outgoing_payments",
+          "type": "read",
+          "title": "List outgoing payments",
+          "description": "List the outgoing bank payments of a project from its ThePay account (domestic CZK, SEPA, international) in every state: waiting, sent, cancelled, undeliverable or returned (use state=sent for money actually sent). Each has state, amount (smallest currency unit), payee IBAN and name, symbols and dates; filters for state, type, amount, currency, creation or send date and order id. Paged. Read only: it does not send money. ThePay API: GET /v1/projects/{project_id}/outgoing_payments."
+        },
+        {
+          "name": "thepay_get_outgoing_payment",
+          "type": "read",
+          "title": "Get an outgoing payment",
+          "description": "Get one outgoing bank payment of a project: state, type, amount (smallest currency unit), payee IBAN and name, symbols, descriptions and created and sent dates. Read only. ThePay API: GET /v1/projects/{project_id}/outgoing_payments/{payment_uid}."
+        },
+        {
+          "name": "thepay_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "thepay_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the ThePay tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "thepay_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for ThePay (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "thepay_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid ThePay subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run thepay_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which payments were paid in my e-shop yesterday, and what was the total in CZK?",
+        "Is the payment for order 2026-1042 paid? Show its state and fee.",
+        "What is the balance of my ThePay account right now?",
+        "List the payouts and fees on my ThePay account in November 2026."
+      ]
     }
   ]
 }
