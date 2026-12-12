@@ -330374,6 +330374,180 @@
         "What is the balance of my ThePay account right now?",
         "List the payouts and fees on my ThePay account in November 2026."
       ]
+    },
+    {
+      "slug": "outsmart",
+      "name": "OutSmart",
+      "category": "field-service",
+      "description": "Read work orders, invoices and receivables; create work orders and customers in OutSmart.",
+      "endpoint": "https://outsmart.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.1",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Token"
+          },
+          {
+            "label": "Software token"
+          }
+        ],
+        "hint": "Your account needs the paid **Custom API Connection** license: order it in the OutSmart BackOffice under **License Manager → Integrations**, then copy the token and the software token from the connection settings. One connection reaches one administration. Delete or renew the connection in OutSmart to revoke access."
+      },
+      "tools": [
+        {
+          "name": "outsmart_list_workorders",
+          "type": "read",
+          "title": "List work orders",
+          "description": "List OutSmart work orders (werkbonnen) with status, schedule, customer, employee and type of work. Filters run at OutSmart and are combined with AND; dates of the scheduled work (work_date_from/to) are checked here on the returned orders. OutSmart has no paging, so narrow the request (status, modified_since, customer or employee) on large accounts. Status: Klaargezet = ready for a device, Opgehaald = on a device, Ingepland = planned, Compleet = done in the field, waiting for the office, Afgehandeld = handled by the office. This tool never changes a status (it sends update_status=false). GET /GetWorkorders/."
+        },
+        {
+          "name": "outsmart_get_workorder",
+          "type": "read",
+          "title": "Get a work order",
+          "description": "Get one OutSmart work order in full: customer and invoice address, descriptions, work periods (hours), materials, photos, documents, forms, objects and the PDF link. Give row_id (the Id from outsmart_list_workorders) or workorder_no. The signature image is left out (has_signature says whether one exists). Never changes the status (update_status=false). GET /GetWorkorder/."
+        },
+        {
+          "name": "outsmart_create_workorder",
+          "type": "write",
+          "title": "Create a work order",
+          "description": "Create ONE new work order in OutSmart. The work order number must be new: this tool checks first and refuses an existing number, because OutSmart's endpoint would otherwise update that order (OutSmart has no create-only call, so a parallel create of the same number in the same moment is not caught). Invoice address fields default to the customer fields. Dates are YYYY-MM-DD and are sent in OutSmart's d-m-Y format. POST /PostWorkorders/."
+        },
+        {
+          "name": "outsmart_mark_workorder_processed",
+          "type": "write",
+          "title": "Mark a completed work order as handled",
+          "description": "Mark ONE completed work order (status Compleet) as handled by the office (Afgehandeld), after it was processed (for example invoiced). OutSmart then no longer lists it among completed orders. The tool checks that the status is Compleet first and refuses any other status. OutSmart's API has no way to move it back. GET /GetWorkorder/ with update_status=true."
+        },
+        {
+          "name": "outsmart_list_relations",
+          "type": "read",
+          "title": "List relations (customers)",
+          "description": "List OutSmart relations (customers and leads) with debtor number, contact, address and status. search matches the name (contains). Filters run at OutSmart and are combined with AND. GET /relations/."
+        },
+        {
+          "name": "outsmart_create_relation",
+          "type": "write",
+          "title": "Create a relation (customer)",
+          "description": "Create ONE new relation (customer or lead) in OutSmart. The debtor number must be new: this tool checks first and refuses an existing number, because OutSmart's endpoint would otherwise update that relation (OutSmart has no create-only call, so a parallel create of the same number in the same moment is not caught). POST /relations/."
+        },
+        {
+          "name": "outsmart_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List OutSmart projects with code, customer debtor number, status, dates and progress. GET /projects/."
+        },
+        {
+          "name": "outsmart_list_employees",
+          "type": "read",
+          "title": "List employees",
+          "description": "List OutSmart employees with number, name, contact details, warehouse and vehicle. GET /employees/."
+        },
+        {
+          "name": "outsmart_list_hours",
+          "type": "read",
+          "title": "List timesheet hours",
+          "description": "List timesheet hour rows (date, start, end, break, hours, hour type, billable, approval status, linked order and project). Filters run at OutSmart and are combined with AND. GET /hours/."
+        },
+        {
+          "name": "outsmart_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List invoices made in OutSmart with number, type (DEBIT, CREDIT, CONCEPT_*), status (OPEN, PAYED, OVERDUE, REMINDER_1-3…), dates, amounts incl./excl. VAT and the amount paid (inv_balance). Filters are combined with AND; OutSmart takes one filter per call, so the first one given (debtor, then status, type, dates) runs at OutSmart and the others are applied to the returned rows. GET /invoices/."
+        },
+        {
+          "name": "outsmart_get_invoice",
+          "type": "read",
+          "title": "Get an invoice",
+          "description": "Get one OutSmart invoice with its lines, debtor details and the PDF and UBL links. GET /invoices/ filtered on inv_id."
+        },
+        {
+          "name": "outsmart_list_quotations",
+          "type": "read",
+          "title": "List quotations",
+          "description": "List quotations (offertes) made in OutSmart with number, status, dates, debtor and reference. Filters are combined with AND; the first one given (debtor, then status, dates) runs at OutSmart and the others are applied to the returned rows. GET /quotations/."
+        },
+        {
+          "name": "outsmart_list_materials",
+          "type": "read",
+          "title": "List materials",
+          "description": "List OutSmart materials (articles) with code, description, price and unit. search matches code or description. GET /materials/."
+        },
+        {
+          "name": "outsmart_list_objects",
+          "type": "read",
+          "title": "List objects (installations)",
+          "description": "List OutSmart objects: installations and equipment at customer sites, with brand, model, serial number, installation, inspection and warranty dates. Filter by customer debtor number or search brand/model/serial/code. GET /objects/."
+        },
+        {
+          "name": "outsmart_list_workstatusses",
+          "type": "read",
+          "title": "List work statuses",
+          "description": "List the custom work status codes and names of the account (used in work order filters and when creating orders). GET /workstatusses/."
+        },
+        {
+          "name": "outsmart_list_worktypes",
+          "type": "read",
+          "title": "List work types",
+          "description": "List the work types of the account with description, default planning minutes and active flag. GET /worktypes/."
+        },
+        {
+          "name": "outsmart_receivables_report",
+          "type": "read",
+          "title": "Receivables aging report",
+          "description": "Currently open (unpaid) OutSmart invoices by customer or by age: open amount = amount incl. VAT minus payments registered (inv_balance), in cents. Age buckets from the due date: not_due, 1-30, 31-60, 61-90, 90+ days, no_due_date. Only final DEBIT invoices count; concepts and credit invoices are counted in left_out (credits are not netted). One currency per report (the largest, or the one you name); other currencies are listed in other_currencies. Customer rows are sorted by overdue amount, highest first; most_overdue_invoices lists the 10 oldest overdue invoices. Reads GET /invoices/ (status not PAYED) in one call. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "outsmart_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "outsmart_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the OutSmart tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "outsmart_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for OutSmart (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "outsmart_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid OutSmart subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run outsmart_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which work orders are completed in the field but not yet handled by the office?",
+        "What is Jan scheduled for this week, and which orders are still open?",
+        "Which customers owe us the most, and which invoices are more than 30 days overdue?",
+        "Create a maintenance work order for customer 1042 next Tuesday at 09:00."
+      ]
     }
   ]
 }

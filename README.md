@@ -2058,6 +2058,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Tpay](servers/tpay/) | payments | 11 | API token | [servers/tpay/](servers/tpay/) |
 | [PAYCOMET](servers/paycomet/) | payments | 7 | API token | [servers/paycomet/](servers/paycomet/) |
 | [ThePay](servers/thepay/) | payments | 14 | API token | [servers/thepay/](servers/thepay/) |
+| [OutSmart](servers/outsmart/) | field-service | 21 | API token | [servers/outsmart/](servers/outsmart/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
