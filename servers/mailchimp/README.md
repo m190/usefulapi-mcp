@@ -48,6 +48,7 @@ keys in config files.
 | `mailchimp_list_automations` | read | List automations |
 | `mailchimp_list_templates` | read | List templates |
 | `mailchimp_list_segments` | read | List segments |
+| `mailchimp_list_interest_groups` | read | List interest groups |
 | `mailchimp_list_member_tags` | read | List member tags |
 | `mailchimp_get_campaign_content` | read | Get campaign content |
 | `mailchimp_get_send_checklist` | read | Get campaign send checklist |
