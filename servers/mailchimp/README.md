@@ -70,6 +70,7 @@ keys in config files.
 | `mailchimp_send_test_email` | **write** | Send campaign test email |
 | `mailchimp_schedule_campaign` | **write** | Schedule campaign |
 | `mailchimp_unschedule_campaign` | **write** | Unschedule campaign |
+| `mailchimp_send_campaign` | **write** | Send campaign now |
 | `mailchimp_update_automation_email` | **write** | Update automation email |
 | `mailchimp_pause_automation_emails` | **write** | Pause automation emails |
 | `mailchimp_start_automation_emails` | **write** | Start automation emails |
