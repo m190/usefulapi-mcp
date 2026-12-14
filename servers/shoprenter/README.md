@@ -42,6 +42,8 @@ On first connect you provide your **shop name** (the part before `.myshoprenter.
 | `shoprenter_list_orders` | read | List orders |
 | `shoprenter_get_order` | read | Get order |
 | `shoprenter_list_order_statuses` | read | List order statuses |
+| `shoprenter_list_order_status_descriptions` | read | List order status names |
+| `shoprenter_list_order_histories` | read | List order history |
 | `shoprenter_list_customers` | read | List customers |
 | `shoprenter_get_customer` | read | Get customer |
 | `shoprenter_usage_status` | meta | Usage status (free-tier meter) |
