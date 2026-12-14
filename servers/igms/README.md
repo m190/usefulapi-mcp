@@ -40,6 +40,7 @@ On first connect you sign in to iGMS and approve access. The server stores the t
 | `igms_list_listings` | read | List listings |
 | `igms_list_hosts` | read | List hosts |
 | `igms_list_tasks` | read | List tasks |
+| `igms_task_workload_report` | read | Task workload report |
 | `igms_get_calendar` | read | Get a property calendar |
 | `igms_get_request_status` | read | Get a queued request's status |
 | `igms_set_calendar` | **write** | Set calendar price, availability or minimum stay |
