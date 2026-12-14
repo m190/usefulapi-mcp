@@ -1,6 +1,6 @@
-# Classy MCP by usefulapi
+# GoFundMe Pro MCP by usefulapi
 
-Use your [Classy](https://pro.gofundme.com/) account from Claude, Cursor, or any MCP client. Read campaigns, donations, supporters, recurring plans and fundraising pages from your organization. Hosted, no local install: connect with your own credentials.
+Use your [GoFundMe Pro](https://pro.gofundme.com/) (formerly Classy) account from Claude, Cursor, or any MCP client. Read campaigns, donations, supporters, recurring plans and fundraising pages from your organization. Hosted, no local install: connect with your own credentials.
 
 **Live endpoint:** `https://classy.usefulapi.io/mcp` · **Homepage:** https://usefulapi.io
 
@@ -21,7 +21,7 @@ Use your [Classy](https://pro.gofundme.com/) account from Claude, Cursor, or any
 }
 ```
 
-Add only the URL. Do not add an `Authorization` header or an API key to the client config: the server signs you in with OAuth, and the login page asks for your Classy credentials.
+Add only the URL. Do not add an `Authorization` header or an API key to the client config: the server signs you in with OAuth, and the login page asks for your GoFundMe Pro credentials.
 
 Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.io/classy/
 
