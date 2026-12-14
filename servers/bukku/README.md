@@ -55,6 +55,7 @@ On first connect you will paste your **Bukku access token and company subdomain*
 | `bukku_set_contact_archived` | **write** | Archive or unarchive contact |
 | `bukku_create_sales_invoice` | **write** | Create sales invoice |
 | `bukku_create_sales_document` | **write** | Create sales document |
+| `bukku_update_sales_document` | **write** | Update draft sales document |
 | `bukku_create_purchase_document` | **write** | Create purchase document |
 | `bukku_create_bank_transaction` | **write** | Create bank transaction |
 | `bukku_usage_status` | meta | Usage status (free-tier meter) |
