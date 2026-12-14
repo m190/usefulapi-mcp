@@ -1241,7 +1241,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Yoco](servers/yoco/) | payments | 21 | API token | [servers/yoco/](servers/yoco/) |
 | [Point of Rental](servers/point-of-rental/) | rental | 29 | API token | [servers/point-of-rental/](servers/point-of-rental/) |
 | [Directo](servers/directo/) | business-operations | 11 | API token | [servers/directo/](servers/directo/) |
-| [Shoprenter](servers/shoprenter/) | ecommerce | 17 | API token | [servers/shoprenter/](servers/shoprenter/) |
+| [Shoprenter](servers/shoprenter/) | ecommerce | 20 | API token | [servers/shoprenter/](servers/shoprenter/) |
 | [MerchantPro](servers/merchantpro/) | ecommerce | 13 | API token | [servers/merchantpro/](servers/merchantpro/) |
 | [Oxygen Pelatologio](servers/oxygen-pelatologio/) | accounting | 18 | API token | [servers/oxygen-pelatologio/](servers/oxygen-pelatologio/) |
 | [ZenHR](servers/zenhr/) | hr | 14 | OAuth | [servers/zenhr/](servers/zenhr/) |

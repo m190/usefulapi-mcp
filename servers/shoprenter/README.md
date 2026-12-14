@@ -35,6 +35,9 @@ On first connect you provide your **shop name** (the part before `.myshoprenter.
 |------|------|--------------|
 | `shoprenter_list_products` | read | List products |
 | `shoprenter_get_product` | read | Get product |
+| `shoprenter_list_product_descriptions` | read | List product texts |
+| `shoprenter_update_product_price` | **write** | Change a product's net price |
+| `shoprenter_update_product_description` | **write** | Change a product's texts |
 | `shoprenter_list_categories` | read | List categories |
 | `shoprenter_get_category` | read | Get category |
 | `shoprenter_list_manufacturers` | read | List manufacturers |
