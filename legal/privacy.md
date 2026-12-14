@@ -3,7 +3,7 @@
 
 # Privacy Policy
 
-**Effective date:** 16 July 2026 · **Last updated:** 4 December 2026
+**Effective date:** 16 July 2026 · **Last updated:** 14 December 2026
 **Operator:** Alexandr Maximov, IČO 88788814, Jeseniova 1196, 130 00 Prague, Czech Republic
 ("UsefulAPI", "we", "us"). Contact: **privacy@usefulapi.io**.
 
@@ -100,7 +100,9 @@ We use this data only to apply your settings, to show you the log and to prove w
 an identifier of the vendor account, so every connection of the same vendor account shares it.
 
 **Billing.** Payments are handled by **Stripe**. We do not receive or store full card numbers;
-Stripe does. We store your Stripe customer/subscription identifiers and plan status.
+Stripe does. We store your Stripe customer/subscription identifiers and plan status. To move a paid plan to
+another connection, you confirm it with a code that we send to your billing email. We keep only one-way hashes of
+that address and of your IP address, for 24 hours, to limit tries.
 
 **Operational logs.** Our infrastructure (Cloudflare) processes IP address, request metadata, and
 error diagnostics for security, abuse prevention, and reliability.
