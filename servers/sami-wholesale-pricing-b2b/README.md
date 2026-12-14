@@ -35,6 +35,8 @@ On first connect you provide your **Shopify shop domain** (`your-store.myshopify
 |------|------|--------------|
 | `samita_list_wholesale_pricings` | read | List wholesale pricing rules |
 | `samita_get_wholesale_pricing` | read | Get a wholesale pricing rule |
+| `samita_create_wholesale_pricing` | **write** | Create a wholesale pricing rule |
+| `samita_update_wholesale_pricing` | **write** | Update a wholesale pricing rule |
 | `samita_list_volume_pricings` | read | List volume pricing rules |
 | `samita_get_volume_pricing` | read | Get a volume pricing rule |
 | `samita_usage_status` | meta | Usage status (free-tier meter) |

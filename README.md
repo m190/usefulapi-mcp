@@ -645,7 +645,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Nembol](servers/nembol/) | commerce | 21 | API token | [servers/nembol/](servers/nembol/) |
 | [GoDataFeed](servers/godatafeed/) | commerce | 15 | API token | [servers/godatafeed/](servers/godatafeed/) |
 | [BSS B2B Solution](servers/bss-b2b-solution/) | ecommerce | 15 | API token | [servers/bss-b2b-solution/](servers/bss-b2b-solution/) |
-| [Samita](servers/sami-wholesale-pricing-b2b/) | ecommerce | 8 | API token | [servers/sami-wholesale-pricing-b2b/](servers/sami-wholesale-pricing-b2b/) |
+| [Samita](servers/sami-wholesale-pricing-b2b/) | ecommerce | 10 | API token | [servers/sami-wholesale-pricing-b2b/](servers/sami-wholesale-pricing-b2b/) |
 | [Freshly Inventory](servers/freshly-inventory/) | inventory | 12 | API token | [servers/freshly-inventory/](servers/freshly-inventory/) |
 | [AssetTiger](servers/assettiger/) | inventory | 21 | API token | [servers/assettiger/](servers/assettiger/) |
 | [Caisy](servers/caisy/) | no-code-database | 8 | API token | [servers/caisy/](servers/caisy/) |
