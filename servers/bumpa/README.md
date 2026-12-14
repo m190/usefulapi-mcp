@@ -33,6 +33,8 @@ On first connect you provide your **Bumpa secret API key** (`sk_live_…`), copi
 
 | Tool | Type | What it does |
 |------|------|--------------|
+| `bumpa_list_products` | read | List products |
+| `bumpa_get_product` | read | Get product |
 | `bumpa_list_orders` | read | List orders |
 | `bumpa_get_analytics` | read | Get analytics detail |
 | `bumpa_get_analytics_summary` | read | Get analytics summary |

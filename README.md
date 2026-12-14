@@ -1245,7 +1245,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [MerchantPro](servers/merchantpro/) | ecommerce | 13 | API token | [servers/merchantpro/](servers/merchantpro/) |
 | [Oxygen Pelatologio](servers/oxygen-pelatologio/) | accounting | 18 | API token | [servers/oxygen-pelatologio/](servers/oxygen-pelatologio/) |
 | [ZenHR](servers/zenhr/) | hr | 14 | OAuth | [servers/zenhr/](servers/zenhr/) |
-| [Bumpa](servers/bumpa/) | commerce | 10 | API token | [servers/bumpa/](servers/bumpa/) |
+| [Bumpa](servers/bumpa/) | commerce | 12 | API token | [servers/bumpa/](servers/bumpa/) |
 | [Omise](servers/omise/) | payments | 23 | API token | [servers/omise/](servers/omise/) |
 | [ActiveTrail](servers/activetrail/) | email-marketing | 23 | API token | [servers/activetrail/](servers/activetrail/) |
 | [Agiliron](servers/agiliron/) | crm | 30 | API token | [servers/agiliron/](servers/agiliron/) |
