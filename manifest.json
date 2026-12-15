@@ -332511,6 +332511,185 @@
         "Which pay codes does our time and attendance use?",
         "Run the WageSample report for employees 1000 to 1100 for January 2026."
       ]
+    },
+    {
+      "slug": "cinc",
+      "name": "CINC",
+      "category": "crm",
+      "description": "Read leads, notes, texts and deals; create and change leads, add notes, manage labels in CINC.",
+      "endpoint": "https://cinc.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "upstream",
+        "fields": [],
+        "hint": "CINC gives API access only to brokers and site owners. This server reads your agents, leads, notes, text messages, deals and labels. It creates or changes leads, notes and labels when you ask it to."
+      },
+      "tools": [
+        {
+          "name": "cinc_get_me",
+          "type": "read",
+          "title": "Get the signed-in user",
+          "description": "The CINC user who connected this server: id, username and roles (such as broker or owner)."
+        },
+        {
+          "name": "cinc_list_agents",
+          "type": "read",
+          "title": "List agents",
+          "description": "List the agents, brokers, lenders and partners of the CINC site with name, contact data, roles, status and last login. Use it to turn an agent id into a name."
+        },
+        {
+          "name": "cinc_get_agent",
+          "type": "read",
+          "title": "Get an agent",
+          "description": "One agent with contact data, roles, status, company and last login."
+        },
+        {
+          "name": "cinc_search_leads",
+          "type": "read",
+          "title": "Search leads",
+          "description": "Search or list the leads of the CINC site. All filters combine with AND. Returns contact data, status, source, buyer and seller data and assigned agent ids. It does not return labels, the pipeline stage, listings or seller properties (use cinc_get_lead), and CINC cannot search by label or pipeline stage. Dates are UTC."
+        },
+        {
+          "name": "cinc_get_lead",
+          "type": "read",
+          "title": "Get a lead",
+          "description": "One lead with everything CINC stores: contact data, buyer and seller data, pipeline stage and history, labels, assigned agents, favorited and recommended listings, email and text permissions, and whether phone automation is allowed. Use `fields` to read only some parts."
+        },
+        {
+          "name": "cinc_list_lead_notes",
+          "type": "read",
+          "title": "List a lead's notes",
+          "description": "The notes of one lead, newest first: category, author id, date and pin. CINC's list has no note text, so this tool also reads the text of the first notes of the page (with_content, default 10, at most 20). For the text of another note, use cinc_get_note."
+        },
+        {
+          "name": "cinc_get_note",
+          "type": "read",
+          "title": "Get a note",
+          "description": "One lead note with its full text."
+        },
+        {
+          "name": "cinc_list_lead_texts",
+          "type": "read",
+          "title": "List a lead's text messages",
+          "description": "The text messages (SMS) between one lead and the team, with the sender, the time and whether CINC's AI wrote the message. This tool cannot send a text message."
+        },
+        {
+          "name": "cinc_list_deals",
+          "type": "read",
+          "title": "List deals",
+          "description": "List all purchase and listing deals of the site: stage, status, price, commission (a fraction: 0.025 is 2.5%), fees, dates, property, leads and agents. CINC has no deal filters: read the pages and filter the result."
+        },
+        {
+          "name": "cinc_get_deal",
+          "type": "read",
+          "title": "Get a deal",
+          "description": "One deal with stage, status, price, commission, fees, dates and property."
+        },
+        {
+          "name": "cinc_list_lead_deals",
+          "type": "read",
+          "title": "List a lead's deals",
+          "description": "All deals of one lead."
+        },
+        {
+          "name": "cinc_list_labels",
+          "type": "read",
+          "title": "List lead labels",
+          "description": "List the lead labels of the site with id, name, color and group. CINC shows labels only if shared labels are on for the site. More than one label can have the same name."
+        },
+        {
+          "name": "cinc_lead_report",
+          "type": "read",
+          "title": "Lead report",
+          "description": "Count the leads that registered in a period, by source, primary agent or month: all leads, unworked, in progress, closed, trash, buyers, sellers, the oldest unworked lead and the closed percentage (closed leads of all leads that are not in the trash). It uses each lead's status now. Dates are UTC. Period: at most 366 days; it reads at most 10000 leads, and complete=false means that there are more: use a shorter period. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Max show every row."
+        },
+        {
+          "name": "cinc_create_lead",
+          "type": "write",
+          "title": "Create a lead",
+          "description": "WRITE: create a lead. The email address is the lead's unique key in CINC. The tool first looks for a lead with this email and stops if there is one (change that lead with cinc_update_lead). If another system adds the same email at that moment, CINC updates that lead, and the result says created=false. Without is_buyer and is_seller, CINC makes the lead a buyer. Without source, CINC shows this connector as the source."
+        },
+        {
+          "name": "cinc_update_lead",
+          "type": "write",
+          "title": "Update a lead",
+          "description": "WRITE: change the given fields of one lead: contact data, buyer and seller data, status, pipeline stage or assigned agents. Other fields stay the same. CINC does not allow a change of the email address, and this tool cannot move a lead to the trash."
+        },
+        {
+          "name": "cinc_add_note",
+          "type": "write",
+          "title": "Add a note to a lead",
+          "description": "WRITE: add a note to one lead. CINC notifies the lead's assigned agent unless you give notify_agent_ids; an empty list notifies no one."
+        },
+        {
+          "name": "cinc_create_label",
+          "type": "write",
+          "title": "Create a lead label",
+          "description": "WRITE: create a lead label for the whole site. If a label with this name exists, CINC returns the newest one and creates nothing."
+        },
+        {
+          "name": "cinc_apply_labels",
+          "type": "write",
+          "title": "Add labels to a lead",
+          "description": "WRITE: add labels to one lead. CINC skips a label it cannot apply and does not say so, so this tool reads the lead again and lists such labels in not_applied."
+        },
+        {
+          "name": "cinc_remove_labels",
+          "type": "write",
+          "title": "Remove labels from a lead",
+          "description": "WRITE: remove labels from one lead. CINC skips a label it cannot remove and does not say so, so this tool reads the lead again and lists such labels in not_removed."
+        },
+        {
+          "name": "cinc_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "cinc_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the CINC tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "cinc_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for CINC (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "cinc_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid CINC subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run cinc_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which leads registered this week and are still unworked?",
+        "Show me the notes and text messages of the lead jane@example.com.",
+        "Add a call note to this lead and move her to the next pipeline stage.",
+        "Which lead sources brought the most closed leads this year?"
+      ]
     }
   ]
 }

@@ -2068,6 +2068,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Orderspace](servers/orderspace/) | ecommerce | 28 | API token | [servers/orderspace/](servers/orderspace/) |
 | [Atendize](servers/atendize/) | crm | 25 | API token | [servers/atendize/](servers/atendize/) |
 | [Avanti](servers/avanti/) | hr | 14 | API token | [servers/avanti/](servers/avanti/) |
+| [CINC](servers/cinc/) | crm | 23 | OAuth | [servers/cinc/](servers/cinc/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
