@@ -2061,6 +2061,8 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [OutSmart](servers/outsmart/) | field-service | 21 | API token | [servers/outsmart/](servers/outsmart/) |
 | [GoFundMe Pro](servers/classy/) | fundraising | 30 | API token | [servers/classy/](servers/classy/) |
 | [Jobber](servers/jobber/) | field-service | 22 | OAuth | [servers/jobber/](servers/jobber/) |
+| [Noona](servers/noona/) | scheduling | 20 | OAuth | [servers/noona/](servers/noona/) |
+| [DanDomain](servers/dandomain/) | ecommerce | 22 | API token | [servers/dandomain/](servers/dandomain/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
