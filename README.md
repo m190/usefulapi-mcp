@@ -2065,6 +2065,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [DanDomain](servers/dandomain/) | ecommerce | 22 | API token | [servers/dandomain/](servers/dandomain/) |
 | [Clear Books](servers/clear-books/) | accounting | 30 | OAuth | [servers/clear-books/](servers/clear-books/) |
 | [Hike POS](servers/hike-pos/) | retail | 35 | OAuth | [servers/hike-pos/](servers/hike-pos/) |
+| [Orderspace](servers/orderspace/) | ecommerce | 28 | API token | [servers/orderspace/](servers/orderspace/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

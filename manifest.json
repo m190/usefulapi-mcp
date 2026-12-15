@@ -331953,6 +331953,222 @@
         "Which customers bought something in the last 30 days?",
         "Create a customer Jane Smith with email jane@example.com."
       ]
+    },
+    {
+      "slug": "orderspace",
+      "name": "Orderspace",
+      "category": "ecommerce",
+      "description": "Read orders, customers, stock and invoices; create orders, dispatches and customers in Orderspace.",
+      "endpoint": "https://orderspace.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.1.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Orderspace Client ID"
+          },
+          {
+            "label": "Orderspace Client Secret"
+          }
+        ],
+        "hint": "In your Orderspace admin open **Integrations**, add a **Custom Integration** and copy its Client ID and Client Secret. They are exchanged for a short-lived access token with Orderspace and are used only to call the Orderspace API on your behalf; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "orderspace_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers (the wholesale buyers' companies), newest first, with buyers, addresses, payment terms, customer group, price list and last order date. Filter by company name, buyer email, status, reference, payment terms, group or price list. GET /customers. Pass next_starting_after as starting_after for the next page."
+        },
+        {
+          "name": "orderspace_get_customer",
+          "type": "read",
+          "title": "Get customer",
+          "description": "One customer by id (cu_...). GET /customers/{id}."
+        },
+        {
+          "name": "orderspace_create_customer",
+          "type": "write",
+          "title": "Create customer",
+          "description": "WRITE: create a new customer (wholesale buyer company). company_name is required. Look up payment terms, group and price list ids with the list tools first. POST /customers."
+        },
+        {
+          "name": "orderspace_update_customer",
+          "type": "write",
+          "title": "Update customer",
+          "description": "WRITE: update fields of an existing customer; fields not passed stay unchanged. buyers and addresses, when passed, replace the whole list (read the customer first). status: new, active or closed. PUT /customers/{id}."
+        },
+        {
+          "name": "orderspace_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List orders, newest first, with customer, addresses, order lines (sku, quantity, price, tax, invoiced/paid/dispatched counts), currency and totals. Filter by status, customer, order number, reference, creation or delivery date. GET /orders. Pass next_starting_after as starting_after for the next page."
+        },
+        {
+          "name": "orderspace_get_order",
+          "type": "read",
+          "title": "Get order",
+          "description": "One order by id (or_...) with its order lines, addresses and totals. GET /orders/{id}."
+        },
+        {
+          "name": "orderspace_create_order",
+          "type": "write",
+          "title": "Create order",
+          "description": "WRITE: create an order for an existing customer. Lines are identified by sku (stock items) or by name with unit_price (custom item); name + shipping:true + unit_price adds a shipping charge. Without shipping_address/billing_address the customer's defaults are used. The order number is assigned automatically. Orderspace may send notifications according to the account's settings. POST /orders."
+        },
+        {
+          "name": "orderspace_list_dispatches",
+          "type": "read",
+          "title": "List dispatches",
+          "description": "List dispatches (shipments of order lines), newest first, with the dispatched lines and shipping address. Filter by order or date. GET /dispatches. Pass next_starting_after as starting_after for the next page."
+        },
+        {
+          "name": "orderspace_get_dispatch",
+          "type": "read",
+          "title": "Get dispatch",
+          "description": "One dispatch by id (di_...). GET /dispatches/{id}."
+        },
+        {
+          "name": "orderspace_create_dispatch",
+          "type": "write",
+          "title": "Create dispatch",
+          "description": "WRITE: dispatch (ship) items of an order. Marks the lines dispatched, REDUCES stock on hand, sets the order to fulfilled once everything is dispatched, and emails a dispatch confirmation to the customer if that setting is on. comments appear on the delivery note and the email (courier, tracking). POST /dispatches."
+        },
+        {
+          "name": "orderspace_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products with their variants (sku, barcode, wholesale price, RRP, price list prices, backorder, minimums), categories and images. Filter by code, name, active flag, category or update time. GET /products. Pass next_starting_after as starting_after for the next page."
+        },
+        {
+          "name": "orderspace_get_product",
+          "type": "read",
+          "title": "Get product",
+          "description": "One product by id (pr_...) with all its variants. GET /products/{id}."
+        },
+        {
+          "name": "orderspace_list_inventory_levels",
+          "type": "read",
+          "title": "List inventory levels",
+          "description": "Stock per SKU: on_hand (physically in stock) and available (open to order, after allocations). Filter by SKU, product or update time. Sorted by SKU. GET /inventory_levels. Pass next_starting_after (a SKU) as starting_after for the next page."
+        },
+        {
+          "name": "orderspace_update_inventory_levels",
+          "type": "write",
+          "title": "Update inventory levels",
+          "description": "WRITE: set stock for up to 200 SKUs in one call. Per SKU pass EITHER on_hand OR available, not both (the other is recalculated). Overwrites current stock numbers. POST /inventory_levels."
+        },
+        {
+          "name": "orderspace_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List invoices, newest first (number, date, due date, customer, orders, payment terms, paid, proforma, deposit, totals). Filter by customer, paid, proforma, number, invoice or due dates. GET /invoices. Pass next_starting_after as starting_after for the next page."
+        },
+        {
+          "name": "orderspace_get_invoice",
+          "type": "read",
+          "title": "Get invoice",
+          "description": "One invoice by id (iv_...) with its lines. GET /invoices/{id}."
+        },
+        {
+          "name": "orderspace_list_categories",
+          "type": "read",
+          "title": "List categories",
+          "description": "List product categories in website order, with parent and the products in each. Filter by name or parent. GET /categories."
+        },
+        {
+          "name": "orderspace_get_category",
+          "type": "read",
+          "title": "Get category",
+          "description": "One category by id (ca_...). GET /categories/{id}."
+        },
+        {
+          "name": "orderspace_list_customer_groups",
+          "type": "read",
+          "title": "List customer groups",
+          "description": "List customer groups (id, name). Not paged. GET /customer_groups."
+        },
+        {
+          "name": "orderspace_list_price_lists",
+          "type": "read",
+          "title": "List price lists",
+          "description": "List price lists (id, name, currency, conversion rate). Not paged. GET /price_lists."
+        },
+        {
+          "name": "orderspace_list_payment_terms",
+          "type": "read",
+          "title": "List payment terms",
+          "description": "List payment terms (id, name, days due, deposit). Not paged. GET /payment_terms."
+        },
+        {
+          "name": "orderspace_list_tax_rates",
+          "type": "read",
+          "title": "List tax rates",
+          "description": "List tax rates. Not paged. GET /tax_rates."
+        },
+        {
+          "name": "orderspace_list_preorder_windows",
+          "type": "read",
+          "title": "List preorder windows",
+          "description": "List preorder windows (id, name, deadline, due date, categories). Not paged. GET /preorder_windows."
+        },
+        {
+          "name": "orderspace_get_price_list",
+          "type": "read",
+          "title": "Get price list",
+          "description": "One price list by id. GET /price_lists/{id}."
+        },
+        {
+          "name": "orderspace_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "orderspace_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Orderspace tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "orderspace_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Orderspace (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "orderspace_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Orderspace subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run orderspace_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which orders are still new and need to be dispatched this week?",
+        "Which SKUs have fewer than 10 units available?",
+        "Show unpaid invoices that are past their due date, by customer.",
+        "Dispatch order 1204 in full with the tracking note 'Royal Mail 48, tracking AB123'."
+      ]
     }
   ]
 }
