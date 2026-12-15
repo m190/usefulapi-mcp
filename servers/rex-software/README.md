@@ -32,6 +32,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `rex_describe_search_fields` | read | List the search fields of a Rex service |
 | `rex_list_value_lists` | read | List the Rex value lists |
 | `rex_get_value_list` | read | Get the values of a Rex value list |
+| `rex_list_remindees` | read | List who can get a reminder |
 | `rex_autocomplete_contacts` | read | Find contacts by name |
 | `rex_autocomplete_listings` | read | Find listings by address |
 | `rex_search_contacts` | read | Search contacts |
