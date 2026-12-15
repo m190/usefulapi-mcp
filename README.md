@@ -2063,6 +2063,8 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Jobber](servers/jobber/) | field-service | 22 | OAuth | [servers/jobber/](servers/jobber/) |
 | [Noona](servers/noona/) | scheduling | 20 | OAuth | [servers/noona/](servers/noona/) |
 | [DanDomain](servers/dandomain/) | ecommerce | 22 | API token | [servers/dandomain/](servers/dandomain/) |
+| [Clear Books](servers/clear-books/) | accounting | 30 | OAuth | [servers/clear-books/](servers/clear-books/) |
+| [Hike POS](servers/hike-pos/) | retail | 35 | OAuth | [servers/hike-pos/](servers/hike-pos/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
