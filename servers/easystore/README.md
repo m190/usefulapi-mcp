@@ -60,6 +60,7 @@ Sign in with EasyStore and authorize UsefulAPI. Customer information passes to y
 | `easystore_create_fulfillment` | **write** | Create fulfillment |
 | `easystore_create_customer` | **write** | Create customer |
 | `easystore_update_customer` | **write** | Update customer |
+| `easystore_update_product` | **write** | Update product |
 | `easystore_usage_status` | meta | Usage status (free-tier meter) |
 | `easystore_request_feature` | meta | Request a missing feature |
 | `easystore_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
