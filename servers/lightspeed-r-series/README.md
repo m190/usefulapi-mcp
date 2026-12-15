@@ -59,6 +59,7 @@ access any time from your Lightspeed Retail account settings. One subscription c
 | `lightspeedrseries_create_item` | **write** | Create a catalog item |
 | `lightspeedrseries_create_workorder` | **write** | Create a service work order |
 | `lightspeedrseries_update_item` | **write** | Update an item |
+| `lightspeedrseries_update_item_tags` | **write** | Add or remove item tags |
 | `lightspeedrseries_update_stock` | **write** | Set stock level |
 | `lightspeedrseries_usage_status` | meta | Usage status (free-tier meter) |
 | `lightspeedrseries_request_feature` | meta | Request a missing feature |
