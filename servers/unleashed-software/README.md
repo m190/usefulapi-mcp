@@ -38,6 +38,10 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `unleashed_get_company` | read | Get the company |
 | `unleashed_list_products` | read | List products |
 | `unleashed_get_product` | read | Get one product |
+| `unleashed_list_bills_of_materials` | read | List Bills of Materials |
+| `unleashed_get_bill_of_materials` | read | Get one Bill of Materials |
+| `unleashed_list_assemblies` | read | List assemblies |
+| `unleashed_get_assembly` | read | Get one assembly |
 | `unleashed_list_stock_on_hand` | read | List stock on hand |
 | `unleashed_get_product_stock` | read | Get a product's stock |
 | `unleashed_list_customers` | read | List customers |
@@ -55,6 +59,11 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `unleashed_create_customer` | **write** | Create a customer |
 | `unleashed_create_product` | **write** | Create a product |
 | `unleashed_create_sales_order` | **write** | Create a parked sales order |
+| `unleashed_update_product` | **write** | Update a product |
+| `unleashed_obsolete_product` | **write** | Mark a product obsolete |
+| `unleashed_update_bill_of_materials` | **write** | Update a Bill of Materials |
+| `unleashed_create_bill_of_materials` | **write** | Create a Bill of Materials |
+| `unleashed_create_assembly` | **write** | Create a parked assembly |
 | `unleashed_usage_status` | meta | Usage status (free-tier meter) |
 | `unleashed_request_feature` | meta | Request a missing feature |
 | `unleashed_upgrade` | meta | Upgrade to Pro, Pro+ or Max |

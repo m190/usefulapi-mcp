@@ -209,7 +209,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [StatusCake](servers/statuscake/) | observability | 25 | API token | [servers/statuscake/](servers/statuscake/) |
 | [Tito](servers/tito/) | ecommerce | 24 | API token | [servers/tito/](servers/tito/) |
 | [Trengo](servers/trengo/) | support | 28 | API token | [servers/trengo/](servers/trengo/) |
-| [Unleashed Software](servers/unleashed-software/) | ecommerce | 24 | API token | [servers/unleashed-software/](servers/unleashed-software/) |
+| [Unleashed Software](servers/unleashed-software/) | ecommerce | 33 | API token | [servers/unleashed-software/](servers/unleashed-software/) |
 | [UpCloud](servers/upcloud/) | cloud | 26 | API token | [servers/upcloud/](servers/upcloud/) |
 | [updown.io](servers/updown-io/) | observability | 18 | API token | [servers/updown-io/](servers/updown-io/) |
 | [Virtuous](servers/virtuous-crm/) | fundraising | 27 | API token | [servers/virtuous-crm/](servers/virtuous-crm/) |

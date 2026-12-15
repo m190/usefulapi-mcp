@@ -35404,6 +35404,30 @@
           "description": "Fetch a single product by Guid — prices, units, stock alert levels, group, brand, supplier. Unleashed: GET /Products/{productGuid}."
         },
         {
+          "name": "unleashed_list_bills_of_materials",
+          "type": "read",
+          "title": "List Bills of Materials",
+          "description": "List Bills of Materials (BOMs) with their component lines (product, quantity, wastage, cost), optionally for one assembled product. Unleashed: GET /BillOfMaterials/{page}."
+        },
+        {
+          "name": "unleashed_get_bill_of_materials",
+          "type": "read",
+          "title": "Get one Bill of Materials",
+          "description": "Fetch one Bill of Materials by Guid, with every component line. Unleashed: GET /BillOfMaterials/{billOfMaterialsGuid}."
+        },
+        {
+          "name": "unleashed_list_assemblies",
+          "type": "read",
+          "title": "List assemblies",
+          "description": "List assemblies (assembly orders) with product, quantity, status, warehouses and lines. Filter by number, status or dates. Unleashed: GET /Assemblies/{page}."
+        },
+        {
+          "name": "unleashed_get_assembly",
+          "type": "read",
+          "title": "Get one assembly",
+          "description": "Fetch one assembly by Guid, with its lines. Unleashed: GET /Assemblies/{assemblyGuid}."
+        },
+        {
           "name": "unleashed_list_stock_on_hand",
           "type": "read",
           "title": "List stock on hand",
@@ -35506,6 +35530,36 @@
           "description": "Create a DRAFT sales order with status Parked (reserves no stock, posts nothing to accounting — a person places or completes it in Unleashed). Line totals, line tax, SubTotal, TaxTotal and Total are computed for you to satisfy Unleashed's validation (SubTotal = sum of line totals, TaxTotal = sum of line taxes, Total = SubTotal + TaxTotal). Unleashed: POST /SalesOrders."
         },
         {
+          "name": "unleashed_update_product",
+          "type": "write",
+          "title": "Update a product",
+          "description": "WRITE: change an existing product's description, product group or subgroup, default sell or purchase price, Xero sales / cost-of-goods / purchase accounts, purchase or sales tax code and rate, or default supplier (with its product code and price). Unleashed replaces the whole product on update, so this reads the product, keeps every other field as it is and changes only what you give. First call without confirm: a preview of each change (from, to) and a preview_hash. Show it to the user; after approval call again with the same arguments, confirm: true and the preview_hash. The product is then read back and checked. A product code cannot be changed through the Unleashed API (only in Unleashed). Unleashed: POST /Products/{productGuid}."
+        },
+        {
+          "name": "unleashed_obsolete_product",
+          "type": "write",
+          "title": "Mark a product obsolete",
+          "description": "WRITE: mark a product obsolete (discontinued), for product-list clean-ups. Unleashed refuses it while the product has stock on hand or open transactions. First call without confirm: a preview with the product and its stock on hand, and a preview_hash; after the user approves, call again with confirm: true and the preview_hash. Read back after the change. Unleashed: POST /Products/Obsolete/{productGuid}."
+        },
+        {
+          "name": "unleashed_update_bill_of_materials",
+          "type": "write",
+          "title": "Update a Bill of Materials",
+          "description": "WRITE: change the component lines of an existing Bill of Materials (add a component or change its quantity, wastage or expense account with set_lines; remove components with remove_product_codes) or mark the whole BOM obsolete. Unleashed replaces the whole BOM on update, so this reads it, keeps every other line and setting, and changes only what you give. First call without confirm: a preview of the lines before and after and a preview_hash; after the user approves, call again with confirm: true and the preview_hash. Read back after the change. Unleashed: PUT /BillOfMaterials/{billOfMaterialsGuid}."
+        },
+        {
+          "name": "unleashed_create_bill_of_materials",
+          "type": "write",
+          "title": "Create a Bill of Materials",
+          "description": "WRITE: create the Bill of Materials of an assembled product that has no active BOM yet, with its component lines. First call without confirm: a preview and a preview_hash; after the user approves, call again with confirm: true and the preview_hash. A product that already has an active BOM is refused (change that one with unleashed_update_bill_of_materials). Unleashed: POST /BillOfMaterials."
+        },
+        {
+          "name": "unleashed_create_assembly",
+          "type": "write",
+          "title": "Create a parked assembly",
+          "description": "WRITE: create an assembly (assembly order) for an assembled product, with status Parked (a preview is valid on the UTC day it was made): it moves no stock and posts nothing until a person completes it in Unleashed. Lines come from the product's Bill of Materials unless you give lines (then they replace the BOM lines for this assembly). If the BOM auto-assigns batch or serial numbers, Unleashed may assign them when the assembly is created. First call without confirm: a preview, any assembly of the same product and quantity from the last day (a possible duplicate), and a preview_hash. After the user approves, call again with confirm: true and the preview_hash (and allow_duplicate: true when the preview listed possible duplicates and the user still wants a new one). Unleashed: POST /Assemblies."
+        },
+        {
           "name": "unleashed_usage_status",
           "type": "meta",
           "title": "Usage status (free-tier meter)",
@@ -35530,7 +35584,7 @@
           "description": "Cancel every paid Unleashed Software subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run unleashed_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.42.2",
+      "version": "1.43.0",
       "login": {
         "kind": "key",
         "fields": [
