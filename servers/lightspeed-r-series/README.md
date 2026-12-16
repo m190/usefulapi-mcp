@@ -55,12 +55,21 @@ access any time from your Lightspeed Retail account settings. One subscription c
 | `lightspeedrseries_list_purchase_orders` | read | List purchase orders |
 | `lightspeedrseries_get_purchase_order` | read | Get a purchase order |
 | `lightspeedrseries_list_employees` | read | List employees |
+| `lightspeedrseries_list_quotes` | read | List quotes |
+| `lightspeedrseries_get_quote` | read | Get a quote |
+| `lightspeedrseries_list_employee_hours` | read | List employee hours |
+| `lightspeedrseries_list_registers` | read | List registers |
+| `lightspeedrseries_list_payment_types` | read | List payment types |
+| `lightspeedrseries_get_credit_account` | read | Get a credit account |
+| `lightspeedrseries_accounting_report` | read | Accounting report by day |
 | `lightspeedrseries_create_customer` | **write** | Create a customer |
 | `lightspeedrseries_create_item` | **write** | Create a catalog item |
 | `lightspeedrseries_create_workorder` | **write** | Create a service work order |
 | `lightspeedrseries_update_item` | **write** | Update an item |
 | `lightspeedrseries_update_item_tags` | **write** | Add or remove item tags |
 | `lightspeedrseries_update_stock` | **write** | Set stock level |
+| `lightspeedrseries_update_customer` | **write** | Update a customer |
+| `lightspeedrseries_update_workorder` | **write** | Update a work order |
 | `lightspeedrseries_usage_status` | meta | Usage status (free-tier meter) |
 | `lightspeedrseries_request_feature` | meta | Request a missing feature |
 | `lightspeedrseries_upgrade` | meta | Upgrade to Pro, Pro+ or Max |

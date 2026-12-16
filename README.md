@@ -125,7 +125,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Printify](servers/printify/) | ecommerce | 34 | API token | [servers/printify/](servers/printify/) |
 | [Quaderno](servers/quaderno/) | tax | 27 | API token | [servers/quaderno/](servers/quaderno/) |
 | [Raisely](servers/raisely/) | fundraising | 27 | API token | [servers/raisely/](servers/raisely/) |
-| [Re:amaze](servers/re-amaze/) | support | 21 | API token | [servers/re-amaze/](servers/re-amaze/) |
+| [Re:amaze](servers/re-amaze/) | support | 28 | API token | [servers/re-amaze/](servers/re-amaze/) |
 | [Recharge](servers/recharge/) | ecommerce | 19 | API token | [servers/recharge/](servers/recharge/) |
 | [Reclaim.ai](servers/reclaimai/) | calendar | 19 | API token | [servers/reclaimai/](servers/reclaimai/) |
 | [Recurly](servers/recurly/) | billing | 12 | API token | [servers/recurly/](servers/recurly/) |
@@ -167,7 +167,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Depot](servers/depot/) | devops | 28 | API token | [servers/depot/](servers/depot/) |
 | [Mindbody](servers/mindbody/) | calendar | 24 | API token | [servers/mindbody/](servers/mindbody/) |
 | [Buildium](servers/buildium/) | property-management | 36 | API token | [servers/buildium/](servers/buildium/) |
-| [Housecall Pro](servers/housecall-pro/) | field-service | 32 | API token | [servers/housecall-pro/](servers/housecall-pro/) |
+| [Housecall Pro](servers/housecall-pro/) | field-service | 41 | API token | [servers/housecall-pro/](servers/housecall-pro/) |
 | [Hostaway](servers/hostaway/) | vacation-rental | 32 | API token | [servers/hostaway/](servers/hostaway/) |
 | [Invoice Ninja](servers/invoice-ninja/) | billing | 28 | API token | [servers/invoice-ninja/](servers/invoice-ninja/) |
 | [Atera](servers/atera/) | support | 25 | API token | [servers/atera/](servers/atera/) |
@@ -199,7 +199,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [OptimoRoute](servers/optimoroute/) | shipping | 19 | API token | [servers/optimoroute/](servers/optimoroute/) |
 | [Paymo](servers/paymo/) | project-management | 26 | API token | [servers/paymo/](servers/paymo/) |
 | [Printful](servers/printful/) | ecommerce | 25 | API token | [servers/printful/](servers/printful/) |
-| [Recruitee](servers/recruitee/) | recruiting | 32 | API token | [servers/recruitee/](servers/recruitee/) |
+| [Recruitee](servers/recruitee/) | recruiting | 40 | API token | [servers/recruitee/](servers/recruitee/) |
 | [Rewardful](servers/rewardful/) | marketing | 24 | API token | [servers/rewardful/](servers/rewardful/) |
 | [sevdesk](servers/sevdesk/) | billing | 44 | API token | [servers/sevdesk/](servers/sevdesk/) |
 | [Shopmonkey](servers/shopmonkey/) | repair-shop | 51 | API token | [servers/shopmonkey/](servers/shopmonkey/) |
@@ -216,12 +216,12 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [When I Work](servers/when-i-work/) | shift-scheduling | 27 | API token | [servers/when-i-work/](servers/when-i-work/) |
 | [Wild Apricot](servers/wild-apricot/) | membership | 25 | API token | [servers/wild-apricot/](servers/wild-apricot/) |
 | [Wufoo](servers/wufoo/) | forms-surveys | 22 | API token | [servers/wufoo/](servers/wufoo/) |
-| [Lightspeed Retail (R-Series)](servers/lightspeed-r-series/) | ecommerce | 29 | OAuth | [servers/lightspeed-r-series/](servers/lightspeed-r-series/) |
+| [Lightspeed Retail (R-Series)](servers/lightspeed-r-series/) | ecommerce | 38 | OAuth | [servers/lightspeed-r-series/](servers/lightspeed-r-series/) |
 | [Lightspeed Retail (X-Series)](servers/lightspeed-x-series/) | ecommerce | 34 | OAuth | [servers/lightspeed-x-series/](servers/lightspeed-x-series/) |
 | [FreeAgent](servers/freeagent/) | billing | 36 | OAuth | [servers/freeagent/](servers/freeagent/) |
 | [Airbrake](servers/airbrake/) | observability | 17 | API token | [servers/airbrake/](servers/airbrake/) |
 | [ChurchSuite](servers/churchsuite/) | crm | 33 | API token | [servers/churchsuite/](servers/churchsuite/) |
-| [Cin7 Core](servers/cin7-core/) | ecommerce | 25 | API token | [servers/cin7-core/](servers/cin7-core/) |
+| [Cin7 Core](servers/cin7-core/) | ecommerce | 31 | API token | [servers/cin7-core/](servers/cin7-core/) |
 | [Connecteam](servers/connecteam/) | shift-scheduling | 32 | API token | [servers/connecteam/](servers/connecteam/) |
 | [Gingr](servers/gingr/) | scheduling | 29 | API token | [servers/gingr/](servers/gingr/) |
 | [Kisi](servers/kisi/) | security | 24 | API token | [servers/kisi/](servers/kisi/) |
@@ -715,7 +715,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [SpyFu](servers/spyfu/) | marketing | 23 | API token | [servers/spyfu/](servers/spyfu/) |
 | [Statuspage](servers/statuspage/) | monitoring | 19 | API token | [servers/statuspage/](servers/statuspage/) |
 | [Buy Me a Coffee](servers/buy-me-a-coffee/) | membership | 10 | API token | [servers/buy-me-a-coffee/](servers/buy-me-a-coffee/) |
-| [Telegram](servers/telegram/) | messaging | 13 | API token | [servers/telegram/](servers/telegram/) |
+| [Telegram](servers/telegram/) | messaging | 22 | API token | [servers/telegram/](servers/telegram/) |
 | [Hotjar](servers/hotjar/) | analytics | 7 | API token | [servers/hotjar/](servers/hotjar/) |
 | [Beamer](servers/beamer/) | communications | 20 | API token | [servers/beamer/](servers/beamer/) |
 | [Gavel](servers/gavel/) | documents | 8 | API token | [servers/gavel/](servers/gavel/) |

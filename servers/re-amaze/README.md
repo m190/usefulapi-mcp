@@ -46,11 +46,18 @@ per-user, and scoped to you — no keys in config files.
 | `reamaze_get_channel` | read | Get channel |
 | `reamaze_report_volume` | read | Report: volume |
 | `reamaze_report_response_time` | read | Report: response time |
+| `reamaze_list_contact_notes` | read | List contact notes |
+| `reamaze_list_response_templates` | read | List response templates |
+| `reamaze_get_response_template` | read | Get response template |
+| `reamaze_list_satisfaction_ratings` | read | List satisfaction ratings |
 | `reamaze_create_conversation` | **write** | Create conversation |
 | `reamaze_reply_conversation` | **write** | Reply to conversation |
 | `reamaze_update_conversation` | **write** | Update conversation |
 | `reamaze_create_contact` | **write** | Create contact |
 | `reamaze_update_contact` | **write** | Update contact |
+| `reamaze_create_contact_note` | **write** | Create contact note |
+| `reamaze_create_article` | **write** | Create article |
+| `reamaze_update_article` | **write** | Update article |
 | `re_amaze_usage_status` | meta | Usage status (free-tier meter) |
 | `re_amaze_request_feature` | meta | Request a missing feature |
 | `re_amaze_upgrade` | meta | Upgrade to Pro, Pro+ or Max |

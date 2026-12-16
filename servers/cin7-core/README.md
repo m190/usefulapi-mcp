@@ -56,6 +56,12 @@ Your credentials are validated, stored per-user, and scoped to you — no keys i
 | `cin7core_list_production_orders` | read | List production orders |
 | `cin7core_get_production_order` | read | Get production order |
 | `cin7core_create_production_order` | **write** | Create a production order |
+| `cin7core_list_tax_rules` | read | List tax rules |
+| `cin7core_list_payment_terms` | read | List payment terms |
+| `cin7core_create_sale_draft` | **write** | Create a sale draft |
+| `cin7core_create_purchase_draft` | **write** | Create a purchase draft |
+| `cin7core_create_customer` | **write** | Create a customer |
+| `cin7core_create_stock_transfer_draft` | **write** | Create a stock transfer draft |
 | `cin7core_usage_status` | meta | Usage status (free-tier meter) |
 | `cin7core_request_feature` | meta | Request a missing feature |
 | `cin7core_upgrade` | meta | Upgrade to Pro, Pro+ or Max |

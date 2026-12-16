@@ -53,6 +53,14 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `housecall_invoice_report` | read | Invoice aging and weekly invoice report |
 | `housecall_list_tags` | read | List tags |
 | `housecall_list_price_book_services` | read | List price book services |
+| `housecall_list_job_appointments` | read | List a job's appointments |
+| `housecall_get_schedule_windows` | read | Get schedule windows |
+| `housecall_list_booking_windows` | read | List booking windows |
+| `housecall_list_price_book_material_categories` | read | List price book material categories |
+| `housecall_list_price_book_materials` | read | List price book materials |
+| `housecall_list_estimate_option_line_items` | read | List an estimate option's line items |
+| `housecall_list_lead_sources` | read | List lead sources |
+| `housecall_list_customer_addresses` | read | List a customer's addresses |
 | `housecall_create_customer` | **write** | Create a customer |
 | `housecall_update_customer` | **write** | Update a customer |
 | `housecall_create_customer_address` | **write** | Add an address to a customer |
@@ -61,6 +69,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `housecall_dispatch_job` | **write** | Dispatch a job to employees |
 | `housecall_add_job_note` | **write** | Add a note to a job |
 | `housecall_add_job_line_item` | **write** | Add a line item to a job |
+| `housecall_add_job_appointment` | **write** | Add an appointment to a job |
 | `housecall_create_estimate` | **write** | Create an estimate |
 | `housecall_create_lead` | **write** | Create a lead |
 | `housecall_usage_status` | meta | Usage status (free-tier meter) |

@@ -42,6 +42,15 @@ On first connect you provide a **Telegram bot token** (open @BotFather in Telegr
 | `telegram_send_message` | **write** | Send a message |
 | `telegram_edit_message_text` | **write** | Edit a message |
 | `telegram_delete_message` | **write** | Delete a message |
+| `telegram_send_media` | **write** | Send media |
+| `telegram_send_media_group` | **write** | Send an album |
+| `telegram_send_poll` | **write** | Send a poll |
+| `telegram_send_location` | **write** | Send a location |
+| `telegram_pin_message` | **write** | Pin a message |
+| `telegram_unpin_message` | **write** | Unpin a message |
+| `telegram_edit_message_caption` | **write** | Edit a media caption |
+| `telegram_set_message_reaction` | **write** | React to a message |
+| `telegram_get_file` | read | Get file details |
 | `telegram_usage_status` | meta | Usage status (free-tier meter) |
 | `telegram_request_feature` | meta | Request a missing feature |
 | `telegram_upgrade` | meta | Upgrade to Pro, Pro+ or Max |

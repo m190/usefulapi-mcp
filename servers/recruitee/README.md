@@ -53,6 +53,10 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `recruitee_list_tasks` | read | List tasks |
 | `recruitee_list_interview_events` | read | List interviews |
 | `recruitee_list_evaluations` | read | List evaluations |
+| `recruitee_list_sources` | read | List candidate sources |
+| `recruitee_list_job_notes` | read | List a job's notes |
+| `recruitee_list_job_placements` | read | List the candidates on a job |
+| `recruitee_get_interview_event` | read | Get one interview |
 | `recruitee_create_candidate` | **write** | Create a candidate |
 | `recruitee_update_candidate` | **write** | Update a candidate |
 | `recruitee_add_candidate_note` | **write** | Add a note to a candidate |
@@ -62,6 +66,10 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `recruitee_create_task` | **write** | Create a task |
 | `recruitee_create_talent_pool` | **write** | Create a talent pool |
 | `recruitee_create_job` | **write** | Create a job |
+| `recruitee_set_job_status` | **write** | Publish, unpublish or close a job |
+| `recruitee_set_task_completed` | **write** | Complete or reopen a task |
+| `recruitee_disqualify_candidate` | **write** | Disqualify a candidate from one job |
+| `recruitee_requalify_candidate` | **write** | Requalify a candidate on one job |
 | `recruitee_hiring_report` | read | Hiring report: candidates per job and stage |
 | `recruitee_usage_status` | meta | Usage status (free-tier meter) |
 | `recruitee_request_feature` | meta | Request a missing feature |
