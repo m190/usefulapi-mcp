@@ -26323,6 +26323,12 @@
           "description": "Update a to-do task — change status (e.g. mark Completed), priority, assignee, due date, title or category, optionally with an update message. Buildium's PUT replaces the whole record, so this reads the current task first and only changes the fields you pass. Buildium: GET then PUT /v1/tasks/todorequests/{toDoTaskId}."
         },
         {
+          "name": "buildium_update_request",
+          "type": "write",
+          "title": "Update a resident, contact or owner request",
+          "description": "Update a resident, contact or rental owner request: post an update message and change its status (e.g. Completed or Closed), priority, assignee, due date, title or category. Take request_type and the id from buildium_list_tasks (TaskType and Id). For a to-do task use buildium_update_todo_task. Buildium's PUT replaces the whole record, so this reads the current request first and only changes the fields you pass (a new category_id without subcategory_id clears the old subcategory). Buildium has no lock: put all changes to one request in ONE call, never in parallel calls. Buildium may show or notify the update to the person who made the request: show the user the exact message before you send it. Buildium: GET then PUT /v1/tasks/residentrequests|contactrequests|rentalownerrequests/{id}."
+        },
+        {
           "name": "buildium_create_bill",
           "type": "write",
           "title": "Create a bill",
@@ -26365,7 +26371,7 @@
           "description": "Cancel every paid Buildium subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run buildium_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.52.2",
+      "version": "1.53.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -26473,7 +26479,7 @@
           "name": "housecall_get_estimate",
           "type": "read",
           "title": "Get one estimate",
-          "description": "Fetch a single estimate by id, including its options and each option's approval status. Housecall Pro: GET /estimates/{estimate_id}."
+          "description": "Fetch a single estimate by id, including its options and each option's approval status. Use the top-level id from housecall_list_estimates: ids that start with csr_ work here, ids that start with est_ were not found. Housecall Pro: GET /estimates/{estimate_id}."
         },
         {
           "name": "housecall_list_employees",
@@ -26608,7 +26614,7 @@
           "description": "Cancel every paid Housecall Pro subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run housecall_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.44.4",
+      "version": "1.44.5",
       "login": {
         "kind": "key",
         "fields": [
@@ -151832,11 +151838,11 @@
           "scope": "per user"
         }
       ],
-      "version": "1.14.3",
+      "version": "1.15.0",
       "login": {
         "kind": "upstream",
         "fields": [],
-        "hint": "This server reads your clients, suppliers, products, issued and received documents (also their PDFs and attached files), cashbook and settings. It can create clients, products and documents (invoices, quotes, proformas, receipts, delivery notes, credit notes, orders), and, only when you ask, e-mail a document to a customer or send an e-invoice to the SDI (both cannot be undone). It can mark an existing document's installment as paid (paid date and account), and change the fiscal fields (withholdings, stamp duty, order reference, e-invoice payment method, notes) of a document that was not sent to the SDI, only after you approve a preview; it has no other tools that edit, and none that delete, existing records; a send can update the sending status of a document. The records you ask for go to your AI client and its model provider. You can revoke access any time in Fatture in Cloud: Impostazioni, Applicazioni collegate."
+        "hint": "This server reads your clients, suppliers, products, issued and received documents (also their PDFs and attached files), cashbook and settings. It can create clients, products and documents (invoices, quotes, proformas, receipts, delivery notes, credit notes, orders), and, only when you ask, e-mail a document to a customer or send an e-invoice to the SDI (both cannot be undone). It can mark an existing document's installment as paid (paid date and account). Only after you approve a preview, it can change the fiscal fields (withholdings, stamp duty, order reference, e-invoice payment method, notes) of a document that was not sent to the SDI, and edit a quote (lines, prices, date, subject, notes, payment method); it has no other tools that edit, and none that delete, existing records; a send can update the sending status of a document. The records you ask for go to your AI client and its model provider. You can revoke access any time in Fatture in Cloud: Impostazioni, Applicazioni collegate."
       },
       "tools": [
         {
@@ -151988,6 +151994,12 @@
           "type": "write",
           "title": "Update an unsent document's fiscal fields",
           "description": "Change the fiscal fields of an issued document that was NOT sent to the SDI (ei_status empty or not_sent): withholding, a second withholding (for example FPLS / ex ENPALS: other_withholding_tax_type RT06, causal ZO, rate and taxable base), stamp duty, the order / contract reference, the e-invoice payment method, notes and the printed subject. Lines, client and every other field stay as they are. Two steps: call without confirm to get a preview (current and new values) and its preview_hash; show it to the user; after the user approves, call again with the same input, confirm: true and that preview_hash. The confirmed call refuses if the document changed since the preview. For an e-invoice the reply includes Fatture in Cloud's XML check and a check of the generated XML. It sends nothing (no e-mail, no SDI). This tool does not copy documents. fattureincloud_create_issued_document carries withholdings, stamp duty, the order reference, payment and bank data, but not cassa, rivalsa, split payment or ei_raw: a copy made with it can lose those settings. PUT /c/{company_id}/issued_documents/{document_id}."
+        },
+        {
+          "name": "fattureincloud_update_quote",
+          "type": "write",
+          "title": "Edit a quote",
+          "description": "Edit an existing quote (preventivo): its lines (quantity, price, VAT, discount, text; add or remove lines), date, subject, notes and payment method. items is the COMPLETE new list in order: give item_id for a line that stays (with only the fields that change), leave item_id out for a new line; a line you do not list is REMOVED. Read the quote first with fattureincloud_get_issued_document (items_list id = item_id). Two steps: call without confirm to get a preview (line changes and the new totals, computed by Fatture in Cloud) and its preview_hash; show it to the user; after the user approves, call again with the same input, confirm: true and that preview_hash. The confirmed call refuses if the quote changed since the preview. Fatture in Cloud has no lock: do not edit the same quote elsewhere at that moment. It sends no e-mail, creates no invoice and edits quotes only. For the PDF use fattureincloud_get_document_file. PUT /c/{company_id}/issued_documents/{document_id}."
         },
         {
           "name": "fattureincloud_send_document_email",

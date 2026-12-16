@@ -63,6 +63,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `buildium_update_work_order` | **write** | Update a work order |
 | `buildium_create_todo_task` | **write** | Create a to-do task |
 | `buildium_update_todo_task` | **write** | Update a to-do task |
+| `buildium_update_request` | **write** | Update a resident, contact or owner request |
 | `buildium_create_bill` | **write** | Create a bill |
 | `buildium_record_bill_payment` | **write** | Record a bill payment |
 | `buildium_update_file` | **write** | Update a file's details |

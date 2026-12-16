@@ -166,7 +166,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Workiz](servers/workiz/) | field-service | 23 | API token | [servers/workiz/](servers/workiz/) |
 | [Depot](servers/depot/) | devops | 28 | API token | [servers/depot/](servers/depot/) |
 | [Mindbody](servers/mindbody/) | calendar | 24 | API token | [servers/mindbody/](servers/mindbody/) |
-| [Buildium](servers/buildium/) | property-management | 35 | API token | [servers/buildium/](servers/buildium/) |
+| [Buildium](servers/buildium/) | property-management | 36 | API token | [servers/buildium/](servers/buildium/) |
 | [Housecall Pro](servers/housecall-pro/) | field-service | 32 | API token | [servers/housecall-pro/](servers/housecall-pro/) |
 | [Hostaway](servers/hostaway/) | vacation-rental | 32 | API token | [servers/hostaway/](servers/hostaway/) |
 | [Invoice Ninja](servers/invoice-ninja/) | billing | 28 | API token | [servers/invoice-ninja/](servers/invoice-ninja/) |
@@ -889,7 +889,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [INWX](servers/inwx/) | dns | 15 | API token | [servers/inwx/](servers/inwx/) |
 | [Comet Backup](servers/comet-backup/) | devops | 16 | API token | [servers/comet-backup/](servers/comet-backup/) |
 | [Dotypos](servers/dotypos/) | retail | 27 | OAuth | [servers/dotypos/](servers/dotypos/) |
-| [Fatture in Cloud](servers/fatture-in-cloud/) | accounting | 31 | OAuth | [servers/fatture-in-cloud/](servers/fatture-in-cloud/) |
+| [Fatture in Cloud](servers/fatture-in-cloud/) | accounting | 32 | OAuth | [servers/fatture-in-cloud/](servers/fatture-in-cloud/) |
 | [Maqplan ERP](servers/erp-saas-maqplan/) | business-operations | 26 | API token | [servers/erp-saas-maqplan/](servers/erp-saas-maqplan/) |
 | [Vendty](servers/vendty/) | retail | 32 | API token | [servers/vendty/](servers/vendty/) |
 | [NubeFact](servers/nubefact/) | tax | 8 | API token | [servers/nubefact/](servers/nubefact/) |
