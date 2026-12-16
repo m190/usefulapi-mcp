@@ -62,6 +62,9 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `loyverse_upsert_category` | **write** | Create or update a category |
 | `loyverse_upsert_supplier` | **write** | Create or update a supplier |
 | `loyverse_set_inventory_levels` | **write** | Set inventory levels |
+| `loyverse_upsert_discount` | **write** | Create or update a discount |
+| `loyverse_upsert_tax` | **write** | Create or update a tax |
+| `loyverse_upsert_modifier` | **write** | Create or update a modifier |
 | `loyverse_usage_status` | meta | Usage status (free-tier meter) |
 | `loyverse_request_feature` | meta | Request a missing feature |
 | `loyverse_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
