@@ -2069,6 +2069,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Atendize](servers/atendize/) | crm | 25 | API token | [servers/atendize/](servers/atendize/) |
 | [Avanti](servers/avanti/) | hr | 14 | API token | [servers/avanti/](servers/avanti/) |
 | [CINC](servers/cinc/) | crm | 23 | OAuth | [servers/cinc/](servers/cinc/) |
+| [Mirakl Seller](servers/mirakl/) | ecommerce | 21 | API token | [servers/mirakl/](servers/mirakl/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
