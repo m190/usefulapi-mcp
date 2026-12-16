@@ -1175,7 +1175,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [ChannelDock](servers/channeldock/) | inventory | 25 | API token | [servers/channeldock/](servers/channeldock/) |
 | [Vidyard](servers/vidyard/) | video-hosting | 24 | API token | [servers/vidyard/](servers/vidyard/) |
 | [Pingboard](servers/pingboard/) | hr | 15 | API token | [servers/pingboard/](servers/pingboard/) |
-| [Thought Industries](servers/thought-industries/) | education | 27 | API token | [servers/thought-industries/](servers/thought-industries/) |
+| [Thought Industries](servers/thought-industries/) | education | 28 | API token | [servers/thought-industries/](servers/thought-industries/) |
 | [AskNicely](servers/asknicely/) | forms-surveys | 12 | API token | [servers/asknicely/](servers/asknicely/) |
 | [DynaPictures](servers/dynapictures/) | image-generation | 13 | API token | [servers/dynapictures/](servers/dynapictures/) |
 | [Calamari](servers/calamari/) | hr | 25 | API token | [servers/calamari/](servers/calamari/) |
@@ -2023,7 +2023,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Planio](servers/planio/) | project-management | 12 | API token | [servers/planio/](servers/planio/) |
 | [Rotessa](servers/rotessa/) | payment-operations | 7 | API token | [servers/rotessa/](servers/rotessa/) |
 | [Signority](servers/signority/) | esignature | 7 | API token | [servers/signority/](servers/signority/) |
-| [Skroutz](servers/skroutz/) | ecommerce | 16 | API token | [servers/skroutz/](servers/skroutz/) |
+| [Skroutz](servers/skroutz/) | ecommerce | 17 | API token | [servers/skroutz/](servers/skroutz/) |
 | [SMSHosting](servers/smshosting/) | messaging | 8 | API token | [servers/smshosting/](servers/smshosting/) |
 | [SoftOne](servers/softone/) | business-operations | 9 | API token | [servers/softone/](servers/softone/) |
 | [Wallee](servers/wallee/) | payments | 9 | API token | [servers/wallee/](servers/wallee/) |

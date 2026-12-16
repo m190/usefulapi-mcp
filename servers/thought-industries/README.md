@@ -55,6 +55,7 @@ On first connect you provide your **academy subdomain** (the part before .though
 | `thoughtindustries_create_user` | **write** | Create a user |
 | `thoughtindustries_update_user` | **write** | Update a user's profile |
 | `thoughtindustries_update_user_status` | **write** | Enable or disable a user |
+| `thoughtindustries_assign_content` | **write** | Enroll one user in content |
 | `thoughtindustries_bulk_assign_content` | **write** | Enroll users in content |
 | `thoughtindustries_usage_status` | meta | Usage status (free-tier meter) |
 | `thoughtindustries_request_feature` | meta | Request a missing feature |

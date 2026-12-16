@@ -42,6 +42,7 @@ On first connect you provide two tokens: the **ecommerce token** (Merchants → 
 | `skroutz_create_fbs_supplier` | **write** | Create FBS supplier |
 | `skroutz_update_fbs_supplier` | **write** | Update FBS supplier |
 | `skroutz_validate_inventory_batch` | read | Validate Skroutz inventory batch |
+| `skroutz_update_product` | **write** | Update one Skroutz product |
 | `skroutz_update_inventory_batch` | **write** | Update Skroutz inventory batch |
 | `skroutz_get_inventory_batch_status` | read | Get Skroutz inventory batch status |
 | `skroutz_fbs_purchase_order_report` | read | FBS purchase order completion report |
