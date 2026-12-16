@@ -36,6 +36,7 @@ On first connect you provide a **Chatwoot access token** (Profile Settings → A
 | `chatwoot_get_account` | read | Get account |
 | `chatwoot_list_conversations` | read | List conversations |
 | `chatwoot_get_conversation_counts` | read | Get conversation counts |
+| `chatwoot_search_messages` | read | Search messages |
 | `chatwoot_get_conversation` | read | Get conversation |
 | `chatwoot_list_messages` | read | List messages |
 | `chatwoot_list_contacts` | read | List contacts |
