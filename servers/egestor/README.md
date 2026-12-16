@@ -41,6 +41,7 @@ On first connect you provide your **eGestor personal token** (eGestor → Config
 | `egestor_list_services` | read | List services |
 | `egestor_list_sales` | read | List sales |
 | `egestor_get_sale` | read | Get a sale |
+| `egestor_create_quote` | **write** | Create a sales quote |
 | `egestor_list_receivables` | read | List receivables |
 | `egestor_get_receivable` | read | Get a receivable |
 | `egestor_list_payables` | read | List payables |

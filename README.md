@@ -590,7 +590,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [LeagueApps](servers/leagueapps/) | sports | 15 | API token | [servers/leagueapps/](servers/leagueapps/) |
 | [Galaxy Digital](servers/galaxy-digital/) | business-operations | 33 | API token | [servers/galaxy-digital/](servers/galaxy-digital/) |
 | [ServiceTrade](servers/servicetrade/) | field-service | 26 | API token | [servers/servicetrade/](servers/servicetrade/) |
-| [eGestor](servers/egestor/) | business-operations | 22 | API token | [servers/egestor/](servers/egestor/) |
+| [eGestor](servers/egestor/) | business-operations | 23 | API token | [servers/egestor/](servers/egestor/) |
 | [Solo](servers/solo/) | accounting | 11 | API token | [servers/solo/](servers/solo/) |
 | [Zettle](servers/zettle/) | retail | 18 | OAuth | [servers/zettle/](servers/zettle/) |
 | [ipapi.is](servers/ipapi-is/) | security | 7 | API token | [servers/ipapi-is/](servers/ipapi-is/) |
