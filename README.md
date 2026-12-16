@@ -1243,7 +1243,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Directo](servers/directo/) | business-operations | 11 | API token | [servers/directo/](servers/directo/) |
 | [Shoprenter](servers/shoprenter/) | ecommerce | 20 | API token | [servers/shoprenter/](servers/shoprenter/) |
 | [MerchantPro](servers/merchantpro/) | ecommerce | 13 | API token | [servers/merchantpro/](servers/merchantpro/) |
-| [Oxygen Pelatologio](servers/oxygen-pelatologio/) | accounting | 18 | API token | [servers/oxygen-pelatologio/](servers/oxygen-pelatologio/) |
+| [Oxygen Pelatologio](servers/oxygen-pelatologio/) | accounting | 19 | API token | [servers/oxygen-pelatologio/](servers/oxygen-pelatologio/) |
 | [ZenHR](servers/zenhr/) | hr | 14 | OAuth | [servers/zenhr/](servers/zenhr/) |
 | [Bumpa](servers/bumpa/) | commerce | 12 | API token | [servers/bumpa/](servers/bumpa/) |
 | [Omise](servers/omise/) | payments | 23 | API token | [servers/omise/](servers/omise/) |

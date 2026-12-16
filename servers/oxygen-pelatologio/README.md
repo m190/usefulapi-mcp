@@ -44,6 +44,7 @@ On first connect you provide your **Oxygen Pelatologio API key**, found in the O
 | `oxygen_list_taxes` | read | List VAT rates |
 | `oxygen_list_payment_methods` | read | List payment methods |
 | `oxygen_list_numbering_sequences` | read | List numbering sequences |
+| `oxygen_list_warehouses` | read | List warehouses |
 | `oxygen_create_contact` | **write** | Create a contact |
 | `oxygen_create_product` | **write** | Create a product |
 | `oxygen_create_invoice` | **write** | Create an invoice |
