@@ -15,12 +15,12 @@ Use your own start date. If you have more than one organisation, add its name. T
 ## What does ChatGPT do, step by step?
 
 1. It finds your organisation with `approvalmax_list_companies`. The list has only the organisations that you shared when you signed in.
-2. It reads the bills with `approvalmax_list_requests`, with the request type for Xero bills and your start date. The tool can filter by the date when a request was created, changed or decided. It has no filter for the status or the supplier, so ChatGPT must read every page for the period and then select the bills whose ApprovalMax status shows that they still wait.
+2. It reads the bills with `approvalmax_list_requests`, with the request type for Xero bills, the status filter `on-approval` and your start date. The reply then has only the bills that still wait for approval. The tool can also filter by the date when a request was created, changed or decided. It has no filter for the supplier. If there is more than one page, ChatGPT must read all of them.
 3. It reads the details of each bill from the same reply: the status, the supplier, the total, the currency, the due date and the history of events. Some bills have no supplier or due date yet. If the bills have different currencies, ask for one total per currency.
-4. It counts the days from the event that shows when the requester submitted the bill. If a bill was submitted more than once, tell ChatGPT to count from the last time. If the history has no submission, the number of days is unknown. The count includes the time that a bill was on hold or in review.
+4. It counts the days from the event that shows when the requester submitted the bill. If a bill was submitted more than once, tell ChatGPT to count from the last time. If the history has no submission, the number of days is unknown. The count includes any time that the bill was on hold or in review before.
 5. To read one bill again, it uses `approvalmax_get_request`.
 
-A bill created before your start date is not in the result, even if it still waits. Use an earlier date to find old bills.
+A bill created before your start date is not in the result, even if it still waits. To find old bills, use an earlier date or no start date. Bills that are on hold or in review have their own status, so ask for them separately: one call reads one status.
 
 If the server shortens a long reply, a note in the reply says so. Then ChatGPT must start again at the first page with a smaller page size. If it continues with the next page, it can miss bills. If only the history of a bill is shortened, it can open that bill with `approvalmax_get_request`. If the submission date is still missing, check the history in ApprovalMax.
 
