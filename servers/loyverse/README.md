@@ -52,6 +52,11 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `loyverse_list_discounts` | read | List discounts |
 | `loyverse_list_taxes` | read | List taxes |
 | `loyverse_list_suppliers` | read | List suppliers |
+| `loyverse_get_shift` | read | Get one shift |
+| `loyverse_get_variant` | read | Get one item variant |
+| `loyverse_get_tax` | read | Get one tax |
+| `loyverse_list_modifiers` | read | List modifiers |
+| `loyverse_get_modifier` | read | Get one modifier |
 | `loyverse_upsert_customer` | **write** | Create or update a customer |
 | `loyverse_upsert_item` | **write** | Create or update a catalog item |
 | `loyverse_upsert_category` | **write** | Create or update a category |
