@@ -2070,6 +2070,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Avanti](servers/avanti/) | hr | 14 | API token | [servers/avanti/](servers/avanti/) |
 | [CINC](servers/cinc/) | crm | 23 | OAuth | [servers/cinc/](servers/cinc/) |
 | [Mirakl Seller](servers/mirakl/) | ecommerce | 21 | API token | [servers/mirakl/](servers/mirakl/) |
+| [Sierra Interactive](servers/sierra-interactive/) | real-estate | 26 | API token | [servers/sierra-interactive/](servers/sierra-interactive/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
