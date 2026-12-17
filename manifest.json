@@ -190079,7 +190079,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.2.1",
+      "version": "1.3.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -190197,6 +190197,12 @@
           "type": "read",
           "title": "List campaign unsubscribes",
           "description": "List the subscribers who unsubscribed after one sent campaign, with the time they left. Campaign Monitor API: GET /campaigns/{campaignID}/unsubscribes.json."
+        },
+        {
+          "name": "campaignmonitor_add_subscriber",
+          "type": "write",
+          "title": "Add or update a subscriber",
+          "description": "WRITE: add one subscriber to a list, or overwrite the name, mobile number and custom fields you pass for the subscriber with that email. Ask the user before calling it, and ask for consent_to_track: there is no default. Campaign Monitor queues the add, so a new subscriber can take a short time to appear. It may send the list's welcome or confirmation email. A retry with the same email usually updates the same subscriber, but can repeat its webhooks or emails, and an unconfirmed double opt-in address can return an error. Resubscribe true re-adds an unsubscribed, suppressed or inactive subscriber and can send the list's emails again. Campaign Monitor API: POST /subscribers/{listID}.json."
         },
         {
           "name": "campaignmonitor_usage_status",
@@ -333579,6 +333585,756 @@
         "Show me the notes and open tasks for lead jane.doe@example.com.",
         "Which lead sources brought us the most leads this year, and how many of them closed?",
         "Add a note to John Smith's lead and create a call task for tomorrow at 10:00."
+      ]
+    },
+    {
+      "slug": "propet",
+      "name": "ProPet",
+      "category": "scheduling",
+      "description": "Read bookings, kennels, pets and orders; create or update customers and pets, add notes in ProPet.",
+      "endpoint": "https://propet.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "ProPet API key"
+          }
+        ],
+        "hint": "In the ProPet account portal, open **API keys** and copy a key. Some tools need a key ability (for example `orders:read` or `kennels:read`): a key without it gets a clear refusal. Your key is used only to call the ProPet API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "propet_list_accounts",
+          "type": "read",
+          "title": "List accounts",
+          "description": "List the ProPet accounts (facilities) this API key can see. A key for a multi-location business returns several. Use the ids as account_id in other tools. ProPet: GET /accounts."
+        },
+        {
+          "name": "propet_get_account",
+          "type": "read",
+          "title": "Get account",
+          "description": "Get one account: business name, status, timezone, currency, and services. ProPet: GET /accounts/{accountId}."
+        },
+        {
+          "name": "propet_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "Search the customers (owners) of an account by text or exact email. Returns names, contact details and status. ProPet: GET /accounts/{accountId}/customers."
+        },
+        {
+          "name": "propet_get_customer",
+          "type": "read",
+          "title": "Get customer",
+          "description": "Get one customer by id: contact details, address, status, colour codes and available credit. ProPet: GET /accounts/{accountId}/customers/{customerId}."
+        },
+        {
+          "name": "propet_list_pets",
+          "type": "read",
+          "title": "List pets of a customer",
+          "description": "List the pets of one customer: name, species, breed, status and birthday. ProPet: GET /accounts/{accountId}/customers/{customerId}/pets."
+        },
+        {
+          "name": "propet_get_pet",
+          "type": "read",
+          "title": "Get pet",
+          "description": "Get one pet: breed, colour, sex, weight, birthday, microchip, status and custom fields. ProPet: GET /accounts/{accountId}/customers/{customerId}/pets/{petId}."
+        },
+        {
+          "name": "propet_list_bookings",
+          "type": "read",
+          "title": "List bookings",
+          "description": "List bookings: one row per pet per day, for a day sheet, a kennel board or a feeding chart. Needs a window: date, or min_date and max_date (up to 31 days), or order_id. include_questions adds the booking form answers (feeding notes). ProPet: GET /accounts/{accountId}/bookings."
+        },
+        {
+          "name": "propet_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List order rows (dates, status, customer and pet ids). A list has no line items or payments: use propet_get_order for those. Filter by start or end date range, customer, pet, status or type. ProPet: GET /accounts/{accountId}/orders."
+        },
+        {
+          "name": "propet_get_order",
+          "type": "read",
+          "title": "Get order",
+          "description": "Get one order with its items, totals and payment state. ProPet: GET /accounts/{accountId}/orders/{orderId}."
+        },
+        {
+          "name": "propet_list_kennels",
+          "type": "read",
+          "title": "List kennels",
+          "description": "List the kennels (spots) a facility books pets into, with their kennel types. Needs the kennels:read ability. ProPet: GET /accounts/{accountId}/kennels."
+        },
+        {
+          "name": "propet_list_customer_notes",
+          "type": "read",
+          "title": "List customer notes",
+          "description": "List the notes on one customer, with their flags and tags. ProPet: GET /accounts/{accountId}/customers/{customerId}/notes."
+        },
+        {
+          "name": "propet_list_pet_vaccinations",
+          "type": "read",
+          "title": "List pet vaccinations",
+          "description": "List the vaccination records of one pet, with their status and dates. ProPet: GET /accounts/{accountId}/pets/{petId}/vaccinations."
+        },
+        {
+          "name": "propet_create_customer",
+          "type": "write",
+          "title": "Create customer",
+          "description": "Create one customer record. Sends no welcome, owner or internal emails. ProPet: POST /accounts/{accountId}/customers."
+        },
+        {
+          "name": "propet_update_customer",
+          "type": "write",
+          "title": "Update customer",
+          "description": "Update one customer. Send only the fields to change. ProPet: PATCH /accounts/{accountId}/customers/{customerId}."
+        },
+        {
+          "name": "propet_create_pet",
+          "type": "write",
+          "title": "Create pet",
+          "description": "Create one pet for a customer. ProPet: POST /accounts/{accountId}/customers/{customerId}/pets."
+        },
+        {
+          "name": "propet_update_pet",
+          "type": "write",
+          "title": "Update pet",
+          "description": "Update one pet. Send only the fields to change. ProPet: PATCH /accounts/{accountId}/customers/{customerId}/pets/{petId}."
+        },
+        {
+          "name": "propet_create_customer_note",
+          "type": "write",
+          "title": "Add customer note",
+          "description": "Add one note to a customer record (for example a feeding or behaviour remark). ProPet: POST /accounts/{accountId}/customers/{customerId}/notes."
+        },
+        {
+          "name": "propet_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "propet_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the ProPet tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "propet_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for ProPet (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "propet_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid ProPet subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run propet_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which pets are booked in for boarding tomorrow, and in which kennel?",
+        "Find the customer Jane Smith and list her pets with their vaccination status.",
+        "Show all orders that start between 1 and 7 January.",
+        "Add a note to the customer record: the dog needs its medication at 8 am."
+      ]
+    },
+    {
+      "slug": "coachaccountable",
+      "name": "CoachAccountable",
+      "category": "crm",
+      "description": "Read clients, actions and invoices; add clients and actions, send messages in CoachAccountable.",
+      "endpoint": "https://coachaccountable.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "CoachAccountable API ID"
+          },
+          {
+            "label": "CoachAccountable API key"
+          }
+        ],
+        "hint": "Use the API ID and API key created for your CoachAccountable account for integrations, not your login password. They are sent to the CoachAccountable API on your behalf and are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "coachaccountable_account_me",
+          "type": "read",
+          "title": "Get my account",
+          "description": "Show the CoachAccountable account that this API key belongs to: name, email and username. Good first call to check the connection. API: Account.me."
+        },
+        {
+          "name": "coachaccountable_list_clients",
+          "type": "read",
+          "title": "List clients",
+          "description": "List clients on the account, with name, email, active flag and company. Filter by coach or company. API: Client.getAll."
+        },
+        {
+          "name": "coachaccountable_get_client",
+          "type": "read",
+          "title": "Get a client",
+          "description": "Get one client by id: name, email, phone, address, company and login status. API: Client.get."
+        },
+        {
+          "name": "coachaccountable_list_coaches",
+          "type": "read",
+          "title": "List coaches",
+          "description": "List the coaches on the account: name, email and active flag. API: Coach.getAll."
+        },
+        {
+          "name": "coachaccountable_list_actions",
+          "type": "read",
+          "title": "List actions",
+          "description": "List open actions (to-do items) for a client, or for all clients. Completed, canceled and coach-own actions are left out unless the include flags are true. API: Action.getAll."
+        },
+        {
+          "name": "coachaccountable_list_sessions",
+          "type": "read",
+          "title": "List sessions",
+          "description": "List coaching session notes for a client, by date. Session notes can be sensitive. API: Session.getAll."
+        },
+        {
+          "name": "coachaccountable_list_messages",
+          "type": "read",
+          "title": "List messages",
+          "description": "List messages between a coach and a client. Returns at most the 500 most recent. API: Message.getAll."
+        },
+        {
+          "name": "coachaccountable_list_appointments",
+          "type": "read",
+          "title": "List appointments",
+          "description": "List appointments by coach, client, company or date range. Pending and canceled ones are left out by default. API: Appointment.getAll."
+        },
+        {
+          "name": "coachaccountable_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List invoices for a client, a company, or all invoicees. Read-only. API: Invoice.getAll."
+        },
+        {
+          "name": "coachaccountable_list_metrics",
+          "type": "read",
+          "title": "List client metrics",
+          "description": "List the metrics (tracked numbers with targets) of one client, with their data points. API: Metric.getAll."
+        },
+        {
+          "name": "coachaccountable_add_client",
+          "type": "write",
+          "title": "Add a client",
+          "description": "Add one client to the account under a coach. If a client with this email already exists, the call returns that client's id and adds nothing. No invite email is sent. API: Client.add."
+        },
+        {
+          "name": "coachaccountable_add_action",
+          "type": "write",
+          "title": "Add an action",
+          "description": "Add one action (a to-do with a due date and time) for one client. No email is sent unless send_notification is true. API: Action.add."
+        },
+        {
+          "name": "coachaccountable_mark_action_done",
+          "type": "write",
+          "title": "Mark an action done",
+          "description": "Mark one action as complete. Marking an action that is already done changes nothing. API: Action.markDone."
+        },
+        {
+          "name": "coachaccountable_send_message",
+          "type": "write",
+          "title": "Send a message to a client",
+          "description": "Save one message to one client and email it to them at once. The email cannot be recalled. API: Message.add."
+        },
+        {
+          "name": "coachaccountable_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "coachaccountable_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the CoachAccountable tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "coachaccountable_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for CoachAccountable (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "coachaccountable_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid CoachAccountable subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run coachaccountable_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which of my clients have an action that is overdue?",
+        "List the metrics and latest data points for one client",
+        "Add a new client under my coach account",
+        "Mark the action 'send the workbook' as done"
+      ]
+    },
+    {
+      "slug": "clean-smarts",
+      "name": "Clean Smarts",
+      "category": "maintenance",
+      "description": "Read shifts, hours, issues and inspections; create assignments and time entries in Clean Smarts.",
+      "endpoint": "https://clean-smarts.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Service account key"
+          }
+        ],
+        "hint": "Create the key in Clean Smarts under Company Settings, Security, Service Accounts (Expert plan). Use a service account, not your login password. The key is sent only to the Clean Smarts API on your behalf."
+      },
+      "tools": [
+        {
+          "name": "cleansmarts_get_services",
+          "type": "read",
+          "title": "List services",
+          "description": "List the service types on the account. Their ids are the description_id of cleansmarts_create_job. API: get_services."
+        },
+        {
+          "name": "cleansmarts_list_locations",
+          "type": "read",
+          "title": "List locations",
+          "description": "List the locations (sites) this key can see, with their ids and addresses. Optionally one parent location or archived ones only. API: get_user_orgs."
+        },
+        {
+          "name": "cleansmarts_get_location",
+          "type": "read",
+          "title": "Get a location",
+          "description": "Get one location by id: name, address, notes and settings. API: get_location."
+        },
+        {
+          "name": "cleansmarts_get_location_contracts",
+          "type": "read",
+          "title": "Get contracts of a location",
+          "description": "List the contracts attached to one location. API: get_contracts_by_org."
+        },
+        {
+          "name": "cleansmarts_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List users (staff and customers) with their status, locations and modules. Filter by status, location or group. API: get_users."
+        },
+        {
+          "name": "cleansmarts_get_user",
+          "type": "read",
+          "title": "Get a user",
+          "description": "Get one user by id: name, contact details, language and assigned locations. API: get_user."
+        },
+        {
+          "name": "cleansmarts_create_user",
+          "type": "write",
+          "title": "Create a user",
+          "description": "Create one user on the account (one record). Set is_customer for a customer login. The vendor decides what it sends to the new user. API: create_user."
+        },
+        {
+          "name": "cleansmarts_list_jobs",
+          "type": "read",
+          "title": "List jobs",
+          "description": "List jobs (recurring work) at a location or group, optionally modified in a date range. API: get_jobs."
+        },
+        {
+          "name": "cleansmarts_create_job",
+          "type": "write",
+          "title": "Create a job",
+          "description": "Create one job (recurring work) at a location. description_id is the service id from cleansmarts_get_services. API: create_job."
+        },
+        {
+          "name": "cleansmarts_list_shifts",
+          "type": "read",
+          "title": "List shifts",
+          "description": "List the shifts (or inspections) of a location for a date. API: get_shifts_by_location."
+        },
+        {
+          "name": "cleansmarts_get_shift",
+          "type": "read",
+          "title": "Get a shift",
+          "description": "Get one shift by id on a date. API: get_shift."
+        },
+        {
+          "name": "cleansmarts_list_assignments",
+          "type": "read",
+          "title": "List assignments",
+          "description": "List the assignments (a user on a shift or job for dates). Filter by location or shift. API: get_assignments."
+        },
+        {
+          "name": "cleansmarts_create_assignment",
+          "type": "write",
+          "title": "Create an assignment",
+          "description": "Assign one user to one location (and optionally a shift or job) for a date range. One record. API: create_assignment."
+        },
+        {
+          "name": "cleansmarts_remove_assignment",
+          "type": "write",
+          "title": "Remove a user from a shift",
+          "description": "Remove one user's assignment to one shift for a date range. This cannot be undone with this server. API: remove_assigned_user_schedule."
+        },
+        {
+          "name": "cleansmarts_list_hours_worked",
+          "type": "read",
+          "title": "List hours worked",
+          "description": "List the hours worked (check-ins) for a date range, per user or location. API: get_hours_worked."
+        },
+        {
+          "name": "cleansmarts_get_pay_period_hours",
+          "type": "read",
+          "title": "Get pay period hours",
+          "description": "Get the hours of a pay period for a location or user, with the prior period for comparison. API: get_hours_payperiod."
+        },
+        {
+          "name": "cleansmarts_get_budget_to_actual",
+          "type": "read",
+          "title": "Get budget-to-actual hours",
+          "description": "Get the budgeted and the worked hours for a date range, per day or week and per user or location. The vendor's own report endpoint. API: get_hours_budget_to_actual."
+        },
+        {
+          "name": "cleansmarts_get_check_in",
+          "type": "read",
+          "title": "Get a check-in",
+          "description": "Get one check-in (time entry) by id: times, user, location, notes and pay code. API: get_check_in."
+        },
+        {
+          "name": "cleansmarts_create_time_entry",
+          "type": "write",
+          "title": "Create a time entry",
+          "description": "Create one time entry (a web check-in) for a user at a location. One record. API: create_check_in_web."
+        },
+        {
+          "name": "cleansmarts_update_check_in",
+          "type": "write",
+          "title": "Update a check-in",
+          "description": "Change one check-in: its time, notes or pay code. Send only the fields to change. API: update_check_in."
+        },
+        {
+          "name": "cleansmarts_remove_check_in",
+          "type": "write",
+          "title": "Remove a check-in",
+          "description": "Remove one check-in (time entry) by id. This cannot be undone with this server. API: remove_check_in."
+        },
+        {
+          "name": "cleansmarts_list_issues",
+          "type": "read",
+          "title": "List issues",
+          "description": "List the issues (problems reported at a location) with their status and dates. API: get_issues."
+        },
+        {
+          "name": "cleansmarts_get_issue",
+          "type": "read",
+          "title": "Get an issue",
+          "description": "Get one issue by id: status, description, location and attachments. API: get_issue."
+        },
+        {
+          "name": "cleansmarts_update_issue",
+          "type": "write",
+          "title": "Update an issue status",
+          "description": "Set the status of one issue at a location. One record. API: update_issue."
+        },
+        {
+          "name": "cleansmarts_list_completed_inspections",
+          "type": "read",
+          "title": "List completed inspections",
+          "description": "List the inspections completed in a date range at a location or group. API: get_completed_inspections."
+        },
+        {
+          "name": "cleansmarts_get_inspection",
+          "type": "read",
+          "title": "Get an inspection",
+          "description": "Get one inspection by id: its scores, tasks and comments. API: get_inspection."
+        },
+        {
+          "name": "cleansmarts_get_location_supplies",
+          "type": "read",
+          "title": "Get supplies of a location",
+          "description": "List the supplies stocked for one location and job. API: get_supplies_by_location."
+        },
+        {
+          "name": "cleansmarts_list_supply_requests",
+          "type": "read",
+          "title": "List supply requests",
+          "description": "List supply requests by status and date range, at a location or group. API: get_supply_requests."
+        },
+        {
+          "name": "cleansmarts_get_supply_request",
+          "type": "read",
+          "title": "Get a supply request",
+          "description": "Get one supply request by id with its items. API: get_supply_request."
+        },
+        {
+          "name": "cleansmarts_update_supply_request",
+          "type": "write",
+          "title": "Update a supply request",
+          "description": "Change the status, PO number or notes of one supply request. One record. API: update_supply_request."
+        },
+        {
+          "name": "cleansmarts_list_checklists",
+          "type": "read",
+          "title": "List checklists",
+          "description": "List the checklists of one location. API: get_checklists."
+        },
+        {
+          "name": "cleansmarts_create_checklist",
+          "type": "write",
+          "title": "Create a checklist",
+          "description": "Create one checklist with a description. One record. API: create_checklist."
+        },
+        {
+          "name": "cleansmarts_list_messages",
+          "type": "read",
+          "title": "List messages of a location",
+          "description": "List the messages sent in one location. Only new messages if only_new is set. API: get_messages_by_location."
+        },
+        {
+          "name": "cleansmarts_create_location",
+          "type": "write",
+          "title": "Create a location",
+          "description": "Create one location (site) with its address. One record. API: create_org."
+        },
+        {
+          "name": "cleansmarts_update_location",
+          "type": "write",
+          "title": "Update a location",
+          "description": "Change the name, address or cleaner notes of one location. Send only the fields to change. One record. API: update_org."
+        },
+        {
+          "name": "cleansmarts_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "cleansmarts_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Clean Smarts tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "cleansmarts_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Clean Smarts (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "cleansmarts_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Clean Smarts subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run cleansmarts_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which locations have hours over budget this month?",
+        "List the open supply requests for the Harbor office",
+        "Show the check-ins that are still open for user 42 this week",
+        "Create a new location for 12 Main Street, Austin, TX"
+      ]
+    },
+    {
+      "slug": "redmine",
+      "name": "Redmine",
+      "category": "project-management",
+      "description": "List projects, issues and time entries; create and update issues, log time in Redmine.",
+      "endpoint": "https://redmine.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Redmine instance address"
+          },
+          {
+            "label": "Your Redmine API key"
+          }
+        ],
+        "hint": "In Redmine, turn on the REST web service under **Administration → Settings → API**. Then copy your key from **My account → API access key**. Enter the root https address of your instance, without a path. The key acts with your Redmine user's permissions."
+      },
+      "tools": [
+        {
+          "name": "redmine_get_current_user",
+          "type": "read",
+          "title": "Get the current user",
+          "description": "Show the Redmine user that the API key belongs to: id, login, name, and admin flag. GET /users/current.json."
+        },
+        {
+          "name": "redmine_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List the projects the connected user can see. Optionally include trackers, issue categories, enabled modules, time-entry activities, or issue custom fields. GET /projects.json."
+        },
+        {
+          "name": "redmine_get_project",
+          "type": "read",
+          "title": "Get project details",
+          "description": "Get one project by numeric id or identifier. Optionally include its trackers, categories, modules, activities, or custom fields. GET /projects/{id}.json."
+        },
+        {
+          "name": "redmine_list_issues",
+          "type": "read",
+          "title": "List issues",
+          "description": "List issues with optional filters. Redmine returns open issues only unless status_id says otherwise. Date filters use an operator, e.g. >=2026-01-01 or ><2026-01-01|2026-01-31. GET /issues.json."
+        },
+        {
+          "name": "redmine_get_issue",
+          "type": "read",
+          "title": "Get issue details",
+          "description": "Get one issue by numeric id. Optionally include its journals (notes and changes), children, attachments, relations, changesets, watchers, or allowed statuses. GET /issues/{id}.json."
+        },
+        {
+          "name": "redmine_list_time_entries",
+          "type": "read",
+          "title": "List time entries",
+          "description": "List logged time, optionally filtered by project, user, and an inclusive spent-on date range. GET /time_entries.json."
+        },
+        {
+          "name": "redmine_list_trackers",
+          "type": "read",
+          "title": "List trackers",
+          "description": "List all trackers (issue types such as Bug or Feature) with their default status. GET /trackers.json."
+        },
+        {
+          "name": "redmine_list_issue_statuses",
+          "type": "read",
+          "title": "List issue statuses",
+          "description": "List all issue statuses with their ids and whether each one closes the issue. GET /issue_statuses.json."
+        },
+        {
+          "name": "redmine_list_enumerations",
+          "type": "read",
+          "title": "List priorities or activities",
+          "description": "List the issue priorities or the time-entry activities, with their ids. Use these ids in issue and time-entry tools. GET /enumerations/{kind}.json."
+        },
+        {
+          "name": "redmine_create_issue",
+          "type": "write",
+          "title": "Create an issue",
+          "description": "Create one issue in a project, as the connected user. Only the listed fields are sent; custom fields are not set. POST /issues.json."
+        },
+        {
+          "name": "redmine_update_issue",
+          "type": "write",
+          "title": "Update an issue or add a note",
+          "description": "Change selected fields on one issue, or add a note with notes (private_notes makes it private). Omitted fields stay unchanged; null clears a date. PUT /issues/{id}.json."
+        },
+        {
+          "name": "redmine_add_time_entry",
+          "type": "write",
+          "title": "Log time",
+          "description": "Log time on one issue or one project, as the connected user. Hours are decimal; spent_on uses YYYY-MM-DD. POST /time_entries.json."
+        },
+        {
+          "name": "redmine_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "redmine_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Redmine tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "redmine_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Redmine (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "redmine_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Redmine subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run redmine_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which open issues are assigned to me?",
+        "Show issue 1234 with its journal notes.",
+        "Log 1.5 hours on issue 1234 for today.",
+        "List the projects and their trackers."
       ]
     }
   ]

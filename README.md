@@ -1147,7 +1147,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Livestorm](servers/livestorm/) | video-hosting | 20 | API token | [servers/livestorm/](servers/livestorm/) |
 | [Teachable](servers/teachable/) | education | 19 | API token | [servers/teachable/](servers/teachable/) |
 | [Proposify](servers/proposify/) | documents | 21 | OAuth | [servers/proposify/](servers/proposify/) |
-| [Campaign Monitor](servers/campaign-monitor/) | email-marketing | 22 | API token | [servers/campaign-monitor/](servers/campaign-monitor/) |
+| [Campaign Monitor](servers/campaign-monitor/) | email-marketing | 23 | API token | [servers/campaign-monitor/](servers/campaign-monitor/) |
 | [Canny](servers/canny/) | project-management | 21 | API token | [servers/canny/](servers/canny/) |
 | [Baseten](servers/baseten/) | ai-infra | 23 | API token | [servers/baseten/](servers/baseten/) |
 | [Raygun](servers/raygun/) | observability | 32 | API token | [servers/raygun/](servers/raygun/) |
@@ -2071,6 +2071,10 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [CINC](servers/cinc/) | crm | 23 | OAuth | [servers/cinc/](servers/cinc/) |
 | [Mirakl Seller](servers/mirakl/) | ecommerce | 21 | API token | [servers/mirakl/](servers/mirakl/) |
 | [Sierra Interactive](servers/sierra-interactive/) | real-estate | 26 | API token | [servers/sierra-interactive/](servers/sierra-interactive/) |
+| [ProPet](servers/propet/) | scheduling | 21 | API token | [servers/propet/](servers/propet/) |
+| [CoachAccountable](servers/coachaccountable/) | crm | 18 | API token | [servers/coachaccountable/](servers/coachaccountable/) |
+| [Clean Smarts](servers/clean-smarts/) | maintenance | 39 | API token | [servers/clean-smarts/](servers/clean-smarts/) |
+| [Redmine](servers/redmine/) | project-management | 16 | API token | [servers/redmine/](servers/redmine/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

@@ -51,6 +51,7 @@ On first connect you provide your **Campaign Monitor API key** (Account settings
 | `campaignmonitor_get_campaign_clicks` | read | List campaign clicks |
 | `campaignmonitor_get_campaign_bounces` | read | List campaign bounces |
 | `campaignmonitor_get_campaign_unsubscribes` | read | List campaign unsubscribes |
+| `campaignmonitor_add_subscriber` | **write** | Add or update a subscriber |
 | `campaignmonitor_usage_status` | meta | Usage status (free-tier meter) |
 | `campaignmonitor_request_feature` | meta | Request a missing feature |
 | `campaignmonitor_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
