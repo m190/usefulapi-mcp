@@ -43,6 +43,10 @@ On first connect you provide your **Gorgias account subdomain** (the part before
 | `gorgias_list_users` | read | List users |
 | `gorgias_list_macros` | read | List macros |
 | `gorgias_list_tags` | read | List tags |
+| `gorgias_add_ticket_tags` | **write** | Add tags to a ticket |
+| `gorgias_update_ticket` | **write** | Update a ticket |
+| `gorgias_add_internal_note` | **write** | Add an internal note |
+| `gorgias_send_reply` | **write** | Send a reply to a customer |
 | `gorgias_usage_status` | meta | Usage status (free-tier meter) |
 | `gorgias_request_feature` | meta | Request a missing feature |
 | `gorgias_upgrade` | meta | Upgrade to Pro, Pro+ or Max |

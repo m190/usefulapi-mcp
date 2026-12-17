@@ -1745,7 +1745,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [fynk](servers/fynk/) | esignature | 22 | API token | [servers/fynk/](servers/fynk/) |
 | [Ship24](servers/ship24/) | shipping | 14 | API token | [servers/ship24/](servers/ship24/) |
 | [Chili Piper](servers/chili-piper/) | scheduling | 31 | API token | [servers/chili-piper/](servers/chili-piper/) |
-| [Holded](servers/holded/) | accounting | 23 | API token | [servers/holded/](servers/holded/) |
+| [Holded](servers/holded/) | accounting | 24 | API token | [servers/holded/](servers/holded/) |
 | [Systeme.io](servers/systeme-io/) | email-marketing | 8 | API token | [servers/systeme-io/](servers/systeme-io/) |
 | [Float](servers/float/) | project-management | 24 | API token | [servers/float/](servers/float/) |
 | [Gupshup](servers/gupshup/) | messaging | 9 | API token | [servers/gupshup/](servers/gupshup/) |
@@ -1818,7 +1818,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Brewfather](servers/brewfather/) | food-beverage | 19 | API token | [servers/brewfather/](servers/brewfather/) |
 | [CompanyCam](servers/companycam/) | project-management | 20 | API token | [servers/companycam/](servers/companycam/) |
 | [Datadog](servers/datadog/) | observability | 23 | API token | [servers/datadog/](servers/datadog/) |
-| [Gorgias](servers/gorgias/) | support | 14 | API token | [servers/gorgias/](servers/gorgias/) |
+| [Gorgias](servers/gorgias/) | support | 18 | API token | [servers/gorgias/](servers/gorgias/) |
 | [Hireflix](servers/hireflix/) | hr | 10 | API token | [servers/hireflix/](servers/hireflix/) |
 | [Hiver](servers/hiver/) | support | 16 | API token | [servers/hiver/](servers/hiver/) |
 | [Humaans](servers/humaans/) | hr | 21 | API token | [servers/humaans/](servers/humaans/) |

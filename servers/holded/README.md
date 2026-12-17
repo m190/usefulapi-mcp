@@ -53,6 +53,7 @@ On first connect you provide a **Holded API key** (Holded → Settings → API �
 | `holded_list_projects` | read | List projects |
 | `holded_list_tasks` | read | List tasks |
 | `holded_list_employees` | read | List employees |
+| `holded_create_contact` | **write** | Create a contact |
 | `holded_usage_status` | meta | Usage status (free-tier meter) |
 | `holded_request_feature` | meta | Request a missing feature |
 | `holded_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
