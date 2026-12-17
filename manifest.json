@@ -205332,7 +205332,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.4.1",
+      "version": "1.5.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -205346,7 +205346,7 @@
             "label": "Client secret"
           }
         ],
-        "hint": "Create the client in your shop admin → **Settings → API Settings**, and grant it the read scopes you need (for example product, order and customer read). To change product prices and texts, also grant product write. The **shop name** is the part before `.myshoprenter.hu` in your shop address. Your client secret is used only to call the Shoprenter API on your behalf and to derive a private account id; it is never shown to anyone."
+        "hint": "Create the client in your shop admin → **Settings → API Settings**, and grant it the read scopes you need (for example product, order and customer read). To change product prices, sale prices and texts, also grant product write. The **shop name** is the part before `.myshoprenter.hu` in your shop address. Your client secret is used only to call the Shoprenter API on your behalf and to derive a private account id; it is never shown to anyone."
       },
       "tools": [
         {
@@ -205371,7 +205371,19 @@
           "name": "shoprenter_update_product_price",
           "type": "write",
           "title": "Change a product's net price",
-          "description": "WRITE: change the NET price (before VAT) of one product. Previews until confirm is true: show the current and new price to the user and ask before confirm true. Sends only the price (POST, other fields stay) and checks the product afterwards; a price that is already set sends nothing. Specials and customer group prices are separate and can still override the shown price. Needs the product.product:write scope on the shop's API client. Shoprenter API: POST /api/products/{id}."
+          "description": "WRITE: change the NET price (before VAT) of one product. Previews until confirm is true: show the current and new price to the user and ask before confirm true. Sends only the price (POST, other fields stay) and checks the product afterwards; a price that is already set sends nothing. A special (sale) price is separate and can still override the shown price: read it with shoprenter_list_product_specials and change it with shoprenter_update_product_special. Customer group prices can override it too. Needs the product.product:write scope on the shop's API client. Shoprenter API: POST /api/products/{id}."
+        },
+        {
+          "name": "shoprenter_list_product_specials",
+          "type": "read",
+          "title": "List special (sale) prices",
+          "description": "List the special (sale) prices of products: the NET sale price, its start and end (dateFrom, dateTo), priority, quantity limits, the product and the customer group (null = not limited to one group). A zero date (0000-00-00) means that side is open. Filter by productId (the `id` of a product) to get one product's specials. One product can have several. The row `id` is what shoprenter_update_product_special needs. Shoprenter API: GET /api/productSpecials."
+        },
+        {
+          "name": "shoprenter_update_product_special",
+          "type": "write",
+          "title": "Change a special (sale) price",
+          "description": "WRITE: change an existing special (sale) price of a product: the NET sale price, the start date, the end date, or several of them. Get the special's `id` from shoprenter_list_product_specials. Previews until confirm is true: show the current and new values to the user and ask before confirm true. Sends only the values that differ (POST, other fields stay) and checks the special afterwards; values that are already set send nothing. It does not create or delete a special, and it cannot remove a date (make that side open again): do that in the Shoprenter admin. Needs the product.product:write scope on the shop's API client. Shoprenter API: POST /api/productSpecials/{id}."
         },
         {
           "name": "shoprenter_update_product_description",
