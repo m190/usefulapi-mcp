@@ -43,6 +43,8 @@ On first connect you enter your **BambooHR subdomain** (the part before .bambooh
 | `bamboohr_list_whos_out` | read | List who is out |
 | `bamboohr_get_time_off_balance` | read | Get time-off balance |
 | `bamboohr_get_report` | read | Get saved report |
+| `bamboohr_approve_time_off_request` | **write** | Approve time-off request |
+| `bamboohr_deny_time_off_request` | **write** | Deny time-off request |
 | `bamboohr_list_job_applications` | read | List job applications |
 | `bamboohr_usage_status` | meta | Usage status (free-tier meter) |
 | `bamboohr_request_feature` | meta | Request a missing feature |

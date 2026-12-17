@@ -166,7 +166,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Workiz](servers/workiz/) | field-service | 23 | API token | [servers/workiz/](servers/workiz/) |
 | [Depot](servers/depot/) | devops | 28 | API token | [servers/depot/](servers/depot/) |
 | [Mindbody](servers/mindbody/) | calendar | 24 | API token | [servers/mindbody/](servers/mindbody/) |
-| [Buildium](servers/buildium/) | property-management | 36 | API token | [servers/buildium/](servers/buildium/) |
+| [Buildium](servers/buildium/) | property-management | 39 | API token | [servers/buildium/](servers/buildium/) |
 | [Housecall Pro](servers/housecall-pro/) | field-service | 41 | API token | [servers/housecall-pro/](servers/housecall-pro/) |
 | [Hostaway](servers/hostaway/) | vacation-rental | 32 | API token | [servers/hostaway/](servers/hostaway/) |
 | [Invoice Ninja](servers/invoice-ninja/) | billing | 28 | API token | [servers/invoice-ninja/](servers/invoice-ninja/) |
@@ -1814,7 +1814,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Flexie CRM](servers/flexie-crm/) | crm | 27 | API token | [servers/flexie-crm/](servers/flexie-crm/) |
 | [AlterEstate](servers/alterestate/) | real-estate | 23 | API token | [servers/alterestate/](servers/alterestate/) |
 | [apaleo](servers/apaleo/) | vacation-rental | 18 | API token | [servers/apaleo/](servers/apaleo/) |
-| [BambooHR](servers/bamboohr/) | hr | 15 | OAuth | [servers/bamboohr/](servers/bamboohr/) |
+| [BambooHR](servers/bamboohr/) | hr | 17 | OAuth | [servers/bamboohr/](servers/bamboohr/) |
 | [Brewfather](servers/brewfather/) | food-beverage | 19 | API token | [servers/brewfather/](servers/brewfather/) |
 | [CompanyCam](servers/companycam/) | project-management | 20 | API token | [servers/companycam/](servers/companycam/) |
 | [Datadog](servers/datadog/) | observability | 23 | API token | [servers/datadog/](servers/datadog/) |

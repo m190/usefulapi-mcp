@@ -26254,7 +26254,7 @@
           "name": "buildium_list_lease_transactions",
           "type": "read",
           "title": "List lease transactions",
-          "description": "Read a lease's ledger: charges, payments, credits, refunds, deposits and other transactions with date, type, total amount and journal lines. Read-only — this server never posts to a ledger. Buildium: GET /v1/leases/{leaseId}/transactions."
+          "description": "Read a lease's ledger: charges, payments, credits, refunds, deposits and other transactions with date, type, total amount and journal lines. Read-only: this tool never writes. The one lease charge write is buildium_create_lease_charge. Buildium: GET /v1/leases/{leaseId}/transactions."
         },
         {
           "name": "buildium_list_tenants",
@@ -26389,6 +26389,24 @@
           "description": "WRITE: change a stored file's title, description or category. Ask the user before you change a file. Buildium's PUT replaces the record, so this reads the file first and keeps every field you do not pass. null clears the description. Buildium requires a title and a category. Do not run two updates on one file at the same time. Needs the Documents > Files View and Edit permissions. Buildium: GET then PUT /v1/files/{fileId}."
         },
         {
+          "name": "buildium_list_mailing_templates",
+          "type": "read",
+          "title": "List mailing templates",
+          "description": "List mailing templates: id, name, description and recipient type. Use a Tenants template id for buildium_send_tenant_email. Buildium: GET /v1/communications/templates."
+        },
+        {
+          "name": "buildium_create_lease_charge",
+          "type": "write",
+          "title": "Post a lease charge",
+          "description": "WRITE: post a one-time charge to a lease ledger, for example a late fee. The tenant owes this amount. Preview first: without confirm: true nothing is sent and the exact request comes back. Ask the user before you set confirm: true. Each line needs a GL account (not a bank account) and an amount. A charge with the same date and total as an existing charge on the lease is refused unless allow_duplicate is true. Confirm with the preview's preview_hash; a changed input or a new charge on the lease needs a new preview. One approved preview posts at most one charge. Needs Rentals > Lease transactions View and Edit. Buildium: GET /v1/leases/{leaseId}, GET /v1/glaccounts/{id}, GET and POST /v1/leases/{leaseId}/charges."
+        },
+        {
+          "name": "buildium_send_tenant_email",
+          "type": "write",
+          "title": "Email a tenant",
+          "description": "WRITE: send one email to one tenant, using a Tenants mailing template (see list_mailing_templates). Buildium fills the template; you set only the subject. Preview first: without confirm: true nothing is sent and the recipient and template come back. Ask the user before you set confirm: true. The email goes to the tenant's primary address only. Buildium sends only to current tenants. A tenant who already got an email with the same subject in the last 7 days is refused unless allow_duplicate is true. Statement and invoice templates are never sent. Confirm with the preview's preview_hash; a changed input needs a new preview. One approved preview sends at most one email. Needs Communications > Mailing Templates View and Communication > Emails View and Edit. Buildium: GET /v1/communications/templates/{id}, GET /v1/leases/tenants/{id}, GET and POST /v1/communications/emails."
+        },
+        {
           "name": "buildium_usage_status",
           "type": "meta",
           "title": "Usage status (free-tier meter)",
@@ -26413,7 +26431,7 @@
           "description": "Cancel every paid Buildium subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run buildium_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.53.0",
+      "version": "1.54.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -297281,7 +297299,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.1.1",
+      "version": "1.2.0",
       "login": {
         "kind": "upstream",
         "fields": [
@@ -297289,7 +297307,7 @@
             "label": "BambooHR subdomain (the part before .bamboohr.com)"
           }
         ],
-        "hint": "This server reads your employee directory, employee records, time off, saved reports and applicant tracking data. It does not change BambooHR data. Your company must approve this integration before you connect. Your BambooHR admin can revoke access at any time."
+        "hint": "This server reads your employee directory, employee records, time off, saved reports and applicant tracking data. It changes BambooHR data only when you approve or deny a time-off request. Your company must approve this integration before you connect. Your BambooHR admin can revoke access at any time."
       },
       "tools": [
         {
@@ -297351,6 +297369,18 @@
           "type": "read",
           "title": "Get saved report",
           "description": "Run a saved company report by id and return its rows as JSON. The report's own filters apply. BambooHR API: GET /reports/{id}."
+        },
+        {
+          "name": "bamboohr_approve_time_off_request",
+          "type": "write",
+          "title": "Approve time-off request",
+          "description": "WRITE: approve one time-off request as its approver. The request stays requested while other approvers must still act. Ask the user before approving. BambooHR API: POST /time-off/requests/{id}/approvals."
+        },
+        {
+          "name": "bamboohr_deny_time_off_request",
+          "type": "write",
+          "title": "Deny time-off request",
+          "description": "WRITE: deny one time-off request. A denial is final and ends the approval chain. Ask the user before denying. BambooHR API: POST /time-off/requests/{id}/denials."
         },
         {
           "name": "bamboohr_list_job_applications",

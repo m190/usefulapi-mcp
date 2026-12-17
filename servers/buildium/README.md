@@ -67,6 +67,9 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `buildium_create_bill` | **write** | Create a bill |
 | `buildium_record_bill_payment` | **write** | Record a bill payment |
 | `buildium_update_file` | **write** | Update a file's details |
+| `buildium_list_mailing_templates` | read | List mailing templates |
+| `buildium_create_lease_charge` | **write** | Post a lease charge |
+| `buildium_send_tenant_email` | **write** | Email a tenant |
 | `buildium_usage_status` | meta | Usage status (free-tier meter) |
 | `buildium_request_feature` | meta | Request a missing feature |
 | `buildium_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
