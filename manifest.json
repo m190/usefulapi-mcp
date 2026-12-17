@@ -334372,6 +334372,405 @@
         "Log 1.5 hours on issue 1234 for today.",
         "List the projects and their trackers."
       ]
+    },
+    {
+      "slug": "suitecrm",
+      "name": "SuiteCRM",
+      "category": "crm",
+      "description": "List modules, records and related records, and create, update or link records in SuiteCRM.",
+      "endpoint": "https://suitecrm.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.1",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "SuiteCRM instance URL"
+          },
+          {
+            "label": "OAuth2 client id"
+          },
+          {
+            "label": "OAuth2 client secret"
+          }
+        ],
+        "hint": "In SuiteCRM 8, open **Admin → OAuth2 Clients and Tokens** and create a client. Use the instance's public `https://` address. Your client secret is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "suitecrm_current_user",
+          "type": "read",
+          "title": "Get the current user",
+          "description": "Return the user behind the OAuth client's token. Use it to check the connection. GET /Api/V8/current-user."
+        },
+        {
+          "name": "suitecrm_list_modules",
+          "type": "read",
+          "title": "List modules",
+          "description": "List the modules of the instance (Accounts, Contacts, Opportunities, custom modules). GET /Api/V8/meta/modules."
+        },
+        {
+          "name": "suitecrm_list_module_fields",
+          "type": "read",
+          "title": "List module fields",
+          "description": "List the fields of one module with their types and options. Call it before a write to get the field names. GET /Api/V8/meta/fields/{module}."
+        },
+        {
+          "name": "suitecrm_list_records",
+          "type": "read",
+          "title": "List records",
+          "description": "List records of one module with paging, sorting, field selection and filters, e.g. open Opportunities over 10000. GET /Api/V8/module/{module}."
+        },
+        {
+          "name": "suitecrm_get_record",
+          "type": "read",
+          "title": "Get a record",
+          "description": "Return one record with its fields. GET /Api/V8/module/{module}/{id}."
+        },
+        {
+          "name": "suitecrm_list_related_records",
+          "type": "read",
+          "title": "List related records",
+          "description": "List the records linked to one record through a link field, e.g. the contacts of an account (link field contacts). GET /Api/V8/module/{module}/{id}/relationships/{link_field}."
+        },
+        {
+          "name": "suitecrm_create_record",
+          "type": "write",
+          "title": "Create a record",
+          "description": "Create one record in a module, e.g. a Lead or an Account, with the field values you give. Links to other records are set with suitecrm_link_records. POST /Api/V8/module."
+        },
+        {
+          "name": "suitecrm_update_record",
+          "type": "write",
+          "title": "Update a record",
+          "description": "Change the given field values of one existing record; other fields stay as they are. SuiteCRM may run its save logic (workflows, hooks). Delete is not offered. PATCH /Api/V8/module."
+        },
+        {
+          "name": "suitecrm_link_records",
+          "type": "write",
+          "title": "Link two records",
+          "description": "Link one record to another through a link field, e.g. add a Contact to an Account (link field contacts). Unlinking is not offered. POST /Api/V8/module/{module}/{id}/relationships/{link_field}."
+        },
+        {
+          "name": "suitecrm_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "suitecrm_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the SuiteCRM tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "suitecrm_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for SuiteCRM (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "suitecrm_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid SuiteCRM subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run suitecrm_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which open opportunities are worth more than 10,000 and when do they close?",
+        "Show the 20 newest leads with their status and source.",
+        "List the contacts linked to the Acme account.",
+        "Create a new lead for Jane Smith at Globex with status New."
+      ]
+    },
+    {
+      "slug": "mautic",
+      "name": "Mautic",
+      "category": "marketing",
+      "description": "List contacts, segments and campaigns, and create contacts or add them to segments in Mautic.",
+      "endpoint": "https://mautic.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.1",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Mautic instance URL"
+          },
+          {
+            "label": "API client id"
+          },
+          {
+            "label": "API client secret"
+          }
+        ],
+        "hint": "In Mautic, turn on the API under **Settings → Configuration → API Settings**. Then open **Settings → API Credentials** and create a Client ID and Secret. Use the instance's public `https://` address. Your client secret is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "mautic_current_user",
+          "type": "read",
+          "title": "Get the current user",
+          "description": "Return the user who owns the API credential. Use it to check the connection. GET /api/users/self."
+        },
+        {
+          "name": "mautic_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List contacts with optional search, paging and sort. Returns a total and the contacts keyed by id. GET /api/contacts."
+        },
+        {
+          "name": "mautic_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Return one contact with its fields and owner. GET /api/contacts/{id}."
+        },
+        {
+          "name": "mautic_list_contact_fields",
+          "type": "read",
+          "title": "List contact fields",
+          "description": "List the contact field aliases of the instance (including custom fields). GET /api/contacts/list/fields."
+        },
+        {
+          "name": "mautic_get_contact_segments",
+          "type": "read",
+          "title": "Get a contact's segments",
+          "description": "List the segments that one contact belongs to. GET /api/contacts/{id}/segments."
+        },
+        {
+          "name": "mautic_get_contact_campaigns",
+          "type": "read",
+          "title": "Get a contact's campaigns",
+          "description": "List the campaigns that one contact belongs to. GET /api/contacts/{id}/campaigns."
+        },
+        {
+          "name": "mautic_list_segments",
+          "type": "read",
+          "title": "List segments",
+          "description": "List the contact segments of the instance. GET /api/segments."
+        },
+        {
+          "name": "mautic_list_campaigns",
+          "type": "read",
+          "title": "List campaigns",
+          "description": "List the campaigns of the instance. GET /api/campaigns."
+        },
+        {
+          "name": "mautic_list_campaign_contacts",
+          "type": "read",
+          "title": "List campaign contacts",
+          "description": "List the contacts of one campaign. Each row has manually_removed (\"1\" = removed by hand, still listed). GET /api/campaigns/{id}/contacts."
+        },
+        {
+          "name": "mautic_create_contact",
+          "type": "write",
+          "title": "Create a contact",
+          "description": "Create one contact from the given fields. POST /api/contacts/new."
+        },
+        {
+          "name": "mautic_update_contact",
+          "type": "write",
+          "title": "Update a contact",
+          "description": "Change the given fields of one existing contact; other fields stay as they are. An empty value is skipped unless overwrite_with_blank is true. PATCH /api/contacts/{id}/edit."
+        },
+        {
+          "name": "mautic_add_contact_to_segment",
+          "type": "write",
+          "title": "Add a contact to a segment",
+          "description": "Add one contact to one segment. POST /api/segments/{segmentId}/contact/{contactId}/add."
+        },
+        {
+          "name": "mautic_remove_contact_from_segment",
+          "type": "write",
+          "title": "Remove a contact from a segment",
+          "description": "Remove one contact from one segment. POST /api/segments/{segmentId}/contact/{contactId}/remove."
+        },
+        {
+          "name": "mautic_add_contact_to_campaign",
+          "type": "write",
+          "title": "Add a contact to a campaign",
+          "description": "Add one contact to one campaign. POST /api/campaigns/{campaignId}/contact/{contactId}/add."
+        },
+        {
+          "name": "mautic_remove_contact_from_campaign",
+          "type": "write",
+          "title": "Remove a contact from a campaign",
+          "description": "Remove one contact from one campaign. POST /api/campaigns/{campaignId}/contact/{contactId}/remove."
+        },
+        {
+          "name": "mautic_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "mautic_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Mautic tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "mautic_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for Mautic (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "mautic_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Mautic subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run mautic_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which contacts were added this week and which segments are they in?",
+        "Show the 20 newest contacts with their email and company.",
+        "List the campaigns and the contacts that are in the Welcome campaign.",
+        "Create a contact for Jane Smith at Globex and add her to the Newsletter segment."
+      ]
+    },
+    {
+      "slug": "erpnext",
+      "name": "ERPNext",
+      "category": "business-operations",
+      "description": "List and get records of any DocType, create draft records and update fields in ERPNext.",
+      "endpoint": "https://erpnext.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "ERPNext site address"
+          },
+          {
+            "label": "API key"
+          },
+          {
+            "label": "API secret"
+          }
+        ],
+        "hint": "In ERPNext, open the API user (**User** form, **API Access** section), click **Generate Keys** and copy the secret when it is shown. The site address is the https address you open in the browser, for example **erp.acme.com**. The key can read and create records only as far as that API user may. This server creates drafts and never submits, cancels or deletes a document."
+      },
+      "tools": [
+        {
+          "name": "erpnext_get_logged_user",
+          "type": "read",
+          "title": "Get logged-in user",
+          "description": "Return the ERPNext API user that the key pair belongs to. Use it first to confirm the connection works. Frappe REST: GET /api/method/frappe.auth.get_logged_user."
+        },
+        {
+          "name": "erpnext_list_documents",
+          "type": "read",
+          "title": "List documents",
+          "description": "List records of one DocType (Customer, Lead, Sales Invoice, Item, …), with optional fields, filters and ordering. Frappe REST: GET /api/resource/:doctype. Returns at most `limit` records (default 20); page with `start`."
+        },
+        {
+          "name": "erpnext_get_document",
+          "type": "read",
+          "title": "Get document",
+          "description": "Return one record of a DocType by its name, with all fields (child tables included). Set expand_links to inline linked records. Frappe REST: GET /api/resource/:doctype/:name."
+        },
+        {
+          "name": "erpnext_create_document",
+          "type": "write",
+          "title": "Create draft document",
+          "description": "Create one new DRAFT record of a DocType with the given field values. It writes to live business data. The record stays a draft (docstatus 0): this tool never submits it. Users, roles, settings and DocTypes such as Company are refused. Frappe REST: POST /api/resource/:doctype. Required fields are rejected with a validation error (HTTP 417) that names them."
+        },
+        {
+          "name": "erpnext_update_document",
+          "type": "write",
+          "title": "Update document",
+          "description": "Change some field values of one existing record. Send only the fields to change. It writes to live business data. It never submits or cancels a document, and it refuses users, roles, settings and DocTypes such as Company. Frappe REST: PUT /api/resource/:doctype/:name."
+        },
+        {
+          "name": "erpnext_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "erpnext_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the ERPNext tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "erpnext_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Max",
+          "description": "Get a paid plan for ERPNext (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan \"max\" or \"max_yearly\", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "erpnext_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid ERPNext subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run erpnext_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List the open sales orders, newest first.",
+        "Show customer CUST-00001 and its contacts.",
+        "Create a draft customer named Northwind Traders.",
+        "Update the mobile number of customer CUST-00001."
+      ]
     }
   ]
 }

@@ -2075,6 +2075,9 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [CoachAccountable](servers/coachaccountable/) | crm | 18 | API token | [servers/coachaccountable/](servers/coachaccountable/) |
 | [Clean Smarts](servers/clean-smarts/) | maintenance | 39 | API token | [servers/clean-smarts/](servers/clean-smarts/) |
 | [Redmine](servers/redmine/) | project-management | 16 | API token | [servers/redmine/](servers/redmine/) |
+| [SuiteCRM](servers/suitecrm/) | crm | 13 | API token | [servers/suitecrm/](servers/suitecrm/) |
+| [Mautic](servers/mautic/) | marketing | 19 | API token | [servers/mautic/](servers/mautic/) |
+| [ERPNext](servers/erpnext/) | business-operations | 9 | API token | [servers/erpnext/](servers/erpnext/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
