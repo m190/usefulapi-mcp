@@ -40,20 +40,32 @@ Use a dedicated ServiceMonster API User, rather than a personal login. API acces
 | `servicemonster_list_routes` | read | List routes |
 | `servicemonster_list_employees` | read | List employees |
 | `servicemonster_list_serviceitems` | read | List service items |
+| `servicemonster_list_mailactivities` | read | List mail activities |
+| `servicemonster_list_callactivities` | read | List call activities |
+| `servicemonster_list_reminders` | read | List reminders |
+| `servicemonster_list_leadsources` | read | List lead sources |
 | `servicemonster_get_account` | read | Get one customer account |
 | `servicemonster_get_job` | read | Get one job |
 | `servicemonster_get_order` | read | Get one order |
 | `servicemonster_get_site` | read | Get one service site |
 | `servicemonster_get_note` | read | Get one note |
 | `servicemonster_get_route` | read | Get one route |
+| `servicemonster_get_mailactivity` | read | Get one mail activity |
+| `servicemonster_get_callactivity` | read | Get one call activity |
+| `servicemonster_get_reminder` | read | Get one reminder |
+| `servicemonster_get_leadsource` | read | Get one lead source |
 | `servicemonster_list_account_orders` | read | List an account's orders |
 | `servicemonster_list_account_sites` | read | List an account's sites |
 | `servicemonster_list_account_notes` | read | List an account's notes |
 | `servicemonster_list_account_tasks` | read | List an account's tasks |
+| `servicemonster_list_account_mailactivities` | read | List an account's mail activities |
+| `servicemonster_list_account_callactivities` | read | List an account's call activities |
 | `servicemonster_list_order_jobs` | read | List an order's jobs |
 | `servicemonster_list_order_lineitems` | read | List an order's line items |
 | `servicemonster_list_order_notes` | read | List an order's notes |
 | `servicemonster_list_order_tasks` | read | List an order's tasks |
+| `servicemonster_list_order_mailactivities` | read | List an order's mail activities |
+| `servicemonster_list_order_callactivities` | read | List an order's call activities |
 | `servicemonster_list_job_timelogs` | read | List a job's time logs |
 | `servicemonster_list_site_noteactivities` | read | List a site's note activities |
 | `servicemonster_get_account_profile` | read | Get customer account profile |
