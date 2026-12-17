@@ -54,6 +54,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `bsale_update_price` | **write** | Update price list price |
 | `bsale_create_stock_reception` | **write** | Receive stock |
 | `bsale_create_payment` | **write** | Record payment |
+| `bsale_create_internal_document` | **write** | Create internal document |
 | `bsale_usage_status` | meta | Usage status (free-tier meter) |
 | `bsale_request_feature` | meta | Request a missing feature |
 | `bsale_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
