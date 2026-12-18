@@ -33890,6 +33890,12 @@
           "description": "Set the booking account (account_datev_id) of one or more positions of an unlocked DRAFT voucher (status 50), each optionally with a new tax rate. sevdesk needs a booking account on every position before a voucher can be opened (sevdesk_set_voucher_status). Each account must fit the voucher's receipt type (C expense / D revenue) and tax rule, and the position's tax rate must be allowed for it (sevdesk ReceiptGuidance): the tool checks, because sevdesk saves any combination. Each position's entered amount stays. Set all positions of a voucher in ONE call: never call this tool or sevdesk_set_draft_voucher_tax_rate in parallel for the same voucher (each call sends all positions, so parallel calls overwrite each other). The tool reads the positions back; the reply lists positions that still have no account. Find accounts with sevdesk_list_booking_accounts (voucher_id filters them) and position ids with sevdesk_list_voucher_positions. Bookkeeping version 2.0 only; a voucher with asset, GWG, catering, special-field or foreign-currency positions is refused (change it in the sevdesk app). sevdesk: POST /Voucher/Factory/saveVoucher."
         },
         {
+          "name": "sevdesk_create_draft_voucher",
+          "type": "write",
+          "title": "Create a draft voucher (receipt)",
+          "description": "Create a voucher (an incoming bill or receipt: credit_debit C = expense; D = revenue) as a DRAFT (status 50) with its positions, each with a booking account, tax rate and amount, and optionally the receipt file (PDF, JPEG or PNG, at most 10 MB). The voucher is not booked or paid; open it later with sevdesk_set_voucher_status. Amounts are in the sevdesk account's own currency (usually EUR): for a receipt in another currency, do not convert or copy its amounts; create it in the sevdesk app. Each account must fit the receipt type and tax rule, and each tax rate must be allowed for its account (sevdesk ReceiptGuidance): the tool checks, because sevdesk saves any combination. Find accounts with sevdesk_list_booking_accounts. Duplicate guard: a voucher with the same date and description (or, without a description, the same supplier and gross total) is refused unless allow_duplicate is true. Create one voucher at a time: never call this tool in parallel for the same receipt. The tool reads the voucher back. Bookkeeping version 2.0 only. File: Send exactly one of file or content_base64. file: a file the user attached in the chat, or a public https link to the file. Never invent file contents, hashes or links. sevdesk: POST /Voucher/Factory/uploadTempFile, then POST /Voucher/Factory/saveVoucher."
+        },
+        {
           "name": "sevdesk_set_voucher_status",
           "type": "write",
           "title": "Change a voucher's status (draft / open)",
@@ -34052,7 +34058,7 @@
           "description": "Cancel every paid sevdesk subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run sevdesk_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "login": {
         "kind": "key",
         "fields": [
