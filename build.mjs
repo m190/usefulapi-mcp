@@ -356,12 +356,16 @@ details.rel-fold>summary::-webkit-details-marker{display:none}
  table.pricing td:nth-child(3){grid-column:1/-1;color:var(--muted);font-size:13.5px}
  table.pricing .save{display:block;margin:0}
 }`;
+// A link such as /<slug>/#chatgpt opens that client's steps (also #grok, #vs-code, #other-clients); a tab click puts
+// its name in the URL, so the address bar is a link to share.
 // The client tabs: without JavaScript every panel shows (crawlers, AI answer engines); with it, one panel at a time,
 // the reader's last choice first (localStorage, optional).
 const TABS_JS = `<script>(function(){var bar=document.querySelector(".tabs");if(!bar)return;var bs=[].slice.call(bar.querySelectorAll("[role=tab]")),ps=[].slice.call(document.querySelectorAll(".panel"));
-function pick(c,save,focus){bs.forEach(function(b){var on=b.getAttribute("data-c")===c;b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;if(on&&focus)b.focus();});ps.forEach(function(p){p.hidden=p.getAttribute("data-c")!==c;});if(save){try{localStorage.setItem("ua-client",c);}catch(e){}}}
+function pick(c,save,focus){bs.forEach(function(b){var on=b.getAttribute("data-c")===c;b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;if(on&&focus)b.focus();});ps.forEach(function(p){p.hidden=p.getAttribute("data-c")!==c;});if(save){try{localStorage.setItem("ua-client",c);history.replaceState(null,"","#"+c);}catch(e){}}}
 var saved=null;try{saved=localStorage.getItem("ua-client");}catch(e){}
-document.documentElement.classList.add("js");pick(bs.some(function(b){return b.getAttribute("data-c")===saved;})?saved:bs[0].getAttribute("data-c"));
+var has=function(c){return bs.some(function(b){return b.getAttribute("data-c")===c;});},alias={grok:"cursor","grok-build":"cursor","vs-code":"vscode","other-clients":"other"};
+function fromHash(){var h;try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase();}catch(e){return false;}h=alias[h]||h;if(!h||!has(h))return false;pick(h,false);var q=document.getElementById("quick");if(q)q.scrollIntoView();var t=document.getElementById("tab-"+h);if(t)try{t.focus({preventScroll:true});}catch(e){}return true;}
+document.documentElement.classList.add("js");pick(has(saved)?saved:bs[0].getAttribute("data-c"));fromHash();addEventListener("hashchange",fromHash);
 bs.forEach(function(b,i){b.addEventListener("click",function(){pick(b.getAttribute("data-c"),true);});b.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;e.preventDefault();pick(bs[(i+d+bs.length)%bs.length].getAttribute("data-c"),true,true);});});})();</script>`;
 // A link to a folded section (#setup) opens it; on phones the related-server list starts folded.
 const FOLD_JS = `<script>(function(){function op(id){var d=id&&document.getElementById(id);if(d&&d.tagName==="DETAILS")d.open=true;}
