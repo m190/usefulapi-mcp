@@ -150,6 +150,15 @@ personal data, our [Data Processing Agreement](/dpa/) applies and forms part of 
   new sign-in over it is refused; on Free there is a notice only. Connections that exist keep working.
   The person who pays can remove connections on a page that the notice links to; we first send a code
   to the billing email of the subscription.
+- **Person accounts:** on servers where the vendor names the signed-in user (Kommo, Chatwoot, Re:amaze,
+  SuperFaktura, CentralStationCRM, Booqable, Hiboutik and Lightspeed Retail (R-Series)), the account is
+  the person in the company account. A Free, Pro or Pro+ plan covers only the use of the person who has
+  it. A **Team** plan of a person covers all people of the company account on that server: their tool
+  calls and connections count together against the Team limits. A Pro or Pro+ subscription that started
+  before 20 December 2026, 12:00 UTC on a company account covers the people of that company until
+  **1 February 2027**. After that date it covers only the connections made with the company account. The
+  person who pays can move it to their own account on a page that our notice links to. Connections made
+  before this change keep the plan of the company account.
 - **Free Pro trial:** when the free tier of a server is used up, the server may offer Pro free for
   **7 days**, once per account on each server. Stripe asks for a card and charges nothing at the
   start. Unless you cancel before the trial ends (with `<product>_cancel_subscription`), the trial
