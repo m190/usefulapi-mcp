@@ -15,7 +15,7 @@ export function maxPlan(prices = PRICES) {
 }
 
 // Connections per account and server (user 2026-12-19; the meter owns them: usefulapi-meter src/plans.ts). Free is a
-// notice only. Until 2026-12-31 every limit is a notice; then new subscriptions at once, older ones from 2027-02-01.
+// notice only. Until 2026-12-31 every limit is a notice; then subs created from 2026-12-19 12:00 UTC on 2027-01-01, older ones on 2027-02-01.
 export const CONNECTIONS = { Free: 2, Pro: 3, "Pro+": 5, Team: 15 };
 export const connectionsOf = (p) => CONNECTIONS[p?.plan] ?? null;
 export const connectionsText = (p) => (connectionsOf(p) ? `up to ${connectionsOf(p)} connections` : "");
