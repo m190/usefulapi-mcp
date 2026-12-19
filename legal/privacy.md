@@ -3,7 +3,7 @@
 
 # Privacy Policy
 
-**Effective date:** 16 July 2026 · **Last updated:** 14 December 2026
+**Effective date:** 16 July 2026 · **Last updated:** 19 December 2026
 **Operator:** Alexandr Maximov, IČO 88788814, Jeseniova 1196, 130 00 Prague, Czech Republic
 ("UsefulAPI", "we", "us"). Contact: **privacy@usefulapi.io**.
 
@@ -102,7 +102,10 @@ an identifier of the vendor account, so every connection of the same vendor acco
 **Billing.** Payments are handled by **Stripe**. We do not receive or store full card numbers;
 Stripe does. We store your Stripe customer/subscription identifiers and plan status. To move a paid plan to
 another connection, you confirm it with a code that we send to your billing email. We keep only one-way hashes of
-that address and of your IP address, for 24 hours, to limit tries.
+that address and of your IP address, for 24 hours, to limit tries. To count connections (Terms, section 3), we
+read the list of sign-ins of your account in our OAuth store (the app and the time of the last use) and store only
+the number with your plan. The page that removes connections works the same way as the plan move: a code to the
+billing email, one-way hashes of that address and of your IP address for 24 hours, and a session of 30 minutes.
 
 **Operational logs.** Our infrastructure (Cloudflare) processes IP address, request metadata, and
 error diagnostics for security, abuse prevention, and reliability.
@@ -159,7 +162,7 @@ how it keeps or uses that data.
 - Action settings (Autonomous access): the settings are kept while the vendor account uses them; ask us to delete
   them at privacy@usefulapi.io. Confirmation requests (with the full action text) end after **15 minutes** and
   are deleted within about one more hour; settings links end after **30 minutes** and are deleted the same way.
-  The action log is kept **24 hours** on Pro+ and **7 days** on Max (no log below Pro+). Records of settings
+  The action log is kept **24 hours** on Pro+ and **7 days** on Team (no log below Pro+). Records of settings
   changes, stops, confirmations and plan changes: **30 days**. Duplicate keys: **7 days**. Daily counters: deleted
   after their day.
 - Tool-call telemetry and feature requests: about **90 days**, then deleted.

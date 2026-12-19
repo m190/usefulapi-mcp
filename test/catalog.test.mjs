@@ -331,12 +331,13 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
     assert.ok(html.includes(p.limit.replace(/\s*\/\s*month$/i, " a month").replace(/^(\S+) /, "<strong>$1</strong> ")), p.limit);
     if (!/free/i.test(p.plan)) assert.ok(html.includes(`${p.monthly}<span class="per">/mo</span></p><p class="yearly">billed monthly</p>`) && html.includes(`<p class="yearly">${p.yearly} billed yearly</p>`), p.plan);
   }
-  // Max (2026-12-04): not in the servers' manifest rows; /pricing/ shows it with its prices.json amounts and the Autonomous access part,
-  // and every product page with a Pro+ row adds a Max row (Max is sold on every server).
+  // Team (tier max; Max 2026-12-04..12-19): not in the servers' manifest rows; /pricing/ shows it with its prices.json amounts and the
+  // Autonomous access part, and every product page with a Pro+ row adds a Team row (Team is sold on every server).
   const max = maxPlan();
-  assert.ok(max && html.includes("<h2>Max</h2>") && html.includes(`${max.monthly}<span class="per">/mo</span></p><p class="yearly">billed monthly</p>`) && html.includes('id="autonomous-access"'));
+  assert.equal(max?.plan, "Team");
+  assert.ok(max && html.includes("<h2>Team</h2>") && html.includes(`${max.monthly}<span class="per">/mo</span></p><p class="yearly">billed monthly</p>`) && html.includes('id="autonomous-access"'));
   assert.ok(read("terms/index.html").includes('id="action-settings-autonomous-access"'));
-  for (const tag of ["Recommended", "For automations", "For AI agents"]) assert.ok(html.includes(`<span class="tag">${tag}</span>`), tag);
+  for (const tag of ["Recommended", "For automations", "For teams"]) assert.ok(html.includes(`<span class="tag">${tag}</span>`), tag);
   // Yearly saving (2026-12-04): computed from prices.json, shown on the switch, the cards and each product's price table.
   const c = (v) => Math.round(Number(String(v).replace(/[$,]/g, "")) * 100);
   const monthsOf = (p) => Math.max(0, Math.floor((12 * c(p.monthly) - c(p.yearly)) / c(p.monthly) + 1e-9));
@@ -349,14 +350,19 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
     for (const p of plans) if (monthsOf(p) >= 1) assert.ok(read("pipedrive/index.html").includes(`<span class="save">yearly: ${label(monthsOf(p))}</span>`), p.plan);
   }
   assert.ok(read("pipedrive/index.html").includes('href="/pricing/">Compare all plans'));
+  // Connections (user 2026-12-19): on every card, in the billing facts with the dates, and in each product's price table.
+  for (const [plan, n] of [["Free", 2], ["Pro", 3], ["Pro+", 5], ["Team", 15]]) assert.ok(html.includes(`<a href="#connections">${n} connections</a>`), plan);
+  assert.ok(html.includes('<li id="connections"><strong>Connections.</strong>') && html.includes("from 1 February 2027 for a subscription that started before"));
+  assert.ok(read("pipedrive/index.html").includes('<span class="scope">up to 15 connections</span>') && read("pipedrive/index.html").includes('<span class="scope">up to 3 connections</span>'));
   if (max) {
-    // Max everywhere a server lists its plans (2026-12-04): table, FAQ, JSON-LD, the server's llms.txt and the site llms.txt.
+    // Team everywhere a server lists its plans: table, FAQ, JSON-LD, the server's llms.txt and the site llms.txt.
     const page = read("pipedrive/index.html"), md = read("pipedrive/llms.txt");
-    assert.ok(page.includes(`<tr><td>Max</td><td>${max.monthly}/mo · ${max.yearly}/yr`), "pipedrive Max row");
-    assert.ok(page.includes(`Max costs ${max.monthly}/mo or ${max.yearly}/yr`) && page.includes("(or ask for Max)"), "FAQ");
-    assert.ok(page.includes(`"@type":"Offer","name":"Max"`), "JSON-LD");
-    assert.ok(md.includes(`- Max: ${max.monthly}/mo · ${max.yearly}/yr`) && md.includes(`Max costs ${max.monthly}/mo or ${max.yearly}/yr`), "server llms.txt");
-    assert.ok(read("llms.txt").includes(`Max: ${max.monthly}/mo · ${max.yearly}/yr`), "site llms.txt");
+    assert.ok(page.includes(`<tr><td>Team</td><td>${max.monthly}/mo · ${max.yearly}/yr`), "pipedrive Team row");
+    assert.ok(page.includes(`Team costs ${max.monthly}/mo or ${max.yearly}/yr`) && page.includes("(or ask for Team)"), "FAQ");
+    assert.ok(page.includes(`"@type":"Offer","name":"Team"`), "JSON-LD");
+    assert.ok(md.includes(`- Team: ${max.monthly}/mo · ${max.yearly}/yr`) && md.includes(`Team costs ${max.monthly}/mo or ${max.yearly}/yr`), "server llms.txt");
+    assert.ok(read("llms.txt").includes(`Team: ${max.monthly}/mo · ${max.yearly}/yr`), "site llms.txt");
+    assert.ok(!/\bMax\b(?! or Ultra|, Enterprise| CRM)/.test(html), "no Max plan left on /pricing/");
   }
   assert.ok(html.includes('<link rel="canonical" href="https://usefulapi.io/pricing/">'));
   assert.ok(html.includes("<code>pipedrive_upgrade</code>") && html.includes("<code>pipedrive_cancel_subscription</code>"));
@@ -365,7 +371,7 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
     "during the trial ends the trial and charges the full price of the new plan at once", "from the address that you paid with",
     "We do not refund partial periods, except where the law requires it", "VAT can be added", "once per account on each server"]) assert.ok(html.includes(fact), fact);
   const terms = readFileSync(join(root, "legal/terms.md"), "utf8").replace(/\s+/g, " ");
-  for (const fact of ["renew automatically", "**7 days**, once per account on each server", "Pro+ or Max during the trial ends the trial and charges the full price of the new plan at once", "from the address you paid with", "non-refundable"]) assert.ok(terms.includes(fact), `Terms changed: ${fact}`);
+  for (const fact of ["renew automatically", "**7 days**, once per account on each server", "Pro+ or Team during the trial ends the trial and charges the full price of the new plan at once", "from the address you paid with", "non-refundable"]) assert.ok(terms.includes(fact), `Terms changed: ${fact}`);
   assert.ok(html.includes('href="/terms/#3-plans-billing-and-cancellation"') && read("terms/index.html").includes('id="3-plans-billing-and-cancellation"'));
   for (const path of ["index.html", "pipedrive/index.html", "services/index.html", "pricing/index.html"]) assert.ok(read(path).includes('<a href="/pricing/">Pricing</a>'), path);
   assert.ok(read("sitemap.xml").includes("<loc>https://usefulapi.io/pricing/</loc>"));

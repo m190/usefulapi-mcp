@@ -3,7 +3,7 @@
 
 # Terms of Service
 
-**Effective date:** 16 July 2026 · **Last updated:** 9 December 2026
+**Effective date:** 16 July 2026 · **Last updated:** 19 December 2026
 **Operator:** Alexandr Maximov, IČO 88788814, Jeseniova 1196, 130 00 Prague, Czech Republic
 ("UsefulAPI", "we", "us").
 
@@ -84,12 +84,12 @@ is transferred or claimed.
 
 Some servers (at first eDesk) let you connect with **Autonomous access**. Then their risky actions, such as a
 reply to a customer, run only as the action settings of that vendor account allow, and they need an active Pro+ or
-Max plan. On a Full access connection, the same reply is a normal tool on every plan:
+Team plan. On a Full access connection, the same reply is a normal tool on every plan:
 
 - **Off** (the default): the action does not run.
-- **Confirm each** (Pro+ or Max): a person checks each action on a UsefulAPI page and clicks Confirm before it
+- **Confirm each** (Pro+ or Team): a person checks each action on a UsefulAPI page and clicks Confirm before it
   runs. The page shows the full action.
-- **Unattended** (Max): your AI client may run the action **without asking a person**, within the limits that you
+- **Unattended** (Team): your AI client may run the action **without asking a person**, within the limits that you
   set (per day and per recipient) and the conditions of the server (for example the channels, tag and templates
   that you choose), until the end date that you set.
 
@@ -97,12 +97,12 @@ A person sets and raises the settings on a UsefulAPI page that a one-time link o
 vendor account (on some servers, to the vendor user or API key). Any Full access or Autonomous access connection of
 that account can lower a setting or turn on the stop switch, which blocks new calls of every action that the settings
 cover, also on Full access connections. A write that already runs can still finish. The action settings never offer actions that move money, unlock doors or change account
-access. If your plan drops below Max, the next call changes Unattended permissions to Confirm each.
+access. If your plan drops below Team, the next call changes Unattended permissions to Confirm each.
 Below Pro+, the actions do not run.
 
 **Pro+ actions.** A tool that changes many records in one call, or that sends a message to many people at once or
 in a way that cannot be taken back, can be a Pro+ action. Its description says so. A Pro+ action needs an active
-Pro+ or Max plan on every connection: on a Full access connection a person confirms each call on a UsefulAPI page;
+Pro+ or Team plan on every connection: on a Full access connection a person confirms each call on a UsefulAPI page;
 on an Autonomous access connection the action settings above apply. Each record that one call changes counts
 against the daily limit. On Free and Pro the tool is listed, but a call does not run it. An existing tool keeps its plan when paying
 customers used it in the 90 days before the change.
@@ -110,7 +110,7 @@ customers used it in the 90 days before the change.
 **Pro+ tools.** Some servers have tools that UsefulAPI computes over many records, such as reports, or tools that
 copy data between accounts or shops. Their description says so. A read-only one (for example a report) gives the
 full result on every paid plan, the free Pro trial included; on Free it gives at most a preview with the first 5 rows of each list. A
-tool that copies or changes data needs an active Pro+ or Max plan.
+tool that copies or changes data needs an active Pro+ or Team plan.
 
 **Your responsibility.** You choose which actions to allow, their limits and, in free text mode, that your AI
 client writes the text. Actions sent in Unattended mode are not checked by a person before they run. The server
@@ -125,7 +125,7 @@ personal data, our [Data Processing Agreement](/dpa/) applies and forms part of 
 
 ## 3. Plans, billing, and cancellation
 
-- **Free tier:** up to the stated monthly call limit. **Paid plans** (Pro, Pro+ and Max) are billed via
+- **Free tier:** up to the stated monthly call limit. **Paid plans** (Pro, Pro+ and Team) are billed via
   Stripe on a recurring monthly or annual basis and **renew automatically** until cancelled.
 - **Pro:** up to **10,000 tool calls per calendar month (UTC)** on each server. Above the limit, tool calls on
   that server stop until the next month. If you need more, change to Pro+ (below) or write to
@@ -135,17 +135,26 @@ personal data, our [Data Processing Agreement](/dpa/) applies and forms part of 
   on each server, at the price shown when you subscribe. A Pro subscription can change to Pro+ with
   the `<product>_upgrade` tool; the change keeps the billing interval and charges the price
   difference for the rest of the current period at once.
-- **Max:** the same as Pro+, with up to **1,000,000 tool calls per calendar month (UTC)** on each
-  server and **Unattended** actions on servers that offer Autonomous access (section 2), at the price
-  shown when you subscribe. You get Max when you ask the `<product>_upgrade` tool for plan "max". A
-  Pro or Pro+ subscription changes to Max in the same way as Pro to Pro+, on a Stripe page that
-  shows the exact charge before you confirm.
+- **Team** (called Max until 19 December 2026): the same as Pro+ (up to **100,000 tool calls per
+  calendar month (UTC)** on each server), with up to **15 connections** and **Unattended** actions on servers
+  that offer Autonomous access (section 2), at the price shown when you subscribe. You get Team when you
+  ask the `<product>_upgrade` tool for plan "team". A Pro or Pro+ subscription changes to Team in the same
+  way as Pro to Pro+, on a Stripe page that shows the exact charge before you confirm.
+- **Connections:** a connection is one AI app signed in to a server with the same account (the vendor
+  user, account or API key that the server bills by) and used in the last 30 days. A sign-in that a later
+  sign-in of the same app replaced, and that was not used since, does not count. On each server, Free
+  allows **2** connections, Pro **3**, Pro+ **5** and Team **15**. Until 31 December 2026 we only show a
+  notice when an account has more. A subscription that starts on or after 1 January 2027 has the limit
+  from its start; a subscription that started before has it from **1 February 2027**. With the limit, a
+  new sign-in over it is refused; on Free there is a notice only. Connections that exist keep working.
+  The person who pays can remove connections on a page that the notice links to; we first send a code
+  to the billing email of the subscription.
 - **Free Pro trial:** when the free tier of a server is used up, the server may offer Pro free for
   **7 days**, once per account on each server. Stripe asks for a card and charges nothing at the
   start. Unless you cancel before the trial ends (with `<product>_cancel_subscription`), the trial
   continues as monthly Pro and the first monthly payment is charged when the trial ends. If you
   cancel during the trial, Pro continues to the end of the trial and nothing is charged. A change to
-  Pro+ or Max during the trial ends the trial and charges the full price of the new plan at once.
+  Pro+ or Team during the trial ends the trial and charges the full price of the new plan at once.
 - **Billing is per server:** a Pro subscription covers only the server (`<product>.usefulapi.io`) you
   subscribed on. You subscribe with that server's `<product>_upgrade` tool, which returns a Stripe
   Checkout link.
@@ -155,8 +164,8 @@ personal data, our [Data Processing Agreement](/dpa/) applies and forms part of 
   continues until then, and running `<product>_upgrade` before then undoes the cancellation. Except
   where required by law, payments are **non-refundable** and we do not provide partial-period refunds.
 - **Support:** email **support@usefulapi.io**; on a paid plan, write from the address you paid with. Our target for the first
-  reply is **1 business day** on Pro+ and Max and **2 business days** on Pro; Free has no reply target.
-  Feature requests that Pro+ and Max customers send to this address go first in our queue, but we do not
+  reply is **1 business day** on Pro+ and Team and **2 business days** on Pro; Free has no reply target.
+  Feature requests that Pro+ and Team customers send to this address go first in our queue, but we do not
   promise to build a requested feature or a delivery date. Business days are Monday to Friday, Prague
   time, without Czech public holidays. Reply targets are goals, not guarantees. A missed reply target
   does not by itself give a right to a refund, credit or damages; sections 7 and 8 apply. Mandatory

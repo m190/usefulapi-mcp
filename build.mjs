@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } fro
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { loadContent } from "./content.mjs";
-import { maxPlan, sharedPlans, withPrices } from "./pricing.mjs";
+import { connectionsText, CONNECTIONS, maxPlan, sharedPlans, withPrices } from "./pricing.mjs";
 import { pageHash, readLastmod, w3cTime } from "./lastmod.mjs";
 import { loadBlog, BLOG_LOCALES } from "./blog.mjs";
 import { blogPath, blogIndexPath, alternates } from "./locales.mjs";
@@ -199,13 +199,13 @@ const freeMonths = (p) => { const m = cents(p.monthly), y = cents(p.yearly); ret
 const monthsText = (n) => `${n} month${n === 1 ? "" : "s"} free`;
 const proTier = (s) => (s.pricing || []).find((p) => /^pro$/i.test(p.plan));
 const plusTier = (s) => (s.pricing || []).find((p) => /^pro\+$/i.test(p.plan));
-// Max (2026-12-04) is sold on every server (_upgrade plan "max") but is not in the servers' manifest rows: every
+// Team (tier max; Max until 2026-12-19) is sold on every server (_upgrade plan "team") but is not in the manifest rows: every
 // per-server list (price table, FAQ, JSON-LD, llms.txt) adds it after Pro+, with Pro+'s billing unit.
 const planRows = (s) => {
   const plus = plusTier(s), max = maxPlan();
   return [...(s.pricing || []), ...(plus && max ? [{ ...max, ...(plus.scope ? { scope: plus.scope } : {}) }] : [])];
 };
-const maxTier = (s) => planRows(s).find((p) => /^max$/i.test(p.plan));
+const maxTier = (s) => planRows(s).find((p) => /^team$/i.test(p.plan));
 const freeTier = (s) => (s.pricing || []).find((p) => /free/i.test(p.plan));
 // Short free-tier label for cards and the product header, e.g. "50 free tool calls a month".
 const freeShort = (s) => {
@@ -532,14 +532,14 @@ function faqFor(s) {
   if (ft && pt) faq.push({ q: `What does it cost?`, a:
     `The Free plan gives ${esc(ft.limit)}. Pro costs ${esc(priceText(pt).replace(" · ", " or "))}, with ${esc(limitText(pt))}. ` +
     (plus ? `Pro+ costs ${esc(priceText(plus).replace(" · ", " or "))}, with ${esc(limitText(plus))}. ` : "") +
-    (mx ? `Max costs ${esc(priceText(mx).replace(" · ", " or "))}, with ${esc(limitText(mx))}. ` : "") +
+    (mx ? `Team costs ${esc(priceText(mx).replace(" · ", " or "))}, with ${esc(limitText(mx))} and up to ${CONNECTIONS.Team} connections (AI apps signed in to the same account). ` : "") +
     // Keep the two quotas apart: an AI answer gave our free plan as 100 calls (2026-12-02).
     `These limits count tool calls to this UsefulAPI server${usage ? ` (<code>${esc(usage.name)}</code> is free)` : ""}. They do not change the limits of the ${n} API, which still apply. ` +
     `Each subscription covers this ${n} server only. Cancel any time: your paid plan then runs to the end of the paid period.` +
     (usage ? ` Run <code>${esc(usage.name)}</code> to see how many calls you used.` : "") });
   if (up && cancel) faq.push({ q: `How do I subscribe or cancel?`, a:
-    `Ask the AI to run <code>${esc(up.name)}</code> and choose Pro or Pro+${mx ? " (or ask for Max)" : ""}, billed monthly or yearly: it returns a Stripe Checkout link. ` +
-    (plus ? `If you already have Pro, ask to change it to Pro+${mx ? " or Max" : ""}. After you confirm, your existing subscription changes in place, keeps its billing interval and charges the price difference for the rest of the period immediately. ` : "") +
+    `Ask the AI to run <code>${esc(up.name)}</code> and choose Pro or Pro+${mx ? " (or ask for Team)" : ""}, billed monthly or yearly: it returns a Stripe Checkout link. ` +
+    (plus ? `If you already have Pro, ask to change it to Pro+${mx ? " or Team" : ""}. After you confirm, your existing subscription changes in place, keeps its billing interval and charges the price difference for the rest of the period immediately. ` : "") +
     `To cancel, run <code>${esc(cancel.name)}</code>. Your paid plan continues to the end of the paid period.` });
   if (feature) faq.push({ q: `What if a ${n} tool that I need is missing?`, a:
     `Tell the AI what you wanted to do. It can send the request with <code>${esc(feature.name)}</code>. We store the text with the server name, the type of AI client and the tool you tried, not with your account, and read every request when we plan new tools. You can send up to 5 requests per day.` });
@@ -703,14 +703,14 @@ ${TOOL_GROUPS.map(([type, label]) => {
   const maxRow = maxTier(s), priceRows = planRows(s);
   const priceRow = (p) =>
     `<tr><td>${esc(p.plan)}${p.scope ? `<span class="scope">${esc(p.scope)}</span>` : ""}</td>` +
-    `<td>${esc(priceText(p))}${freeMonths(p) ? ` <span class="save">yearly: ${monthsText(freeMonths(p))}</span>` : ""}</td><td>${esc(p.limit)}${isUnlimitedPro(p) ? "*" : ""}</td></tr>`;
+    `<td>${esc(priceText(p))}${freeMonths(p) ? ` <span class="save">yearly: ${monthsText(freeMonths(p))}</span>` : ""}</td><td>${esc(p.limit)}${isUnlimitedPro(p) ? "*" : ""}${connectionsText(p) ? `<span class="scope">${esc(connectionsText(p))}</span>` : ""}</td></tr>`;
   // Billing is per product: say so, and name this server's subscribe/cancel tools.
   const metaTool = (suffix) => (s.tools || []).find((t) => t.type === "meta" && t.name.endsWith(suffix));
   const upTool = metaTool("_upgrade"), cancelTool = metaTool("_cancel_subscription");
   const fairUseNote = pt && isUnlimitedPro(pt) ? `<p class="hint">*Pro ${esc(PRO_FAIR_USE)} on this server. For more, write to <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>.</p>` : "";
   const billingNote = pt && upTool && cancelTool
-    ? `<p class="hint">Each paid plan covers this ${esc(s.name)} server only. Ask your AI to run <code>${esc(upTool.name)}</code> and choose Pro or Pro+${maxRow ? " (or ask for Max)" : ""}, billed monthly or yearly (it returns a Stripe Checkout link). ` +
-      `If you already have Pro, ask to change it to Pro+${maxRow ? " or Max" : ""}. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. ` +
+    ? `<p class="hint">Each paid plan covers this ${esc(s.name)} server only. Ask your AI to run <code>${esc(upTool.name)}</code> and choose Pro or Pro+${maxRow ? " (or ask for Team)" : ""}, billed monthly or yearly (it returns a Stripe Checkout link). ` +
+      `If you already have Pro, ask to change it to Pro+${maxRow ? " or Team" : ""}. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. ` +
       `Cancel any time with <code>${esc(cancelTool.name)}</code>: your paid plan continues to the end of the paid period, with no refund for the current period, ` +
       `and asking to resume the same plan with <code>${esc(upTool.name)}</code> before then undoes the cancel. Or write to <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>.</p>`
     : "";
@@ -1053,7 +1053,7 @@ function pricingPage() {
   const saving = Math.max(...savings);
   const savingText = saving ? `${savings.every((n) => n === saving) ? "" : "up to "}${monthsText(saving)}` : "";
   const title = "Pricing";
-  const desc = `Every UsefulAPI MCP server has the same plans: Free (${ft.limit}), Pro (${priceText(pt)}, ${pt.limit}), Pro+ (${priceText(plus)}, ${plus.limit})${max ? ` and Max (${priceText(max)}, ${max.limit})` : ""}. Each plan covers one server.${saving ? ` Yearly billing: ${savingText}.` : ""}`;
+  const desc = `Every UsefulAPI MCP server has the same plans: Free (${ft.limit}), Pro (${priceText(pt)}, ${pt.limit}), Pro+ (${priceText(plus)}, ${plus.limit})${max ? ` and Team (${priceText(max)}, ${max.limit}, up to ${CONNECTIONS.Team} connections)` : ""}. Each plan covers one server.${saving ? ` Yearly billing: ${savingText}.` : ""}`;
   // Card price: monthly and yearly views; a CSS-only switch (radio inputs, no script) shows one of them.
   const cardPrice = (p) => {
     const m = cents(p.monthly), y = cents(p.yearly), n = freeMonths(p);
@@ -1076,15 +1076,16 @@ function pricingPage() {
   const ctaFree = `<a class="cta ghost" href="/servers/">Find your server</a>`;
   const ctaPaid = (name) => `<a class="cta" href="#subscribe">Get ${name}</a>`;
   const aa = `<a href="#autonomous-access">Autonomous access</a>`;
+  const conn = (p) => `<a href="#connections">${CONNECTIONS[p.plan]} connection${CONNECTIONS[p.plan] === 1 ? "" : "s"}</a>`;
   const risky = (t) => `<a href="#risky-actions">${t}</a>`;
   const body = `<h1>${title}</h1>
 <p class="sub">All ${manifest.servers.length} servers have the same ${max ? "four" : "three"} plans. Each plan covers one server: you subscribe only on the servers that you need.</p>
 ${saving ? `<fieldset class="switch"><legend class="sr">Billing period</legend><input type="radio" name="billing" id="bill-m" class="bill"><label for="bill-m">Monthly</label><input type="radio" name="billing" id="bill-y" class="bill" checked><label for="bill-y">Yearly <span class="save">${savingText}</span></label></fieldset>
 ` : ""}<div class="plans">
-${plan(esc(ft.plan), ft, [`All tools of the server except ${risky("risky actions")}`, `${risky("Reports")} (some servers) show the first 5 rows`, "No card. Sign in and start."], ctaFree)}
-${plan(esc(pt.plan), pt, [`All tools of the server except ${risky("risky actions")}`, `Full ${risky("reports")} (some servers)`, "For regular use of one server", "Email support: first reply target of 2 business days", "Cancel at any time"], ctaPaid(esc(pt.plan)), " pick", "Recommended")}
-${plan(esc(plus.plan), plus, ["Everything in Pro", "For automations and heavy use", `<a href="#support">Priority support</a>: first reply target of 1 business day. Feature requests that you email to support go first`, `${risky("Risky actions with confirmation")} (some servers): a person checks each action before it runs`], ctaPaid(esc(plus.plan)), "", "For automations")}
-${max ? plan(esc(max.plan), max, [`Everything in ${esc(plus.plan)}`, "For unattended actions and very heavy use", `${aa} (some servers): actions without a person, within your limits`], ctaPaid(esc(max.plan)), "", "For AI agents") + "\n" : ""}</div>
+${plan(esc(ft.plan), ft, [`All tools of the server except ${risky("risky actions")}`, `${risky("Reports")} (some servers) show the first 5 rows`, `For one person: ${conn(ft)}`, "No card. Sign in and start."], ctaFree)}
+${plan(esc(pt.plan), pt, [`All tools of the server except ${risky("risky actions")}`, `Full ${risky("reports")} (some servers)`, "For regular use of one server", `Up to ${conn(pt)}`, "Email support: first reply target of 2 business days", "Cancel at any time"], ctaPaid(esc(pt.plan)), " pick", "Recommended")}
+${plan(esc(plus.plan), plus, ["Everything in Pro", "For automations and heavy use", `Up to ${conn(plus)}`, `<a href="#support">Priority support</a>: first reply target of 1 business day. Feature requests that you email to support go first`, `${risky("Risky actions with confirmation")} (some servers): a person checks each action before it runs`], ctaPaid(esc(plus.plan)), "", "For automations")}
+${max ? plan(esc(max.plan), max, [`Everything in ${esc(plus.plan)}`, `For teams: up to ${conn(max)}`, `${aa} (some servers): actions without a person, within your limits`], ctaPaid(esc(max.plan)), "", "For teams") + "\n" : ""}</div>
 <p class="plans-note">Prices are in USD for one server. VAT can be added where it applies.</p>
 <h2 id="subscribe">How to subscribe</h2>
 <ol class="steps">
@@ -1095,28 +1096,29 @@ ${max ? plan(esc(max.plan), max, [`Everything in ${esc(plus.plan)}`, "For unatte
 <h2>How billing works</h2>
 <ul class="facts">
 <li><strong>One plan for one server.</strong> A subscription covers only the server that you subscribed on. If you use two servers, each server has its own plan, and each server has its own free calls.</li>
-<li><strong>Automatic renewal.</strong> ${max ? "Pro, Pro+ and Max" : "Pro and Pro+"} renew each month or year until you cancel, also in a period when you make no calls.</li>
+<li><strong>Automatic renewal.</strong> ${max ? "Pro, Pro+ and Team" : "Pro and Pro+"} renew each month or year until you cancel, also in a period when you make no calls.</li>
 <li><strong>Billing unit.</strong> Each plan is tied to the identity that the server bills by, for example a vendor user, an account or an API key.</li>
+<li id="connections"><strong>Connections.</strong> A connection is one AI app signed in to the server with the same account and used in the last 30 days, for example one person's Claude. Free allows ${CONNECTIONS.Free}, Pro ${CONNECTIONS.Pro}, Pro+ ${CONNECTIONS["Pro+"]}${max ? ` and Team ${CONNECTIONS.Team}` : ""}. Until 31 December 2026 the server only shows a notice when an account has more. Then a new sign-in over the limit of a paid plan is refused: from 1 January 2027 for a subscription that starts in 2027, and from 1 February 2027 for a subscription that started before. On Free there is a notice only. Connections that exist keep working, and the person who pays can remove old connections with a code that we send to the billing email.</li>
 <li><strong>Monthly limits.</strong> The limits count tool calls in each calendar month (UTC). When a server reaches its limit, its tool calls stop until the next month or until you change to a higher plan. The usage, upgrade and cancel tools still work.</li>
-<li><strong>7-day Pro trial.</strong> When you use all free calls on a server, the server can offer Pro free for 7 days, once per account on each server. Stripe asks for a card and charges nothing at the start. If you do not cancel, the trial continues as monthly Pro, and Stripe charges the first monthly payment when the trial ends. A change to ${max ? "Pro+ or Max" : "Pro+"} during the trial ends the trial and charges the full price of the new plan at once.</li>
-<li><strong>Subscribe.</strong> Ask your AI assistant to run the server's upgrade tool, for example <code>${esc(up)}</code>, and choose Pro or Pro+${max ? " (or ask for Max)" : ""}, monthly or yearly. The tool returns a Stripe Checkout link.</li>
-<li><strong>Change to a higher plan.</strong> If you have paid Pro, ask for Pro+${max ? " or Max; with Pro+, ask for Max" : ""}. A Stripe page shows the exact charge before you confirm. The change keeps your billing interval and charges the price difference for the rest of the period at once.</li>
+<li><strong>7-day Pro trial.</strong> When you use all free calls on a server, the server can offer Pro free for 7 days, once per account on each server. Stripe asks for a card and charges nothing at the start. If you do not cancel, the trial continues as monthly Pro, and Stripe charges the first monthly payment when the trial ends. A change to ${max ? "Pro+ or Team" : "Pro+"} during the trial ends the trial and charges the full price of the new plan at once.</li>
+<li><strong>Subscribe.</strong> Ask your AI assistant to run the server's upgrade tool, for example <code>${esc(up)}</code>, and choose Pro or Pro+${max ? " (or ask for Team)" : ""}, monthly or yearly. The tool returns a Stripe Checkout link.</li>
+<li><strong>Change to a higher plan.</strong> If you have paid Pro, ask for Pro+${max ? " or Team; with Pro+, ask for Team" : ""}. A Stripe page shows the exact charge before you confirm. The change keeps your billing interval and charges the price difference for the rest of the period at once.</li>
 <li><strong>Cancel at any time.</strong> Run the server's cancel tool, for example <code>${esc(cancel)}</code>, or email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a> from the address that you paid with. Your plan continues to the end of the paid period. We do not refund partial periods, except where the law requires it.</li>
 ${usage ? `<li><strong>Usage.</strong> Run the server's usage tool, for example <code>${esc(usage)}</code>, to see how many calls you used this month.</li>\n` : ""}<li><strong>Currency and tax.</strong> Prices are in USD. VAT can be added where it applies.</li>
-<li id="support"><strong>Support.</strong> Email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>. On a paid plan, write from the address that you paid with. First reply target: Pro+${max ? " and Max" : ""} 1 business day, Pro 2 business days, Free no target. Feature requests that Pro+${max ? " and Max" : ""} customers send to this address go first in the queue. Business days are Monday to Friday, Prague time, without Czech public holidays. These are targets, not guarantees.</li>
+<li id="support"><strong>Support.</strong> Email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>. On a paid plan, write from the address that you paid with. First reply target: Pro+${max ? " and Team" : ""} 1 business day, Pro 2 business days, Free no target. Feature requests that Pro+${max ? " and Team" : ""} customers send to this address go first in the queue. Business days are Monday to Friday, Prague time, without Czech public holidays. These are targets, not guarantees.</li>
 </ul>
 <h2 id="risky-actions">Reports and risky actions</h2>
 <p><strong>Reports.</strong> Some servers have report tools that UsefulAPI computes over many records, for example totals per month or open invoices by age. On every paid plan, the 7-day Pro trial included, a report gives the full result. On Free it shows the first 5 rows of each list.</p>
-<p><strong>Risky actions (Pro+ actions).</strong> Some tools change many records in one call, for example a bulk update of tickets. Some tools copy data between accounts or shops. A new tool that sends a message to many people at once, or that cannot be taken back, is in this group too. These tools need ${max ? "Pro+ or Max" : "Pro+"}. On Pro+ a person checks each bulk change on a UsefulAPI page and clicks Confirm before it runs. A copy tool does not use that page: by default it only shows a preview, and it copies when the AI calls it with <code>confirm</code>.${max ? " On Max a bulk change can also run Unattended on an Autonomous access connection." : ""} On Free and Pro these tools show in the tool list, and a call explains the upgrade. Tools that read, create, or change or delete one record stay in Pro. The description of each tool says when it is a Pro+ action.</p>
+<p><strong>Risky actions (Pro+ actions).</strong> Some tools change many records in one call, for example a bulk update of tickets. Some tools copy data between accounts or shops. A new tool that sends a message to many people at once, or that cannot be taken back, is in this group too. These tools need ${max ? "Pro+ or Team" : "Pro+"}. On Pro+ a person checks each bulk change on a UsefulAPI page and clicks Confirm before it runs. A copy tool does not use that page: by default it only shows a preview, and it copies when the AI calls it with <code>confirm</code>.${max ? " On Team a bulk change can also run Unattended on an Autonomous access connection." : ""} On Free and Pro these tools show in the tool list, and a call explains the upgrade. Tools that read, create, or change or delete one record stay in Pro. The description of each tool says when it is a Pro+ action.</p>
 ${max ? `<h2 id="autonomous-access">Autonomous access</h2>
-<p>Some servers (at first <a href="/edesk/">eDesk</a>) also offer Autonomous access. On a Full access connection, a tool such as a reply to a customer works on every plan. On an Autonomous access connection, these actions run only as your action settings allow, and they need Pro+ or Max. You set each action on a settings page:</p>
+<p>Some servers (at first <a href="/edesk/">eDesk</a>) also offer Autonomous access. On a Full access connection, a tool such as a reply to a customer works on every plan. On an Autonomous access connection, these actions run only as your action settings allow, and they need Pro+ or Team. You set each action on a settings page:</p>
 <ul>
 <li><strong>Off:</strong> the action does not run. This is the default.</li>
-<li><strong>Confirm each</strong> (Pro+ or Max): a person checks the full action on a UsefulAPI page and clicks Confirm before it runs.</li>
-<li><strong>Unattended</strong> (Max): the AI runs the action without asking, within your daily and per-recipient limits, until the end date that you set.</li>
+<li><strong>Confirm each</strong> (Pro+ or Team): a person checks the full action on a UsefulAPI page and clicks Confirm before it runs.</li>
+<li><strong>Unattended</strong> (Team): the AI runs the action without asking, within your daily and per-recipient limits, until the end date that you set.</li>
 </ul>
 <p>The limits and the stop switch apply to every connection of the same vendor account (on some servers, of the same user or API key). Any Full access or Autonomous access connection can lower a setting or stop the actions that the settings cover. The action settings never offer actions that move money, unlock doors or change account access. The <a href="/terms/#action-settings-autonomous-access">Terms</a> and the <a href="/privacy/">Privacy Policy</a> give the details.</p>
-` : ""}<p>Do you need more than ${calls(max ?? plus)} on one server, or a server for your company only? Email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>, or see <a href="${SERVICES_PATH}">custom integrations</a>. The full billing terms are in <a href="/terms/#3-plans-billing-and-cancellation">Terms, section 3</a>.</p>
+` : ""}<p>Do you need more than ${calls(max ?? plus)}${max ? ` or more than ${CONNECTIONS.Team} connections` : ""} on one server, or a server for your company only? Email <a href="mailto:support@usefulapi.io">support@usefulapi.io</a>, or see <a href="${SERVICES_PATH}">custom integrations</a>. The full billing terms are in <a href="/terms/#3-plans-billing-and-cancellation">Terms, section 3</a>.</p>
 <p><a href="/servers/">Find a server for your tool →</a></p>`;
   const cols = max ? 4 : 3;
   const css = `.sub{color:var(--muted);font-size:17px;margin:-8px 0 24px}
@@ -1264,7 +1266,8 @@ Every server has the same plans. Each plan covers one server.
 ${plans}
 
 - **Limits** count tool calls in each calendar month (UTC). At the limit, the server's tools stop until the next month or until you change to a higher plan. The usage, upgrade, cancel and feature-request tools still work, and so does a stop tool for automatic actions where a server has one.
-- **7-day Pro trial.** When you use all free calls on a server, the server can offer Pro free for 7 days, once per account on each server, if that account had no subscription or trial on it before. Stripe asks for a card. If you do not cancel, the trial continues as monthly Pro. A change to ${max ? "Pro+ or Max" : "Pro+"} during the trial ends the trial and charges the full price of the new plan at once.
+- **7-day Pro trial.** When you use all free calls on a server, the server can offer Pro free for 7 days, once per account on each server, if that account had no subscription or trial on it before. Stripe asks for a card. If you do not cancel, the trial continues as monthly Pro. A change to ${max ? "Pro+ or Team" : "Pro+"} during the trial ends the trial and charges the full price of the new plan at once.
+- **Connections.** A connection is one AI app signed in with the same account and used in the last 30 days. Free ${CONNECTIONS.Free}, Pro ${CONNECTIONS.Pro}, Pro+ ${CONNECTIONS["Pro+"]}, Team ${CONNECTIONS.Team}. A notice only until 31 December 2026; then a new sign-in over the limit of a paid plan is refused (subscriptions from before 2027: from 1 February 2027). Existing connections keep working.
 - **Subscribe, check usage, cancel.** Ask your AI assistant. Each server has these tools, for example \`${up}\`, \`${usage}\` and \`${cancel}\`.
 - The full rules are on the [pricing page](${PRICING_PATH}) and in the [Terms](/terms/).
 
@@ -1365,7 +1368,7 @@ writeFileSync(`${outDir}/llms.txt`,
   `with your vendor account or API key (a few public-data servers ask only for an email code). ` +
   (ft0 && pt0 ? `Free: ${ft0.limit}. Pro: ${priceText(pt0)}, ${limitText(pt0)}. ` +
     (plus0 ? `Pro+: ${priceText(plus0)}, ${limitText(plus0)}. ` : "") +
-    (max0 ? `Max: ${priceText(max0)}, ${limitText(max0)}. ` : "") +
+    (max0 ? `Team: ${priceText(max0)}, ${limitText(max0)}, up to ${CONNECTIONS.Team} connections. ` : "") +
     `Paid plans are per server; each server's page states its billing unit (for example per user or per account). All plans: ${base}${PRICING_PATH}` : "") + `\n\n` +
   groupsPresent.map((g) => `## ${g}\n\n` + manifest.servers.filter((x) => groupOf(x) === g).sort((x, y) => x.name.localeCompare(y.name))
     .map((x) => `- [${x.name} MCP server](${base}${pagePath(x)}): ${x.description.replace(/^MCP server for [^—]+— */, "").replace(/^./, (c) => c.toUpperCase())} Server URL: ${x.endpoint}`).join("\n")).join("\n\n") +
@@ -1437,7 +1440,7 @@ function serverLlms(s) {
   // A server that is not live gets no connection steps, the same as its product page.
   if (s.status !== "live") return `# ${s.name} MCP server\n\n> ${mdText(what)} A hosted remote MCP server by usefulapi.io, an independent service (not affiliated with or endorsed by ${s.name}).\n\n` +
     `This server is not live yet. Check back later: ${pageUrl}\n\n` + links;
-  const pricing = planRows(s).map((p) => `- ${p.plan}: ${priceText(p)}${p.scope ? ` ${p.scope}` : ""}, ${limitText(p)}`).join("\n");
+  const pricing = planRows(s).map((p) => `- ${p.plan}: ${priceText(p)}${p.scope ? ` ${p.scope}` : ""}, ${limitText(p)}${connectionsText(p) ? `, ${connectionsText(p)}` : ""}`).join("\n");
   return `# ${s.name} MCP server\n\n` +
     `> ${mdText(what)} A hosted remote MCP server by usefulapi.io, an independent service (not affiliated with or endorsed by ${s.name}).\n\n` +
     `- Server URL: ${s.endpoint}\n- Transport: Streamable HTTP, OAuth sign-in\n- Status: ${s.status === "live" ? "live" : "launching soon"}\n- Page: ${pageUrl}\n\n` +
