@@ -38,7 +38,7 @@ On first connect you provide your **Alma API key** (copy it from the merchant da
 | `almapay_payment_activity_report` | read | Report Alma payment activity |
 | `almapay_usage_status` | meta | Usage status (free-tier meter) |
 | `almapay_request_feature` | meta | Request a missing feature |
-| `almapay_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `almapay_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `almapay_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

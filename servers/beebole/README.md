@@ -44,7 +44,7 @@ On first connect you provide your personal **Beebole API key** (your initials â†
 | `beebole_update_time_record_comment` | **write** | Change time record comment |
 | `beebole_usage_status` | meta | Usage status (free-tier meter) |
 | `beebole_request_feature` | meta | Request a missing feature |
-| `beebole_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `beebole_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `beebole_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

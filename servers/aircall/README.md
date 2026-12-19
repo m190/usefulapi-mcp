@@ -64,7 +64,7 @@ keys in config files.
 | `aircall_tag_call` | **write** | Tag call |
 | `aircall_usage_status` | meta | Usage status (free-tier meter) |
 | `aircall_request_feature` | meta | Request a missing feature |
-| `aircall_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `aircall_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `aircall_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

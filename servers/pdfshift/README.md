@@ -48,7 +48,7 @@ On first connect you provide **PDFShift secret API key** (PDFShift dashboard →
 | `pdfshift_get_log` | read | Get conversion log |
 | `pdfshift_usage_status` | meta | Usage status (free-tier meter) |
 | `pdfshift_request_feature` | meta | Request a missing feature |
-| `pdfshift_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pdfshift_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `pdfshift_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

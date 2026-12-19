@@ -47,7 +47,7 @@ On first connect you provide a **Memberstack secret key** (Developer → Keys & 
 | `memberstack_update_record` | **write** | Update a data table record |
 | `memberstack_usage_status` | meta | Usage status (free-tier meter) |
 | `memberstack_request_feature` | meta | Request a missing feature |
-| `memberstack_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `memberstack_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `memberstack_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

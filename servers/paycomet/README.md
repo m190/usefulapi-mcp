@@ -38,7 +38,7 @@ On first connect you provide a **PAYCOMET API key** with Query permission and yo
 | `paycomet_payment_activity_report` | read | Payment activity report |
 | `paycomet_usage_status` | meta | Usage status (free-tier meter) |
 | `paycomet_request_feature` | meta | Request a missing feature |
-| `paycomet_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `paycomet_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `paycomet_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

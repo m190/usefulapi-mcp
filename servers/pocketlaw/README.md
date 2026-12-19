@@ -46,7 +46,7 @@ On first connect you provide a **Pocketlaw client ID** and **client secret** (Se
 | `pocketlaw_update_document` | **write** | Update a document |
 | `pocketlaw_usage_status` | meta | Usage status (free-tier meter) |
 | `pocketlaw_request_feature` | meta | Request a missing feature |
-| `pocketlaw_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pocketlaw_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `pocketlaw_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

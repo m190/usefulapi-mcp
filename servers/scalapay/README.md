@@ -38,7 +38,7 @@ On first connect you provide the **Scalapay merchant API key** from the Develope
 | `scalapay_list_payout_orders` | read | List orders in a payout |
 | `scalapay_usage_status` | meta | Usage status (free-tier meter) |
 | `scalapay_request_feature` | meta | Request a missing feature |
-| `scalapay_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `scalapay_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `scalapay_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

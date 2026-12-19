@@ -47,7 +47,7 @@ On first connect you provide your **organization name** (the part after dev.azur
 | `azuredevops_create_pull_request_comment` | **write** | Comment on a pull request |
 | `azuredevops_usage_status` | meta | Usage status (free-tier meter) |
 | `azuredevops_request_feature` | meta | Request a missing feature |
-| `azuredevops_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `azuredevops_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `azuredevops_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

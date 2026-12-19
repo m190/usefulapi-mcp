@@ -47,7 +47,7 @@ On first connect you provide a **Metricool API token** (Account Settings → API
 | `metricool_get_metric_total` | read | Get one aggregated metric |
 | `metricool_usage_status` | meta | Usage status (free-tier meter) |
 | `metricool_request_feature` | meta | Request a missing feature |
-| `metricool_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `metricool_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `metricool_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

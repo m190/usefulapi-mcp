@@ -48,7 +48,7 @@ On first connect you provide an **Encircle API bearer token** (created in your E
 | `encircle_create_claim_note` | **write** | Create a claim note |
 | `encircle_usage_status` | meta | Usage status (free-tier meter) |
 | `encircle_request_feature` | meta | Request a missing feature |
-| `encircle_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `encircle_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `encircle_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

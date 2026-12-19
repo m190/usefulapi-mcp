@@ -40,7 +40,7 @@ On first connect you provide the **API key**, found or created in Mijn PostNL Za
 | `postnl_status_changes_report` | read | Summarize shipment status changes |
 | `postnl_usage_status` | meta | Usage status (free-tier meter) |
 | `postnl_request_feature` | meta | Request a missing feature |
-| `postnl_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `postnl_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `postnl_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

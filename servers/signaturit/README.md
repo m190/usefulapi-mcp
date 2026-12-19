@@ -47,7 +47,7 @@ On first connect you provide a **Signaturit API access token** from your Signatu
 | `signaturit_get_credits` | read | Get remaining credits |
 | `signaturit_usage_status` | meta | Usage status (free-tier meter) |
 | `signaturit_request_feature` | meta | Request a missing feature |
-| `signaturit_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `signaturit_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `signaturit_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

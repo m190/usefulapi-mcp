@@ -42,7 +42,7 @@ On first connect you provide an **eFaktura authentication API key** (generate it
 | `efakturasef_respond_to_purchase_invoice` | **write** | Accept or reject purchase invoice |
 | `efakturasef_usage_status` | meta | Usage status (free-tier meter) |
 | `efakturasef_request_feature` | meta | Request a missing feature |
-| `efakturasef_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `efakturasef_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `efakturasef_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

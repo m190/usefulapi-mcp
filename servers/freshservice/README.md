@@ -61,7 +61,7 @@ On first connect you provide your **Freshservice domain** (the part before .fres
 | `freshservice_list_announcements` | read | List announcements |
 | `freshservice_usage_status` | meta | Usage status (free-tier meter) |
 | `freshservice_request_feature` | meta | Request a missing feature |
-| `freshservice_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `freshservice_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `freshservice_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

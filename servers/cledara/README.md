@@ -38,7 +38,7 @@ On first connect you provide a **Cledara API key**, created in Cledara under **P
 | `cledara_get_transaction_invoice_url` | read | Get transaction invoice URL |
 | `cledara_usage_status` | meta | Usage status (free-tier meter) |
 | `cledara_request_feature` | meta | Request a missing feature |
-| `cledara_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cledara_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `cledara_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

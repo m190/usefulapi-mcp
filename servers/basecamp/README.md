@@ -50,7 +50,7 @@ On first connect you sign in to Basecamp and approve access. The server stores t
 | `basecamp_create_comment` | **write** | Add a comment |
 | `basecamp_usage_status` | meta | Usage status (free-tier meter) |
 | `basecamp_request_feature` | meta | Request a missing feature |
-| `basecamp_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `basecamp_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `basecamp_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

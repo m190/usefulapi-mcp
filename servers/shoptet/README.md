@@ -46,7 +46,7 @@ On first connect you provide a **Shoptet private API token** (Connections → Pr
 | `shoptet_sales_report` | read | Sales report |
 | `shoptet_usage_status` | meta | Usage status (free-tier meter) |
 | `shoptet_request_feature` | meta | Request a missing feature |
-| `shoptet_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shoptet_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `shoptet_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

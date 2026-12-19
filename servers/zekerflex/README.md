@@ -39,7 +39,7 @@ On first connect you provide a **ZekerFlex API key** (it starts with zf_live_; c
 | `zekerflex_list_invoices` | read | List invoices |
 | `zekerflex_usage_status` | meta | Usage status (free-tier meter) |
 | `zekerflex_request_feature` | meta | Request a missing feature |
-| `zekerflex_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zekerflex_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `zekerflex_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

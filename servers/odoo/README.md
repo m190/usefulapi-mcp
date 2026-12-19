@@ -44,7 +44,7 @@ On first connect you provide your **Odoo Online host** (for example mycompany.od
 | `odoo_receivables_aging_report` | read | Receivables aging report |
 | `odoo_usage_status` | meta | Usage status (free-tier meter) |
 | `odoo_request_feature` | meta | Request a missing feature |
-| `odoo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `odoo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `odoo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

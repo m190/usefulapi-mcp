@@ -42,7 +42,7 @@ On first connect you provide your **Tpay Open API client ID** and **client secre
 | `tpay_transaction_report` | read | Summarize Tpay transactions |
 | `tpay_usage_status` | meta | Usage status (free-tier meter) |
 | `tpay_request_feature` | meta | Request a missing feature |
-| `tpay_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tpay_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `tpay_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

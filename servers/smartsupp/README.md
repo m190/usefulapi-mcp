@@ -52,7 +52,7 @@ On first connect you provide a **Smartsupp API token** (Settings → API tokens 
 | `smartsupp_tag_conversation` | **write** | Tag conversation |
 | `smartsupp_usage_status` | meta | Usage status (free-tier meter) |
 | `smartsupp_request_feature` | meta | Request a missing feature |
-| `smartsupp_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `smartsupp_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `smartsupp_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

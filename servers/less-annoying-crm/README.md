@@ -62,7 +62,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `lacrm_bulk_add_contacts_to_group` | **write** | Add many contacts to a group |
 | `lacrm_usage_status` | meta | Usage status (free-tier meter) |
 | `lacrm_request_feature` | meta | Request a missing feature |
-| `lacrm_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `lacrm_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `lacrm_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

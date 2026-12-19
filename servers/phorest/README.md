@@ -57,7 +57,7 @@ On first connect you provide the **API username**, **API password** and **busine
 | `phorest_list_leads` | read | List leads |
 | `phorest_usage_status` | meta | Usage status (free-tier meter) |
 | `phorest_request_feature` | meta | Request a missing feature |
-| `phorest_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `phorest_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `phorest_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -43,7 +43,7 @@ On first connect you provide your **HTTPS PrestaShop shop URL** (the HTTPS addre
 | `prestashop_order_value_report` | read | Order value report |
 | `prestashop_usage_status` | meta | Usage status (free-tier meter) |
 | `prestashop_request_feature` | meta | Request a missing feature |
-| `prestashop_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `prestashop_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `prestashop_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

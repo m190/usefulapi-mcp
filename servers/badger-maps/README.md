@@ -43,7 +43,7 @@ On first connect you provide your **Badger Maps username or email** and **Badger
 | `badgermaps_create_checkin` | **write** | Create a check-in |
 | `badgermaps_usage_status` | meta | Usage status (free-tier meter) |
 | `badgermaps_request_feature` | meta | Request a missing feature |
-| `badgermaps_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `badgermaps_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `badgermaps_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -40,7 +40,7 @@ On first connect you provide a **PayPlug API key** (PayPlug Portal → My accoun
 | `payplug_get_accounting_report` | read | Get an accounting report |
 | `payplug_usage_status` | meta | Usage status (free-tier meter) |
 | `payplug_request_feature` | meta | Request a missing feature |
-| `payplug_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `payplug_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `payplug_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

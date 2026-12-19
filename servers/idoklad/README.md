@@ -56,7 +56,7 @@ On first connect you provide your iDoklad **Client Id** and **Client Secret** (i
 | `idoklad_get_statistics` | read | Get statistics |
 | `idoklad_usage_status` | meta | Usage status (free-tier meter) |
 | `idoklad_request_feature` | meta | Request a missing feature |
-| `idoklad_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `idoklad_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `idoklad_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

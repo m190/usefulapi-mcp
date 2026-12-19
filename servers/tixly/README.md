@@ -43,7 +43,7 @@ On first connect you provide your **Tixly country** and **CRM API key** (choose 
 | `tixly_event_capacity_report` | read | Event capacity report |
 | `tixly_usage_status` | meta | Usage status (free-tier meter) |
 | `tixly_request_feature` | meta | Request a missing feature |
-| `tixly_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tixly_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `tixly_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

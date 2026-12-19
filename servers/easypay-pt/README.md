@@ -38,7 +38,7 @@ On first connect you provide **Easypay Account ID**, **Easypay API Key**, and **
 | `easypaypt_get_ledger_report` | read | Get ledger report page |
 | `easypaypt_usage_status` | meta | Usage status (free-tier meter) |
 | `easypaypt_request_feature` | meta | Request a missing feature |
-| `easypaypt_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `easypaypt_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `easypaypt_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

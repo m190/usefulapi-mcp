@@ -46,7 +46,7 @@ On first connect you provide a **ShipHero Bearer Token**, created in Dashboard â
 | `shiphero_list_vendors` | read | List vendors |
 | `shiphero_usage_status` | meta | Usage status (free-tier meter) |
 | `shiphero_request_feature` | meta | Request a missing feature |
-| `shiphero_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shiphero_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `shiphero_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

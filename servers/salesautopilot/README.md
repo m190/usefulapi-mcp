@@ -40,7 +40,7 @@ On first connect you provide the **API username** and **API password** from a ke
 | `salesautopilot_add_subscriber` | **write** | Add one subscriber |
 | `salesautopilot_usage_status` | meta | Usage status (free-tier meter) |
 | `salesautopilot_request_feature` | meta | Request a missing feature |
-| `salesautopilot_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `salesautopilot_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `salesautopilot_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

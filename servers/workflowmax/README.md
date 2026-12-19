@@ -55,7 +55,7 @@ On first connect you sign in to WorkflowMAX and approve access. No keys go in co
 | `workflowmax_add_job_note` | **write** | Add a note to a job |
 | `workflowmax_usage_status` | meta | Usage status (free-tier meter) |
 | `workflowmax_request_feature` | meta | Request a missing feature |
-| `workflowmax_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `workflowmax_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `workflowmax_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -50,7 +50,7 @@ On first connect you provide your **Rivo REST API key** (Settings → Developer 
 | `rivo_remove_favorite_product` | **write** | Remove a favourite product |
 | `rivo_usage_status` | meta | Usage status (free-tier meter) |
 | `rivo_request_feature` | meta | Request a missing feature |
-| `rivo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rivo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `rivo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

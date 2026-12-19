@@ -40,7 +40,7 @@ On first connect you provide your **tenant API key** (issued per tenant by your 
 | `whitelabelloyalty_purchase_reward` | **write** | Purchase reward |
 | `whitelabelloyalty_usage_status` | meta | Usage status (free-tier meter) |
 | `whitelabelloyalty_request_feature` | meta | Request a missing feature |
-| `whitelabelloyalty_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `whitelabelloyalty_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `whitelabelloyalty_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

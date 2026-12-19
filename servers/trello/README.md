@@ -55,7 +55,7 @@ On first connect you sign in to Trello and approve access. The server validates 
 | `trello_update_list` | **write** | Update a list |
 | `trello_usage_status` | meta | Usage status (free-tier meter) |
 | `trello_request_feature` | meta | Request a missing feature |
-| `trello_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `trello_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `trello_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

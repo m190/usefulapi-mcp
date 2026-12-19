@@ -56,7 +56,7 @@ On first connect you provide your **account subdomain** (the part before .calama
 | `calamari_create_team` | **write** | Create a team |
 | `calamari_usage_status` | meta | Usage status (free-tier meter) |
 | `calamari_request_feature` | meta | Request a missing feature |
-| `calamari_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `calamari_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `calamari_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

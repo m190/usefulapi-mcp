@@ -39,7 +39,7 @@ On first connect you provide your **TimeTrex web address** (for example https://
 | `timetrex_list_departments` | read | List departments |
 | `timetrex_usage_status` | meta | Usage status (free-tier meter) |
 | `timetrex_request_feature` | meta | Request a missing feature |
-| `timetrex_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `timetrex_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `timetrex_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

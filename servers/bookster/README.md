@@ -45,7 +45,7 @@ On first connect you provide a **Bookster API key** (Bookster → Account). The 
 | `bookster_get_booking_setup_document` | read | Get a booking setup document |
 | `bookster_usage_status` | meta | Usage status (free-tier meter) |
 | `bookster_request_feature` | meta | Request a missing feature |
-| `bookster_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bookster_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `bookster_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

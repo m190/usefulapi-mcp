@@ -40,7 +40,7 @@ On first connect you provide the **BOX NOW API URL**, **client ID** and **client
 | `boxnow_parcel_status_report` | read | Summarize BOX NOW parcel statuses |
 | `boxnow_usage_status` | meta | Usage status (free-tier meter) |
 | `boxnow_request_feature` | meta | Request a missing feature |
-| `boxnow_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `boxnow_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `boxnow_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

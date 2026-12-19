@@ -54,7 +54,7 @@ On first connect you provide a **Spreadconnect API key**. Get it at login.spread
 | `spod_delete_article` | **write** | Delete article |
 | `spod_usage_status` | meta | Usage status (free-tier meter) |
 | `spod_request_feature` | meta | Request a missing feature |
-| `spod_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `spod_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `spod_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

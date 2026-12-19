@@ -55,7 +55,7 @@ On first connect you provide the **client ID** and **client secret** of a privat
 | `freee_create_deal` | **write** | Create a deal |
 | `freee_usage_status` | meta | Usage status (free-tier meter) |
 | `freee_request_feature` | meta | Request a missing feature |
-| `freee_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `freee_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `freee_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

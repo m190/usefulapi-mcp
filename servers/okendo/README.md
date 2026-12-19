@@ -37,7 +37,7 @@ On first connect you provide your **Okendo User ID** and **API key**. Both are i
 | `okendo_get_review` | read | Get a review |
 | `okendo_usage_status` | meta | Usage status (free-tier meter) |
 | `okendo_request_feature` | meta | Request a missing feature |
-| `okendo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `okendo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `okendo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

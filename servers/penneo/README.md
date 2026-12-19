@@ -37,7 +37,7 @@ On first connect you provide the **Penneo environment** (Production or Sandbox),
 | `penneo_create_draft_casefile` | **write** | Create an unsent case file draft |
 | `penneo_usage_status` | meta | Usage status (free-tier meter) |
 | `penneo_request_feature` | meta | Request a missing feature |
-| `penneo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `penneo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `penneo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -44,7 +44,7 @@ On first connect you provide an **Environment**, **Shop ID** and **Secret Key** 
 | `maksekeskus_transaction_report` | read | Transaction status report |
 | `maksekeskus_usage_status` | meta | Usage status (free-tier meter) |
 | `maksekeskus_request_feature` | meta | Request a missing feature |
-| `maksekeskus_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `maksekeskus_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `maksekeskus_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

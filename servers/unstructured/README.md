@@ -44,7 +44,7 @@ On first connect you provide an **Unstructured Transform API key** (Transform â†
 | `unstructured_delete_upload` | **write** | Delete an upload |
 | `unstructured_usage_status` | meta | Usage status (free-tier meter) |
 | `unstructured_request_feature` | meta | Request a missing feature |
-| `unstructured_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `unstructured_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `unstructured_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -50,7 +50,7 @@ On first connect you provide a **KROS API token** (in KROS Fakturácia or KROS S
 | `kros_invoice_aging_report` | read | Receivables aging report |
 | `kros_usage_status` | meta | Usage status (free-tier meter) |
 | `kros_request_feature` | meta | Request a missing feature |
-| `kros_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `kros_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `kros_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

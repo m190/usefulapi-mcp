@@ -56,7 +56,7 @@ On first connect you provide a **Tolt API key** (Tolt → Settings → Integrati
 | `tolt_decline_commission` | **write** | Decline a commission |
 | `tolt_usage_status` | meta | Usage status (free-tier meter) |
 | `tolt_request_feature` | meta | Request a missing feature |
-| `tolt_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tolt_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `tolt_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

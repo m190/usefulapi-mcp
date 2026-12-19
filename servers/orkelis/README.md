@@ -45,7 +45,7 @@ On first connect you provide an **Orkelis API key**, created in Orkelis under **
 | `orkelis_list_time_entries` | read | List time entries |
 | `orkelis_usage_status` | meta | Usage status (free-tier meter) |
 | `orkelis_request_feature` | meta | Request a missing feature |
-| `orkelis_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `orkelis_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `orkelis_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

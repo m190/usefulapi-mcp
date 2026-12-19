@@ -51,7 +51,7 @@ On first connect you provide a **Doppler token** (a personal or service-account 
 | `doppler_list_integrations` | read | List integrations |
 | `doppler_usage_status` | meta | Usage status (free-tier meter) |
 | `doppler_request_feature` | meta | Request a missing feature |
-| `doppler_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `doppler_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `doppler_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

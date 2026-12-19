@@ -41,7 +41,7 @@ On first connect you provide your **Payday API client ID** and **Payday API clie
 | `paydayis_invoice_activity_report` | read | Invoice activity report |
 | `paydayis_usage_status` | meta | Usage status (free-tier meter) |
 | `paydayis_request_feature` | meta | Request a missing feature |
-| `paydayis_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `paydayis_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `paydayis_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

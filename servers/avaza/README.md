@@ -56,7 +56,7 @@ On first connect you provide an **Avaza personal access token** (Settings → Ma
 | `avaza_create_timesheet_entry` | **write** | Log time |
 | `avaza_usage_status` | meta | Usage status (free-tier meter) |
 | `avaza_request_feature` | meta | Request a missing feature |
-| `avaza_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `avaza_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `avaza_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

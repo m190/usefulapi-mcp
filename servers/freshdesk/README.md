@@ -103,7 +103,7 @@ keys in config files.
 | `freshdesk_support_report` | read | Support report: volume, backlog and response times |
 | `freshdesk_usage_status` | meta | Usage status (free-tier meter) |
 | `freshdesk_request_feature` | meta | Request a missing feature |
-| `freshdesk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `freshdesk_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `freshdesk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

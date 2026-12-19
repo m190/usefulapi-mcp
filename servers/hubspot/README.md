@@ -44,7 +44,7 @@ On first connect you provide a **HubSpot service key** (Development → Keys →
 | `hubspot_read_associations` | read | Read associations |
 | `hubspot_usage_status` | meta | Usage status (free-tier meter) |
 | `hubspot_request_feature` | meta | Request a missing feature |
-| `hubspot_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hubspot_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `hubspot_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

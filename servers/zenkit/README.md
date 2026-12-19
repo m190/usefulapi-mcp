@@ -44,7 +44,7 @@ On first connect you provide a **Zenkit API key** (Zenkit → your profile → I
 | `zenkit_search_entries` | read | Search entries |
 | `zenkit_usage_status` | meta | Usage status (free-tier meter) |
 | `zenkit_request_feature` | meta | Request a missing feature |
-| `zenkit_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zenkit_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `zenkit_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

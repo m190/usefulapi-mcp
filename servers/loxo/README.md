@@ -54,7 +54,7 @@ On first connect you provide your **Loxo agency slug** (the agency part of your 
 | `loxo_list_job_statuses` | read | List job statuses |
 | `loxo_usage_status` | meta | Usage status (free-tier meter) |
 | `loxo_request_feature` | meta | Request a missing feature |
-| `loxo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `loxo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `loxo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

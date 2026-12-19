@@ -45,7 +45,7 @@ On first connect you provide your **ElevenLabs API key** (xi-api-key, from Profi
 | `elevenlabs_delete_speech_history_item` | **write** | Delete a speech history item |
 | `elevenlabs_usage_status` | meta | Usage status (free-tier meter) |
 | `elevenlabs_request_feature` | meta | Request a missing feature |
-| `elevenlabs_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `elevenlabs_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `elevenlabs_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

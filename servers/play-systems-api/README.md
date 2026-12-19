@@ -43,7 +43,7 @@ On first connect you provide your **Play Systems API key** and your **Issuer VAT
 | `playsystemsapi_search_domains` | read | Search domain availability |
 | `playsystemsapi_usage_status` | meta | Usage status (free-tier meter) |
 | `playsystemsapi_request_feature` | meta | Request a missing feature |
-| `playsystemsapi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `playsystemsapi_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `playsystemsapi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

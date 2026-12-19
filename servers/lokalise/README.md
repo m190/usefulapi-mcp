@@ -48,7 +48,7 @@ On first connect you provide a **Lokalise API token** (in Lokalise, create it un
 | `lokalise_update_translation` | **write** | Update a translation |
 | `lokalise_usage_status` | meta | Usage status (free-tier meter) |
 | `lokalise_request_feature` | meta | Request a missing feature |
-| `lokalise_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `lokalise_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `lokalise_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

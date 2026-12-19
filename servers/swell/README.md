@@ -51,7 +51,7 @@ On first connect you'll paste your Swell store ID and secret key. It's validated
 | `swell_update_order` | **write** | Update an order |
 | `swell_usage_status` | meta | Usage status (free-tier meter) |
 | `swell_request_feature` | meta | Request a missing feature |
-| `swell_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `swell_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `swell_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

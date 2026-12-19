@@ -54,7 +54,7 @@ On first connect you provide a **Better Proposals API token** (API key generator
 | `betterproposals_edit_proposal` | **write** | Edit a proposal |
 | `betterproposals_usage_status` | meta | Usage status (free-tier meter) |
 | `betterproposals_request_feature` | meta | Request a missing feature |
-| `betterproposals_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `betterproposals_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `betterproposals_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

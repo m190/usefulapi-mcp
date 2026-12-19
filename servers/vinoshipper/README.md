@@ -54,7 +54,7 @@ On first connect you provide a **Vinoshipper API key** and **API secret** (Accou
 | `vinoshipper_update_product_inventory` | **write** | Update product inventory |
 | `vinoshipper_usage_status` | meta | Usage status (free-tier meter) |
 | `vinoshipper_request_feature` | meta | Request a missing feature |
-| `vinoshipper_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `vinoshipper_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `vinoshipper_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

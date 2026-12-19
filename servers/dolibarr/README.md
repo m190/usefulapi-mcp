@@ -55,7 +55,7 @@ On first connect you provide your **Dolibarr address** (the public https address
 | `dolibarr_create_contact` | **write** | Create contact |
 | `dolibarr_usage_status` | meta | Usage status (free-tier meter) |
 | `dolibarr_request_feature` | meta | Request a missing feature |
-| `dolibarr_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dolibarr_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `dolibarr_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

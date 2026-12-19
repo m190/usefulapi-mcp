@@ -43,7 +43,7 @@ On first connect you provide your **Planio account subdomain** and **account dom
 | `planio_project_health_report` | read | Open issue health report |
 | `planio_usage_status` | meta | Usage status (free-tier meter) |
 | `planio_request_feature` | meta | Request a missing feature |
-| `planio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `planio_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `planio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

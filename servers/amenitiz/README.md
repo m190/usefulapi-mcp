@@ -50,7 +50,7 @@ On first connect you provide the **Amenitiz API client ID** and **client secret*
 | `amenitiz_get_availability` | read | Get availability |
 | `amenitiz_usage_status` | meta | Usage status (free-tier meter) |
 | `amenitiz_request_feature` | meta | Request a missing feature |
-| `amenitiz_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `amenitiz_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `amenitiz_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

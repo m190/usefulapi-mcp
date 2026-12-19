@@ -48,7 +48,7 @@ On first connect you provide a **Sociamonials API key**, made under **API keys**
 | `sociamonials_cancel_post` | **write** | Cancel a post |
 | `sociamonials_usage_status` | meta | Usage status (free-tier meter) |
 | `sociamonials_request_feature` | meta | Request a missing feature |
-| `sociamonials_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sociamonials_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `sociamonials_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -51,7 +51,7 @@ On first connect you provide a **Hostex access token**. Create it in the Hostex 
 | `hostex_list_transactions` | read | List income and expenses |
 | `hostex_usage_status` | meta | Usage status (free-tier meter) |
 | `hostex_request_feature` | meta | Request a missing feature |
-| `hostex_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hostex_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `hostex_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

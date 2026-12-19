@@ -42,7 +42,7 @@ On first connect you provide a **Boxtal access key** and a **Boxtal secret key**
 | `boxtal_cancel_shipping_order` | **write** | Cancel a shipping order |
 | `boxtal_usage_status` | meta | Usage status (free-tier meter) |
 | `boxtal_request_feature` | meta | Request a missing feature |
-| `boxtal_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `boxtal_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `boxtal_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -51,7 +51,7 @@ On first connect you provide a **workspace API key** (Workspace settings → Dev
 | `attio_create_task` | **write** | Create a task |
 | `attio_usage_status` | meta | Usage status (free-tier meter) |
 | `attio_request_feature` | meta | Request a missing feature |
-| `attio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `attio_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `attio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

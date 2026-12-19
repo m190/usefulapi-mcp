@@ -67,7 +67,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `loyverse_upsert_modifier` | **write** | Create or update a modifier |
 | `loyverse_usage_status` | meta | Usage status (free-tier meter) |
 | `loyverse_request_feature` | meta | Request a missing feature |
-| `loyverse_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `loyverse_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `loyverse_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -41,7 +41,7 @@ On first connect you provide a **Sematext region** (US or EU) and a **Sematext A
 | `sematext_search_logs_dsl` | read | Search logs (query DSL) |
 | `sematext_usage_status` | meta | Usage status (free-tier meter) |
 | `sematext_request_feature` | meta | Request a missing feature |
-| `sematext_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sematext_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `sematext_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

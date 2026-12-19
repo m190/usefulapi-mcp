@@ -49,7 +49,7 @@ On first connect you provide a **Moov public key** and **secret key** (Moov Dash
 | `moov_list_payment_links` | read | List payment links |
 | `moov_usage_status` | meta | Usage status (free-tier meter) |
 | `moov_request_feature` | meta | Request a missing feature |
-| `moov_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `moov_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `moov_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

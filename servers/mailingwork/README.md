@@ -48,7 +48,7 @@ On first connect you provide the **Mailingwork username** and **Mailingwork pass
 | `mailingwork_send_email_to_recipient` | **write** | Send an e-mail to one recipient |
 | `mailingwork_usage_status` | meta | Usage status (free-tier meter) |
 | `mailingwork_request_feature` | meta | Request a missing feature |
-| `mailingwork_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mailingwork_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `mailingwork_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

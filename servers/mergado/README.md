@@ -52,7 +52,7 @@ On first connect you provide a **Mergado personal access token** (prefix `mergad
 | `mergado_feed_issues_report` | read | Feed issues report |
 | `mergado_usage_status` | meta | Usage status (free-tier meter) |
 | `mergado_request_feature` | meta | Request a missing feature |
-| `mergado_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mergado_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `mergado_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

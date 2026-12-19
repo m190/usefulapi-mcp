@@ -49,7 +49,7 @@ On first connect you provide your **Vindi API key**, copied from your Vindi acco
 | `vindi_get_plan` | read | Get plan |
 | `vindi_usage_status` | meta | Usage status (free-tier meter) |
 | `vindi_request_feature` | meta | Request a missing feature |
-| `vindi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `vindi_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `vindi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

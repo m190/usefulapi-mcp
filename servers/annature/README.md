@@ -42,7 +42,7 @@ On first connect you provide your **Annature API ID** and **private API key** (A
 | `annature_envelope_status_report` | read | Envelope status report |
 | `annature_usage_status` | meta | Usage status (free-tier meter) |
 | `annature_request_feature` | meta | Request a missing feature |
-| `annature_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `annature_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `annature_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

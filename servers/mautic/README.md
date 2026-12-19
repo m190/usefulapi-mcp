@@ -50,7 +50,7 @@ On first connect you provide **Mautic instance URL** (the public https site root
 | `mautic_remove_contact_from_campaign` | **write** | Remove a contact from a campaign |
 | `mautic_usage_status` | meta | Usage status (free-tier meter) |
 | `mautic_request_feature` | meta | Request a missing feature |
-| `mautic_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mautic_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `mautic_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

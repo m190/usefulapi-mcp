@@ -49,7 +49,7 @@ On first connect you provide your **ContentStudio API key** (starts with `cs_`),
 | `contentstudio_delete_post` | **write** | Delete a post |
 | `contentstudio_usage_status` | meta | Usage status (free-tier meter) |
 | `contentstudio_request_feature` | meta | Request a missing feature |
-| `contentstudio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `contentstudio_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `contentstudio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

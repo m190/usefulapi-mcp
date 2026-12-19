@@ -43,7 +43,7 @@ On first connect you provide your **46elks API username** and **API password**, 
 | `46elks_sms_activity_report` | read | SMS activity report |
 | `46elks_usage_status` | meta | Usage status (free-tier meter) |
 | `46elks_request_feature` | meta | Request a missing feature |
-| `46elks_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `46elks_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `46elks_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

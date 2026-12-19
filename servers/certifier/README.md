@@ -48,7 +48,7 @@ On first connect you provide a **Certifier access token**. Create it in the Cert
 | `certifier_create_credential_template` | **write** | Create a credential template |
 | `certifier_usage_status` | meta | Usage status (free-tier meter) |
 | `certifier_request_feature` | meta | Request a missing feature |
-| `certifier_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `certifier_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `certifier_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -46,7 +46,7 @@ On first connect you provide a **Sell.app secret API key** (API keys in Sell.app
 | `sellapp_get_permissions` | read | Get key permissions |
 | `sellapp_usage_status` | meta | Usage status (free-tier meter) |
 | `sellapp_request_feature` | meta | Request a missing feature |
-| `sellapp_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sellapp_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `sellapp_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

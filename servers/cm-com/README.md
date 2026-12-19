@@ -37,7 +37,7 @@ On first connect you provide your **CM.com product token** (in Channels → API 
 | `cmcom_send_sms` | **write** | Send one SMS |
 | `cmcom_usage_status` | meta | Usage status (free-tier meter) |
 | `cmcom_request_feature` | meta | Request a missing feature |
-| `cmcom_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cmcom_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `cmcom_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -45,7 +45,7 @@ On first connect you provide a **Balena named API key** (create it in your balen
 | `balena_add_device_note` | **write** | Set a device note |
 | `balena_usage_status` | meta | Usage status (free-tier meter) |
 | `balena_request_feature` | meta | Request a missing feature |
-| `balena_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `balena_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `balena_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -52,7 +52,7 @@ On first connect you provide your **Canny secret API key** (from your Canny comp
 | `canny_create_comment` | **write** | Add a comment to a post |
 | `canny_usage_status` | meta | Usage status (free-tier meter) |
 | `canny_request_feature` | meta | Request a missing feature |
-| `canny_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `canny_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `canny_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

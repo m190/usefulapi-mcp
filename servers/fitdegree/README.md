@@ -43,7 +43,7 @@ On first connect you provide a **fitDEGREE API key** (Setup → Integrations →
 | `fitdegree_list_team_members` | read | List team members |
 | `fitdegree_usage_status` | meta | Usage status (free-tier meter) |
 | `fitdegree_request_feature` | meta | Request a missing feature |
-| `fitdegree_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fitdegree_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `fitdegree_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

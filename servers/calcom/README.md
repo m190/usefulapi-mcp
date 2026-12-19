@@ -49,7 +49,7 @@ On first connect you provide a **Cal.com API key** (Settings, Security, API keys
 | `calcom_cancel_booking` | **write** | Cancel booking |
 | `calcom_usage_status` | meta | Usage status (free-tier meter) |
 | `calcom_request_feature` | meta | Request a missing feature |
-| `calcom_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `calcom_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `calcom_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

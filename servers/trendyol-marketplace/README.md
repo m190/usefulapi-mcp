@@ -38,7 +38,7 @@ On first connect you provide your **seller ID**, **storefront code**, **API key*
 | `trendyolmarketplace_order_status_report` | read | Summarize Trendyol orders by status |
 | `trendyolmarketplace_usage_status` | meta | Usage status (free-tier meter) |
 | `trendyolmarketplace_request_feature` | meta | Request a missing feature |
-| `trendyolmarketplace_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `trendyolmarketplace_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `trendyolmarketplace_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -64,7 +64,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `pipelinecrm_list_lookup` | read | List lookup values |
 | `pipelinecrm_usage_status` | meta | Usage status (free-tier meter) |
 | `pipelinecrm_request_feature` | meta | Request a missing feature |
-| `pipelinecrm_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pipelinecrm_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `pipelinecrm_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

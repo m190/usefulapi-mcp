@@ -55,7 +55,7 @@ On first connect you provide a **ShipBob Personal Access Token** (create it as t
 | `shipbob_update_shipment_address` | **write** | Update shipment address |
 | `shipbob_usage_status` | meta | Usage status (free-tier meter) |
 | `shipbob_request_feature` | meta | Request a missing feature |
-| `shipbob_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shipbob_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `shipbob_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

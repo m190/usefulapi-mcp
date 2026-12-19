@@ -48,7 +48,7 @@ On first connect you provide your **tenant** (the part before .benchling.com in 
 | `benchling_create_folder` | **write** | Create a folder |
 | `benchling_usage_status` | meta | Usage status (free-tier meter) |
 | `benchling_request_feature` | meta | Request a missing feature |
-| `benchling_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `benchling_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `benchling_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

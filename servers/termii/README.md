@@ -40,7 +40,7 @@ On first connect you provide your **Termii API key** (Settings → API token) an
 | `termii_send_message` | **write** | Send SMS |
 | `termii_usage_status` | meta | Usage status (free-tier meter) |
 | `termii_request_feature` | meta | Request a missing feature |
-| `termii_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `termii_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `termii_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

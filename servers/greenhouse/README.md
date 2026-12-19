@@ -49,7 +49,7 @@ On first connect you provide a **Greenhouse Client ID**, a **Greenhouse Client S
 | `greenhouse_list_offers` | read | List offers |
 | `greenhouse_usage_status` | meta | Usage status (free-tier meter) |
 | `greenhouse_request_feature` | meta | Request a missing feature |
-| `greenhouse_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `greenhouse_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `greenhouse_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -39,7 +39,7 @@ On first connect you provide an **n11 API Key** and **n11 API Secret** (create t
 | `n11marketplace_order_report` | read | Order activity report |
 | `n11marketplace_usage_status` | meta | Usage status (free-tier meter) |
 | `n11marketplace_request_feature` | meta | Request a missing feature |
-| `n11marketplace_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `n11marketplace_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `n11marketplace_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -47,7 +47,7 @@ On first connect you provide a **B2Brouter API key** and **API environment** (cr
 | `b2brouter_invoice_activity_report` | read | Invoice activity report |
 | `b2brouter_usage_status` | meta | Usage status (free-tier meter) |
 | `b2brouter_request_feature` | meta | Request a missing feature |
-| `b2brouter_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `b2brouter_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `b2brouter_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

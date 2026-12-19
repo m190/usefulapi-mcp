@@ -44,7 +44,7 @@ On first connect you sign in to Furgonetka and approve access. The server valida
 | `furgonetka_shipping_activity_report` | read | Shipping activity report |
 | `furgonetka_usage_status` | meta | Usage status (free-tier meter) |
 | `furgonetka_request_feature` | meta | Request a missing feature |
-| `furgonetka_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `furgonetka_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `furgonetka_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

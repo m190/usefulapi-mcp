@@ -51,7 +51,7 @@ On first connect you provide your **client ID**, **client secret** and **account
 | `kiwify_get_webhook` | read | Get webhook |
 | `kiwify_usage_status` | meta | Usage status (free-tier meter) |
 | `kiwify_request_feature` | meta | Request a missing feature |
-| `kiwify_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `kiwify_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `kiwify_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

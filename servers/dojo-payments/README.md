@@ -39,7 +39,7 @@ On first connect you provide your **Dojo API key** (create or copy it in Dojo De
 | `dojopayments_payment_activity_report` | read | Payment activity report |
 | `dojopayments_usage_status` | meta | Usage status (free-tier meter) |
 | `dojopayments_request_feature` | meta | Request a missing feature |
-| `dojopayments_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dojopayments_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `dojopayments_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

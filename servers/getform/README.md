@@ -37,7 +37,7 @@ On first connect you provide your **Getform API token** (Account → API Tokens 
 | `getform_submit_form` | **write** | Submit a form entry |
 | `getform_usage_status` | meta | Usage status (free-tier meter) |
 | `getform_request_feature` | meta | Request a missing feature |
-| `getform_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `getform_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `getform_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

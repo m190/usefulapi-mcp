@@ -52,7 +52,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `propstack_update_deal` | **write** | Update deal |
 | `propstack_usage_status` | meta | Usage status (free-tier meter) |
 | `propstack_request_feature` | meta | Request a missing feature |
-| `propstack_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `propstack_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `propstack_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

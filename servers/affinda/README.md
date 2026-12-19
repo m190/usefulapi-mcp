@@ -45,7 +45,7 @@ On first connect you provide an **Affinda region** (AU/global, US or EU; a key w
 | `affinda_get_usage` | read | Get usage |
 | `affinda_usage_status` | meta | Usage status (free-tier meter) |
 | `affinda_request_feature` | meta | Request a missing feature |
-| `affinda_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `affinda_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `affinda_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

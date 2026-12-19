@@ -61,7 +61,7 @@ On first connect you provide the **Client ID** and **Client secret** of a GoFund
 | `classy_list_registrations` | read | List registrations |
 | `classy_usage_status` | meta | Usage status (free-tier meter) |
 | `classy_request_feature` | meta | Request a missing feature |
-| `classy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `classy_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `classy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

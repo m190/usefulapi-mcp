@@ -53,7 +53,7 @@ On first connect you provide a **Loop store API token** (Loop app â†’ Settings â
 | `loopsubscriptions_update_note` | **write** | Update subscription note |
 | `loopsubscriptions_usage_status` | meta | Usage status (free-tier meter) |
 | `loopsubscriptions_request_feature` | meta | Request a missing feature |
-| `loopsubscriptions_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `loopsubscriptions_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `loopsubscriptions_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -48,7 +48,7 @@ Connect your HireHop credentials to access your account through usefulapi.
 | `hirehop_supplier_cost_report` | read | Supplier cost report |
 | `hirehop_usage_status` | meta | Usage status (free-tier meter) |
 | `hirehop_request_feature` | meta | Request a missing feature |
-| `hirehop_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hirehop_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `hirehop_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

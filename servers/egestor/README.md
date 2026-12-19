@@ -54,7 +54,7 @@ On first connect you provide your **eGestor personal token** (eGestor → Config
 | `egestor_get_company` | read | Get company data |
 | `egestor_usage_status` | meta | Usage status (free-tier meter) |
 | `egestor_request_feature` | meta | Request a missing feature |
-| `egestor_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `egestor_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `egestor_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

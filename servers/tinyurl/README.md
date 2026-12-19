@@ -42,7 +42,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `tinyurl_set_link_archived` | **write** | Archive or unarchive a short link |
 | `tinyurl_usage_status` | meta | Usage status (free-tier meter) |
 | `tinyurl_request_feature` | meta | Request a missing feature |
-| `tinyurl_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tinyurl_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `tinyurl_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

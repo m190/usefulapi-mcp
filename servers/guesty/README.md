@@ -49,7 +49,7 @@ On first connect you provide your **Client ID** and **Client Secret** from a Gue
 | `guesty_list_reviews` | read | List reviews |
 | `guesty_usage_status` | meta | Usage status (free-tier meter) |
 | `guesty_request_feature` | meta | Request a missing feature |
-| `guesty_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `guesty_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `guesty_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

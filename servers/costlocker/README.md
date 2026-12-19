@@ -44,7 +44,7 @@ On first connect you provide a **Costlocker personal API token** (Settings → A
 | `costlocker_list_activities` | read | List activities |
 | `costlocker_usage_status` | meta | Usage status (free-tier meter) |
 | `costlocker_request_feature` | meta | Request a missing feature |
-| `costlocker_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `costlocker_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `costlocker_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -59,7 +59,7 @@ On first connect you provide the **client ID and client secret** of your BetterN
 | `betternow_remove_fundraiser_from_team` | **write** | Remove a fundraiser from its team |
 | `betternow_usage_status` | meta | Usage status (free-tier meter) |
 | `betternow_request_feature` | meta | Request a missing feature |
-| `betternow_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `betternow_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `betternow_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

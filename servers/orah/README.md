@@ -60,7 +60,7 @@ On first connect you provide the school's **Orah Open API key** and the **region
 | `orah_update_house` | **write** | Update house |
 | `orah_usage_status` | meta | Usage status (free-tier meter) |
 | `orah_request_feature` | meta | Request a missing feature |
-| `orah_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `orah_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `orah_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

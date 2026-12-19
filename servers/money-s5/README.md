@@ -49,7 +49,7 @@ On first connect you provide the **API domain** (the name you chose when the API
 | `moneys5_receivables_aging_report` | read | Receivables aging report |
 | `moneys5_usage_status` | meta | Usage status (free-tier meter) |
 | `moneys5_request_feature` | meta | Request a missing feature |
-| `moneys5_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `moneys5_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `moneys5_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

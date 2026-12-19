@@ -38,7 +38,7 @@ On first connect you provide a **Regsta API key** (Integrations → API access i
 | `regsta_list_schedule` | read | List planned shifts |
 | `regsta_usage_status` | meta | Usage status (free-tier meter) |
 | `regsta_request_feature` | meta | Request a missing feature |
-| `regsta_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `regsta_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `regsta_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

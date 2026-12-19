@@ -42,7 +42,7 @@ On first connect you provide your **Guru login email** and a **Guru API token** 
 | `guru_create_card` | **write** | Create a card (writes to Guru) |
 | `guru_usage_status` | meta | Usage status (free-tier meter) |
 | `guru_request_feature` | meta | Request a missing feature |
-| `guru_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `guru_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `guru_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

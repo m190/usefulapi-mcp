@@ -50,7 +50,7 @@ On first connect you provide a **Fundraise Up live API key** (Settings → API k
 | `fundraiseup_get_subaccount` | read | Get a subaccount |
 | `fundraiseup_usage_status` | meta | Usage status (free-tier meter) |
 | `fundraiseup_request_feature` | meta | Request a missing feature |
-| `fundraiseup_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fundraiseup_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `fundraiseup_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

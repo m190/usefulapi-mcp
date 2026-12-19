@@ -50,7 +50,7 @@ On first connect you pick your **Zoho data centre**, then sign in to Zoho and ap
 | `zohoinventory_list_bills` | read | List bills |
 | `zohoinventory_usage_status` | meta | Usage status (free-tier meter) |
 | `zohoinventory_request_feature` | meta | Request a missing feature |
-| `zohoinventory_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zohoinventory_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `zohoinventory_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

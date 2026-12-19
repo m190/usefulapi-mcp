@@ -63,7 +63,7 @@ On first connect you provide a **tenant token** (Settings → Integrations → A
 | `hqrental_set_reservation_status` | **write** | Set reservation status |
 | `hqrental_usage_status` | meta | Usage status (free-tier meter) |
 | `hqrental_request_feature` | meta | Request a missing feature |
-| `hqrental_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hqrental_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `hqrental_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

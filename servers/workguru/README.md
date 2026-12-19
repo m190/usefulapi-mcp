@@ -43,7 +43,7 @@ On first connect you provide your **WorkGuru API key** and **API secret** (API k
 | `workguru_list_task_types` | read | List task types |
 | `workguru_usage_status` | meta | Usage status (free-tier meter) |
 | `workguru_request_feature` | meta | Request a missing feature |
-| `workguru_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `workguru_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `workguru_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

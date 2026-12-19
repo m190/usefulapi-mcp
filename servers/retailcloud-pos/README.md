@@ -42,7 +42,7 @@ On first connect you provide the **environment** (production or staging) and you
 | `retailcloudpos_add_tracking` | **write** | Add tracking and mark shipped |
 | `retailcloudpos_usage_status` | meta | Usage status (free-tier meter) |
 | `retailcloudpos_request_feature` | meta | Request a missing feature |
-| `retailcloudpos_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `retailcloudpos_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `retailcloudpos_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

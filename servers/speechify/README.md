@@ -40,7 +40,7 @@ On first connect you provide a **Speechify API key**, created in the Speechify c
 | `speechify_create_speech` | **write** | Create speech |
 | `speechify_usage_status` | meta | Usage status (free-tier meter) |
 | `speechify_request_feature` | meta | Request a missing feature |
-| `speechify_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `speechify_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `speechify_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

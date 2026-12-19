@@ -51,7 +51,7 @@ On first connect you sign in to Sage Accounting and approve access. The server v
 | `sageaccounting_create_contact` | **write** | Create a contact |
 | `sageaccounting_usage_status` | meta | Usage status (free-tier meter) |
 | `sageaccounting_request_feature` | meta | Request a missing feature |
-| `sageaccounting_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sageaccounting_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `sageaccounting_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

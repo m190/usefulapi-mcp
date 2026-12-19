@@ -37,7 +37,7 @@ On first connect you provide your **API user identifier**, **API user password**
 | `epsilonsmart_inventory_snapshot_report` | read | Inventory snapshot report |
 | `epsilonsmart_usage_status` | meta | Usage status (free-tier meter) |
 | `epsilonsmart_request_feature` | meta | Request a missing feature |
-| `epsilonsmart_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `epsilonsmart_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `epsilonsmart_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

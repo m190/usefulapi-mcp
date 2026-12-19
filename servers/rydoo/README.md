@@ -45,7 +45,7 @@ On first connect you provide the **API client ID** and **API client secret** of 
 | `rydoo_list_trips` | read | List trips |
 | `rydoo_usage_status` | meta | Usage status (free-tier meter) |
 | `rydoo_request_feature` | meta | Request a missing feature |
-| `rydoo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rydoo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `rydoo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

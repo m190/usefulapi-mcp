@@ -46,7 +46,7 @@ On first connect you provide an **eduMe API key** (group or company level, with 
 | `edume_get_sent_notifications` | read | Get sent notifications |
 | `edume_usage_status` | meta | Usage status (free-tier meter) |
 | `edume_request_feature` | meta | Request a missing feature |
-| `edume_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `edume_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `edume_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

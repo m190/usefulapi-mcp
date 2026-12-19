@@ -41,7 +41,7 @@ On first connect you provide a **Gupshup account API key** and an **app ID** (th
 | `gupshup_send_text_message` | **write** | Send WhatsApp text message |
 | `gupshup_usage_status` | meta | Usage status (free-tier meter) |
 | `gupshup_request_feature` | meta | Request a missing feature |
-| `gupshup_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `gupshup_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `gupshup_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

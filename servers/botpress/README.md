@@ -58,7 +58,7 @@ On first connect you provide a **Personal Access Token** (Botpress → Profile s
 | `botpress_get_content_operation` | read | Inspect content publish operation |
 | `botpress_usage_status` | meta | Usage status (free-tier meter) |
 | `botpress_request_feature` | meta | Request a missing feature |
-| `botpress_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `botpress_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `botpress_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

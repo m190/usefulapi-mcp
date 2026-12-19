@@ -47,7 +47,7 @@ On first connect you provide a **GoSweetSpot API key** and a **site number**. Cr
 | `gosweetspot_delete_shipments` | **write** | Delete unprocessed shipments |
 | `gosweetspot_usage_status` | meta | Usage status (free-tier meter) |
 | `gosweetspot_request_feature` | meta | Request a missing feature |
-| `gosweetspot_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `gosweetspot_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `gosweetspot_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

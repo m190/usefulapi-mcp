@@ -57,7 +57,7 @@ On first connect you provide your **WhosOnLocation API key** (Tools → Account 
 | `whosonlocation_delete_preregistered_visitor` | **write** | Delete pre-registration |
 | `whosonlocation_usage_status` | meta | Usage status (free-tier meter) |
 | `whosonlocation_request_feature` | meta | Request a missing feature |
-| `whosonlocation_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `whosonlocation_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `whosonlocation_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

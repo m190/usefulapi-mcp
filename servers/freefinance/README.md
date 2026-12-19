@@ -51,7 +51,7 @@ On first connect you provide the **API client ID** and **API client secret** of 
 | `freefinance_list_bank_statement_lines` | read | List bank statement lines |
 | `freefinance_usage_status` | meta | Usage status (free-tier meter) |
 | `freefinance_request_feature` | meta | Request a missing feature |
-| `freefinance_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `freefinance_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `freefinance_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

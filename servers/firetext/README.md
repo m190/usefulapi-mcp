@@ -47,7 +47,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `firetext_unsubscribe_contact` | **write** | Unsubscribe contact |
 | `firetext_usage_status` | meta | Usage status (free-tier meter) |
 | `firetext_request_feature` | meta | Request a missing feature |
-| `firetext_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `firetext_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `firetext_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -52,7 +52,7 @@ On first connect you provide your **Erply customer code** (the number in `https:
 | `erply_create_sales_order` | **write** | Create sales order or offer |
 | `erply_usage_status` | meta | Usage status (free-tier meter) |
 | `erply_request_feature` | meta | Request a missing feature |
-| `erply_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `erply_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `erply_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

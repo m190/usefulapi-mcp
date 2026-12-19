@@ -61,7 +61,7 @@ On first connect you provide **your Clear Books app client ID and client secret*
 | `clearbooks_create_sales_invoice` | **write** | Create sales invoice |
 | `clearbooks_usage_status` | meta | Usage status (free-tier meter) |
 | `clearbooks_request_feature` | meta | Request a missing feature |
-| `clearbooks_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `clearbooks_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `clearbooks_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

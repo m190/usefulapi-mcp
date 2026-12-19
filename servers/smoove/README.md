@@ -48,7 +48,7 @@ On first connect you provide your **Smoove API key**, created under API Keys & p
 | `smoove_create_list` | **write** | Create list |
 | `smoove_usage_status` | meta | Usage status (free-tier meter) |
 | `smoove_request_feature` | meta | Request a missing feature |
-| `smoove_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `smoove_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `smoove_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

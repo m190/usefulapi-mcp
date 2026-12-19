@@ -62,7 +62,7 @@ On first connect you provide your **GetAccept e-mail** and **password**, and an 
 | `getaccept_add_document_comment` | **write** | Add a document comment |
 | `getaccept_usage_status` | meta | Usage status (free-tier meter) |
 | `getaccept_request_feature` | meta | Request a missing feature |
-| `getaccept_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `getaccept_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `getaccept_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

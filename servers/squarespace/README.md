@@ -49,7 +49,7 @@ On first connect you provide a **Squarespace Commerce API key** (Settings → Ad
 | `squarespace_list_discounts` | read | List discounts |
 | `squarespace_usage_status` | meta | Usage status (free-tier meter) |
 | `squarespace_request_feature` | meta | Request a missing feature |
-| `squarespace_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `squarespace_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `squarespace_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

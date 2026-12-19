@@ -38,7 +38,7 @@ On first connect you provide a **Cloud CMA API key** (Settings → API, or Accou
 | `cloudcma_report_link` | read | Report link |
 | `cloudcma_usage_status` | meta | Usage status (free-tier meter) |
 | `cloudcma_request_feature` | meta | Request a missing feature |
-| `cloudcma_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cloudcma_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `cloudcma_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

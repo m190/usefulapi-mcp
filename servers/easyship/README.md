@@ -48,7 +48,7 @@ On first connect you provide an **Easyship API access token**. Create it in Easy
 | `easyship_list_transactions` | read | List transaction records |
 | `easyship_usage_status` | meta | Usage status (free-tier meter) |
 | `easyship_request_feature` | meta | Request a missing feature |
-| `easyship_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `easyship_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `easyship_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

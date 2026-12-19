@@ -47,7 +47,7 @@ On first connect you provide a **Bob Go API key** (Bob Go → **Settings → API
 | `bobgo_get_order_fulfillments` | read | Get an order's fulfilments |
 | `bobgo_usage_status` | meta | Usage status (free-tier meter) |
 | `bobgo_request_feature` | meta | Request a missing feature |
-| `bobgo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bobgo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `bobgo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

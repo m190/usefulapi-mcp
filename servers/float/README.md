@@ -56,7 +56,7 @@ On first connect you provide a **Float API token** (Float â†’ Account Settings â
 | `float_log_time` | **write** | Log time |
 | `float_usage_status` | meta | Usage status (free-tier meter) |
 | `float_request_feature` | meta | Request a missing feature |
-| `float_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `float_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `float_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

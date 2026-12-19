@@ -39,7 +39,7 @@ On first connect you provide your **Caisy project ID** (the UUID in your GraphQL
 | `caisy_list_assets` | read | List media assets |
 | `caisy_usage_status` | meta | Usage status (free-tier meter) |
 | `caisy_request_feature` | meta | Request a missing feature |
-| `caisy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `caisy_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `caisy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

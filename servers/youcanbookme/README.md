@@ -57,7 +57,7 @@ On first connect you'll paste **two** values — your **Account ID** and **API k
 | `youcanbookme_remove_booking_webhook` | **write** | Remove a booking webhook from a booking page |
 | `youcanbookme_usage_status` | meta | Usage status (free-tier meter) |
 | `youcanbookme_request_feature` | meta | Request a missing feature |
-| `youcanbookme_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `youcanbookme_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `youcanbookme_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

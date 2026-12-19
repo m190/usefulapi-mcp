@@ -41,7 +41,7 @@ Use a school API key with Classes read permission. Add Attendance or Lessons rea
 | `swum_list_lessons` | read | List private lessons |
 | `swum_usage_status` | meta | Usage status (free-tier meter) |
 | `swum_request_feature` | meta | Request a missing feature |
-| `swum_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `swum_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `swum_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

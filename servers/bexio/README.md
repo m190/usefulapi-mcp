@@ -65,7 +65,7 @@ time in bexio. One subscription covers one bexio user in one company.
 | `bexio_create_draft_invoice` | **write** | Create draft invoice |
 | `bexio_usage_status` | meta | Usage status (free-tier meter) |
 | `bexio_request_feature` | meta | Request a missing feature |
-| `bexio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bexio_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `bexio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

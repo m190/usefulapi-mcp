@@ -72,7 +72,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `buildium_send_tenant_email` | **write** | Email a tenant |
 | `buildium_usage_status` | meta | Usage status (free-tier meter) |
 | `buildium_request_feature` | meta | Request a missing feature |
-| `buildium_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `buildium_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `buildium_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

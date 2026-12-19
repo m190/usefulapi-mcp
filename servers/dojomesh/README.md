@@ -40,7 +40,7 @@ Enter the academy subdomain and a generated API key from Settings → API Integr
 | `dojomesh_find_member` | read | Find a member |
 | `dojomesh_usage_status` | meta | Usage status (free-tier meter) |
 | `dojomesh_request_feature` | meta | Request a missing feature |
-| `dojomesh_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dojomesh_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `dojomesh_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

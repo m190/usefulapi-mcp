@@ -52,7 +52,7 @@ On first connect you provide the **Token** and the **Software token** from the C
 | `outsmart_receivables_report` | read | Receivables aging report |
 | `outsmart_usage_status` | meta | Usage status (free-tier meter) |
 | `outsmart_request_feature` | meta | Request a missing feature |
-| `outsmart_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `outsmart_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `outsmart_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

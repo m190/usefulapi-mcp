@@ -42,7 +42,7 @@ On first connect you provide a **Fennoa API user** and **Fennoa API key** (creat
 | `fennoa_list_budgets` | read | List budgets |
 | `fennoa_usage_status` | meta | Usage status (free-tier meter) |
 | `fennoa_request_feature` | meta | Request a missing feature |
-| `fennoa_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fennoa_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `fennoa_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

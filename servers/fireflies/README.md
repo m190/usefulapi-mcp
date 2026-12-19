@@ -51,7 +51,7 @@ On first connect you provide your **Fireflies API key** (Integrations → Firefl
 | `fireflies_update_meeting_title` | **write** | Rename a meeting |
 | `fireflies_usage_status` | meta | Usage status (free-tier meter) |
 | `fireflies_request_feature` | meta | Request a missing feature |
-| `fireflies_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fireflies_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `fireflies_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

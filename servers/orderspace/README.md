@@ -59,7 +59,7 @@ On first connect you provide the **Client ID** and **Client Secret** of an Order
 | `orderspace_get_price_list` | read | Get price list |
 | `orderspace_usage_status` | meta | Usage status (free-tier meter) |
 | `orderspace_request_feature` | meta | Request a missing feature |
-| `orderspace_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `orderspace_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `orderspace_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

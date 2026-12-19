@@ -42,7 +42,7 @@ On first connect you provide a **Visualping API key** (Settings → Developer in
 | `visualping_update_job` | **write** | Update a monitoring job |
 | `visualping_usage_status` | meta | Usage status (free-tier meter) |
 | `visualping_request_feature` | meta | Request a missing feature |
-| `visualping_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `visualping_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `visualping_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

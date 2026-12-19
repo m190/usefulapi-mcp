@@ -55,7 +55,7 @@ On first connect you provide a **Close API key** (Close → Settings → Develop
 | `close_update_opportunity` | **write** | Update an opportunity |
 | `close_usage_status` | meta | Usage status (free-tier meter) |
 | `close_request_feature` | meta | Request a missing feature |
-| `close_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `close_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `close_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

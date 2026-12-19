@@ -59,7 +59,7 @@ On first connect you provide a **Pool Brain ACCESS-KEY** (an Open API key that P
 | `poolbrain_create_customer_note` | **write** | Add customer note |
 | `poolbrain_usage_status` | meta | Usage status (free-tier meter) |
 | `poolbrain_request_feature` | meta | Request a missing feature |
-| `poolbrain_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `poolbrain_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `poolbrain_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -45,7 +45,7 @@ On first connect you provide a **Cartesia API key** (starts with sk_car_) from p
 | `cartesia_update_voice` | **write** | Update a voice |
 | `cartesia_usage_status` | meta | Usage status (free-tier meter) |
 | `cartesia_request_feature` | meta | Request a missing feature |
-| `cartesia_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cartesia_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `cartesia_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

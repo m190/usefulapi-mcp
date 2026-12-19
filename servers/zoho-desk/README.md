@@ -49,7 +49,7 @@ On first connect you choose your Zoho data center, sign in to Zoho Desk and appr
 | `zohodesk_add_ticket_comment` | **write** | Add a ticket comment |
 | `zohodesk_usage_status` | meta | Usage status (free-tier meter) |
 | `zohodesk_request_feature` | meta | Request a missing feature |
-| `zohodesk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zohodesk_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `zohodesk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

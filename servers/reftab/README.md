@@ -52,7 +52,7 @@ On first connect you provide a **Reftab API public key** and **secret key** (Set
 | `reftab_list_statuses` | read | List statuses and custom fields |
 | `reftab_usage_status` | meta | Usage status (free-tier meter) |
 | `reftab_request_feature` | meta | Request a missing feature |
-| `reftab_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `reftab_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `reftab_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

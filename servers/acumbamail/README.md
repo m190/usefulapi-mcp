@@ -58,7 +58,7 @@ On first connect you provide your **Acumbamail API auth token**, shown on the AP
 | `acumbamail_unsubscribe_subscriber` | **write** | Unsubscribe subscriber from list |
 | `acumbamail_usage_status` | meta | Usage status (free-tier meter) |
 | `acumbamail_request_feature` | meta | Request a missing feature |
-| `acumbamail_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `acumbamail_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `acumbamail_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

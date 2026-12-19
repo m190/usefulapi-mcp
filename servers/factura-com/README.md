@@ -52,7 +52,7 @@ On first connect you provide a **Factura.com API key** and **secret key**, and a
 | `facturacom_cancel_cfdi` | **write** | Cancel a CFDI |
 | `facturacom_usage_status` | meta | Usage status (free-tier meter) |
 | `facturacom_request_feature` | meta | Request a missing feature |
-| `facturacom_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `facturacom_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `facturacom_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -50,7 +50,7 @@ On first connect you provide a **Sendcloud Public key** and a **Sendcloud Privat
 | `sendcloud_list_events` | read | List events |
 | `sendcloud_usage_status` | meta | Usage status (free-tier meter) |
 | `sendcloud_request_feature` | meta | Request a missing feature |
-| `sendcloud_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sendcloud_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `sendcloud_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

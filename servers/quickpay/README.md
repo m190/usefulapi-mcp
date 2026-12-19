@@ -37,7 +37,7 @@ On first connect you provide your **QuickPay merchant API key**, from QuickPay â
 | `quickpay_create_payment_link` | **write** | Create a payment link |
 | `quickpay_usage_status` | meta | Usage status (free-tier meter) |
 | `quickpay_request_feature` | meta | Request a missing feature |
-| `quickpay_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `quickpay_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `quickpay_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

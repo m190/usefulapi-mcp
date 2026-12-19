@@ -46,7 +46,7 @@ On first connect you provide the **Klenty account email** and your **Klenty API 
 | `klenty_stop_cadence` | **write** | Stop a cadence for a prospect |
 | `klenty_usage_status` | meta | Usage status (free-tier meter) |
 | `klenty_request_feature` | meta | Request a missing feature |
-| `klenty_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `klenty_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `klenty_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

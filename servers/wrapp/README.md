@@ -55,7 +55,7 @@ On first connect you provide your **Wrapp API key** (in your Wrapp account setti
 | `wrapp_delete_draft_invoice` | **write** | Delete a draft invoice |
 | `wrapp_usage_status` | meta | Usage status (free-tier meter) |
 | `wrapp_request_feature` | meta | Request a missing feature |
-| `wrapp_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `wrapp_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `wrapp_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -44,7 +44,7 @@ On first connect you provide a **PlanRadar API key** (Settings → Profile → P
 | `planradar_list_approval_requests` | read | List approval requests |
 | `planradar_usage_status` | meta | Usage status (free-tier meter) |
 | `planradar_request_feature` | meta | Request a missing feature |
-| `planradar_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `planradar_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `planradar_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -53,7 +53,7 @@ On first connect you provide an **E-goi API key** (E-goi â†’ Account settings â†
 | `egoi_list_webhooks` | read | List webhooks |
 | `egoi_usage_status` | meta | Usage status (free-tier meter) |
 | `egoi_request_feature` | meta | Request a missing feature |
-| `egoi_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `egoi_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `egoi_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

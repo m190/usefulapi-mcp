@@ -51,7 +51,7 @@ On first connect you provide your **ProofHub company** (the part before .proofhu
 | `proofhub_add_task_comment` | **write** | Add task comment |
 | `proofhub_usage_status` | meta | Usage status (free-tier meter) |
 | `proofhub_request_feature` | meta | Request a missing feature |
-| `proofhub_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `proofhub_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `proofhub_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

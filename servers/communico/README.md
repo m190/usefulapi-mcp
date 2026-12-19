@@ -50,7 +50,7 @@ On first connect you provide a **client key** and **client secret** from Communi
 | `communico_get_appointment` | read | Get booked appointment |
 | `communico_usage_status` | meta | Usage status (free-tier meter) |
 | `communico_request_feature` | meta | Request a missing feature |
-| `communico_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `communico_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `communico_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -40,7 +40,7 @@ On first connect you provide your **store host** (for example www.example.com.au
 | `netomaropost_sales_activity_report` | read | Sales activity report |
 | `netomaropost_usage_status` | meta | Usage status (free-tier meter) |
 | `netomaropost_request_feature` | meta | Request a missing feature |
-| `netomaropost_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `netomaropost_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `netomaropost_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -55,7 +55,7 @@ On first connect you provide a **Projul AI Connect API key** (starts with `prjl_
 | `projul_search` | read | Search Projul |
 | `projul_usage_status` | meta | Usage status (free-tier meter) |
 | `projul_request_feature` | meta | Request a missing feature |
-| `projul_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `projul_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `projul_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -46,7 +46,7 @@ On first connect you provide a **MiJornada API key**, created under **Company > 
 | `mijornada_list_valuations` | read | List statements to invoice |
 | `mijornada_usage_status` | meta | Usage status (free-tier meter) |
 | `mijornada_request_feature` | meta | Request a missing feature |
-| `mijornada_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mijornada_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `mijornada_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

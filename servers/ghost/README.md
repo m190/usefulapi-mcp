@@ -49,7 +49,7 @@ On first connect you provide your **Ghost site domain** (for example myblog.ghos
 | `ghost_update_post` | **write** | Update a post |
 | `ghost_usage_status` | meta | Usage status (free-tier meter) |
 | `ghost_request_feature` | meta | Request a missing feature |
-| `ghost_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ghost_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `ghost_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

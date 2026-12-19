@@ -42,7 +42,7 @@ On first connect you provide a **MONEI API key** (MONEI Dashboard â†’ Settings â
 | `monei_get_allowed_payment_methods` | read | Get allowed payment methods |
 | `monei_usage_status` | meta | Usage status (free-tier meter) |
 | `monei_request_feature` | meta | Request a missing feature |
-| `monei_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `monei_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `monei_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

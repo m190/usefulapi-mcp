@@ -46,7 +46,7 @@ On first connect you provide your **Chit Chats Client ID** (the number in your A
 | `chitchats_remove_shipments_from_batch` | **write** | Remove shipments from their batch |
 | `chitchats_usage_status` | meta | Usage status (free-tier meter) |
 | `chitchats_request_feature` | meta | Request a missing feature |
-| `chitchats_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `chitchats_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `chitchats_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

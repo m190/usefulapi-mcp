@@ -70,7 +70,7 @@ On first connect you provide a **service account key** (Clean Smarts, Company Se
 | `cleansmarts_update_location` | **write** | Update a location |
 | `cleansmarts_usage_status` | meta | Usage status (free-tier meter) |
 | `cleansmarts_request_feature` | meta | Request a missing feature |
-| `cleansmarts_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cleansmarts_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `cleansmarts_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

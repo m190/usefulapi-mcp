@@ -38,7 +38,7 @@ On first connect you provide a **Sellfy API key** (Store settings → Developers
 | `sellfy_revoke_license` | **write** | Revoke a license key |
 | `sellfy_usage_status` | meta | Usage status (free-tier meter) |
 | `sellfy_request_feature` | meta | Request a missing feature |
-| `sellfy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sellfy_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `sellfy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -44,7 +44,7 @@ On first connect you provide the **API client ID** and **API client secret** of 
 | `tsfacturas_create_payment` | **write** | Create payment |
 | `tsfacturas_usage_status` | meta | Usage status (free-tier meter) |
 | `tsfacturas_request_feature` | meta | Request a missing feature |
-| `tsfacturas_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tsfacturas_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `tsfacturas_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

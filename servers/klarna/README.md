@@ -39,7 +39,7 @@ On first connect you provide your **Klarna merchant API key** (create it in Klar
 | `klarna_get_refund` | read | Get a Klarna refund |
 | `klarna_usage_status` | meta | Usage status (free-tier meter) |
 | `klarna_request_feature` | meta | Request a missing feature |
-| `klarna_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `klarna_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `klarna_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

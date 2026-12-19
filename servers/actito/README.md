@@ -42,7 +42,7 @@ On first connect you provide your **API environment** (shown when viewing the AP
 | `actito_get_email_campaign_click_results` | read | Get email campaign click results |
 | `actito_usage_status` | meta | Usage status (free-tier meter) |
 | `actito_request_feature` | meta | Request a missing feature |
-| `actito_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `actito_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `actito_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

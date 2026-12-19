@@ -46,7 +46,7 @@ On first connect you provide a **Refiner API key** (Environment Settings → API
 | `refiner_tag_response` | **write** | Tag a survey response |
 | `refiner_usage_status` | meta | Usage status (free-tier meter) |
 | `refiner_request_feature` | meta | Request a missing feature |
-| `refiner_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `refiner_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `refiner_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

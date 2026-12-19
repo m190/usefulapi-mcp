@@ -51,7 +51,7 @@ On first connect you provide your **Splynx address** (for example `isp.splynx.ap
 | `splynx_create_customer_note` | **write** | Add a customer note |
 | `splynx_usage_status` | meta | Usage status (free-tier meter) |
 | `splynx_request_feature` | meta | Request a missing feature |
-| `splynx_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `splynx_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `splynx_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

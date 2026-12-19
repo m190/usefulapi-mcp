@@ -57,7 +57,7 @@ On first connect you provide an **EducUp Partner API credential** (EducUp issues
 | `educup_get_audience_report` | read | Get the audience report |
 | `educup_usage_status` | meta | Usage status (free-tier meter) |
 | `educup_request_feature` | meta | Request a missing feature |
-| `educup_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `educup_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `educup_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

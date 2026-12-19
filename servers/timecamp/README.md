@@ -44,7 +44,7 @@ On first connect you provide your **API token** (Settings → Users → me in Ti
 | `timecamp_stop_timer` | **write** | Stop timer |
 | `timecamp_usage_status` | meta | Usage status (free-tier meter) |
 | `timecamp_request_feature` | meta | Request a missing feature |
-| `timecamp_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `timecamp_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `timecamp_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -52,7 +52,7 @@ On first connect you provide a **Bookboost API key** (Bookboost dashboard → **
 | `bookboost_get_loyalty_program` | read | Get a loyalty program |
 | `bookboost_usage_status` | meta | Usage status (free-tier meter) |
 | `bookboost_request_feature` | meta | Request a missing feature |
-| `bookboost_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bookboost_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `bookboost_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

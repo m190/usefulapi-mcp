@@ -55,7 +55,7 @@ On first connect you will paste your **Appointedd credentials**. They are valida
 | `appointedd_cancel_booking_customer` | **write** | Cancel customer on booking |
 | `appointedd_usage_status` | meta | Usage status (free-tier meter) |
 | `appointedd_request_feature` | meta | Request a missing feature |
-| `appointedd_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `appointedd_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `appointedd_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

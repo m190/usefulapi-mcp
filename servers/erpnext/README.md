@@ -40,7 +40,7 @@ On first connect you provide **ERPNext site address** (the public https address 
 | `erpnext_update_document` | **write** | Update document |
 | `erpnext_usage_status` | meta | Usage status (free-tier meter) |
 | `erpnext_request_feature` | meta | Request a missing feature |
-| `erpnext_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `erpnext_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `erpnext_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

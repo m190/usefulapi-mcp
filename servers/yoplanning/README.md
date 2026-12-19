@@ -60,7 +60,7 @@ On first connect you provide a **YoPlanning API token** (Yoplanning preferences,
 | `yoplanning_cancel_order` | **write** | Cancel order |
 | `yoplanning_usage_status` | meta | Usage status (free-tier meter) |
 | `yoplanning_request_feature` | meta | Request a missing feature |
-| `yoplanning_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `yoplanning_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `yoplanning_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

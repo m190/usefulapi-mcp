@@ -59,7 +59,7 @@ On first connect you provide a **Pingdom API token** (My Pingdom â†’ Settings â†
 | `pingdom_create_maintenance_window` | **write** | Create a maintenance window |
 | `pingdom_usage_status` | meta | Usage status (free-tier meter) |
 | `pingdom_request_feature` | meta | Request a missing feature |
-| `pingdom_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pingdom_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `pingdom_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

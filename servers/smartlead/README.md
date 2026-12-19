@@ -55,7 +55,7 @@ On first connect you provide a **Smartlead API key** (Settings → API Keys in S
 | `smartlead_unsubscribe_lead_from_campaign` | **write** | Unsubscribe lead from campaign |
 | `smartlead_usage_status` | meta | Usage status (free-tier meter) |
 | `smartlead_request_feature` | meta | Request a missing feature |
-| `smartlead_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `smartlead_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `smartlead_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

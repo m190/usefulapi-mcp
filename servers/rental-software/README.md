@@ -53,7 +53,7 @@ On first connect you provide your **Rental Software API key**, which an admin cr
 | `rentalsoftware_add_journal_entry` | **write** | Add journal entry |
 | `rentalsoftware_usage_status` | meta | Usage status (free-tier meter) |
 | `rentalsoftware_request_feature` | meta | Request a missing feature |
-| `rentalsoftware_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rentalsoftware_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `rentalsoftware_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

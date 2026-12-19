@@ -53,7 +53,7 @@ On first connect you provide your **Rossum tenant** (the part before .rossum.app
 | `rossum_confirm_annotation` | **write** | Confirm an annotation |
 | `rossum_usage_status` | meta | Usage status (free-tier meter) |
 | `rossum_request_feature` | meta | Request a missing feature |
-| `rossum_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rossum_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `rossum_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

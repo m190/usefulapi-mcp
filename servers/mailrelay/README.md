@@ -58,7 +58,7 @@ On first connect you provide your **Mailrelay account domain** (the first part o
 | `mailrelay_remove_subscriber_tags` | **write** | Remove tags from a subscriber |
 | `mailrelay_usage_status` | meta | Usage status (free-tier meter) |
 | `mailrelay_request_feature` | meta | Request a missing feature |
-| `mailrelay_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mailrelay_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `mailrelay_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

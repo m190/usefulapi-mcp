@@ -45,7 +45,7 @@ On first connect you'll paste your Appointo **API token** (the Appointo app → 
 | `appointo_update_booking_buffers` | **write** | Update booking buffer times |
 | `appointo_usage_status` | meta | Usage status (free-tier meter) |
 | `appointo_request_feature` | meta | Request a missing feature |
-| `appointo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `appointo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `appointo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

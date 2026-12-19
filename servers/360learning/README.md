@@ -53,7 +53,7 @@ On first connect you provide your **company ID** (API v2 client ID), an **API v2
 | `360learning_list_projects` | read | List projects |
 | `360learning_usage_status` | meta | Usage status (free-tier meter) |
 | `360learning_request_feature` | meta | Request a missing feature |
-| `360learning_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `360learning_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `360learning_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

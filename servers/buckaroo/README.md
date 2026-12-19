@@ -42,7 +42,7 @@ On first connect you provide a **Buckaroo API key** (create or manage keys in My
 | `buckaroo_search_invoices` | read | Search invoices |
 | `buckaroo_usage_status` | meta | Usage status (free-tier meter) |
 | `buckaroo_request_feature` | meta | Request a missing feature |
-| `buckaroo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `buckaroo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `buckaroo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

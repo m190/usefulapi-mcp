@@ -45,7 +45,7 @@ On first connect you provide your **Merchant ID** and **API password** from the 
 | `thepay_get_outgoing_payment` | read | Get an outgoing payment |
 | `thepay_usage_status` | meta | Usage status (free-tier meter) |
 | `thepay_request_feature` | meta | Request a missing feature |
-| `thepay_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `thepay_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `thepay_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

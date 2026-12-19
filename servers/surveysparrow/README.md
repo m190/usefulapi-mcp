@@ -41,7 +41,7 @@ On first connect you choose your **data center** and provide a **SurveySparrow P
 | `surveysparrow_get_contact` | read | Get a contact |
 | `surveysparrow_usage_status` | meta | Usage status (free-tier meter) |
 | `surveysparrow_request_feature` | meta | Request a missing feature |
-| `surveysparrow_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `surveysparrow_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `surveysparrow_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

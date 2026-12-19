@@ -43,7 +43,7 @@ On first connect you provide a **Coupler.io personal API token** (Settings → A
 | `coupler_get_dataset_snapshot` | read | Get a dataset snapshot |
 | `coupler_usage_status` | meta | Usage status (free-tier meter) |
 | `coupler_request_feature` | meta | Request a missing feature |
-| `coupler_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `coupler_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `coupler_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

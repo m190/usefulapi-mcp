@@ -53,7 +53,7 @@ On first connect you provide a **Telegram bot token** (open @BotFather in Telegr
 | `telegram_get_file` | read | Get file details |
 | `telegram_usage_status` | meta | Usage status (free-tier meter) |
 | `telegram_request_feature` | meta | Request a missing feature |
-| `telegram_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `telegram_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `telegram_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

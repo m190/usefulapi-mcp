@@ -51,7 +51,7 @@ On first connect you provide your **OfficeGest web address** (for example `compa
 | `officegest_list_supplier_invoices_due` | read | List supplier invoices due |
 | `officegest_usage_status` | meta | Usage status (free-tier meter) |
 | `officegest_request_feature` | meta | Request a missing feature |
-| `officegest_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `officegest_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `officegest_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

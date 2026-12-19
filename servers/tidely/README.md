@@ -53,7 +53,7 @@ On first connect you provide a **Tidely API key**, created in the Tidely app und
 | `tidely_create_bank_account_transaction` | **write** | Create bank account transaction |
 | `tidely_usage_status` | meta | Usage status (free-tier meter) |
 | `tidely_request_feature` | meta | Request a missing feature |
-| `tidely_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tidely_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `tidely_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -45,7 +45,7 @@ On first connect you provide a Discord **bot token** (Developer Portal, your app
 | `discord_send_message` | **write** | Send a message |
 | `discord_usage_status` | meta | Usage status (free-tier meter) |
 | `discord_request_feature` | meta | Request a missing feature |
-| `discord_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `discord_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `discord_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

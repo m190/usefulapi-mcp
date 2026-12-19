@@ -61,7 +61,7 @@ On first connect you provide a **Booking Experts API key** (Apps → Developers 
 | `bookingexperts_check_out_reservation` | **write** | Check out reservation |
 | `bookingexperts_usage_status` | meta | Usage status (free-tier meter) |
 | `bookingexperts_request_feature` | meta | Request a missing feature |
-| `bookingexperts_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bookingexperts_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `bookingexperts_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

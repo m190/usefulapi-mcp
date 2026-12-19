@@ -50,7 +50,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `finale_receive_purchase_order` | **write** | Receive a purchase order (WRITE, changes stock) |
 | `finale_usage_status` | meta | Usage status (free-tier meter) |
 | `finale_request_feature` | meta | Request a missing feature |
-| `finale_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `finale_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `finale_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

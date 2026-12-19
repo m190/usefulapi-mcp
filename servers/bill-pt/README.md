@@ -46,7 +46,7 @@ On first connect you provide a **Bill.pt API token**, created in Bill.pt under *
 | `billpt_list_documents` | read | List documents |
 | `billpt_usage_status` | meta | Usage status (free-tier meter) |
 | `billpt_request_feature` | meta | Request a missing feature |
-| `billpt_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `billpt_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `billpt_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

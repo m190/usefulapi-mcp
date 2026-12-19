@@ -55,7 +55,7 @@ On first connect you provide your **TMetric personal API token** (My Profile →
 | `tmetric_set_client_status` | **write** | Set client status |
 | `tmetric_usage_status` | meta | Usage status (free-tier meter) |
 | `tmetric_request_feature` | meta | Request a missing feature |
-| `tmetric_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tmetric_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `tmetric_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

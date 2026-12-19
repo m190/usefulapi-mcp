@@ -41,7 +41,7 @@ On first connect you provide an **Ellibo rental API key** (Settings → API & we
 | `ellibo_list_order_invoices` | read | List invoices of a rental order |
 | `ellibo_usage_status` | meta | Usage status (free-tier meter) |
 | `ellibo_request_feature` | meta | Request a missing feature |
-| `ellibo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ellibo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `ellibo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -46,7 +46,7 @@ On first connect you provide a **Sympla access token** (`s_token`, from Sympla â
 | `sympla_check_in_by_ticket` | **write** | Check in a participant by ticket |
 | `sympla_usage_status` | meta | Usage status (free-tier meter) |
 | `sympla_request_feature` | meta | Request a missing feature |
-| `sympla_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sympla_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `sympla_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

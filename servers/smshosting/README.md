@@ -39,7 +39,7 @@ On first connect you provide your **AUTH_KEY** and **AUTH_SECRET** (Developers â
 | `smshosting_sms_activity_report` | read | SMS activity report |
 | `smshosting_usage_status` | meta | Usage status (free-tier meter) |
 | `smshosting_request_feature` | meta | Request a missing feature |
-| `smshosting_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `smshosting_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `smshosting_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -61,7 +61,7 @@ On first connect you provide the **Client ID** and **Secret ID** of an app clien
 | `xubio_list_sellers` | read | List sellers |
 | `xubio_usage_status` | meta | Usage status (free-tier meter) |
 | `xubio_request_feature` | meta | Request a missing feature |
-| `xubio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `xubio_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `xubio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -55,7 +55,7 @@ On first connect you provide an **Aventra API key**, which a workspace administr
 | `aventra_update_offer` | **write** | Update offer |
 | `aventra_usage_status` | meta | Usage status (free-tier meter) |
 | `aventra_request_feature` | meta | Request a missing feature |
-| `aventra_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `aventra_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `aventra_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

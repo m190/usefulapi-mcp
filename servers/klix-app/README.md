@@ -45,7 +45,7 @@ On first connect you provide a **Klix API secret** (find the API key in the Deve
 | `klixapp_get_webhook` | read | Get a Klix webhook |
 | `klixapp_usage_status` | meta | Usage status (free-tier meter) |
 | `klixapp_request_feature` | meta | Request a missing feature |
-| `klixapp_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `klixapp_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `klixapp_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

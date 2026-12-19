@@ -39,7 +39,7 @@ On first connect you provide an **Unzer private API key** (find it in Unzer Insi
 | `unzer_get_account_configuration` | read | Get account configuration |
 | `unzer_usage_status` | meta | Usage status (free-tier meter) |
 | `unzer_request_feature` | meta | Request a missing feature |
-| `unzer_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `unzer_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `unzer_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

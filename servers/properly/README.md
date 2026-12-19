@@ -56,7 +56,7 @@ On first connect you provide a **Properly Platform API key**. Create it in Prope
 | `properly_list_webhook_deliveries` | read | List webhook deliveries |
 | `properly_usage_status` | meta | Usage status (free-tier meter) |
 | `properly_request_feature` | meta | Request a missing feature |
-| `properly_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `properly_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `properly_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

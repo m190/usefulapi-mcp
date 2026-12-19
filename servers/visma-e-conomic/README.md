@@ -65,7 +65,7 @@ On first connect you provide an **agreement grant token** (e-conomic → All set
 | `economic_list_accounting_years` | read | List accounting years |
 | `economic_usage_status` | meta | Usage status (free-tier meter) |
 | `economic_request_feature` | meta | Request a missing feature |
-| `economic_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `economic_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `economic_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

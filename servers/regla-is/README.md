@@ -41,7 +41,7 @@ On first connect you provide your **Regla API key** (Management → Company → 
 | `reglais_search_invoices` | read | Search invoices |
 | `reglais_usage_status` | meta | Usage status (free-tier meter) |
 | `reglais_request_feature` | meta | Request a missing feature |
-| `reglais_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `reglais_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `reglais_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

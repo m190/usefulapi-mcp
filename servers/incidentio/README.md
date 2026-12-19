@@ -53,7 +53,7 @@ On first connect you provide an **incident.io API key** (Settings → API keys; 
 | `incidentio_list_catalog_entries` | read | List catalog entries |
 | `incidentio_usage_status` | meta | Usage status (free-tier meter) |
 | `incidentio_request_feature` | meta | Request a missing feature |
-| `incidentio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `incidentio_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `incidentio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

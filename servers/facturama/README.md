@@ -46,7 +46,7 @@ On first connect you provide your Facturama portal **user name** and **password*
 | `facturama_create_product` | **write** | Create a product |
 | `facturama_usage_status` | meta | Usage status (free-tier meter) |
 | `facturama_request_feature` | meta | Request a missing feature |
-| `facturama_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `facturama_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `facturama_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -48,7 +48,7 @@ On first connect you provide your **Helpjuice account subdomain** (the acme part
 | `helpjuice_update_article` | **write** | Update an article |
 | `helpjuice_usage_status` | meta | Usage status (free-tier meter) |
 | `helpjuice_request_feature` | meta | Request a missing feature |
-| `helpjuice_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `helpjuice_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `helpjuice_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

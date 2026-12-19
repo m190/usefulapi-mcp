@@ -49,7 +49,7 @@ On first connect you provide a **Productboard API token** (in Productboard: **Se
 | `productboard_feature_status_report` | read | Feature status report |
 | `productboard_usage_status` | meta | Usage status (free-tier meter) |
 | `productboard_request_feature` | meta | Request a missing feature |
-| `productboard_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `productboard_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `productboard_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -59,7 +59,7 @@ On first connect you provide a **Zero Plus One API key** (Settings → Developer
 | `zeroplusone_get_reconciliation_suggestions` | read | Reconciliation suggestions |
 | `zeroplusone_usage_status` | meta | Usage status (free-tier meter) |
 | `zeroplusone_request_feature` | meta | Request a missing feature |
-| `zeroplusone_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zeroplusone_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `zeroplusone_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

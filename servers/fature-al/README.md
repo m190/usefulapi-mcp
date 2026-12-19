@@ -41,7 +41,7 @@ On first connect you provide your **Fature.al API token** (create it in Fature.a
 | `fatureal_sales_summary` | read | Get sales summary |
 | `fatureal_usage_status` | meta | Usage status (free-tier meter) |
 | `fatureal_request_feature` | meta | Request a missing feature |
-| `fatureal_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fatureal_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `fatureal_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

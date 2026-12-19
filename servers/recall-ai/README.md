@@ -45,7 +45,7 @@ On first connect you provide your **Recall.ai API key** and the **region** where
 | `recallai_delete_scheduled_bot` | **write** | Delete scheduled bot |
 | `recallai_usage_status` | meta | Usage status (free-tier meter) |
 | `recallai_request_feature` | meta | Request a missing feature |
-| `recallai_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `recallai_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `recallai_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

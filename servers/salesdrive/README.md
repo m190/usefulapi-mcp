@@ -43,7 +43,7 @@ On first connect you provide **your SalesDrive subdomain** (the `mycompany` in `
 | `salesdrive_add_order_note` | **write** | Add a note to an order |
 | `salesdrive_usage_status` | meta | Usage status (free-tier meter) |
 | `salesdrive_request_feature` | meta | Request a missing feature |
-| `salesdrive_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `salesdrive_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `salesdrive_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

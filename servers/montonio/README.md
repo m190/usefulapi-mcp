@@ -40,7 +40,7 @@ On first connect you provide an **API key environment**, **Montonio Access Key**
 | `montonio_get_shipment` | read | Get a shipment |
 | `montonio_usage_status` | meta | Usage status (free-tier meter) |
 | `montonio_request_feature` | meta | Request a missing feature |
-| `montonio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `montonio_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `montonio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

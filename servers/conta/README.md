@@ -51,7 +51,7 @@ On first connect you provide a **Conta API key** (User → Data & Access → Cre
 | `conta_list_transactions` | read | List transactions |
 | `conta_usage_status` | meta | Usage status (free-tier meter) |
 | `conta_request_feature` | meta | Request a missing feature |
-| `conta_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `conta_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `conta_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

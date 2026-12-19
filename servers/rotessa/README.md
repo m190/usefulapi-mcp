@@ -38,7 +38,7 @@ On first connect you provide a **Rotessa API key** (create it in your Rotessa ad
 | `rotessa_get_transaction_report` | read | Get transaction report |
 | `rotessa_usage_status` | meta | Usage status (free-tier meter) |
 | `rotessa_request_feature` | meta | Request a missing feature |
-| `rotessa_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rotessa_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `rotessa_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

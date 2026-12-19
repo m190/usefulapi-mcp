@@ -50,7 +50,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `sorryapp_create_subscriber` | **write** | Add one subscriber |
 | `sorryapp_usage_status` | meta | Usage status (free-tier meter) |
 | `sorryapp_request_feature` | meta | Request a missing feature |
-| `sorryapp_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sorryapp_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `sorryapp_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

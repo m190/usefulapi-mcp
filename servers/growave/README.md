@@ -51,7 +51,7 @@ On first connect you provide a **Growave API key** and **API secret** (Growave A
 | `growave_get_wishlist_items` | read | Get wishlist items |
 | `growave_usage_status` | meta | Usage status (free-tier meter) |
 | `growave_request_feature` | meta | Request a missing feature |
-| `growave_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `growave_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `growave_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

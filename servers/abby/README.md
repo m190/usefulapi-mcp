@@ -54,7 +54,7 @@ On first connect you provide **Abby API key** (Abby → Settings → Integration
 | `abby_create_contact` | **write** | Create contact |
 | `abby_usage_status` | meta | Usage status (free-tier meter) |
 | `abby_request_feature` | meta | Request a missing feature |
-| `abby_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `abby_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `abby_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

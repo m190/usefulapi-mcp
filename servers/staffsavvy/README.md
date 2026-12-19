@@ -44,7 +44,7 @@ On first connect you provide your **StaffSavvy login address** (the part before 
 | `staffsavvy_list_absence_types` | read | List absence types |
 | `staffsavvy_usage_status` | meta | Usage status (free-tier meter) |
 | `staffsavvy_request_feature` | meta | Request a missing feature |
-| `staffsavvy_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `staffsavvy_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `staffsavvy_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -50,7 +50,7 @@ On first connect you provide a **CallHippo REST API key**, created in CallHippo 
 | `callhippo_set_campaign_status` | **write** | Start or stop a campaign |
 | `callhippo_usage_status` | meta | Usage status (free-tier meter) |
 | `callhippo_request_feature` | meta | Request a missing feature |
-| `callhippo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `callhippo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `callhippo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

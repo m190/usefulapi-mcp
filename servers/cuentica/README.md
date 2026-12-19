@@ -53,7 +53,7 @@ On first connect you provide a **Cuéntica API token**, created in Cuéntica und
 | `cuentica_get_expense` | read | Get expense |
 | `cuentica_usage_status` | meta | Usage status (free-tier meter) |
 | `cuentica_request_feature` | meta | Request a missing feature |
-| `cuentica_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cuentica_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `cuentica_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

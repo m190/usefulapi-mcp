@@ -40,7 +40,7 @@ Create an organization API key in Communal. The account’s permissions determin
 | `communal_list_attendance_sheets` | read | List attendance sheets |
 | `communal_usage_status` | meta | Usage status (free-tier meter) |
 | `communal_request_feature` | meta | Request a missing feature |
-| `communal_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `communal_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `communal_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

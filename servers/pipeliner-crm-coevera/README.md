@@ -52,7 +52,7 @@ On first connect you provide the **region** and **Space ID** of your Coevera spa
 | `coevera_create_note` | **write** | Add a note |
 | `coevera_usage_status` | meta | Usage status (free-tier meter) |
 | `coevera_request_feature` | meta | Request a missing feature |
-| `coevera_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `coevera_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `coevera_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -46,7 +46,7 @@ On first connect you provide your **NeetoCal workspace subdomain** (the `acme` p
 | `neetocal_update_booking` | **write** | Update a booking |
 | `neetocal_usage_status` | meta | Usage status (free-tier meter) |
 | `neetocal_request_feature` | meta | Request a missing feature |
-| `neetocal_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `neetocal_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `neetocal_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

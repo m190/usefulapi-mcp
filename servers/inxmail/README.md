@@ -39,7 +39,7 @@ On first connect you provide your **account alias**, **API key** and **API secre
 | `inxmail_campaign_performance_report` | read | Inxmail campaign performance report |
 | `inxmail_usage_status` | meta | Usage status (free-tier meter) |
 | `inxmail_request_feature` | meta | Request a missing feature |
-| `inxmail_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `inxmail_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `inxmail_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

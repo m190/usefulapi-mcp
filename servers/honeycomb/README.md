@@ -51,7 +51,7 @@ On first connect you provide a **Honeycomb Configuration Key Token** (the Enviro
 | `honeycomb_create_marker` | **write** | Create a marker |
 | `honeycomb_usage_status` | meta | Usage status (free-tier meter) |
 | `honeycomb_request_feature` | meta | Request a missing feature |
-| `honeycomb_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `honeycomb_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `honeycomb_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

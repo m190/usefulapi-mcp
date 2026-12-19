@@ -51,7 +51,7 @@ On first connect you provide an **OpenRouter API key** (Settings → Keys in Ope
 | `openrouter_list_embedding_models` | read | List embedding models |
 | `openrouter_usage_status` | meta | Usage status (free-tier meter) |
 | `openrouter_request_feature` | meta | Request a missing feature |
-| `openrouter_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `openrouter_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `openrouter_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

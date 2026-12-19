@@ -45,7 +45,7 @@ On first connect you provide the **Environment** (production or sandbox), your *
 | `marmin_get_codelist` | read | Get a code list |
 | `marmin_usage_status` | meta | Usage status (free-tier meter) |
 | `marmin_request_feature` | meta | Request a missing feature |
-| `marmin_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `marmin_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `marmin_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -65,7 +65,7 @@ On first connect you provide a **Concord API key** (Automations → Integrations
 | `concord_move_agreement_to_folder` | **write** | Move agreement to folder |
 | `concord_usage_status` | meta | Usage status (free-tier meter) |
 | `concord_request_feature` | meta | Request a missing feature |
-| `concord_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `concord_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `concord_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

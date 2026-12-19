@@ -46,7 +46,7 @@ On first connect you provide the **ACS API key**, **Company ID**, **Company pass
 | `acscourier_delete_voucher` | **write** | Delete an ACS shipment voucher |
 | `acscourier_usage_status` | meta | Usage status (free-tier meter) |
 | `acscourier_request_feature` | meta | Request a missing feature |
-| `acscourier_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `acscourier_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `acscourier_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

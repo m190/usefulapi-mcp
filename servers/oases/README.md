@@ -46,7 +46,7 @@ On first connect you provide an **Oases API key**. Oases issues it on request: s
 | `oases_update_parent` | **write** | Update a parent field |
 | `oases_usage_status` | meta | Usage status (free-tier meter) |
 | `oases_request_feature` | meta | Request a missing feature |
-| `oases_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `oases_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `oases_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

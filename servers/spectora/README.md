@@ -50,7 +50,7 @@ On first connect you provide a **Spectora API key** (API keys page of your Spect
 | `spectora_list_events` | read | List calendar events |
 | `spectora_usage_status` | meta | Usage status (free-tier meter) |
 | `spectora_request_feature` | meta | Request a missing feature |
-| `spectora_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `spectora_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `spectora_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

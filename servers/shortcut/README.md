@@ -50,7 +50,7 @@ On first connect you provide a **Shortcut API token** (create one in Shortcut un
 | `shortcut_create_story_comment` | **write** | Add story comment |
 | `shortcut_usage_status` | meta | Usage status (free-tier meter) |
 | `shortcut_request_feature` | meta | Request a missing feature |
-| `shortcut_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `shortcut_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `shortcut_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -55,7 +55,7 @@ On first connect you provide a **Good Grants API key** (created under Settings â
 | `goodgrants_untag_application` | **write** | Untag application |
 | `goodgrants_usage_status` | meta | Usage status (free-tier meter) |
 | `goodgrants_request_feature` | meta | Request a missing feature |
-| `goodgrants_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `goodgrants_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `goodgrants_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -43,7 +43,7 @@ On first connect you provide your WiziShop **username or email** and **password*
 | `wizishop_list_categories` | read | List WiziShop categories |
 | `wizishop_usage_status` | meta | Usage status (free-tier meter) |
 | `wizishop_request_feature` | meta | Request a missing feature |
-| `wizishop_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `wizishop_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `wizishop_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

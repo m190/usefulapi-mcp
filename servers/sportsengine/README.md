@@ -44,7 +44,7 @@ On first connect you provide the **Client ID** and **Client Secret** of your org
 | `sportsengine_update_event_score` | **write** | Update an event score |
 | `sportsengine_usage_status` | meta | Usage status (free-tier meter) |
 | `sportsengine_request_feature` | meta | Request a missing feature |
-| `sportsengine_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sportsengine_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `sportsengine_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

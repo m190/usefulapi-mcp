@@ -50,7 +50,7 @@ On first connect you provide a **Render API key** (Account Settings → Create A
 | `render_restart_service` | **write** | Restart a service |
 | `render_usage_status` | meta | Usage status (free-tier meter) |
 | `render_request_feature` | meta | Request a missing feature |
-| `render_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `render_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `render_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

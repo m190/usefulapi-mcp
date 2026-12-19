@@ -56,7 +56,7 @@ On first connect you provide your **MOCO subdomain** (the acme part of acme.moco
 | `moco_list_purchases` | read | List purchases |
 | `moco_usage_status` | meta | Usage status (free-tier meter) |
 | `moco_request_feature` | meta | Request a missing feature |
-| `moco_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `moco_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `moco_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

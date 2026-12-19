@@ -41,7 +41,7 @@ On first connect you provide a **cash-register license key** and **cashier PIN c
 | `checkboxua_list_reports` | read | List fiscal reports |
 | `checkboxua_usage_status` | meta | Usage status (free-tier meter) |
 | `checkboxua_request_feature` | meta | Request a missing feature |
-| `checkboxua_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `checkboxua_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `checkboxua_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

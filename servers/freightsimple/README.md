@@ -47,7 +47,7 @@ On first connect you provide your **FreightSimple company API key** (issued to P
 | `freightsimple_delete_saved_commodity` | **write** | Delete saved commodity |
 | `freightsimple_usage_status` | meta | Usage status (free-tier meter) |
 | `freightsimple_request_feature` | meta | Request a missing feature |
-| `freightsimple_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `freightsimple_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `freightsimple_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -43,7 +43,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `lessonspace_list_users` | read | List users |
 | `lessonspace_usage_status` | meta | Usage status (free-tier meter) |
 | `lessonspace_request_feature` | meta | Request a missing feature |
-| `lessonspace_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `lessonspace_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `lessonspace_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

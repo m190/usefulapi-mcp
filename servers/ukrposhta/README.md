@@ -42,7 +42,7 @@ On first connect you provide a **Production eCom bearer** (issued under your sig
 | `ukrposhta_shipment_group_report` | read | Shipment group cost and status report |
 | `ukrposhta_usage_status` | meta | Usage status (free-tier meter) |
 | `ukrposhta_request_feature` | meta | Request a missing feature |
-| `ukrposhta_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ukrposhta_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `ukrposhta_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -40,7 +40,7 @@ On first connect you provide a **Talexio Third-Party Token**, found in the Third
 | `talexio_list_shift_templates` | read | List shift templates |
 | `talexio_usage_status` | meta | Usage status (free-tier meter) |
 | `talexio_request_feature` | meta | Request a missing feature |
-| `talexio_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `talexio_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `talexio_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

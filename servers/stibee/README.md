@@ -50,7 +50,7 @@ On first connect you provide a **Stibee workspace API key** (Workspace settings 
 | `stibee_get_email_logs` | read | Get email activity log |
 | `stibee_usage_status` | meta | Usage status (free-tier meter) |
 | `stibee_request_feature` | meta | Request a missing feature |
-| `stibee_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `stibee_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `stibee_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

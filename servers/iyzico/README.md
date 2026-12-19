@@ -38,7 +38,7 @@ On first connect you provide your **iyzico API Key** and **Secret Key** (Control
 | `iyzico_check_bin` | read | Check card BIN information |
 | `iyzico_usage_status` | meta | Usage status (free-tier meter) |
 | `iyzico_request_feature` | meta | Request a missing feature |
-| `iyzico_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `iyzico_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `iyzico_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

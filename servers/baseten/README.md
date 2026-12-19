@@ -54,7 +54,7 @@ On first connect you provide a **Baseten API key** (API keys in your Baseten wor
 | `baseten_list_audit_logs` | read | List audit logs |
 | `baseten_usage_status` | meta | Usage status (free-tier meter) |
 | `baseten_request_feature` | meta | Request a missing feature |
-| `baseten_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `baseten_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `baseten_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -51,7 +51,7 @@ On first connect you provide a **Plane API key** (Settings → API tokens in Pla
 | `plane_update_work_item` | **write** | Update work item |
 | `plane_usage_status` | meta | Usage status (free-tier meter) |
 | `plane_request_feature` | meta | Request a missing feature |
-| `plane_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `plane_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `plane_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

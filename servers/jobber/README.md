@@ -53,7 +53,7 @@ On first connect you provide your **Jobber app client ID** and **client secret**
 | `jobber_add_note` | **write** | Add a note |
 | `jobber_usage_status` | meta | Usage status (free-tier meter) |
 | `jobber_request_feature` | meta | Request a missing feature |
-| `jobber_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `jobber_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `jobber_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

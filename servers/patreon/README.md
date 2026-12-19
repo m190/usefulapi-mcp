@@ -42,7 +42,7 @@ On first connect you sign in to Patreon and approve access. The server validates
 | `patreon_get_post` | read | Get a post |
 | `patreon_usage_status` | meta | Usage status (free-tier meter) |
 | `patreon_request_feature` | meta | Request a missing feature |
-| `patreon_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `patreon_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `patreon_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -48,7 +48,7 @@ On first connect you provide your **Alveno instance ID** (shown in Alveno HR →
 | `alveno_headcount_report` | read | Headcount report |
 | `alveno_usage_status` | meta | Usage status (free-tier meter) |
 | `alveno_request_feature` | meta | Request a missing feature |
-| `alveno_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `alveno_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `alveno_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

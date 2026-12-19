@@ -40,7 +40,7 @@ On first connect you provide your **IPQualityScore API key**, shown in your IPQu
 | `ipqualityscore_get_credits` | read | Get credit balance and usage |
 | `ipqualityscore_usage_status` | meta | Usage status (free-tier meter) |
 | `ipqualityscore_request_feature` | meta | Request a missing feature |
-| `ipqualityscore_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ipqualityscore_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `ipqualityscore_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

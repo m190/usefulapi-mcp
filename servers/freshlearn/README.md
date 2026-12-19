@@ -50,7 +50,7 @@ On first connect you provide your **FreshLearn API key**, found in FreshLearn Ad
 | `freshlearn_unenroll_member_from_course` | **write** | Unenroll member from course |
 | `freshlearn_usage_status` | meta | Usage status (free-tier meter) |
 | `freshlearn_request_feature` | meta | Request a missing feature |
-| `freshlearn_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `freshlearn_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `freshlearn_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

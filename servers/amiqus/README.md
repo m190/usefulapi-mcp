@@ -49,7 +49,7 @@ On first connect you provide an **Amiqus personal access token** (Amiqus → Dev
 | `amiqus_case_status_summary` | read | Get case status summary |
 | `amiqus_usage_status` | meta | Usage status (free-tier meter) |
 | `amiqus_request_feature` | meta | Request a missing feature |
-| `amiqus_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `amiqus_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `amiqus_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

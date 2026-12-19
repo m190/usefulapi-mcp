@@ -37,7 +37,7 @@ On first connect you provide your **Evrotrust environment** (Production or Sandb
 | `evrotrust_get_document_status` | read | Get Evrotrust document status |
 | `evrotrust_usage_status` | meta | Usage status (free-tier meter) |
 | `evrotrust_request_feature` | meta | Request a missing feature |
-| `evrotrust_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `evrotrust_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `evrotrust_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -41,7 +41,7 @@ Connect your own Rackbeat credentials through the hosted sign-in page.
 | `rackbeat_create_purchase_order_draft` | **write** | Create a purchase order draft |
 | `rackbeat_usage_status` | meta | Usage status (free-tier meter) |
 | `rackbeat_request_feature` | meta | Request a missing feature |
-| `rackbeat_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rackbeat_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `rackbeat_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

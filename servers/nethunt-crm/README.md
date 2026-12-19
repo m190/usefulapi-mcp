@@ -48,7 +48,7 @@ On first connect you provide your **NetHunt account email** and a **NetHunt API 
 | `nethuntcrm_update_record` | **write** | Update record |
 | `nethuntcrm_usage_status` | meta | Usage status (free-tier meter) |
 | `nethuntcrm_request_feature` | meta | Request a missing feature |
-| `nethuntcrm_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nethuntcrm_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `nethuntcrm_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

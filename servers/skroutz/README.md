@@ -48,7 +48,7 @@ On first connect you provide two tokens: the **ecommerce token** (Merchants → 
 | `skroutz_fbs_purchase_order_report` | read | FBS purchase order completion report |
 | `skroutz_usage_status` | meta | Usage status (free-tier meter) |
 | `skroutz_request_feature` | meta | Request a missing feature |
-| `skroutz_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `skroutz_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `skroutz_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

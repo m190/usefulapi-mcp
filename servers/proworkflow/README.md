@@ -53,7 +53,7 @@ On first connect you provide a **ProWorkflow API key**, made in ProWorkflow by a
 | `proworkflow_add_time_record` | **write** | Add a time record |
 | `proworkflow_usage_status` | meta | Usage status (free-tier meter) |
 | `proworkflow_request_feature` | meta | Request a missing feature |
-| `proworkflow_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `proworkflow_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `proworkflow_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

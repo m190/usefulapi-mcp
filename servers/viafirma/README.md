@@ -41,7 +41,7 @@ On first connect you provide the **API application username** and **API applicat
 | `viafirma_signature_activity_report` | read | Signature activity report |
 | `viafirma_usage_status` | meta | Usage status (free-tier meter) |
 | `viafirma_request_feature` | meta | Request a missing feature |
-| `viafirma_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `viafirma_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `viafirma_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

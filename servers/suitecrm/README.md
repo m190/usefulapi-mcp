@@ -44,7 +44,7 @@ On first connect you provide **SuiteCRM instance URL** (the public https site ro
 | `suitecrm_link_records` | **write** | Link two records |
 | `suitecrm_usage_status` | meta | Usage status (free-tier meter) |
 | `suitecrm_request_feature` | meta | Request a missing feature |
-| `suitecrm_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `suitecrm_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `suitecrm_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -45,7 +45,7 @@ On first connect you sign in to Zoho Invoice and approve access. The server vali
 | `zohoinvoice_email_invoice` | **write** | Email an invoice to the customer |
 | `zohoinvoice_usage_status` | meta | Usage status (free-tier meter) |
 | `zohoinvoice_request_feature` | meta | Request a missing feature |
-| `zohoinvoice_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zohoinvoice_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `zohoinvoice_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

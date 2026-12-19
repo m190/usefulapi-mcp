@@ -52,7 +52,7 @@ On first connect you provide the **Marketplace** (Empik, Rue du Commerce, Decath
 | `mirakl_reply_to_thread` | **write** | Reply to a message thread |
 | `mirakl_usage_status` | meta | Usage status (free-tier meter) |
 | `mirakl_request_feature` | meta | Request a missing feature |
-| `mirakl_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mirakl_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `mirakl_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

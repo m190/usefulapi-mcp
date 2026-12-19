@@ -49,7 +49,7 @@ On first connect you provide your **API user login name**, **API key** and a **c
 | `maxxton_list_housekeeping_tasks` | read | List housekeeping tasks |
 | `maxxton_usage_status` | meta | Usage status (free-tier meter) |
 | `maxxton_request_feature` | meta | Request a missing feature |
-| `maxxton_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `maxxton_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `maxxton_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

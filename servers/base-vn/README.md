@@ -53,7 +53,7 @@ On first connect you provide your **Base access token**, the `access_token` of t
 | `basevn_mark_task_done` | **write** | Mark a task done |
 | `basevn_usage_status` | meta | Usage status (free-tier meter) |
 | `basevn_request_feature` | meta | Request a missing feature |
-| `basevn_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `basevn_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `basevn_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

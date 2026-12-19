@@ -37,7 +37,7 @@ On first connect you provide a **JCC merchant API username**, **JCC merchant API
 | `jccpayments_order_status_report` | read | Summarize JCC order statuses |
 | `jccpayments_usage_status` | meta | Usage status (free-tier meter) |
 | `jccpayments_request_feature` | meta | Request a missing feature |
-| `jccpayments_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `jccpayments_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `jccpayments_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

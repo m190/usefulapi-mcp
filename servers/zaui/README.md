@@ -44,7 +44,7 @@ On first connect you provide your **Zaui system address** (the part before .zaui
 | `zaui_get_activity_manifest` | read | Get activity manifest |
 | `zaui_usage_status` | meta | Usage status (free-tier meter) |
 | `zaui_request_feature` | meta | Request a missing feature |
-| `zaui_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zaui_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `zaui_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

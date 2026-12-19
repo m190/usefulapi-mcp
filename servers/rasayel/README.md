@@ -41,7 +41,7 @@ On first connect you provide your **Rasayel API key**, the **Basic Auth** value 
 | `rasayel_send_text_message` | **write** | Send text message |
 | `rasayel_usage_status` | meta | Usage status (free-tier meter) |
 | `rasayel_request_feature` | meta | Request a missing feature |
-| `rasayel_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rasayel_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `rasayel_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

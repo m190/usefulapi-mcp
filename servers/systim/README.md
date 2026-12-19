@@ -43,7 +43,7 @@ On first connect you provide a **Systim account name**, **Systim username** and 
 | `systim_generate_profit_and_loss` | read | Generate Systim profit and loss report |
 | `systim_usage_status` | meta | Usage status (free-tier meter) |
 | `systim_request_feature` | meta | Request a missing feature |
-| `systim_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `systim_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `systim_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

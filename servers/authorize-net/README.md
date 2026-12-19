@@ -40,7 +40,7 @@ On first connect you provide your **API Login ID**, **Transaction Key** and **En
 | `authorize_net_settled_transactions_report` | read | Settled transactions report |
 | `authorize_net_usage_status` | meta | Usage status (free-tier meter) |
 | `authorize_net_request_feature` | meta | Request a missing feature |
-| `authorize_net_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `authorize_net_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `authorize_net_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

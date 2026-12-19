@@ -47,7 +47,7 @@ On first connect you provide an **Umami Cloud API key** (Settings, then API keys
 | `umami_list_events` | read | List tracked events |
 | `umami_usage_status` | meta | Usage status (free-tier meter) |
 | `umami_request_feature` | meta | Request a missing feature |
-| `umami_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `umami_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `umami_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

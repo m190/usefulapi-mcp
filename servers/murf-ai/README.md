@@ -41,7 +41,7 @@ On first connect you provide a **Murf API key** (Murf dashboard at murf.ai/api/d
 | `murfai_delete_cloned_voice` | **write** | Delete a cloned voice |
 | `murfai_usage_status` | meta | Usage status (free-tier meter) |
 | `murfai_request_feature` | meta | Request a missing feature |
-| `murfai_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `murfai_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `murfai_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

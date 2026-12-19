@@ -53,7 +53,7 @@ On first connect you provide a **TenantCloud Personal access token** (Settings â
 | `tenantcloud_get_inspection_item` | read | Get an inspection item |
 | `tenantcloud_usage_status` | meta | Usage status (free-tier meter) |
 | `tenantcloud_request_feature` | meta | Request a missing feature |
-| `tenantcloud_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tenantcloud_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `tenantcloud_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

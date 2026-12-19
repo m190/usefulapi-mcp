@@ -38,7 +38,7 @@ On first connect you provide your **SelfAWB username**, your **SelfAWB password*
 | `fancourier_get_shipping_slip` | read | Get FAN Courier shipping slip |
 | `fancourier_usage_status` | meta | Usage status (free-tier meter) |
 | `fancourier_request_feature` | meta | Request a missing feature |
-| `fancourier_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fancourier_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `fancourier_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

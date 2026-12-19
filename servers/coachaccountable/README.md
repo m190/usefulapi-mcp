@@ -49,7 +49,7 @@ On first connect you provide the **API ID** and **API key** from the API setting
 | `coachaccountable_send_message` | **write** | Send a message to a client |
 | `coachaccountable_usage_status` | meta | Usage status (free-tier meter) |
 | `coachaccountable_request_feature` | meta | Request a missing feature |
-| `coachaccountable_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `coachaccountable_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `coachaccountable_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -54,7 +54,7 @@ On first connect you provide your **Mouseflow account email**, a **Mouseflow API
 | `mouseflow_get_journey` | read | Get a journey |
 | `mouseflow_usage_status` | meta | Usage status (free-tier meter) |
 | `mouseflow_request_feature` | meta | Request a missing feature |
-| `mouseflow_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mouseflow_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `mouseflow_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

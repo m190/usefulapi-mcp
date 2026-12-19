@@ -55,7 +55,7 @@ On first connect you provide the **API user name** and **API user password** of 
 | `openprovider_get_ssl_order` | read | Get SSL order |
 | `openprovider_usage_status` | meta | Usage status (free-tier meter) |
 | `openprovider_request_feature` | meta | Request a missing feature |
-| `openprovider_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `openprovider_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `openprovider_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

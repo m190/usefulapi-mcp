@@ -52,7 +52,7 @@ On first connect you provide a **SamCart API key** (User Profile → API Keys in
 | `samcart_schedule_customer_cancellation` | **write** | Schedule a subscription cancellation |
 | `samcart_usage_status` | meta | Usage status (free-tier meter) |
 | `samcart_request_feature` | meta | Request a missing feature |
-| `samcart_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `samcart_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `samcart_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

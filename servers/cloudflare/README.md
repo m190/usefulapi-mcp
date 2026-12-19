@@ -55,7 +55,7 @@ On first connect you provide a **Cloudflare API token** (My Profile → API Toke
 | `cloudflare_purge_cache` | **write** | Purge the cache |
 | `cloudflare_usage_status` | meta | Usage status (free-tier meter) |
 | `cloudflare_request_feature` | meta | Request a missing feature |
-| `cloudflare_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cloudflare_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `cloudflare_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

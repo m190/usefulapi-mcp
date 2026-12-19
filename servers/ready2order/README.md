@@ -54,7 +54,7 @@ On first connect you provide a **ready2order account token**, which you create t
 | `ready2order_update_product_stock` | **write** | Update product stock |
 | `ready2order_usage_status` | meta | Usage status (free-tier meter) |
 | `ready2order_request_feature` | meta | Request a missing feature |
-| `ready2order_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ready2order_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `ready2order_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -41,7 +41,7 @@ On first connect you provide your **Rise.ai API key** (Integration → Developer
 | `riseai_get_gift_card` | read | Get gift card |
 | `riseai_usage_status` | meta | Usage status (free-tier meter) |
 | `riseai_request_feature` | meta | Request a missing feature |
-| `riseai_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `riseai_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `riseai_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

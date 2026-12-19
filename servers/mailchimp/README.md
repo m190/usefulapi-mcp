@@ -78,7 +78,7 @@ keys in config files.
 | `mailchimp_publish_landing_page` | **write** | Publish landing page |
 | `mailchimp_usage_status` | meta | Usage status (free-tier meter) |
 | `mailchimp_request_feature` | meta | Request a missing feature |
-| `mailchimp_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mailchimp_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `mailchimp_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

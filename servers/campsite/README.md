@@ -39,7 +39,7 @@ Enter the camp initials and the API key for a dedicated CampSite integration use
 | `campsite_get_saved_report` | read | Get saved report |
 | `campsite_usage_status` | meta | Usage status (free-tier meter) |
 | `campsite_request_feature` | meta | Request a missing feature |
-| `campsite_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `campsite_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `campsite_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -57,7 +57,7 @@ On first connect you provide your **SmartMoving Open API key**. Turn the API on 
 | `smartmoving_create_follow_up` | **write** | Create a follow-up |
 | `smartmoving_usage_status` | meta | Usage status (free-tier meter) |
 | `smartmoving_request_feature` | meta | Request a missing feature |
-| `smartmoving_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `smartmoving_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `smartmoving_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

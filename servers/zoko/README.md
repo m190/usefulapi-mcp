@@ -46,7 +46,7 @@ On first connect you provide your **Zoko API key** (the apikey in the Zoko Dashb
 | `zoko_send_message` | **write** | Send WhatsApp message |
 | `zoko_usage_status` | meta | Usage status (free-tier meter) |
 | `zoko_request_feature` | meta | Request a missing feature |
-| `zoko_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `zoko_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `zoko_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

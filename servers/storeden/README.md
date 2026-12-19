@@ -53,7 +53,7 @@ On first connect you provide a **Storeden key** and **exchange** string (back of
 | `storeden_adjust_inventory_quantity` | **write** | Adjust inventory quantity |
 | `storeden_usage_status` | meta | Usage status (free-tier meter) |
 | `storeden_request_feature` | meta | Request a missing feature |
-| `storeden_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `storeden_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `storeden_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

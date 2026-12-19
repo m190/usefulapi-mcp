@@ -56,7 +56,7 @@ On first connect you provide the **Nutshell user email** and a **Nutshell API ke
 | `nutshell_set_lead_status` | **write** | Set lead status |
 | `nutshell_usage_status` | meta | Usage status (free-tier meter) |
 | `nutshell_request_feature` | meta | Request a missing feature |
-| `nutshell_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nutshell_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `nutshell_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

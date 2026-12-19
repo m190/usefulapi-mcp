@@ -46,7 +46,7 @@ On first connect you provide a **TimeStation API key**, which you find or create
 | `timestation_close_shift` | **write** | Close a shift |
 | `timestation_usage_status` | meta | Usage status (free-tier meter) |
 | `timestation_request_feature` | meta | Request a missing feature |
-| `timestation_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `timestation_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `timestation_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

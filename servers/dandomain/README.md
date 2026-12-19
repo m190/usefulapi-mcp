@@ -53,7 +53,7 @@ On first connect you provide the **shop address** (for example shop.example.dk, 
 | `dandomain_list_customer_groups` | read | List customer groups |
 | `dandomain_usage_status` | meta | Usage status (free-tier meter) |
 | `dandomain_request_feature` | meta | Request a missing feature |
-| `dandomain_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dandomain_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `dandomain_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

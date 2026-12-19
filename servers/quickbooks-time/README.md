@@ -44,7 +44,7 @@ On first connect you provide a **QuickBooks Time API access token** (an admin cr
 | `quickbookstime_create_jobcode` | **write** | Create a jobcode |
 | `quickbookstime_usage_status` | meta | Usage status (free-tier meter) |
 | `quickbookstime_request_feature` | meta | Request a missing feature |
-| `quickbookstime_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `quickbookstime_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `quickbookstime_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

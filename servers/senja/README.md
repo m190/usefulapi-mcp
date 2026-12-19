@@ -40,7 +40,7 @@ On first connect you provide a **Senja API key** from Senja under Integrations â
 | `senja_update_testimonial` | **write** | Approve or tag a testimonial |
 | `senja_usage_status` | meta | Usage status (free-tier meter) |
 | `senja_request_feature` | meta | Request a missing feature |
-| `senja_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `senja_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `senja_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

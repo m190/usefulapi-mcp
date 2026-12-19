@@ -59,7 +59,7 @@ On first connect you provide your **Company ID** and your **API key** (Settings 
 | `facturadirecta_create_draft_invoice` | **write** | Create a draft sales invoice |
 | `facturadirecta_usage_status` | meta | Usage status (free-tier meter) |
 | `facturadirecta_request_feature` | meta | Request a missing feature |
-| `facturadirecta_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `facturadirecta_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `facturadirecta_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -51,7 +51,7 @@ On first connect you provide a **Cloudsmith API key** (Cloudsmith → your profi
 | `cloudsmith_list_vulnerability_policy_violations` | read | List vulnerability policy violations |
 | `cloudsmith_usage_status` | meta | Usage status (free-tier meter) |
 | `cloudsmith_request_feature` | meta | Request a missing feature |
-| `cloudsmith_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cloudsmith_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `cloudsmith_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

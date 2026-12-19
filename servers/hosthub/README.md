@@ -51,7 +51,7 @@ On first connect you provide a **Hosthub API key** (Hosthub → Settings; if the
 | `hosthub_add_calendar_event_note` | **write** | Add a note to a calendar event |
 | `hosthub_usage_status` | meta | Usage status (free-tier meter) |
 | `hosthub_request_feature` | meta | Request a missing feature |
-| `hosthub_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hosthub_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `hosthub_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

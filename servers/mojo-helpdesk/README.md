@@ -64,7 +64,7 @@ On first connect you provide your **Mojo Helpdesk API key**, created under **My 
 | `mojohelpdesk_remove_ticket_tag` | **write** | Remove a tag from a ticket |
 | `mojohelpdesk_usage_status` | meta | Usage status (free-tier meter) |
 | `mojohelpdesk_request_feature` | meta | Request a missing feature |
-| `mojohelpdesk_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mojohelpdesk_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `mojohelpdesk_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

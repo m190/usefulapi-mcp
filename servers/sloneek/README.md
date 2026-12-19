@@ -41,7 +41,7 @@ On first connect you provide a **Sloneek personal API token** (your profile → 
 | `sloneek_list_documents` | read | List documents |
 | `sloneek_usage_status` | meta | Usage status (free-tier meter) |
 | `sloneek_request_feature` | meta | Request a missing feature |
-| `sloneek_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sloneek_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `sloneek_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

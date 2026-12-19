@@ -58,7 +58,7 @@ On first connect you provide a **Parseo API key** (Parseo → Settings → API K
 | `parseo_update_contact` | **write** | Update a contact |
 | `parseo_usage_status` | meta | Usage status (free-tier meter) |
 | `parseo_request_feature` | meta | Request a missing feature |
-| `parseo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `parseo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `parseo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

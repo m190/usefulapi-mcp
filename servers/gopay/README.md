@@ -40,7 +40,7 @@ On first connect you provide your **GoID** (the digits of your shop id), your **
 | `gopay_get_clearing` | read | Get a clearing (settlement) |
 | `gopay_usage_status` | meta | Usage status (free-tier meter) |
 | `gopay_request_feature` | meta | Request a missing feature |
-| `gopay_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `gopay_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `gopay_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -44,7 +44,7 @@ On first connect you provide a **Motion API key** (Motion → Settings → API).
 | `motion_get_schedules` | read | Get schedules |
 | `motion_usage_status` | meta | Usage status (free-tier meter) |
 | `motion_request_feature` | meta | Request a missing feature |
-| `motion_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `motion_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `motion_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

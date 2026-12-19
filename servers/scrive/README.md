@@ -39,7 +39,7 @@ On first connect you provide **Scrive consumer key**, **consumer secret**, **acc
 | `scrive_document_status_report` | read | Report on document status |
 | `scrive_usage_status` | meta | Usage status (free-tier meter) |
 | `scrive_request_feature` | meta | Request a missing feature |
-| `scrive_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `scrive_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `scrive_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

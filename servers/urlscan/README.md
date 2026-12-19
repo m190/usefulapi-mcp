@@ -40,7 +40,7 @@ On first connect you provide a **urlscan.io API key** (urlscan.io â†’ Profile â†
 | `urlscan_get_scan_result` | read | Get scan result |
 | `urlscan_usage_status` | meta | Usage status (free-tier meter) |
 | `urlscan_request_feature` | meta | Request a missing feature |
-| `urlscan_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `urlscan_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `urlscan_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

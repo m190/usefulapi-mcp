@@ -43,7 +43,7 @@ On first connect you provide your **Solve user email** and your **Solve API Toke
 | `solve360_add_activity` | **write** | Add an activity |
 | `solve360_usage_status` | meta | Usage status (free-tier meter) |
 | `solve360_request_feature` | meta | Request a missing feature |
-| `solve360_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `solve360_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `solve360_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

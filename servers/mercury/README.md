@@ -54,7 +54,7 @@ On first connect you provide a **Mercury API token** (Mercury → Settings → T
 | `mercury_get_reimbursement` | read | Get a reimbursement |
 | `mercury_usage_status` | meta | Usage status (free-tier meter) |
 | `mercury_request_feature` | meta | Request a missing feature |
-| `mercury_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mercury_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `mercury_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

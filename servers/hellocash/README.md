@@ -49,7 +49,7 @@ On first connect you provide a **helloCash API JWT** (create it in Cash Register
 | `hellocash_get_revenue_report` | read | Get revenue statistics |
 | `hellocash_usage_status` | meta | Usage status (free-tier meter) |
 | `hellocash_request_feature` | meta | Request a missing feature |
-| `hellocash_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hellocash_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `hellocash_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

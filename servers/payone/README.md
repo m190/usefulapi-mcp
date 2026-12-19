@@ -40,7 +40,7 @@ On first connect you provide the **API key** and **API secret** created in PAYON
 | `payone_checkout_status_report` | read | Checkout status and amount report |
 | `payone_usage_status` | meta | Usage status (free-tier meter) |
 | `payone_request_feature` | meta | Request a missing feature |
-| `payone_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `payone_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `payone_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

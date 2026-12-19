@@ -41,7 +41,7 @@ On first connect you provide an **EROAD API key** and the **EROAD region** (MyER
 | `eroad_hos_violations_report` | read | HOS violations report |
 | `eroad_usage_status` | meta | Usage status (free-tier meter) |
 | `eroad_request_feature` | meta | Request a missing feature |
-| `eroad_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `eroad_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `eroad_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -40,7 +40,7 @@ On first connect you provide your **lemlist API key** (create a key in lemlist â
 | `lemlist_pause_campaign` | **write** | Pause campaign |
 | `lemlist_usage_status` | meta | Usage status (free-tier meter) |
 | `lemlist_request_feature` | meta | Request a missing feature |
-| `lemlist_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `lemlist_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `lemlist_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

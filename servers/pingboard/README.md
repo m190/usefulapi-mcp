@@ -46,7 +46,7 @@ On first connect you provide a **service account client ID** and **client secret
 | `pingboard_list_custom_fields` | read | List custom fields |
 | `pingboard_usage_status` | meta | Usage status (free-tier meter) |
 | `pingboard_request_feature` | meta | Request a missing feature |
-| `pingboard_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `pingboard_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `pingboard_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

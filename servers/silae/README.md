@@ -38,7 +38,7 @@ On first connect you provide the **Silae Client ID**, **ClientSecret** and **Sub
 | `silae_workforce_snapshot` | read | Workforce snapshot report |
 | `silae_usage_status` | meta | Usage status (free-tier meter) |
 | `silae_request_feature` | meta | Request a missing feature |
-| `silae_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `silae_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `silae_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

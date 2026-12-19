@@ -49,7 +49,7 @@ On first connect you provide your **eSignatures Secret Token** (API page after y
 | `esignatures_update_placeholder_fields` | **write** | Update placeholder fields |
 | `esignatures_usage_status` | meta | Usage status (free-tier meter) |
 | `esignatures_request_feature` | meta | Request a missing feature |
-| `esignatures_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `esignatures_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `esignatures_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

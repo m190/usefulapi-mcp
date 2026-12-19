@@ -37,7 +37,7 @@ On first connect you provide your **Mybring user email** and **Mybring API key**
 | `bring_posten_get_shipping_options` | read | Get Bring shipping options |
 | `bring_posten_usage_status` | meta | Usage status (free-tier meter) |
 | `bring_posten_request_feature` | meta | Request a missing feature |
-| `bring_posten_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bring_posten_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `bring_posten_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

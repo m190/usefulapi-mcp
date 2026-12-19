@@ -41,7 +41,7 @@ On first connect you provide your **fiskaly API key** and **fiskaly API secret**
 | `fiskaly_transaction_activity_report` | read | Report transaction activity by month |
 | `fiskaly_usage_status` | meta | Usage status (free-tier meter) |
 | `fiskaly_request_feature` | meta | Request a missing feature |
-| `fiskaly_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fiskaly_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `fiskaly_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

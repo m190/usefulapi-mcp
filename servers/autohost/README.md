@@ -49,7 +49,7 @@ On first connect you provide an **Autohost API key**. Create it in Autohost → 
 | `autohost_set_reservation_verification` | **write** | Set supervised verification |
 | `autohost_usage_status` | meta | Usage status (free-tier meter) |
 | `autohost_request_feature` | meta | Request a missing feature |
-| `autohost_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `autohost_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `autohost_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -55,7 +55,7 @@ On first connect you provide a **Vidyard API token** (Vidyard → Admin → API 
 | `vidyard_create_tag` | **write** | Create a tag |
 | `vidyard_usage_status` | meta | Usage status (free-tier meter) |
 | `vidyard_request_feature` | meta | Request a missing feature |
-| `vidyard_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `vidyard_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `vidyard_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

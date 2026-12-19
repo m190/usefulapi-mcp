@@ -41,7 +41,7 @@ On first connect you provide the **Connect client ID** and **Connect client secr
 | `bedrijfsrooster_get_availability` | read | Get availability |
 | `bedrijfsrooster_usage_status` | meta | Usage status (free-tier meter) |
 | `bedrijfsrooster_request_feature` | meta | Request a missing feature |
-| `bedrijfsrooster_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bedrijfsrooster_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `bedrijfsrooster_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -45,7 +45,7 @@ On first connect you provide the **Nexudus admin email** and **Nexudus password*
 | `nexudus_list_my_profiles` | read | List my profiles |
 | `nexudus_usage_status` | meta | Usage status (free-tier meter) |
 | `nexudus_request_feature` | meta | Request a missing feature |
-| `nexudus_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nexudus_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `nexudus_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

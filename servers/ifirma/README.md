@@ -48,7 +48,7 @@ On first connect you provide your **iFirma login**, the **faktura** API key and,
 | `ifirma_send_invoice_to_ksef` | **write** | Send invoice to KSeF |
 | `ifirma_usage_status` | meta | Usage status (free-tier meter) |
 | `ifirma_request_feature` | meta | Request a missing feature |
-| `ifirma_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ifirma_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `ifirma_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

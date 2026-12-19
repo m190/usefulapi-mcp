@@ -43,7 +43,7 @@ On first connect you provide a **Locize project ID**, a **project API key** (Loc
 | `locize_report_missing_keys` | **write** | Report missing keys |
 | `locize_usage_status` | meta | Usage status (free-tier meter) |
 | `locize_request_feature` | meta | Request a missing feature |
-| `locize_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `locize_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `locize_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

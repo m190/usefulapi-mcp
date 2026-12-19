@@ -58,7 +58,7 @@ On first connect you provide your **STEL Order APIKEY**. Find it in STEL Order u
 | `stelorder_record_invoice_payment` | **write** | Record an invoice payment |
 | `stelorder_usage_status` | meta | Usage status (free-tier meter) |
 | `stelorder_request_feature` | meta | Request a missing feature |
-| `stelorder_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `stelorder_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `stelorder_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

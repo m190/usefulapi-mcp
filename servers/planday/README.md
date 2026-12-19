@@ -52,7 +52,7 @@ On first connect you provide an **App ID** and a **Token** from a Planday API ap
 | `planday_deny_absence_request` | **write** | Deny an absence request |
 | `planday_usage_status` | meta | Usage status (free-tier meter) |
 | `planday_request_feature` | meta | Request a missing feature |
-| `planday_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `planday_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `planday_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

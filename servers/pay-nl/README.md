@@ -39,7 +39,7 @@ On first connect you provide your **Pay. API token code** (AT-…) and the match
 | `paynl_get_transaction_statistics` | read | Get transaction statistics |
 | `paynl_usage_status` | meta | Usage status (free-tier meter) |
 | `paynl_request_feature` | meta | Request a missing feature |
-| `paynl_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `paynl_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `paynl_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

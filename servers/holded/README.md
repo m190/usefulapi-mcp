@@ -56,7 +56,7 @@ On first connect you provide a **Holded API key** (Holded → Settings → API �
 | `holded_create_contact` | **write** | Create a contact |
 | `holded_usage_status` | meta | Usage status (free-tier meter) |
 | `holded_request_feature` | meta | Request a missing feature |
-| `holded_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `holded_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `holded_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

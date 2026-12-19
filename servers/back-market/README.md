@@ -41,7 +41,7 @@ On first connect you provide a **Back Market seller API token** (create an integ
 | `backmarket_orders_report` | read | Summarize seller orders |
 | `backmarket_usage_status` | meta | Usage status (free-tier meter) |
 | `backmarket_request_feature` | meta | Request a missing feature |
-| `backmarket_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `backmarket_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `backmarket_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

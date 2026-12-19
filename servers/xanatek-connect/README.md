@@ -49,7 +49,7 @@ On first connect you provide your **license key, client ID and client secret**, 
 | `xanatekconnect_create_note` | **write** | Create note |
 | `xanatekconnect_usage_status` | meta | Usage status (free-tier meter) |
 | `xanatekconnect_request_feature` | meta | Request a missing feature |
-| `xanatekconnect_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `xanatekconnect_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `xanatekconnect_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

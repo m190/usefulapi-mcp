@@ -57,7 +57,7 @@ On first connect you provide a **Mintsoft static API key** (create a key with PO
 | `mintsoft_add_order_tag` | **write** | Add an order tag |
 | `mintsoft_usage_status` | meta | Usage status (free-tier meter) |
 | `mintsoft_request_feature` | meta | Request a missing feature |
-| `mintsoft_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mintsoft_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `mintsoft_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

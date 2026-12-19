@@ -50,7 +50,7 @@ On first connect you provide your **API subscription key** (from the ExpenseOnDe
 | `expenseondemand_deactivate_employee` | **write** | Deactivate an employee |
 | `expenseondemand_usage_status` | meta | Usage status (free-tier meter) |
 | `expenseondemand_request_feature` | meta | Request a missing feature |
-| `expenseondemand_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `expenseondemand_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `expenseondemand_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

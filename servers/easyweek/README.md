@@ -55,7 +55,7 @@ On first connect you provide your **EasyWeek API key** (Settings → Developers 
 | `easyweek_update_booking_notes` | **write** | Update booking public note |
 | `easyweek_usage_status` | meta | Usage status (free-tier meter) |
 | `easyweek_request_feature` | meta | Request a missing feature |
-| `easyweek_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `easyweek_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `easyweek_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

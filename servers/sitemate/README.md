@@ -65,7 +65,7 @@ On first connect you provide a **Client ID** and a **Client secret** (Flowsite â
 | `sitemate_resolve_qr_code` | read | Resolve a Gearbelt QR code |
 | `sitemate_usage_status` | meta | Usage status (free-tier meter) |
 | `sitemate_request_feature` | meta | Request a missing feature |
-| `sitemate_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sitemate_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `sitemate_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

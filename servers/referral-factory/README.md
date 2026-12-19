@@ -49,7 +49,7 @@ On first connect you provide your **Referral Factory API access token** (Setting
 | `referralfactory_list_issued_rewards` | read | List issued rewards |
 | `referralfactory_usage_status` | meta | Usage status (free-tier meter) |
 | `referralfactory_request_feature` | meta | Request a missing feature |
-| `referralfactory_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `referralfactory_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `referralfactory_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

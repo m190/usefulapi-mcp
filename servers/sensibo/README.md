@@ -49,7 +49,7 @@ On first connect you provide a **Sensibo API key** (home.sensibo.com/me/api, the
 | `sensibo_clear_timer` | **write** | Clear timer |
 | `sensibo_usage_status` | meta | Usage status (free-tier meter) |
 | `sensibo_request_feature` | meta | Request a missing feature |
-| `sensibo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `sensibo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `sensibo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

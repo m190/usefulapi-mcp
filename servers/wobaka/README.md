@@ -51,7 +51,7 @@ On first connect you provide a **Wobaka API key**, created at **app.wobaka.com/s
 | `wobaka_update_opportunity` | **write** | Update an opportunity |
 | `wobaka_usage_status` | meta | Usage status (free-tier meter) |
 | `wobaka_request_feature` | meta | Request a missing feature |
-| `wobaka_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `wobaka_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `wobaka_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -54,7 +54,7 @@ On first connect you provide your **Tharstern user email** and **Tharstern passw
 | `tharstern_get_licence` | read | Get licence details |
 | `tharstern_usage_status` | meta | Usage status (free-tier meter) |
 | `tharstern_request_feature` | meta | Request a missing feature |
-| `tharstern_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tharstern_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `tharstern_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -61,7 +61,7 @@ On first connect you provide your **Nicereply login e-mail** and an **API token*
 | `nicereply_set_issue_status` | **write** | Resolve or ignore a response issue |
 | `nicereply_usage_status` | meta | Usage status (free-tier meter) |
 | `nicereply_request_feature` | meta | Request a missing feature |
-| `nicereply_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nicereply_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `nicereply_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

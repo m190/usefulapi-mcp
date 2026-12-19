@@ -49,7 +49,7 @@ On first connect you provide a **Detectify API v2 key** (Connections → API Key
 | `detectify_set_vulnerability_status` | **write** | Set a vulnerability status |
 | `detectify_usage_status` | meta | Usage status (free-tier meter) |
 | `detectify_request_feature` | meta | Request a missing feature |
-| `detectify_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `detectify_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `detectify_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

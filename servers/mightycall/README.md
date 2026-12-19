@@ -44,7 +44,7 @@ On first connect you provide an **API key** and a **Secret key**, created in the
 | `mightycall_set_workflow_state` | **write** | Set workflow state of journal requests |
 | `mightycall_usage_status` | meta | Usage status (free-tier meter) |
 | `mightycall_request_feature` | meta | Request a missing feature |
-| `mightycall_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `mightycall_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `mightycall_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

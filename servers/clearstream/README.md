@@ -50,7 +50,7 @@ On first connect you provide your **Clearstream API key**, created inside your C
 | `clearstream_tag_subscribers` | **write** | Tag subscribers |
 | `clearstream_usage_status` | meta | Usage status (free-tier meter) |
 | `clearstream_request_feature` | meta | Request a missing feature |
-| `clearstream_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `clearstream_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `clearstream_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

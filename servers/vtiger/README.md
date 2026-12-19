@@ -46,7 +46,7 @@ On first connect you will enter your **Vtiger CRM address**, your **username** a
 | `vtiger_add_tags` | **write** | Add tags to a record |
 | `vtiger_usage_status` | meta | Usage status (free-tier meter) |
 | `vtiger_request_feature` | meta | Request a missing feature |
-| `vtiger_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `vtiger_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `vtiger_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

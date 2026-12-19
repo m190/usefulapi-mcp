@@ -52,7 +52,7 @@ On first connect you provide a **Lekker Accounting personal access token** (Lekk
 | `lekkeraccounting_list_banking_details` | read | List banking details |
 | `lekkeraccounting_usage_status` | meta | Usage status (free-tier meter) |
 | `lekkeraccounting_request_feature` | meta | Request a missing feature |
-| `lekkeraccounting_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `lekkeraccounting_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `lekkeraccounting_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

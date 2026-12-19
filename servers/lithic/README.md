@@ -45,7 +45,7 @@ On first connect you provide a **Lithic API key** and choose **Sandbox** or **Pr
 | `lithic_unpause_card` | **write** | Unpause a card |
 | `lithic_usage_status` | meta | Usage status (free-tier meter) |
 | `lithic_request_feature` | meta | Request a missing feature |
-| `lithic_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `lithic_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `lithic_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -41,7 +41,7 @@ On first connect you provide a **partnerUserID** and a **partnerUserSecret** (cr
 | `expensify_create_expenses` | **write** | Create expenses in bulk |
 | `expensify_usage_status` | meta | Usage status (free-tier meter) |
 | `expensify_request_feature` | meta | Request a missing feature |
-| `expensify_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `expensify_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `expensify_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

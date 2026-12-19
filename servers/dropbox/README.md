@@ -48,7 +48,7 @@ On first connect you sign in to Dropbox and approve access. The server stores th
 | `dropbox_move_item` | **write** | Move or rename file or folder |
 | `dropbox_usage_status` | meta | Usage status (free-tier meter) |
 | `dropbox_request_feature` | meta | Request a missing feature |
-| `dropbox_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dropbox_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `dropbox_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

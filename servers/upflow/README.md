@@ -53,7 +53,7 @@ On first connect you provide an **Upflow API key** and **API secret** (Organizat
 | `upflow_list_custom_fields` | read | List custom fields |
 | `upflow_usage_status` | meta | Usage status (free-tier meter) |
 | `upflow_request_feature` | meta | Request a missing feature |
-| `upflow_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `upflow_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `upflow_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

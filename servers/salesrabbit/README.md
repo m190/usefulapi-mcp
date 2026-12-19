@@ -51,7 +51,7 @@ On first connect you provide a **SalesRabbit access token**, created in SalesRab
 | `salesrabbit_update_lead` | **write** | Update a lead |
 | `salesrabbit_usage_status` | meta | Usage status (free-tier meter) |
 | `salesrabbit_request_feature` | meta | Request a missing feature |
-| `salesrabbit_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `salesrabbit_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `salesrabbit_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

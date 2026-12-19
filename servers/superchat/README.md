@@ -51,7 +51,7 @@ On first connect you provide the **admin API token** from Superchat → Settings
 | `superchat_list_templates` | read | List message templates |
 | `superchat_usage_status` | meta | Usage status (free-tier meter) |
 | `superchat_request_feature` | meta | Request a missing feature |
-| `superchat_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `superchat_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `superchat_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

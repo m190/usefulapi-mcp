@@ -39,7 +39,7 @@ On first connect you provide the **terminal API key**, created or copied in XPay
 | `nexixpay_order_activity_report` | read | Summarize XPay order activity |
 | `nexixpay_usage_status` | meta | Usage status (free-tier meter) |
 | `nexixpay_request_feature` | meta | Request a missing feature |
-| `nexixpay_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `nexixpay_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `nexixpay_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

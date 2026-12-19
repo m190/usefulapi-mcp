@@ -55,7 +55,7 @@ On first connect you enter the client ID and secret of your firm's own Docketwis
 | `docketwise_update_note` | **write** | Update a note |
 | `docketwise_usage_status` | meta | Usage status (free-tier meter) |
 | `docketwise_request_feature` | meta | Request a missing feature |
-| `docketwise_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `docketwise_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `docketwise_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

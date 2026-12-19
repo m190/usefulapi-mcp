@@ -49,7 +49,7 @@ On first connect you provide your **Gorgias account subdomain** (the part before
 | `gorgias_send_reply` | **write** | Send a reply to a customer |
 | `gorgias_usage_status` | meta | Usage status (free-tier meter) |
 | `gorgias_request_feature` | meta | Request a missing feature |
-| `gorgias_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `gorgias_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `gorgias_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

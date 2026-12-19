@@ -54,7 +54,7 @@ On first connect you provide the **client ID** and **client secret** of an API c
 | `timr_list_holidays` | read | List holidays |
 | `timr_usage_status` | meta | Usage status (free-tier meter) |
 | `timr_request_feature` | meta | Request a missing feature |
-| `timr_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `timr_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `timr_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

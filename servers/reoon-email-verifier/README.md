@@ -37,7 +37,7 @@ Connect with your Reoon Email Verifier API key. Verification tools can spend ven
 | `reoon_bulk_results` | read | Read Reoon bulk progress and results |
 | `reoon_usage_status` | meta | Usage status (free-tier meter) |
 | `reoon_request_feature` | meta | Request a missing feature |
-| `reoon_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `reoon_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `reoon_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

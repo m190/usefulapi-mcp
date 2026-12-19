@@ -47,7 +47,7 @@ On first connect you provide an **Informer API key** (create it under Settings â
 | `informer_list_ledger_accounts` | read | List ledger accounts |
 | `informer_usage_status` | meta | Usage status (free-tier meter) |
 | `informer_request_feature` | meta | Request a missing feature |
-| `informer_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `informer_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `informer_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

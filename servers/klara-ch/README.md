@@ -40,7 +40,7 @@ On first connect you provide a **KLARA API key**, created under Users in KLARA w
 | `klarach_list_current_vat_rates` | read | List current KLARA VAT rates |
 | `klarach_usage_status` | meta | Usage status (free-tier meter) |
 | `klarach_request_feature` | meta | Request a missing feature |
-| `klarach_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `klarach_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `klarach_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

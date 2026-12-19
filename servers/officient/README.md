@@ -63,7 +63,7 @@ On first connect you provide the **Client ID** and **Client secret** of your own
 | `officient_list_webhooks` | read | List webhooks |
 | `officient_usage_status` | meta | Usage status (free-tier meter) |
 | `officient_request_feature` | meta | Request a missing feature |
-| `officient_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `officient_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `officient_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

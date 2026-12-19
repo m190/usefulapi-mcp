@@ -37,7 +37,7 @@ On first connect you provide a **BoldTrail API token** (Lead Engine → Lead Dro
 | `boldtrail_create_contact` | **write** | Create a contact |
 | `boldtrail_usage_status` | meta | Usage status (free-tier meter) |
 | `boldtrail_request_feature` | meta | Request a missing feature |
-| `boldtrail_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `boldtrail_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `boldtrail_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

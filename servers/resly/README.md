@@ -52,7 +52,7 @@ On first connect you provide your **Resly Account ID** and an **API key** (Setti
 | `resly_update_rate` | **write** | Update one day's rate |
 | `resly_usage_status` | meta | Usage status (free-tier meter) |
 | `resly_request_feature` | meta | Request a missing feature |
-| `resly_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `resly_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `resly_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

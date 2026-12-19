@@ -48,7 +48,7 @@ On first connect you provide a **Fiscalo API key** (`fisc_test_…` or `fisc_liv
 | `fiscalo_add_document_line` | **write** | Add a line to a draft |
 | `fiscalo_usage_status` | meta | Usage status (free-tier meter) |
 | `fiscalo_request_feature` | meta | Request a missing feature |
-| `fiscalo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `fiscalo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `fiscalo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

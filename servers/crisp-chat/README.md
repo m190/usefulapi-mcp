@@ -43,7 +43,7 @@ On first connect you provide the **website token identifier**, the **website tok
 | `crisp_set_conversation_state` | **write** | Set conversation state |
 | `crisp_usage_status` | meta | Usage status (free-tier meter) |
 | `crisp_request_feature` | meta | Request a missing feature |
-| `crisp_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `crisp_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `crisp_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

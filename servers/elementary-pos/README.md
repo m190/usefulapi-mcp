@@ -56,7 +56,7 @@ On first connect you provide an **Elementary POS API key**, created or copied in
 | `elementarypos_get_webhook_status` | read | Get webhook status |
 | `elementarypos_usage_status` | meta | Usage status (free-tier meter) |
 | `elementarypos_request_feature` | meta | Request a missing feature |
-| `elementarypos_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `elementarypos_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `elementarypos_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

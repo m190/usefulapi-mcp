@@ -53,7 +53,7 @@ On first connect you provide an **Uptime.com API token** (app.uptime.com/api/tok
 | `uptime_com_list_check_tags` | read | List check tags |
 | `uptime_com_usage_status` | meta | Usage status (free-tier meter) |
 | `uptime_com_request_feature` | meta | Request a missing feature |
-| `uptime_com_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `uptime_com_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `uptime_com_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

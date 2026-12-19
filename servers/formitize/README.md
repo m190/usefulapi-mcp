@@ -50,7 +50,7 @@ On first connect you provide a **Formitize API token** (Formitize â†’ Settings â
 | `formitize_update_task` | **write** | Update a CRM task |
 | `formitize_usage_status` | meta | Usage status (free-tier meter) |
 | `formitize_request_feature` | meta | Request a missing feature |
-| `formitize_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `formitize_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `formitize_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

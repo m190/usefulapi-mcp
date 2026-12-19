@@ -36,7 +36,7 @@ On first connect you provide an **EasyPractice API token** (EasyPractice → App
 | `easypractice_list_bookings` | read | List bookings |
 | `easypractice_usage_status` | meta | Usage status (free-tier meter) |
 | `easypractice_request_feature` | meta | Request a missing feature |
-| `easypractice_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `easypractice_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `easypractice_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

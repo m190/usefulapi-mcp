@@ -45,7 +45,7 @@ On first connect you provide an **App ID** and an **API key** (Ontraport → Adm
 | `ontraport_untag_object` | **write** | Remove tags from one record |
 | `ontraport_usage_status` | meta | Usage status (free-tier meter) |
 | `ontraport_request_feature` | meta | Request a missing feature |
-| `ontraport_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `ontraport_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `ontraport_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

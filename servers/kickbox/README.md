@@ -41,7 +41,7 @@ On first connect you provide your **Kickbox API key** (API → Manage Keys, with
 | `kickbox_check_disposable_domain` | read | Check for a disposable e-mail domain |
 | `kickbox_usage_status` | meta | Usage status (free-tier meter) |
 | `kickbox_request_feature` | meta | Request a missing feature |
-| `kickbox_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `kickbox_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `kickbox_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

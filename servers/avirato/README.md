@@ -58,7 +58,7 @@ On first connect you provide the **API user email**, the **API user password** a
 | `avirato_add_booking_cash_payment` | **write** | Record a cash payment on a booking |
 | `avirato_usage_status` | meta | Usage status (free-tier meter) |
 | `avirato_request_feature` | meta | Request a missing feature |
-| `avirato_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `avirato_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `avirato_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

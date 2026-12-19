@@ -43,7 +43,7 @@ On first connect you provide a **Billdu API key** and a **Billdu API secret** (S
 | `billdu_send_document` | **write** | Send a document by e-mail |
 | `billdu_usage_status` | meta | Usage status (free-tier meter) |
 | `billdu_request_feature` | meta | Request a missing feature |
-| `billdu_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `billdu_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `billdu_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

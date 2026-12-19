@@ -47,7 +47,7 @@ On first connect you provide your **CharityStack live API key** (it starts with 
 | `charitystack_get_form` | read | Get form |
 | `charitystack_usage_status` | meta | Usage status (free-tier meter) |
 | `charitystack_request_feature` | meta | Request a missing feature |
-| `charitystack_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `charitystack_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `charitystack_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -51,7 +51,7 @@ On first connect you provide a **PassPass API key** (it starts with `pk_live_`).
 | `passpass_get_event_geo` | read | Get event visitor locations |
 | `passpass_usage_status` | meta | Usage status (free-tier meter) |
 | `passpass_request_feature` | meta | Request a missing feature |
-| `passpass_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `passpass_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `passpass_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

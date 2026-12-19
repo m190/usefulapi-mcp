@@ -40,7 +40,7 @@ On first connect you provide the **X-Link-Authorization value** from the Dativer
 | `dativery_update_row` | **write** | Update one row |
 | `dativery_usage_status` | meta | Usage status (free-tier meter) |
 | `dativery_request_feature` | meta | Request a missing feature |
-| `dativery_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dativery_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `dativery_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

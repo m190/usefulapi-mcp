@@ -39,7 +39,7 @@ Create a school API key under Settings → API & AI. Grant events read access fo
 | `martialytics_list_students` | read | List students |
 | `martialytics_usage_status` | meta | Usage status (free-tier meter) |
 | `martialytics_request_feature` | meta | Request a missing feature |
-| `martialytics_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `martialytics_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `martialytics_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

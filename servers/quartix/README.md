@@ -46,7 +46,7 @@ On first connect you provide your **Quartix customer ID**, **Quartix username** 
 | `quartix_get_driver_trip_summary` | read | Get driver trip summary |
 | `quartix_usage_status` | meta | Usage status (free-tier meter) |
 | `quartix_request_feature` | meta | Request a missing feature |
-| `quartix_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `quartix_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `quartix_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -38,7 +38,7 @@ On first connect you provide a **Rivile GAMA ApiKey** (issued when your company 
 | `rivilegama_customer_activity_report` | read | Summarize purchase and sales activity |
 | `rivilegama_usage_status` | meta | Usage status (free-tier meter) |
 | `rivilegama_request_feature` | meta | Request a missing feature |
-| `rivilegama_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `rivilegama_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `rivilegama_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

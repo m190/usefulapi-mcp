@@ -51,7 +51,7 @@ On first connect you provide the **Teamtailor data region** (EU, North America o
 | `teamtailor_create_note` | **write** | Add a note to a candidate |
 | `teamtailor_usage_status` | meta | Usage status (free-tier meter) |
 | `teamtailor_request_feature` | meta | Request a missing feature |
-| `teamtailor_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `teamtailor_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `teamtailor_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

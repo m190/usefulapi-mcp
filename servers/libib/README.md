@@ -42,7 +42,7 @@ On first connect you provide your **Libib API key** and your **Libib API user ID
 | `libib_update_patron` | **write** | Update patron |
 | `libib_usage_status` | meta | Usage status (free-tier meter) |
 | `libib_request_feature` | meta | Request a missing feature |
-| `libib_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `libib_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `libib_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

@@ -45,7 +45,7 @@ On first connect you provide your company's **RUC** (11 digits), the **tefacturo
 | `tefacturo_void_documents` | **write** | Void documents (files with SUNAT) |
 | `tefacturo_usage_status` | meta | Usage status (free-tier meter) |
 | `tefacturo_request_feature` | meta | Request a missing feature |
-| `tefacturo_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `tefacturo_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `tefacturo_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

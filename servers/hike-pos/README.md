@@ -66,7 +66,7 @@ On first connect you provide **your Hike app App Id and App Secret** (from your 
 | `hike_create_customer` | **write** | Create a customer |
 | `hike_usage_status` | meta | Usage status (free-tier meter) |
 | `hike_request_feature` | meta | Request a missing feature |
-| `hike_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `hike_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `hike_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

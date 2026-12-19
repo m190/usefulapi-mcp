@@ -42,7 +42,7 @@ On first connect you provide the **company API key**, created by a company admin
 | `bigredcloud_receivables_report` | read | Receivables report |
 | `bigredcloud_usage_status` | meta | Usage status (free-tier meter) |
 | `bigredcloud_request_feature` | meta | Request a missing feature |
-| `bigredcloud_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `bigredcloud_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `bigredcloud_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

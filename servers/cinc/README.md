@@ -54,7 +54,7 @@ On first connect you sign in to CINC as a broker or site owner and approve acces
 | `cinc_remove_labels` | **write** | Remove labels from a lead |
 | `cinc_usage_status` | meta | Usage status (free-tier meter) |
 | `cinc_request_feature` | meta | Request a missing feature |
-| `cinc_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `cinc_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `cinc_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.

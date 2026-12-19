@@ -49,7 +49,7 @@ On first connect you sign in to Dinero and approve access. The server validates 
 | `dinero_get_result_report` | read | Get result report |
 | `dinero_usage_status` | meta | Usage status (free-tier meter) |
 | `dinero_request_feature` | meta | Request a missing feature |
-| `dinero_upgrade` | meta | Upgrade to Pro, Pro+ or Max |
+| `dinero_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
 | `dinero_cancel_subscription` | meta | Cancel the paid plan |
 
 `read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
