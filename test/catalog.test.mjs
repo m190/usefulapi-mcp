@@ -216,7 +216,7 @@ test("product intro puts the hosting sentence on its own line", () => {
   assert.match(read(`${s.slug}/index.html`), /<p class="sub">[^<]+[.!?]<br> Hosted by <strong>UsefulAPI<\/strong>/);
 });
 
-test("product header shows the Connect button and one short free-tier label only", () => {
+test("product header shows the Connect button and one short label: free tier and Pro start price", () => {
   const s = manifest.servers.find((x) => x.status === "live" && (x.pricing || []).some((p) => /free/i.test(p.plan)));
   const html = read(`${s.slug}/index.html`);
   const facts = html.match(/<div class="facts">(.*?)<\/div>/)[1];
@@ -224,8 +224,8 @@ test("product header shows the Connect button and one short free-tier label only
   assert.match(html, /@media \(max-width:560px\)\{\.facts\{font-size:14px\}\.cta-name\{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect\(0 0 0 0\)/);
   assert.doesNotMatch(html, /\.cta-name\{display:none/);
   assert.match(facts, /<a class="cta" href="#connect">Connect<span class="cta-name"> [^<]+<\/span><\/a>/);
-  assert.match(facts, /<span class="f">\d[\d,]* free tool calls a month<\/span>$/);
-  assert.doesNotMatch(facts, /\d+ tools|\$/);
+  assert.match(facts, /<span class="f">\d[\d,]* free tool calls a month · Pro from \$\d+\/mo<\/span>$/);
+  assert.doesNotMatch(facts, /\d+ tools/);
 });
 
 test("every server has a plain-Markdown llms.txt with its URL, tools and FAQ, and no HTML left", () => {

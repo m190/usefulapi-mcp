@@ -302,7 +302,60 @@ details.all>summary .n{color:var(--muted);font-weight:400}
 .tgroup{margin:4px 0 14px}.tgroup h3{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:500;margin:10px 0 4px}
 .tlist{list-style:none;margin:0;padding:0}.tlist li{margin:0;padding:10px 0;border-top:1px solid var(--border);font-size:14px}
 .tlist code.tn{color:var(--muted);font-size:12px;margin-left:8px;background:none;padding:0}
-@media (max-width:560px){.facts{font-size:14px}.cta-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.tlist code.tn{display:block;margin:2px 0 0}}`;
+@media (max-width:560px){.facts{font-size:14px}.cta-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.tlist code.tn{display:block;margin:2px 0 0}}
+/* facelift 2026-12-19: larger title, one connect panel, ruled lists in place of cards */
+.brand h1{font-size:44px;line-height:1.1}
+.sub{font-size:18px;line-height:1.55;margin-bottom:10px}
+.indep{margin:0 0 20px}
+.facts{margin-bottom:4px}.facts .f{white-space:normal}
+h2.sec{font-size:24px;line-height:1.25;letter-spacing:-.015em;margin:56px 0 16px}
+.datanote{margin:0 0 14px;font-size:15px}
+.connect{border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.connect .cr{padding:20px 24px}
+.connect h2#connect{font-size:15px;font-weight:600;letter-spacing:0;line-height:1.4;margin:0 0 12px;color:var(--muted)}
+.connect .tabs{margin:0 0 18px}.connect .tabs button{padding:6px 12px}
+.connect .panel{border:0;background:none;padding:0;border-radius:0}
+.connect .panel ol{padding-left:20px}
+.connect .help{display:flex;flex-wrap:wrap;gap:0 28px;padding:0 24px 4px;border-top:1px solid var(--border)}
+.connect details.fold2{padding:12px 0;font-size:14px}
+.connect details.fold2[open]{flex-basis:100%}
+.connect details.fold2>summary,details.bill>summary{cursor:pointer;color:var(--fg);font-weight:600;list-style:none}
+.connect details.fold2>summary::-webkit-details-marker,details.bill>summary::-webkit-details-marker{display:none}
+.connect details.fold2>summary::after,details.bill>summary::after{content:" ▸";color:var(--muted)}
+.connect details.fold2[open]>summary::after,details.bill[open]>summary::after{content:" ▾"}
+.connect details.fold2 .lead-in{margin:8px 0 0;font-size:14px}
+.connect details.fold2 .need{padding:10px 0 0}.connect details.fold2 .need p{font-size:14px}
+.connect details.fold2 .quick{font-size:14px;margin:8px 0 0}.connect details.fold2 .hint{font-size:13px;margin:8px 0 0}
+.uses{display:block}
+.uses .card.use{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:36px;align-items:start;background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:16px 0}
+.uses .card.use:last-child{border-bottom:1px solid var(--border)}
+.use h3{grid-column:1;grid-row:1;font-size:16px;margin:0}
+.use p{grid-column:2;grid-row:1/span 2;margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+.use .chg{grid-column:1;grid-row:2;justify-self:start;margin-top:8px}
+.prompts{gap:10px}
+.prompts li{background:none;border:0;border-left:2px solid var(--accent);border-radius:0;padding:2px 0 2px 14px;font-size:16px}
+.prompts li::before,.prompts li::after{content:none}
+.posts>li{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0;padding:14px 0}
+table.pricing td{padding:14px 12px 14px 0;font-variant-numeric:tabular-nums}
+table.pricing td:nth-child(2){font-size:15px}
+table.pricing .save{background:none;padding:0;margin-left:8px;font-weight:500;font-size:13px;color:var(--muted)}
+table.pricing tbody tr:nth-child(2) td:first-child{color:var(--accent)}
+details.bill{padding:4px 0 0;font-size:14px;color:var(--muted)}details.bill .hint{margin:8px 0 0}
+details.all{border-radius:12px}
+details.rel-fold>summary{list-style:none;font-size:14px;color:var(--muted);margin-bottom:10px;cursor:pointer}
+details.rel-fold>summary::-webkit-details-marker{display:none}
+@media (min-width:761px){details.rel-fold>summary{display:none}}
+@media (max-width:760px){
+ .brand h1{font-size:32px}.sub{font-size:16.5px}h2.sec{font-size:22px;margin-top:40px}
+ .connect .cr{padding:16px}.connect .help{padding:0 16px}
+ .uses .card.use{display:block}.use h3{margin:0 0 6px}
+ table.pricing thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ table.pricing tr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--border)}
+ table.pricing td{border:0;padding:0}
+ table.pricing td:nth-child(2){text-align:right}
+ table.pricing td:nth-child(3){grid-column:1/-1;color:var(--muted);font-size:13.5px}
+ table.pricing .save{display:block;margin:0}
+}`;
 // The client tabs: without JavaScript every panel shows (crawlers, AI answer engines); with it, one panel at a time,
 // the reader's last choice first (localStorage, optional).
 const TABS_JS = `<script>(function(){var bar=document.querySelector(".tabs");if(!bar)return;var bs=[].slice.call(bar.querySelectorAll("[role=tab]")),ps=[].slice.call(document.querySelectorAll(".panel"));
@@ -310,6 +363,11 @@ function pick(c,save,focus){bs.forEach(function(b){var on=b.getAttribute("data-c
 var saved=null;try{saved=localStorage.getItem("ua-client");}catch(e){}
 document.documentElement.classList.add("js");pick(bs.some(function(b){return b.getAttribute("data-c")===saved;})?saved:bs[0].getAttribute("data-c"));
 bs.forEach(function(b,i){b.addEventListener("click",function(){pick(b.getAttribute("data-c"),true);});b.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;e.preventDefault();pick(bs[(i+d+bs.length)%bs.length].getAttribute("data-c"),true,true);});});})();</script>`;
+// A link to a folded section (#setup) opens it; on phones the related-server list starts folded.
+const FOLD_JS = `<script>(function(){function op(id){var d=id&&document.getElementById(id);if(d&&d.tagName==="DETAILS")d.open=true;}
+op(location.hash.slice(1));addEventListener("hashchange",function(){op(location.hash.slice(1));});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)op(a.getAttribute("href").slice(1));});
+var r=document.querySelector("details.rel-fold"),q=matchMedia("(max-width:760px)");if(r){if(q.matches)r.open=false;q.addEventListener("change",function(){if(!q.matches)r.open=true;});}})();</script>`;
 // Tool descriptions end with the vendor route ("REST: GET /x.", "(GET /x)."): only for developers, so the page drops a
 // last sentence that is only an optional short label and routes, or a closing parenthetical of routes. Prose stays.
 const ROUTE_M = "(?:GET|POST|PUT|PATCH|DELETE)", ROUTE_P = "\\/[^\\s(),;]*";
@@ -383,6 +441,10 @@ const PERSONAL_DATA = {
 const patientDataNote = (s) => (PATIENT_DATA.has(s.slug)
   ? `<p><b>Patient data:</b> ${PATIENT_DATA_TEXT} See <a href="/terms/#5-acceptable-use">Terms, Health data</a>.</p>` : "") +
   (PERSONAL_DATA[s.slug] ? `<p><b>Personal data:</b> ${PERSONAL_DATA[s.slug]} See <a href="/terms/#5-acceptable-use">Terms, Health data</a>.</p>` : "");
+// A vendor notice (data use, write access) shows above the connect panel, not in the fold; the not-affiliated line
+// is already in the header.
+const folded = (notice) => !notice || /^Not affiliated with or endorsed by /i.test(notice);
+const visibleNotice = (s) => folded(s.login?.notice) ? "" : `<p>${hintHtml(s.login.notice)}</p>`;
 // "Before you connect": what the login asks for and where to find it in the vendor's app.
 function setupSection(s) {
   const k = loginKind(s), opt = optionalFields(s);
@@ -397,8 +459,8 @@ function setupSection(s) {
   else if (k === "email") lead = `<p>You do not need an account or a key for ${esc(s.name)}. You log in with your email address and a 6-digit code.</p>`;
   else lead = `<p>The login page asks for ${credentialText(s)}.</p>`;
   const optional = opt.length ? `<p>Optional: ${andList(opt.map((l) => `<b>${esc(l)}</b>`))}.</p>` : "";
-  const help = [s.keyHelp, s.login?.hint, s.login?.notice].filter(Boolean).map((h) => `<p>${hintHtml(h)}</p>`).join("");
-  return `<div class="card prose need"><h3>Before you connect</h3>${patientDataNote(s)}${lead}${optional}${help}</div>`;
+  const help = [s.keyHelp, s.login?.hint, folded(s.login?.notice) ? s.login?.notice : ""].filter(Boolean).map((h) => `<p>${hintHtml(h)}</p>`).join("");
+  return `<div class="prose need">${lead}${optional}${help}</div>`;
 }
 // "What you can do": the jobs this server does, each with the tools that do it (content/<slug>.json).
 function useCasesSection(s) {
@@ -596,18 +658,27 @@ ${copyLine(urlShown)}
 <div class="panels">${clients.map((x) =>
     `<div class="card panel" role="tabpanel" tabindex="0" id="p-${x.c}" aria-labelledby="tab-${x.c}" data-c="${x.c}"><h3>${x.label}${x.for ? ` <span class="for">${x.for}</span>` : ""}</h3>
 ${x.html}</div>`).join("\n")}</div>` : `<div class="card"><h2>Launching soon</h2><p class="lead">This server isn't live yet — check back shortly.</p></div>`;
-  // Next to the button: one short free-tier label, so it fits in one row on phones. Prices are in the pricing section below.
+  // Next to the button: the free tier and the Pro start price (facelift 2026-12-19, user approved). Full table below.
   const ft = freeTier(s), pt = proTier(s);
+  const factLine = [freeShort(s), pt?.monthly && cents(pt.monthly) ? `Pro from ${pt.monthly}/mo` : ""].filter(Boolean).join(" · ");
   const facts = `<div class="facts">${live ? `<a class="cta" href="#connect">Connect<span class="cta-name"> ${name}</span></a>` : chip("launching soon")}` +
-    `${freeShort(s) ? `<span class="f">${esc(freeShort(s))}</span>` : ""}</div>`;
+    `${factLine ? `<span class="f">${esc(factLine)}</span>` : ""}</div>`;
   // Short answer near the top for "connect <vendor> to Claude / ChatGPT" searches; full steps stay in #connect.
+  // One connect panel: client pills and steps first; "Before you connect" and the short steps fold below them.
+  // The patient/personal data note stays visible above the panel. Every word stays in the HTML for AI readers.
+  const dataNote = live ? patientDataNote(s) + visibleNotice(s) : "";
   const quick = live ? `<h2 class="sec" id="quick">Connect ${name} to Claude and ChatGPT</h2>
+${dataNote ? `<div class="prose datanote">${dataNote}</div>\n` : ""}<div class="connect"><div class="cr"><h2 class="sec" id="connect">How do I connect ${name} to Claude, ChatGPT or another AI client?</h2>
+${cards}</div>
+<div class="help"><details class="fold2" id="setup"><summary>Before you connect</summary>
 <p class="lead-in">Add this URL to your AI client as a custom connector. When you connect, ${loginByOAuth(s)}.</p>
 ${copyLine(urlShown)}
+${setupSection(s)}</details>
+<details class="fold2"><summary>Quick steps for Claude, ChatGPT and Gemini</summary>
 <ul class="quick"><li><b>Claude</b> (claude.ai, Desktop): <a href="${attr(claudeLink)}" target="_blank" rel="nofollow noopener">Add to Claude</a>, or open <b>Customize → Connectors → + Add → Add custom connector</b> and paste the URL.</li>
 <li><b>ChatGPT</b> (chatgpt.com): open <b>Plugins → + → Add custom MCP server</b>, paste the URL and choose <b>OAuth</b>.</li>
 <li><b>Gemini</b> (gemini.google.com, personal Google Account in the US): open <a href="${GEMINI_APPS}" target="_blank" rel="nofollow noopener">Connected Apps</a>, paste the URL under <b>Custom apps</b> and click <b>Next</b>.</li></ul>
-<p class="hint">${ft ? `Free plan: ${esc(ft.limit)}. ` : ""}<a href="#connect">All steps, also for Claude Code, Grok Build (Cursor), VS Code and Codex →</a></p>` : "";
+<p class="hint">${ft ? `Free plan: ${esc(ft.limit)}. ` : ""}<a href="#connect">All steps, also for Claude Code, Grok Build (Cursor), VS Code and Codex →</a></p></details></div></div>` : "";
 
   // All tools in one closed section, grouped by what they do. The "GET /path." suffix is for developers only.
   const plainDesc = (d) => String(d || "").replace(ROUTE_SENTENCE, "$1").replace(ROUTE_PAREN, "$1").trim();
@@ -644,7 +715,7 @@ ${TOOL_GROUPS.map(([type, label]) => {
 <table class="pricing"><thead><tr><th>Plan</th><th>Price</th><th>Limit</th></tr></thead>
 <tbody>${priceRows.map(priceRow).join("")}</tbody></table>
 <p class="hint"><a href="${PRICING_PATH}">Compare all plans →</a></p>
-${fairUseNote}${billingNote}`
+${fairUseNote}${billingNote ? `<details class="bill"><summary>How billing works</summary>${billingNote}</details>` : ""}`
     : "";
 
   const hint = live ? `<p class="hint">This is a Model Context Protocol endpoint — meant to be connected from an AI client, not opened in a browser. An <code>invalid_token</code> response at the URL is the auth gate working as designed; clients authenticate automatically.</p>` : "";
@@ -653,7 +724,7 @@ ${fairUseNote}${billingNote}`
   const siblings = manifest.servers.filter((x) => x.slug !== s.slug && groupOf(x) === g).sort((a, b) => a.name.localeCompare(b.name));
   const related = siblings.length
     ? `<h2 class="sec">More ${esc(g)} MCP servers</h2>
-<div class="rel">${siblings.map((x) => `<a href="${pagePath(x)}">${esc(x.name)}</a>`).join("")}</div>
+<details class="rel-fold" open><summary>Show all ${siblings.length} related servers</summary><div class="rel">${siblings.map((x) => `<a href="${pagePath(x)}">${esc(x.name)}</a>`).join("")}</div></details>
 <p class="hint"><a href="${categoryPath(g)}">All ${esc(g)} servers →</a></p>`
     : "";
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">UsefulAPI</a> › <a href="${categoryPath(g)}">${esc(g)}</a></nav>
@@ -661,13 +732,10 @@ ${fairUseNote}${billingNote}`
 <p class="sub">${esc(s.description)}<br> Hosted by <strong>UsefulAPI</strong>: connect it to Claude, ChatGPT, Gemini, Grok Build (Cursor) or any MCP client.</p>
 <p class="indep">Independent service by UsefulAPI. Not affiliated with or endorsed by ${esc(s.name)}.</p>
 ${facts}
-${quick}
-${live ? examplesSection(s) : ""}
-${live && CONTENT.has(s.slug) ? `<div id="uses">${useCasesSection(s)}</div>\n` : ""}<h2 class="sec" id="connect">How do I connect ${esc(s.name)}${live ? " to Claude, ChatGPT or another AI client" : ""}?</h2>
-${live ? `<div id="setup">${setupSection(s)}</div>` : ""}
-${cards}
-${live && postsFor(s).length ? `<h2 class="sec">Guides</h2>\n${postList(postsFor(s))}\n` : ""}<div id="pricing">${pricingSection}</div>
-${live ? toolsSection : ""}
+${live ? quick : `<h2 class="sec" id="connect">How do I connect ${esc(s.name)}?</h2>\n${cards}`}
+${live && CONTENT.has(s.slug) ? `<div id="uses">${useCasesSection(s)}</div>\n` : ""}${live ? examplesSection(s) : ""}
+<div id="pricing">${pricingSection}</div>
+${live && postsFor(s).length ? `<h2 class="sec">Guides</h2>\n${postList(postsFor(s))}\n` : ""}${live ? toolsSection : ""}
 ${live ? faqSection(faq) : ""}
 ${hint}
 <p class="hint">Need a tool this server does not have, or a connection to another system? <a href="${SERVICES_PATH}">We build custom integrations and MCP servers</a>.</p>
@@ -714,7 +782,7 @@ ${headMeta({ title, desc, url })}
 <link rel="alternate" type="text/markdown" href="${SITE}${pagePath(s)}llms.txt" title="${attr(s.name)} MCP server (Markdown)">
 ${ld.map(jsonLd).join("\n")}
 <style>${PRODUCT_CSS}${PAGE_CSS}</style></head>
-<body><div class="wrap">${topbar()}${body}</div>${COPY_JS}${live ? TABS_JS : ""}</body></html>`;
+<body><div class="wrap">${topbar()}${body}</div>${COPY_JS}${live ? TABS_JS + FOLD_JS : ""}</body></html>`;
 }
 
 // Category landing pages (/category/<group>/): crawlable internal-linking hubs, one per browse group.
