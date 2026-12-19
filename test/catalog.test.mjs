@@ -353,7 +353,11 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
   // Connections (user 2026-12-19): on every card, in the billing facts with the dates, and in each product's price table.
   for (const [plan, n] of [["Free", 2], ["Pro", 3], ["Pro+", 5], ["Team", 15]]) assert.ok(html.includes(`<a href="#connections">${n} connections</a>`), plan);
   assert.ok(html.includes('<li id="connections"><strong>Connections.</strong>') && html.includes("from 1 February 2027 for a subscription that started before"));
-  assert.ok(read("pipedrive/index.html").includes('<span class="scope">up to 15 connections</span>') && read("pipedrive/index.html").includes('<span class="scope">up to 3 connections</span>'));
+  assert.ok(read("pipedrive/index.html").includes('<span class="scope">up to 15 connections; extra connections $5/month ($50/year) each, +5,000 calls each</span>') && read("pipedrive/index.html").includes('<span class="scope">up to 3 connections</span>'));
+  // Extra connections (user 2026-12-19): Team card and billing facts; Unattended is no longer offered anywhere.
+  assert.ok(html.includes('<a href="#extra-connections">Extra connections</a>: $5 a month ($50 a year) each, with 5,000 more calls a month') && html.includes('<li id="extra-connections"><strong>Extra connections (Team).</strong>'));
+  assert.ok(!/Unattended<\/strong> \(Team\)|actions without a person, within your limits|can also run Unattended/.test(html));
+  assert.ok(!/\*\*Unattended\*\* \(Team\)|Actions sent in Unattended mode/.test(read("terms/index.html")) && read("terms/index.html").includes("Extra connections (Team only)"));
   if (max) {
     // Team everywhere a server lists its plans: table, FAQ, JSON-LD, the server's llms.txt and the site llms.txt.
     const page = read("pipedrive/index.html"), md = read("pipedrive/llms.txt");

@@ -82,23 +82,21 @@ is transferred or claimed.
 
 ### Action settings (Autonomous access)
 
-Some servers (at first eDesk) let you connect with **Autonomous access**. Then their risky actions, such as a
-reply to a customer, run only as the action settings of that vendor account allow, and they need an active Pro+ or
-Team plan. On a Full access connection, the same reply is a normal tool on every plan:
+Some servers (at first eDesk) let you connect with **Autonomous access** until 19 December 2026. Since then a new
+connection cannot choose it, and the **Unattended** mode (actions without a person) is no longer offered. On an
+Autonomous access connection made before, risky actions, such as a reply to a customer, run only as the action
+settings of that vendor account allow, and they need an active Pro+ or Team plan. On a Full access connection, the
+same reply is a normal tool on every plan:
 
 - **Off** (the default): the action does not run.
 - **Confirm each** (Pro+ or Team): a person checks each action on a UsefulAPI page and clicks Confirm before it
-  runs. The page shows the full action.
-- **Unattended** (Team): your AI client may run the action **without asking a person**, within the limits that you
-  set (per day and per recipient) and the conditions of the server (for example the channels, tag and templates
-  that you choose), until the end date that you set.
+  runs. The page shows the full action. An Unattended permission set before 19 December 2026 works as Confirm each.
 
 A person sets and raises the settings on a UsefulAPI page that a one-time link opens. The settings apply to the
 vendor account (on some servers, to the vendor user or API key). Any Full access or Autonomous access connection of
 that account can lower a setting or turn on the stop switch, which blocks new calls of every action that the settings
 cover, also on Full access connections. A write that already runs can still finish. The action settings never offer actions that move money, unlock doors or change account
-access. If your plan drops below Team, the next call changes Unattended permissions to Confirm each.
-Below Pro+, the actions do not run.
+access. Below Pro+, the actions do not run.
 
 **Pro+ actions.** A tool that changes many records in one call, or that sends a message to many people at once or
 in a way that cannot be taken back, can be a Pro+ action. Its description says so. A Pro+ action needs an active
@@ -113,7 +111,7 @@ full result on every paid plan, the free Pro trial included; on Free it gives at
 tool that copies or changes data needs an active Pro+ or Team plan.
 
 **Your responsibility.** You choose which actions to allow, their limits and, in free text mode, that your AI
-client writes the text. Actions sent in Unattended mode are not checked by a person before they run. The server
+client writes the text. The server
 checks the conditions it states before each action, but it cannot judge whether the content is right for your
 customer. You are responsible for the actions that your settings allow, as for any other write action (section
 2). Send a stop at once if an action goes wrong.
@@ -136,10 +134,17 @@ personal data, our [Data Processing Agreement](/dpa/) applies and forms part of 
   the `<product>_upgrade` tool; the change keeps the billing interval and charges the price
   difference for the rest of the current period at once.
 - **Team** (called Max until 19 December 2026): the same as Pro+ (up to **100,000 tool calls per
-  calendar month (UTC)** on each server), with up to **15 connections** and **Unattended** actions on servers
-  that offer Autonomous access (section 2), at the price shown when you subscribe. You get Team when you
-  ask the `<product>_upgrade` tool for plan "team". A Pro or Pro+ subscription changes to Team in the same
-  way as Pro to Pro+, on a Stripe page that shows the exact charge before you confirm.
+  calendar month (UTC)** on each server), with up to **15 connections**, at the price shown when you
+  subscribe. You get Team when you ask the `<product>_upgrade` tool for plan "team". A Pro or Pro+
+  subscription changes to Team in the same way as Pro to Pro+, on a Stripe page that shows the exact charge
+  before you confirm.
+- **Extra connections (Team only):** the account that pays for Team can add up to 35 extra connections on a
+  server. Each one adds 1 connection and **5,000 tool calls per calendar month (UTC)**, for **USD 5 per month**
+  or **USD 50 per year** (the billing interval of the Team subscription), plus VAT where it applies. They are
+  part of the Team subscription: the same invoice, billing date, renewal and cancellation. You change the
+  number on a UsefulAPI page that the `<product>_upgrade` tool (plan "connections") returns; the page shows
+  the exact charge before you confirm. An addition charges the rest of the current period at once; a removal
+  gives a prorated credit on the next invoice. If the payment fails, nothing changes.
 - **Connections:** a connection is one AI app signed in to a server with the same account (the vendor
   user, account or API key that the server bills by) and used in the last 30 days. A sign-in that a later
   sign-in of the same app replaced, and that was not used since, does not count. On each server, Free

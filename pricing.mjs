@@ -18,7 +18,10 @@ export function maxPlan(prices = PRICES) {
 // notice only. Until 2026-12-31 every limit is a notice; then subs created from 2026-12-19 12:00 UTC on 2027-01-01, older ones on 2027-02-01.
 export const CONNECTIONS = { Free: 2, Pro: 3, "Pro+": 5, Team: 15 };
 export const connectionsOf = (p) => CONNECTIONS[p?.plan] ?? null;
-export const connectionsText = (p) => (connectionsOf(p) ? `up to ${connectionsOf(p)} connections` : "");
+// Extra connections for Team (2026-12-19; = usefulapi-meter src/plans.ts EXTRA, Stripe usefulapi_team_extra_*): billed on the Team subscription.
+export const EXTRA = { monthly: 5, yearly: 50, calls: 5000, max: 35 };
+export const extraText = () => `extra connections $${EXTRA.monthly}/month ($${EXTRA.yearly}/year) each, +${EXTRA.calls.toLocaleString("en-US")} calls each`;
+export const connectionsText = (p) => (connectionsOf(p) ? `up to ${connectionsOf(p)} connections${p.plan === "Team" ? `; ${extraText()}` : ""}` : "");
 
 // Puts the amounts into every server's Pro and Pro+ rows (monthly/yearly as "$15"); Free stays "$0". The key order
 // (plan, limit, monthly, yearly, scope) is the one the rows had, so page hashes (lastmod.mjs) stay the same.
