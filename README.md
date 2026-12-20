@@ -1914,7 +1914,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Clubfit Software](servers/clubfit-software/) | membership | 12 | API token | [servers/clubfit-software/](servers/clubfit-software/) |
 | [FreeFinance](servers/freefinance/) | accounting | 20 | API token | [servers/freefinance/](servers/freefinance/) |
 | [Mailingwork](servers/mailingwork/) | email-marketing | 17 | API token | [servers/mailingwork/](servers/mailingwork/) |
-| [SmartMoving](servers/smartmoving/) | field-service | 26 | API token | [servers/smartmoving/](servers/smartmoving/) |
+| [SmartMoving](servers/smartmoving/) | field-service | 28 | API token | [servers/smartmoving/](servers/smartmoving/) |
 | [Tidely](servers/tidely/) | accounting | 22 | API token | [servers/tidely/](servers/tidely/) |
 | [eduMe](servers/edume/) | education | 15 | API token | [servers/edume/](servers/edume/) |
 | [inFakt](servers/infakt/) | accounting | 17 | API token | [servers/infakt/](servers/infakt/) |

@@ -39,6 +39,7 @@ On first connect you provide your **SmartMoving Open API key**. Turn the API on 
 | `smartmoving_list_leads` | read | List leads |
 | `smartmoving_get_lead` | read | Get a lead |
 | `smartmoving_get_opportunity` | read | Get an opportunity |
+| `smartmoving_get_opportunity_audit_activity` | read | Get an opportunity's audit activity |
 | `smartmoving_get_opportunity_by_quote_number` | read | Get an opportunity by quote number |
 | `smartmoving_get_opportunity_payments` | read | List an opportunity's payments |
 | `smartmoving_list_opportunity_jobs` | read | List an opportunity's jobs |
@@ -55,6 +56,7 @@ On first connect you provide your **SmartMoving Open API key**. Turn the API on 
 | `smartmoving_create_customer` | **write** | Create a customer |
 | `smartmoving_create_lead` | **write** | Create a lead |
 | `smartmoving_create_follow_up` | **write** | Create a follow-up |
+| `smartmoving_update_opportunity_referral_source` | **write** | Update an opportunity's referral source |
 | `smartmoving_usage_status` | meta | Usage status (free-tier meter) |
 | `smartmoving_request_feature` | meta | Request a missing feature |
 | `smartmoving_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
