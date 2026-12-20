@@ -54,6 +54,9 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `beds24_send_booking_message` | **write** | Send a booking message |
 | `beds24_mark_messages_read` | **write** | Mark messages read |
 | `beds24_update_room_calendar` | **write** | Update room calendar |
+| `beds24_create_property` | **write** | Create a property |
+| `beds24_create_room_type` | **write** | Add room types to a property |
+| `beds24_update_property` | **write** | Update a property and its rooms |
 | `beds24_usage_status` | meta | Usage status (free-tier meter) |
 | `beds24_request_feature` | meta | Request a missing feature |
 | `beds24_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
