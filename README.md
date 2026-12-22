@@ -915,7 +915,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [SalesRabbit](servers/salesrabbit/) | crm | 20 | API token | [servers/salesrabbit/](servers/salesrabbit/) |
 | [OfficeGest](servers/officegest/) | accounting | 20 | API token | [servers/officegest/](servers/officegest/) |
 | [Cuéntica](servers/cuentica/) | accounting | 22 | API token | [servers/cuentica/](servers/cuentica/) |
-| [SUMIT](servers/sumit/) | accounting | 13 | API token | [servers/sumit/](servers/sumit/) |
+| [SUMIT](servers/sumit/) | accounting | 16 | API token | [servers/sumit/](servers/sumit/) |
 | [keyCRM](servers/keycrm/) | crm | 20 | API token | [servers/keycrm/](servers/keycrm/) |
 | [Wise](servers/wise-tutoring/) | education | 15 | API token | [servers/wise-tutoring/](servers/wise-tutoring/) |
 | [Faktuo](servers/faktuo/) | billing | 6 | API token | [servers/faktuo/](servers/faktuo/) |

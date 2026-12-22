@@ -42,6 +42,9 @@ On first connect you provide your **SUMIT company ID** (from the same SUMIT acco
 | `sumit_list_stock_levels` | read | List stock levels |
 | `sumit_get_vat_rate` | read | Get the VAT rate |
 | `sumit_get_exchange_rate` | read | Get an exchange rate |
+| `sumit_finalize_document` | **write** | Finalize a draft document |
+| `sumit_list_accounting_databases` | read | List bookkeeping databases |
+| `sumit_create_journal_batch` | **write** | Create journal entries |
 | `sumit_usage_status` | meta | Usage status (free-tier meter) |
 | `sumit_request_feature` | meta | Request a missing feature |
 | `sumit_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
