@@ -27,7 +27,7 @@ The prompt counts appointments, not classes. For class attendance, the AI reads 
 
 Mindbody returns 100 records on a page by default, and the AI can ask for up to 200. A reply can also give the total number of results. The AI must read page after page until it has all of them. Ask it to show how many sales and appointments it read, and the total from Mindbody if the reply has one.
 
-A page with many details can be too long for one reply. Then the server shortens it and says so. In that case, the AI must ask again from the same start position with a smaller page size, or it misses records. If one record is still too long, the AI must say that the total is incomplete. For a busy week, tell the AI to read one day at a time.
+A page with many details can be too long for one reply. Then the server shortens it, says so, and usually gives the exact start position for the next call. The AI must continue from that position, or it misses records. If the reply gives no position, the AI must ask again with a smaller page size. If one record is still too long, the AI must say that the total is incomplete. For a busy week, tell the AI to read one day at a time.
 
 Compare the first result with a report in Mindbody. The AI adds up the sales itself, so its total can differ from a Mindbody report that treats tax, returns or account payments in another way.
 

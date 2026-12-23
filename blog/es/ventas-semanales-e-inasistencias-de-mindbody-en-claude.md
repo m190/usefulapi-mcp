@@ -5,7 +5,7 @@ date: 2027-01-13
 products: mindbody
 lang: es
 translation: review-last-weeks-mindbody-sales-and-no-shows-in-claude
-source: 819404ffd693e53edea330bb3afb92af0d6f603286494d070e20670307e11973
+source: c1a2c5143d5229df5f44b6ba3fb3d68e9fd80ac5756b1feefe39e41a5845ec07
 ---
 Puedes pedirle a Claude, ChatGPT o Cursor una revisión semanal de tu negocio en Mindbody. La IA lee las ventas y las citas de la semana. Después suma las ventas por sucursal y cuenta las inasistencias y las cancelaciones de cada empleado. Agrega `https://mindbody.usefulapi.io/mcp` como servidor MCP y pregunta con tus propias palabras.
 
@@ -30,7 +30,7 @@ La consulta cuenta solo citas, no clases. Para revisar la asistencia a clases, l
 
 Mindbody devuelve 100 registros por página de forma predeterminada, y la IA puede pedir hasta 200. Una respuesta también puede traer el número total de resultados. La IA debe leer una página tras otra hasta tenerlos todos. Pídele que muestre cuántas ventas y citas leyó, y el total de Mindbody si la respuesta lo trae.
 
-Una página con muchos detalles puede ser demasiado larga para una sola respuesta. Entonces el servidor la acorta y lo indica. En ese caso, la IA debe pedir los datos otra vez desde la misma posición inicial con un tamaño de página menor, o le faltarán registros. Si un solo registro sigue siendo demasiado largo, la IA debe decir que el total está incompleto. Para una semana con mucho movimiento, pídele a la IA que lea un día a la vez.
+Una página con muchos detalles puede ser demasiado larga para una sola respuesta. Entonces el servidor la acorta, lo indica y normalmente da la posición inicial exacta para la siguiente llamada. La IA debe continuar desde esa posición, o le faltarán registros. Si la respuesta no da una posición, la IA debe pedir los datos otra vez con un tamaño de página menor. Si un solo registro sigue siendo demasiado largo, la IA debe decir que el total está incompleto. Para una semana con mucho movimiento, pídele a la IA que lea un día a la vez.
 
 Compara el primer resultado con un reporte de Mindbody. La IA suma las ventas por su cuenta, así que su total puede ser distinto del de un reporte de Mindbody que trate de otra forma los impuestos, las devoluciones o los pagos con el saldo de la cuenta del cliente.
 
