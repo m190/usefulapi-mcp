@@ -83700,7 +83700,7 @@
           "name": "bukku_create_bank_transaction",
           "type": "write",
           "title": "Create bank transaction",
-          "description": "WRITE: create a money in (receipt, POST /banking/incomes) or money out (payment, POST /banking/expenses) bank transaction. bank_items give the accounts and amounts; deposit_items give the payment method breakdown. Previews until confirm is true: ask the user before confirm true. status defaults to draft; ready posts it to the ledger. Look up account, payment method and tax code ids first."
+          "description": "WRITE: create a money in (receipt, POST /banking/incomes) or money out (payment, POST /banking/expenses) bank transaction. bank_items give the accounts and amounts; deposit_items give the payment method breakdown. Previews until confirm is true: ask the user before confirm true. status defaults to draft; ready posts it to the ledger. Look up account, payment method and tax code ids first. Bukku refuses its own system receivable and payable accounts in bank_items (\"can only be used internally\"): record an invoice or bill payment as a payment instead."
         },
         {
           "name": "bukku_usage_status",
@@ -83733,7 +83733,7 @@
         "Create a draft invoice for Alpha Company Sdn Bhd for 3 hours of consulting at RM 200.",
         "List the bank money-in transactions for this week."
       ],
-      "version": "1.21.0",
+      "version": "1.21.1",
       "login": {
         "kind": "key",
         "fields": [
@@ -152337,7 +152337,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.19.1",
+      "version": "1.20.0",
       "login": {
         "kind": "upstream",
         "fields": [],
@@ -152497,8 +152497,14 @@
         {
           "name": "fattureincloud_update_quote",
           "type": "write",
-          "title": "Edit a quote",
-          "description": "Edit an existing quote (preventivo): its lines (quantity, price, VAT, discount, text; add or remove lines), date, subject, notes and payment method. items is the COMPLETE new list in order: give item_id for a line that stays (with only the fields that change), leave item_id out for a new line; a line you do not list is REMOVED. Read the quote first with fattureincloud_get_issued_document (items_list id = item_id). Two steps: call without confirm to get a preview (line changes and the new totals, computed by Fatture in Cloud) and its preview_hash; show it to the user; after the user approves, call again with the same input, confirm: true and that preview_hash. The confirmed call refuses if the quote changed since the preview. Fatture in Cloud has no lock: do not edit the same quote elsewhere at that moment. It sends no e-mail, creates no invoice and edits quotes only. For the PDF use fattureincloud_get_document_file. PUT /c/{company_id}/issued_documents/{document_id}."
+          "title": "Edit a quote or proforma",
+          "description": "Edit an existing quote (preventivo) or proforma: its lines (quantity, price, VAT, discount, text; add or remove lines), date, due dates of unpaid installments, subject, notes and payment method. items is the COMPLETE new list in order: give item_id for a line that stays (with only the fields that change), leave item_id out for a new line; a line you do not list is REMOVED. Read the document first with fattureincloud_get_issued_document (items_list id = item_id). Two steps: call without confirm to get a preview (line changes and the new totals, computed by Fatture in Cloud) and its preview_hash; show it to the user; after the user approves, call again with the same input, confirm: true and that preview_hash. The confirmed call refuses if the document changed since the preview. Fatture in Cloud has no lock: do not edit the same document elsewhere at that moment. It sends no e-mail, creates no invoice and edits quotes and proformas only. For the PDF use fattureincloud_get_document_file. PUT /c/{company_id}/issued_documents/{document_id}."
+        },
+        {
+          "name": "fattureincloud_delete_proforma",
+          "type": "write",
+          "title": "Delete a proforma",
+          "description": "DESTRUCTIVE: delete one proforma, for example a duplicate. This server cannot restore it. It deletes proformas only: never an invoice, credit note, receipt, quote or any other document. It refuses a proforma that is locked or has a paid installment. Two steps: call without confirm to get a preview of the proforma and its preview_hash; for a duplicate, show it next to the proforma that stays; after the user approves this one deletion, call again with confirm: true and that preview_hash. One proforma per call. DELETE /c/{company_id}/issued_documents/{document_id}."
         },
         {
           "name": "fattureincloud_send_document_email",
@@ -209122,7 +209128,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.4.0",
+      "version": "1.5.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -209237,6 +209243,36 @@
           "type": "write",
           "title": "Create a task",
           "description": "WRITE: create a new task in RAYNET CRM. The title, priority and owner are required. Link it to a person, company, lead or deal by id. RAYNET CRM API: PUT /task/."
+        },
+        {
+          "name": "raynetcrm_list_activities",
+          "type": "read",
+          "title": "List activities",
+          "description": "List e-mails, tasks, meetings, phone calls, events or letters, with the records they are linked to. type email lists the e-mail messages stored in the CRM. Filter by a participant (person_id), a company, a lead or a deal, or search the text. Without type it lists every activity type together; give type to use the id in raynetcrm_get_activity. RAYNET CRM API: GET /email/, /task/, /meeting/, /phoneCall/, /event/, /letter/ or /activity/."
+        },
+        {
+          "name": "raynetcrm_get_activity",
+          "type": "read",
+          "title": "Get an activity",
+          "description": "Get one e-mail, task, meeting, phone call, event or letter with its text, linked company and deal, and participants. participants[].id is the value that raynetcrm_link_activity needs to remove a participant. RAYNET CRM API: GET /email/{emailId}/ (and the same path of the other types)."
+        },
+        {
+          "name": "raynetcrm_update_person",
+          "type": "write",
+          "title": "Edit a contact person",
+          "description": "WRITE: change an existing contact person: name, e-mail addresses, phones, note, owner and more. Give only the fields that change; the others stay. A contact has two e-mail fields: email (main) and email2. null clears a field. Ask the user before you change data. The reply shows the old and new values, read back from the CRM. RAYNET CRM API: POST /person/{personId}/."
+        },
+        {
+          "name": "raynetcrm_link_activity",
+          "type": "write",
+          "title": "Link an e-mail or activity to records",
+          "description": "WRITE: link an existing e-mail, task, meeting, phone call, event or letter to other contacts, companies, leads or a deal, or move it from one contact to another. To add a link, only add. To move it, add the right contact and remove the wrong participant in one call; the new participant keeps the FROM or TO role of the old one. A task can also have a main contact: set it with person_id. Read the activity first with raynetcrm_get_activity and ask the user before you change it. The text of the activity stays as it is, and nothing is sent to anybody. The reply shows the links before and after. RAYNET CRM API: POST /email/{emailId}/ (and the same path of the other types)."
+        },
+        {
+          "name": "raynetcrm_merge_records",
+          "type": "write",
+          "title": "Merge duplicate records",
+          "description": "IRREVERSIBLE: merge two duplicate contacts, companies or leads. RAYNET CRM moves the history and links of the source record to the target record and fills the EMPTY fields of the target, then DELETES the source record. Where both records have a value, the target value stays and the source value is lost: the preview lists these fields in lost_values. A different securityLevel there means that the merged data can become visible to other users: tell the user. Two steps: call without confirm to get a preview of both records and its preview_hash; show both to the user and ask which one stays; after the user approves, call again with the same ids, confirm: true and that preview_hash. The confirmed call refuses if a record changed since the preview. One pair per call. RAYNET CRM API: POST /person/{personId}/merge/{sourcePersonId}/ (the same for company and lead)."
         },
         {
           "name": "raynetcrm_usage_status",

@@ -49,6 +49,11 @@ On first connect you provide four fields: the **Region** (app.raynet.cz, app.ray
 | `raynetcrm_create_company` | **write** | Create a company |
 | `raynetcrm_create_lead` | **write** | Create a lead |
 | `raynetcrm_create_task` | **write** | Create a task |
+| `raynetcrm_list_activities` | read | List activities |
+| `raynetcrm_get_activity` | read | Get an activity |
+| `raynetcrm_update_person` | **write** | Edit a contact person |
+| `raynetcrm_link_activity` | **write** | Link an e-mail or activity to records |
+| `raynetcrm_merge_records` | **write** | Merge duplicate records |
 | `raynetcrm_usage_status` | meta | Usage status (free-tier meter) |
 | `raynetcrm_request_feature` | meta | Request a missing feature |
 | `raynetcrm_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

@@ -889,7 +889,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [INWX](servers/inwx/) | dns | 15 | API token | [servers/inwx/](servers/inwx/) |
 | [Comet Backup](servers/comet-backup/) | devops | 16 | API token | [servers/comet-backup/](servers/comet-backup/) |
 | [Dotypos](servers/dotypos/) | retail | 27 | OAuth | [servers/dotypos/](servers/dotypos/) |
-| [Fatture in Cloud](servers/fatture-in-cloud/) | accounting | 32 | OAuth | [servers/fatture-in-cloud/](servers/fatture-in-cloud/) |
+| [Fatture in Cloud](servers/fatture-in-cloud/) | accounting | 33 | OAuth | [servers/fatture-in-cloud/](servers/fatture-in-cloud/) |
 | [Maqplan ERP](servers/erp-saas-maqplan/) | business-operations | 26 | API token | [servers/erp-saas-maqplan/](servers/erp-saas-maqplan/) |
 | [Vendty](servers/vendty/) | retail | 32 | API token | [servers/vendty/](servers/vendty/) |
 | [NubeFact](servers/nubefact/) | tax | 8 | API token | [servers/nubefact/](servers/nubefact/) |
@@ -1264,7 +1264,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Picqer](servers/picqer/) | inventory | 17 | API token | [servers/picqer/](servers/picqer/) |
 | [ProWorkflow](servers/proworkflow/) | project-management | 22 | API token | [servers/proworkflow/](servers/proworkflow/) |
 | [Sociamonials](servers/sociamonials/) | marketing | 17 | API token | [servers/sociamonials/](servers/sociamonials/) |
-| [RAYNET CRM](servers/raynetcrm/) | crm | 20 | API token | [servers/raynetcrm/](servers/raynetcrm/) |
+| [RAYNET CRM](servers/raynetcrm/) | crm | 25 | API token | [servers/raynetcrm/](servers/raynetcrm/) |
 | [HTML/CSS to Image](servers/html-css-to-image/) | image-generation | 10 | API token | [servers/html-css-to-image/](servers/html-css-to-image/) |
 | [Keyword.com](servers/keyword-com/) | marketing | 16 | API token | [servers/keyword-com/](servers/keyword-com/) |
 | [Refersion](servers/refersion/) | marketing | 11 | API token | [servers/refersion/](servers/refersion/) |
