@@ -337102,6 +337102,213 @@
         "Put order 12345 on hold with the damaged-goods reason and a note.",
         "What is the status and tracked item log for order 12345?"
       ]
+    },
+    {
+      "slug": "melhor-envio",
+      "name": "Melhor Envio",
+      "category": "shipping",
+      "description": "Quote shipping, manage the cart, pay for and cancel labels, and track parcels in Melhor Envio.",
+      "endpoint": "https://melhor-envio.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "upstream",
+        "fields": [
+          {
+            "label": "Client ID"
+          },
+          {
+            "label": "Secret"
+          }
+        ],
+        "hint": "This server reads your stores, addresses, carriers, services, quotes and labels. It can add a shipment to your cart, remove a cart item, pay for one label from your wallet balance, generate a paid label and cancel one label, one at a time. Paying for a label spends your wallet money: each checkout pays for one label. It never adds money to your wallet. You can revoke access any time in Melhor Envio.",
+        "customerClient": true,
+        "appHint": "Create your own Melhor Envio app first. In your Melhor Envio panel, open **Integrações** > **Área Dev.** and choose **Cadastrar aplicativo**. Set the callback (redirect URL) to **https://melhor-envio.usefulapi.io/callback**, exactly as written. The callback must match, or Melhor Envio answers 'Client invalid'. Save the app, then copy its **Client ID** and **Secret** into the fields here. Next, sign in to Melhor Envio and approve access. The Secret is stored encrypted and is used only to sign you in and refresh your Melhor Envio access."
+      },
+      "tools": [
+        {
+          "name": "melhorenvio_get_account",
+          "type": "read",
+          "title": "Get the account",
+          "description": "READ: the signed-in Melhor Envio user (name, e-mail and id). Good first call to check the connection."
+        },
+        {
+          "name": "melhorenvio_list_stores",
+          "type": "read",
+          "title": "List stores",
+          "description": "READ: the stores (companies) of the signed-in account, with their ids. Use the store id in the store and address tools."
+        },
+        {
+          "name": "melhorenvio_get_store",
+          "type": "read",
+          "title": "Get a store",
+          "description": "READ: one store of the signed-in account by its id."
+        },
+        {
+          "name": "melhorenvio_list_store_addresses",
+          "type": "read",
+          "title": "List store addresses",
+          "description": "READ: the pickup and return addresses of one store. Use an address as the sender of a shipment."
+        },
+        {
+          "name": "melhorenvio_calculate_shipping",
+          "type": "read",
+          "title": "Calculate shipping",
+          "description": "READ: price and delivery time of every enabled carrier service for a parcel, from one postal code to another. Melhor Envio packs the products into boxes. Send each product with its size in cm, weight in kg, insured value in reais and quantity. A quote adds nothing to the cart and costs nothing."
+        },
+        {
+          "name": "melhorenvio_list_services",
+          "type": "read",
+          "title": "List services",
+          "description": "READ: every carrier service Melhor Envio offers (with its id, carrier and name). Use a service id when you add a shipment to the cart."
+        },
+        {
+          "name": "melhorenvio_get_service",
+          "type": "read",
+          "title": "Get a service",
+          "description": "READ: one carrier service by its id."
+        },
+        {
+          "name": "melhorenvio_list_carriers",
+          "type": "read",
+          "title": "List carriers",
+          "description": "READ: every carrier (transportadora) that Melhor Envio works with."
+        },
+        {
+          "name": "melhorenvio_get_carrier",
+          "type": "read",
+          "title": "Get a carrier",
+          "description": "READ: one carrier by its id, with its details."
+        },
+        {
+          "name": "melhorenvio_list_agencies",
+          "type": "read",
+          "title": "List agencies",
+          "description": "READ: carrier agencies (drop-off points), filtered by carrier, country, state or city. Some services need an agency id in the cart."
+        },
+        {
+          "name": "melhorenvio_get_agency",
+          "type": "read",
+          "title": "Get an agency",
+          "description": "READ: one carrier agency by its id."
+        },
+        {
+          "name": "melhorenvio_list_labels",
+          "type": "read",
+          "title": "List labels",
+          "description": "READ: the shipping labels (orders) of the account, one page at a time. Filter by status: pending, released, posted, delivered, undelivered or suspended."
+        },
+        {
+          "name": "melhorenvio_search_labels",
+          "type": "read",
+          "title": "Search labels",
+          "description": "READ: find labels by one value: a label id, protocol, tracking code, authorization code, or a sender's or receiver's document (CPF or CNPJ)."
+        },
+        {
+          "name": "melhorenvio_get_label",
+          "type": "read",
+          "title": "Get a label",
+          "description": "READ: one label by its id, with its status, price, tracking code, carrier and both parties."
+        },
+        {
+          "name": "melhorenvio_check_label_cancellable",
+          "type": "read",
+          "title": "Check if labels can be cancelled",
+          "description": "READ: whether each label (up to 50) can still be cancelled. Checks only; it cancels nothing. Run it before melhorenvio_cancel_label."
+        },
+        {
+          "name": "melhorenvio_track_labels",
+          "type": "read",
+          "title": "Track labels",
+          "description": "READ: the current status and tracking code of each label (up to 50). Checks only; it changes nothing."
+        },
+        {
+          "name": "melhorenvio_get_cart_item",
+          "type": "read",
+          "title": "Get a cart item",
+          "description": "READ: one shipment in the Melhor Envio cart by its id, with its price and status. A cart item expires if it is not paid within 20 days."
+        },
+        {
+          "name": "melhorenvio_add_to_cart",
+          "type": "write",
+          "title": "Add a shipment to the cart",
+          "description": "WRITE: add ONE shipment to the Melhor Envio cart with a chosen service. It does NOT pay for the label. Use the service id, the postal codes and the receipt and own-hand options of the same quote. Confirm the sender, receiver and parcel with the user. A retry after a timeout can add the shipment twice: check the cart first. Use melhorenvio_checkout_label afterwards to pay (that spends wallet money)."
+        },
+        {
+          "name": "melhorenvio_remove_from_cart",
+          "type": "write",
+          "title": "Remove a cart item",
+          "description": "WRITE: remove ONE shipment from the Melhor Envio cart. Confirm with the user first. A removed item cannot be restored; add it again if needed."
+        },
+        {
+          "name": "melhorenvio_checkout_label",
+          "type": "write",
+          "title": "Pay for a label (spends wallet money)",
+          "description": "WRITE, SPENDS MONEY: pay for ONE cart label from the account's Melhor Envio wallet balance. It charges the customer's money. Confirm the label, carrier and price with the user before you call it. One label per call. It never adds funds to the wallet."
+        },
+        {
+          "name": "melhorenvio_generate_label",
+          "type": "write",
+          "title": "Generate a paid label",
+          "description": "WRITE: generate the carrier label of ONE paid order. Run it only after the label was paid. One label per call."
+        },
+        {
+          "name": "melhorenvio_cancel_label",
+          "type": "write",
+          "title": "Cancel a label",
+          "description": "WRITE: cancel ONE label. Check it first with melhorenvio_check_label_cancellable and confirm with the user. The refund follows Melhor Envio's rules."
+        },
+        {
+          "name": "melhorenvio_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "melhorenvio_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Melhor Envio tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "melhorenvio_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for Melhor Envio (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "melhorenvio_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Melhor Envio subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run melhorenvio_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "What does it cost to send a 2 kg parcel from 01018020 to 20040002?",
+        "Add the shipping quote with the cheapest PAC service to the cart for order 1234.",
+        "Which labels are still pending and which are posted?",
+        "Track these three labels and tell me which were delivered.",
+        "Cancel label 0a1b2c with reason 2, after you check it can be cancelled."
+      ]
     }
   ]
 }

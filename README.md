@@ -2090,6 +2090,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Learnster](servers/learnster/) | education | 28 | API token | [servers/learnster/](servers/learnster/) |
 | [InsurUp](servers/insurup/) | fintech | 22 | API token | [servers/insurup/](servers/insurup/) |
 | [Dispatch Science](servers/dispatch-science/) | logistics | 31 | API token | [servers/dispatch-science/](servers/dispatch-science/) |
+| [Melhor Envio](servers/melhor-envio/) | shipping | 26 | OAuth | [servers/melhor-envio/](servers/melhor-envio/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
