@@ -334838,6 +334838,318 @@
         "Create a draft customer named Northwind Traders.",
         "Update the mobile number of customer CUST-00001."
       ]
+    },
+    {
+      "slug": "tidio",
+      "name": "Tidio",
+      "category": "support",
+      "description": "Read contacts and tickets; reply to tickets, edit Lyro settings and Help Center articles in Tidio.",
+      "endpoint": "https://tidio.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Tidio Client ID"
+          },
+          {
+            "label": "Tidio Client Secret"
+          }
+        ],
+        "hint": "In the Tidio panel, open **Settings → Developer → OpenAPI** and generate an API key. Only the project owner and admins can open this page. For statistics, also turn on **Analytics data access** there (paid Tidio plans). Your keys are used only to call Tidio on your behalf; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "tidio_get_project",
+          "type": "read",
+          "title": "Get the project",
+          "description": "Show the connected Tidio project: its id and whether it is online or offline now. Good first call to check the connection. GET /project."
+        },
+        {
+          "name": "tidio_list_operators",
+          "type": "read",
+          "title": "List operators",
+          "description": "List the operators (support agents) with id, name, email, role, active flag and last seen time. Use the ids to assign tickets or to reply as an operator. GET /operators."
+        },
+        {
+          "name": "tidio_list_departments",
+          "type": "read",
+          "title": "List departments",
+          "description": "List the departments with id and name. The General department holds all operators. GET /departments."
+        },
+        {
+          "name": "tidio_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List contacts (visitors known by name, email or phone) with their custom properties, or find one by exact email. GET /contacts."
+        },
+        {
+          "name": "tidio_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Get one contact by id: name, email, phone, language, country, city, email consent and custom properties. GET /contacts/{contactId}."
+        },
+        {
+          "name": "tidio_get_contact_messages",
+          "type": "read",
+          "title": "Get a contact's chat messages",
+          "description": "Read the live chat conversation of one contact: every message with its author type (operator, contact or bot), text and time, and the link to the conversation. GET /contacts/{contactId}/messages."
+        },
+        {
+          "name": "tidio_get_contact_viewed_pages",
+          "type": "read",
+          "title": "Get pages a contact viewed",
+          "description": "List the website pages one contact viewed in the last 30 days, with times. GET /contacts/{contactId}/viewed-pages."
+        },
+        {
+          "name": "tidio_list_contact_properties",
+          "type": "read",
+          "title": "List contact properties",
+          "description": "List the contact properties defined in the project (name, label and type). Use the names in tidio_create_contact and tidio_update_contact. GET /contact-properties."
+        },
+        {
+          "name": "tidio_create_contact",
+          "type": "write",
+          "title": "Create a contact",
+          "description": "Create one contact. Needs an email, first name, last name or phone. Tidio always adds a new contact, also when the email exists: search with tidio_list_contacts first. POST /contacts."
+        },
+        {
+          "name": "tidio_update_contact",
+          "type": "write",
+          "title": "Update a contact",
+          "description": "Change one contact. Pass only the fields to change; null clears a field. Custom properties must already exist in the Tidio panel. PATCH /contacts/{contactId}."
+        },
+        {
+          "name": "tidio_delete_contact",
+          "type": "write",
+          "title": "Delete a contact",
+          "description": "Delete one contact for good. It cannot be restored. Ask the user to confirm the contact first. DELETE /contacts/{contactId}."
+        },
+        {
+          "name": "tidio_list_tickets",
+          "type": "read",
+          "title": "List tickets",
+          "description": "List tickets with subject, status, priority, contact, assigned operator and department, and link. Tidio offers no filter here: to filter by status, date, tag or agent, use tidio_query_analytics with ticket_details (data up to yesterday). GET /tickets."
+        },
+        {
+          "name": "tidio_get_ticket",
+          "type": "read",
+          "title": "Get a ticket",
+          "description": "Get one ticket with its list of messages (author, time, public or internal, attachments). Tidio's reference does not list the message text in this reply; when it is missing, read it with tidio_query_analytics (ticket_message_details, data up to yesterday). GET /tickets/{ticketId}."
+        },
+        {
+          "name": "tidio_list_ticket_tags",
+          "type": "read",
+          "title": "List ticket tags",
+          "description": "List the ticket tags with id and name. GET /tickets/tags."
+        },
+        {
+          "name": "tidio_list_ticket_custom_fields",
+          "type": "read",
+          "title": "List ticket custom fields",
+          "description": "List the ticket custom fields: id, name, type, required flag and the allowed values of a dropdown. GET /tickets/custom-fields."
+        },
+        {
+          "name": "tidio_create_ticket",
+          "type": "write",
+          "title": "Create a ticket",
+          "description": "Create one ticket in the name of a contact: the message is recorded as sent by that email address. POST /tickets/as-contact."
+        },
+        {
+          "name": "tidio_update_ticket",
+          "type": "write",
+          "title": "Update a ticket",
+          "description": "Change the status, priority, assignment, tags or custom fields of one ticket. tag_ids replaces ALL tags of the ticket. PATCH /tickets/{ticketId}."
+        },
+        {
+          "name": "tidio_reply_to_ticket",
+          "type": "write",
+          "title": "Reply to a ticket",
+          "description": "Add an operator message to one ticket. A public message is a reply to the customer: show the user the text and get their OK first. An internal message is a note that only the team sees. POST /tickets/{ticketId}/reply."
+        },
+        {
+          "name": "tidio_delete_ticket",
+          "type": "write",
+          "title": "Delete a ticket",
+          "description": "Delete one ticket for good. To close a ticket, set its status to solved instead. Ask the user to confirm first. DELETE /tickets/{ticketId}."
+        },
+        {
+          "name": "tidio_list_lyro_data_sources",
+          "type": "read",
+          "title": "List Lyro knowledge",
+          "description": "List the knowledge Lyro uses to answer: question-answer pairs (qa) and folders such as websites, PDF files or Zendesk articles, with their status. GET /lyro/data-sources."
+        },
+        {
+          "name": "tidio_create_lyro_qa",
+          "type": "write",
+          "title": "Add an answer to Lyro",
+          "description": "Add one question-answer pair to Lyro's knowledge. Lyro can then use it in answers to customers. POST /lyro/data-sources/qa."
+        },
+        {
+          "name": "tidio_update_lyro_qa",
+          "type": "write",
+          "title": "Update a Lyro answer",
+          "description": "Replace the question and the answer of one question-answer pair in Lyro's knowledge. PUT /lyro/data-sources/qa/{id}."
+        },
+        {
+          "name": "tidio_add_lyro_website",
+          "type": "write",
+          "title": "Add a website to Lyro",
+          "description": "Let Lyro scrape one website URL as a knowledge source. A URL that is already a source gives a conflict. POST /lyro/data-sources/website/scrape."
+        },
+        {
+          "name": "tidio_list_lyro_guidances",
+          "type": "read",
+          "title": "List Lyro guidances",
+          "description": "List the guidances: the instructions that tell Lyro how to communicate, when to hand over and more. At most 100, no paging. GET /lyro/guidances."
+        },
+        {
+          "name": "tidio_list_lyro_audiences",
+          "type": "read",
+          "title": "List Lyro audiences",
+          "description": "List the visitor groups a guidance can apply to. The everyone audience comes first. GET /lyro/audiences."
+        },
+        {
+          "name": "tidio_create_lyro_guidance",
+          "type": "write",
+          "title": "Create a Lyro guidance",
+          "description": "Create one guidance for Lyro. Without audience_ids it applies to everyone. An enabled guidance changes how Lyro answers customers right away. POST /lyro/guidances."
+        },
+        {
+          "name": "tidio_update_lyro_guidance",
+          "type": "write",
+          "title": "Update a Lyro guidance",
+          "description": "Replace the name, prompt and enabled state of one guidance (read it first and send all three). Without audience_ids the audiences stay. PUT /lyro/guidances/{id}."
+        },
+        {
+          "name": "tidio_delete_lyro_guidance",
+          "type": "write",
+          "title": "Delete a Lyro guidance",
+          "description": "Delete one guidance. Lyro stops using it right away. To pause it, update it with enabled false instead. DELETE /lyro/guidances/{id}."
+        },
+        {
+          "name": "tidio_get_lyro_handoff",
+          "type": "read",
+          "title": "Get Lyro handoff settings",
+          "description": "Show what Lyro does when a visitor asks for a human, when the project is online and when it is offline. GET /lyro/handoff."
+        },
+        {
+          "name": "tidio_get_lyro_tone",
+          "type": "read",
+          "title": "Get Lyro's tone of voice",
+          "description": "Show Lyro's tone of voice: a template (neutral, friendly or formal) or a custom prompt. GET /lyro/tone-of-voice."
+        },
+        {
+          "name": "tidio_set_lyro_tone",
+          "type": "write",
+          "title": "Set Lyro's tone of voice",
+          "description": "Set how Lyro sounds in every answer. Pass exactly one: template or custom_prompt. PUT /lyro/tone-of-voice."
+        },
+        {
+          "name": "tidio_list_help_center_sites",
+          "type": "read",
+          "title": "List Help Center sites",
+          "description": "List the Help Center sites with id, name, domain, status and enabled languages. GET /help-center/sites."
+        },
+        {
+          "name": "tidio_list_help_center_categories",
+          "type": "read",
+          "title": "List Help Center categories",
+          "description": "List the categories of one Help Center site in tree order, with names per language and parent ids. GET /help-center/sites/{siteId}/categories."
+        },
+        {
+          "name": "tidio_list_help_center_articles",
+          "type": "read",
+          "title": "List Help Center articles",
+          "description": "List the articles of one Help Center site with title, status and visibility per language, without the body. GET /help-center/sites/{siteId}/articles."
+        },
+        {
+          "name": "tidio_get_help_center_article",
+          "type": "read",
+          "title": "Get a Help Center article",
+          "description": "Get one article with the HTML body of every translation. Unpublished changes are in draft. For a long article pass language: the reply then holds that translation only, with up to 18,000 characters of each body; read on with body_from = next_body_from until it is null. Always read the full body before you replace it. GET /help-center/articles/{articleId}."
+        },
+        {
+          "name": "tidio_create_help_center_article",
+          "type": "write",
+          "title": "Create a Help Center article",
+          "description": "Create one article in one language. It stays a draft unless published is true. POST /help-center/sites/{siteId}/articles."
+        },
+        {
+          "name": "tidio_update_help_center_article",
+          "type": "write",
+          "title": "Update a Help Center article",
+          "description": "Change one language of one article. Title, body and summary go into a draft; visitors see them only after published is true. published false takes this language offline; other languages stay online. visibility and used_by apply right away. PATCH /help-center/articles/{articleId}/translations/{language}."
+        },
+        {
+          "name": "tidio_delete_help_center_article",
+          "type": "write",
+          "title": "Delete a Help Center article",
+          "description": "Delete one article in every language for good. To hide it, set published false for each published language instead. Ask the user to confirm first. DELETE /help-center/articles/{articleId}."
+        },
+        {
+          "name": "tidio_query_analytics",
+          "type": "read",
+          "title": "Query Tidio analytics",
+          "description": "Read one Tidio analytics table with filters, sorting and paging. Needs a paid Tidio plan with Analytics data access turned on. Data is loaded once a day (yesterday's data at about 10:00 UTC). Main tables: project_statistics_daily (chats, tickets, leads, Lyro resolved and unresolved per day), ticket_details (status, priority, tags, assigned_agent_id, created_at, solved_at), ticket_message_details (message text), agent_statistics_daily, lyro_thread_details (thread_resolution), lyro_suggestion_details (suggested questions for Lyro's knowledge, with how often visitors asked), live_chat_rating_details and ticket_rating_details (customer satisfaction), sales_assisted_statistics_daily. Leave select out once to see all columns. Columns that start with ind_ hold 0 or 1. GET https://taa.data.tidio.com/{table}."
+        },
+        {
+          "name": "tidio_agent_report",
+          "type": "read",
+          "title": "Support agent report",
+          "description": "Compare the human support agents over a period of at most 366 days: live conversations and tickets replied to, and customer ratings (weighted by the number of ratings). Busiest agent first, with team totals. A conversation or ticket answered on two days, or by two agents, counts for each. Replies count on the day of the reply; ratings count on the day the conversation started or the ticket was created, not the day of the rating. Lyro is not included. Needs a paid Tidio plan with Analytics data access; data arrives once a day, so pending_days names the days that are probably not loaded yet (an estimate from the usual load time, about 10:00 UTC the next day). Reads agent_statistics_daily and agent_details. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Team show every row."
+        },
+        {
+          "name": "tidio_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "tidio_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Tidio tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "tidio_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for Tidio (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "tidio_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Tidio subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run tidio_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which open tickets are urgent and who are they assigned to?",
+        "Find the contact jane@example.com and show me their last conversation.",
+        "How many chats did Lyro resolve on its own each day last week?",
+        "Add an answer about our return policy to Lyro's knowledge."
+      ]
     }
   ]
 }

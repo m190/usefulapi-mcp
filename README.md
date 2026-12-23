@@ -2078,6 +2078,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [SuiteCRM](servers/suitecrm/) | crm | 13 | API token | [servers/suitecrm/](servers/suitecrm/) |
 | [Mautic](servers/mautic/) | marketing | 19 | API token | [servers/mautic/](servers/mautic/) |
 | [ERPNext](servers/erpnext/) | business-operations | 9 | API token | [servers/erpnext/](servers/erpnext/) |
+| [Tidio](servers/tidio/) | support | 44 | API token | [servers/tidio/](servers/tidio/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
