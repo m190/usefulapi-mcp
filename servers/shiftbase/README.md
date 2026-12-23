@@ -57,6 +57,7 @@ Your credentials are validated, stored per-user, and scoped to you — no keys i
 | `shiftbase_update_roster` | **write** | Change a scheduled shift |
 | `shiftbase_request_absence` | **write** | Request an absence |
 | `shiftbase_review_absence` | **write** | Approve or decline an absence |
+| `shiftbase_review_timesheet` | **write** | Approve or decline worked hours |
 | `shiftbase_usage_status` | meta | Usage status (free-tier meter) |
 | `shiftbase_request_feature` | meta | Request a missing feature |
 | `shiftbase_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

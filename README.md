@@ -230,7 +230,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Ordoro](servers/ordoro/) | shipping | 22 | API token | [servers/ordoro/](servers/ordoro/) |
 | [Photon Health](servers/photon-health/) | healthcare | 25 | API token | [servers/photon-health/](servers/photon-health/) |
 | [RotaCloud](servers/rotacloud/) | shift-scheduling | 38 | API token | [servers/rotacloud/](servers/rotacloud/) |
-| [Shiftbase](servers/shiftbase/) | shift-scheduling | 26 | API token | [servers/shiftbase/](servers/shiftbase/) |
+| [Shiftbase](servers/shiftbase/) | shift-scheduling | 27 | API token | [servers/shiftbase/](servers/shiftbase/) |
 | [Shipday](servers/shipday/) | shipping | 18 | API token | [servers/shipday/](servers/shipday/) |
 | [SlickText](servers/slicktext/) | communications | 28 | API token | [servers/slicktext/](servers/slicktext/) |
 | [Spruce Health](servers/spruce-health/) | healthcare | 28 | API token | [servers/spruce-health/](servers/spruce-health/) |
