@@ -335150,6 +335150,291 @@
         "How many chats did Lyro resolve on its own each day last week?",
         "Add an answer about our return policy to Lyro's knowledge."
       ]
+    },
+    {
+      "slug": "agicap",
+      "name": "Agicap",
+      "category": "accounting",
+      "description": "Read entities, client and supplier invoices, receivables aging and bank exports in Agicap.",
+      "endpoint": "https://agicap.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Client ID"
+          },
+          {
+            "label": "Client secret"
+          }
+        ],
+        "hint": "Your Agicap organization needs Public API access. Generate the client credentials in your Agicap application (API settings) with the scope **agicap:public-api**. Revoke the client in Agicap to end access."
+      },
+      "tools": [
+        {
+          "name": "agicap_list_organizations",
+          "type": "read",
+          "title": "List organizations",
+          "description": "List the Agicap organizations this API client can see. Start here to get organization IDs. Public API: GET /public/organizations/v1."
+        },
+        {
+          "name": "agicap_list_entities",
+          "type": "read",
+          "title": "List entities",
+          "description": "List the legal entities (companies) of one Agicap organization. Their IDs scope every other tool. Public API: GET /public/organizations/v1/{organizationId}/entities."
+        },
+        {
+          "name": "agicap_list_suppliers",
+          "type": "read",
+          "title": "List suppliers",
+          "description": "List the suppliers of one entity, one cursor page at a time (pass nextCursor back as cursor). Public API: GET /public/suppliers/v1/entities/{entityId}."
+        },
+        {
+          "name": "agicap_list_clients",
+          "type": "read",
+          "title": "List clients",
+          "description": "List the accounts-receivable clients of one entity. Filter by name, reference or client IDs. Public API: GET /public/ar-clients/v1/entities/{entityId}/clients."
+        },
+        {
+          "name": "agicap_list_connections",
+          "type": "read",
+          "title": "List data connections",
+          "description": "List the business-document connections of one entity (the ERP or accounting sources). Their IDs are needed by the client and supplier invoice tools. Public API: GET /public/business-documents/v2/entities/{entityid}/connections."
+        },
+        {
+          "name": "agicap_list_client_invoices",
+          "type": "read",
+          "title": "List client invoices",
+          "description": "List the sales (client) invoices of one connection, with status, dates and amounts. Public API: GET /public/business-documents/v2/entities/{entityid}/connections/{connectionid}/client-invoices."
+        },
+        {
+          "name": "agicap_list_supplier_invoices",
+          "type": "read",
+          "title": "List supplier invoices",
+          "description": "List the purchase (supplier) invoices of one connection, with status, dates and amounts. Public API: GET /public/business-documents/v2/entities/{entityid}/connections/{connectionid}/supplier-invoices."
+        },
+        {
+          "name": "agicap_list_not_verified_invoices",
+          "type": "read",
+          "title": "List invoices not yet verified",
+          "description": "List the supplier invoices of one entity that Agicap has not verified yet (purchase-to-pay review queue). Public API: GET /public/invoices-management/v2/entities/{entityId}/invoices/not-verified."
+        },
+        {
+          "name": "agicap_list_inbox_documents",
+          "type": "read",
+          "title": "List inbox documents",
+          "description": "List the documents received in the Agicap inbox of one entity, newest sync first. Public API: GET /public/invoices-management/v2/entities/{entityId}/inbox/documents."
+        },
+        {
+          "name": "agicap_list_bank_journal_exports",
+          "type": "read",
+          "title": "List bank journal exports",
+          "description": "List the bank journal exports of one entity (the accounting files made from bank movements), with a timestamp cursor. Public API: GET /public/treasury-bank-journal/v1/entities/{entityId}/exports."
+        },
+        {
+          "name": "agicap_get_bank_journal_export",
+          "type": "read",
+          "title": "Get a bank journal export",
+          "description": "Get one bank journal export of an entity by its export ID. Public API: GET /public/treasury-bank-journal/v1/entities/{entityId}/exports/{exportId}."
+        },
+        {
+          "name": "agicap_receivables_report",
+          "type": "read",
+          "title": "Receivables aging report",
+          "description": "Who owes money and for how long, computed here in ONE call from every client invoice with status due: the open amount (Agicap's dueAmount) aged by days past dueDate (not yet due, 1-30, 31-60, 61-90, over 90 days, no due date) per customer, the customers with the most money overdue first, and the 25 most overdue invoices. One currency per report (default: the one of the most open invoices); invoices in another currency are counted, not added. Reads at most 20,000 invoices; complete is false when there were more or a page failed. Agicap: GET /public/business-documents/v2/entities/{entityid}/connections/{connectionid}/client-invoices (status due). Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Team show every row."
+        },
+        {
+          "name": "agicap_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "agicap_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Agicap tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "agicap_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for Agicap (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "agicap_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Agicap subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run agicap_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "List the entities of our organization and their IDs.",
+        "Show the client invoices of our main entity that are still open, with due dates.",
+        "Which supplier invoices are waiting for verification in Agicap?",
+        "Which customers owe us the most, and how many days overdue is each invoice?"
+      ]
+    },
+    {
+      "slug": "track-pms",
+      "name": "Track",
+      "category": "vacation-rental",
+      "description": "Read units, unit types, availability, reservations and housekeeping zones in Track.",
+      "endpoint": "https://track-pms.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Track subdomain"
+          },
+          {
+            "label": "Track server key"
+          },
+          {
+            "label": "Track server secret"
+          }
+        ],
+        "hint": "The subdomain is the first part of your Track address (`https://**yourname**.trackhs.com`). Create the key in Track under **Configuration > Company Setup > General > API Keys**, then copy the **Key** and the **Secret**. The secret is shown only once, when the key is created. Give the key a role that allows only what the AI client needs. Your key and secret are sent to Track on each call, as Track requires for Basic authentication. Remove the key in Track to stop access."
+      },
+      "tools": [
+        {
+          "name": "trackpms_list_units",
+          "type": "read",
+          "title": "List units",
+          "description": "List the units (rentable properties) of the Track account, with optional search, node, unit type and update filters. Returns the units and paging fields. Use trackpms_get_unit for one unit's full details."
+        },
+        {
+          "name": "trackpms_get_unit",
+          "type": "read",
+          "title": "Get a unit",
+          "description": "Get one unit with its full details (address, capacity, check-in and check-out times, notes). Needs the unit id from trackpms_list_units."
+        },
+        {
+          "name": "trackpms_list_unit_types",
+          "type": "read",
+          "title": "List unit types",
+          "description": "List the unit types of the Track account (groups of units that share a configuration), with optional search and filters."
+        },
+        {
+          "name": "trackpms_get_unit_type",
+          "type": "read",
+          "title": "Get a unit type",
+          "description": "Get one unit type with its details and bed types. Needs the unit type id from trackpms_list_unit_types."
+        },
+        {
+          "name": "trackpms_list_lodging_types",
+          "type": "read",
+          "title": "List lodging types",
+          "description": "List the lodging types (for example house, apartment or hotel room) that units can use."
+        },
+        {
+          "name": "trackpms_list_bed_types",
+          "type": "read",
+          "title": "List bed types",
+          "description": "List the bed types (for example queen or twin) that unit types and units can use."
+        },
+        {
+          "name": "trackpms_list_housekeeping_zones",
+          "type": "read",
+          "title": "List housekeeping zones",
+          "description": "List the housekeeping zones (cleaning areas) of the Track account."
+        },
+        {
+          "name": "trackpms_list_unit_changes",
+          "type": "read",
+          "title": "List changed units",
+          "description": "List the ids of units whose content, availability or pricing changed since a time. Give exactly one of the three time filters. The reply has an updated list (ids changed after the time). With contentUpdatedSince only, it also has a removed list: the complete current set of mapped units that are not visible, not limited to the time. Treat removed as a snapshot, not as deletions since the time. Use it to sync only what changed, not to read everything again."
+        },
+        {
+          "name": "trackpms_get_unit_availability",
+          "type": "read",
+          "title": "Get unit availability",
+          "description": "Get the availability of one unit, one row per night: 1 when the unit is open and 0 when it is not, for a date range. By default turnover gap nights around bookings read as 0; useSoftDates controls that."
+        },
+        {
+          "name": "trackpms_search_reservations",
+          "type": "read",
+          "title": "Search reservations",
+          "description": "Search the reservations (bookings) of the Track account, with filters for unit, node, dates and updates. Returns a page of reservations. Payment-card and guest-portal fields are never returned. Use trackpms_get_reservation for one booking."
+        },
+        {
+          "name": "trackpms_get_reservation",
+          "type": "read",
+          "title": "Get a reservation",
+          "description": "Get one reservation with its unit, guest and stay details. Payment-card and guest-portal fields are never returned. Needs the id from trackpms_search_reservations."
+        },
+        {
+          "name": "trackpms_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "trackpms_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Track tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "trackpms_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for Track (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "trackpms_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Track subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run trackpms_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which units are free for the next three nights?",
+        "Show the reservations that arrive this week, with their unit and guest.",
+        "Which housekeeping zones are active, and which unit types do we have?",
+        "Which units changed their availability since yesterday?"
+      ]
     }
   ]
 }

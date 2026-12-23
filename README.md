@@ -2079,6 +2079,8 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Mautic](servers/mautic/) | marketing | 19 | API token | [servers/mautic/](servers/mautic/) |
 | [ERPNext](servers/erpnext/) | business-operations | 9 | API token | [servers/erpnext/](servers/erpnext/) |
 | [Tidio](servers/tidio/) | support | 44 | API token | [servers/tidio/](servers/tidio/) |
+| [Agicap](servers/agicap/) | accounting | 16 | API token | [servers/agicap/](servers/agicap/) |
+| [Track](servers/track-pms/) | vacation-rental | 15 | API token | [servers/track-pms/](servers/track-pms/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._
