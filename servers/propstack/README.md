@@ -41,6 +41,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `propstack_list_deal_pipelines` | read | List deal pipelines |
 | `propstack_list_activities` | read | List activities |
 | `propstack_get_task` | read | Get task |
+| `propstack_get_message` | read | Get e-mail |
 | `propstack_list_events` | read | List calendar events |
 | `propstack_list_users` | read | List users |
 | `propstack_get_reference_data` | read | Get reference data |

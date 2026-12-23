@@ -341,7 +341,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Abstract API](servers/abstract-api/) | analytics | 18 | API token | [servers/abstract-api/](servers/abstract-api/) |
 | [Oblio](servers/oblio/) | billing | 22 | API token | [servers/oblio/](servers/oblio/) |
 | [SmartAccounts](servers/smartaccounts/) | billing | 22 | API token | [servers/smartaccounts/](servers/smartaccounts/) |
-| [Propstack](servers/propstack/) | crm | 22 | API token | [servers/propstack/](servers/propstack/) |
+| [Propstack](servers/propstack/) | crm | 23 | API token | [servers/propstack/](servers/propstack/) |
 | [Trumpia](servers/trumpia/) | communications | 26 | API token | [servers/trumpia/](servers/trumpia/) |
 | [Order Desk](servers/order-desk/) | ecommerce | 19 | API token | [servers/order-desk/](servers/order-desk/) |
 | [SimplyRETS](servers/simplyrets/) | real-estate | 14 | API token | [servers/simplyrets/](servers/simplyrets/) |
