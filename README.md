@@ -2081,6 +2081,15 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Tidio](servers/tidio/) | support | 44 | API token | [servers/tidio/](servers/tidio/) |
 | [Agicap](servers/agicap/) | accounting | 16 | API token | [servers/agicap/](servers/agicap/) |
 | [Track](servers/track-pms/) | vacation-rental | 15 | API token | [servers/track-pms/](servers/track-pms/) |
+| [Green Invoice](servers/green-invoice/) | accounting | 19 | API token | [servers/green-invoice/](servers/green-invoice/) |
+| [Skribble](servers/skribble/) | esignature | 18 | API token | [servers/skribble/](servers/skribble/) |
+| [ContractSafe](servers/contractsafe/) | legal | 18 | API token | [servers/contractsafe/](servers/contractsafe/) |
+| [Miva](servers/miva/) | ecommerce | 14 | API token | [servers/miva/](servers/miva/) |
+| [Absorb LMS](servers/absorb-lms/) | education | 30 | API token | [servers/absorb-lms/](servers/absorb-lms/) |
+| [Socket](servers/socket/) | security | 22 | API token | [servers/socket/](servers/socket/) |
+| [Learnster](servers/learnster/) | education | 28 | API token | [servers/learnster/](servers/learnster/) |
+| [InsurUp](servers/insurup/) | fintech | 22 | API token | [servers/insurup/](servers/insurup/) |
+| [Dispatch Science](servers/dispatch-science/) | logistics | 31 | API token | [servers/dispatch-science/](servers/dispatch-science/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

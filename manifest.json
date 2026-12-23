@@ -335435,6 +335435,1673 @@
         "Which housekeeping zones are active, and which unit types do we have?",
         "Which units changed their availability since yesterday?"
       ]
+    },
+    {
+      "slug": "green-invoice",
+      "name": "Green Invoice",
+      "category": "accounting",
+      "description": "Read documents and income; create documents; create or update clients and items in Green Invoice.",
+      "endpoint": "https://green-invoice.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "API key ID"
+          },
+          {
+            "label": "API key secret"
+          }
+        ],
+        "hint": "Create an API key in your Morning (Green Invoice) account. Your key ID and secret are used only to get a short-lived access token for calls on your behalf. They are not sent to the AI model."
+      },
+      "tools": [
+        {
+          "name": "greeninvoice_search_documents",
+          "type": "read",
+          "title": "Search documents",
+          "description": "Search issued documents (invoices, receipts, quotes and others) by type, status, number, client and date range. POST /documents/search. Returns one page with total and pages."
+        },
+        {
+          "name": "greeninvoice_get_document",
+          "type": "read",
+          "title": "Get document",
+          "description": "Get one document by ID, with its lines, client and payments. GET /documents/{id}."
+        },
+        {
+          "name": "greeninvoice_get_document_download_links",
+          "type": "read",
+          "title": "Get document download links",
+          "description": "Get the Hebrew and English download links of one document. GET /documents/{id}/download/links."
+        },
+        {
+          "name": "greeninvoice_search_document_payments",
+          "type": "read",
+          "title": "Search document payments",
+          "description": "Search payments recorded against documents by date range, payment type or payment ID. POST /documents/payments/search."
+        },
+        {
+          "name": "greeninvoice_get_document_types",
+          "type": "read",
+          "title": "Get document types",
+          "description": "List the document type codes with their names in the chosen language. GET /documents/types."
+        },
+        {
+          "name": "greeninvoice_search_clients",
+          "type": "read",
+          "title": "Search clients",
+          "description": "Search clients in the address book by name, email, contact person or label. POST /clients/search."
+        },
+        {
+          "name": "greeninvoice_get_client",
+          "type": "read",
+          "title": "Get client",
+          "description": "Get one client by ID, with its balance and totals. GET /clients/{id}."
+        },
+        {
+          "name": "greeninvoice_search_items",
+          "type": "read",
+          "title": "Search items",
+          "description": "Search the item catalog by name, description or currency. POST /items/search."
+        },
+        {
+          "name": "greeninvoice_get_item",
+          "type": "read",
+          "title": "Get item",
+          "description": "Get one catalog item by ID. GET /items/{id}."
+        },
+        {
+          "name": "greeninvoice_income_report",
+          "type": "read",
+          "title": "Income report",
+          "description": "Sum sales invoices (types 300, 305, 320) by month for one currency and a date range of up to 366 days. The search filters out credit notes, receipts, quotes and cancelled documents (statuses 3-4), so they never reach the sum. Other-currency documents are counted in left_out. Amounts use the document amount field as Green Invoice reports it. Reads up to 20 pages of 100 documents with POST /documents/search; complete=false means the page cap stopped the read. Rows are months, oldest first; rows_left_out counts months beyond limit. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Team show every row."
+        },
+        {
+          "name": "greeninvoice_create_client",
+          "type": "write",
+          "title": "Create client",
+          "description": "Create one client in the address book. POST /clients. Name is required."
+        },
+        {
+          "name": "greeninvoice_update_client",
+          "type": "write",
+          "title": "Update client",
+          "description": "Change the fields you pass on one client. PUT /clients/{id}. Fields you leave out keep their values."
+        },
+        {
+          "name": "greeninvoice_create_item",
+          "type": "write",
+          "title": "Create item",
+          "description": "Create one catalog item. POST /items. Name, description, price and currency are required."
+        },
+        {
+          "name": "greeninvoice_update_item",
+          "type": "write",
+          "title": "Update item",
+          "description": "Change the fields you pass on one catalog item. PUT /items/{id}."
+        },
+        {
+          "name": "greeninvoice_create_document",
+          "type": "write",
+          "title": "Create document",
+          "description": "Create a document. With issue=false (default) Green Invoice renders a preview: nothing is saved and no number is issued. The tool returns only the length of the preview file string, not the file. With issue=true it issues the document: it takes the next number in the sequence, Green Invoice may email it to the client, and a tax document cannot be deleted in Israel. Always preview first and show the user the result. Never repeat a call that timed out: search for the document first. POST /documents/preview or POST /documents."
+        },
+        {
+          "name": "greeninvoice_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "greeninvoice_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Green Invoice tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "greeninvoice_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for Green Invoice (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "greeninvoice_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Green Invoice subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run greeninvoice_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show my Green Invoice income by month for 2026.",
+        "Find the open tax invoices for client Acme.",
+        "Preview a tax invoice for 2 hours of consulting, then issue it after I confirm."
+      ]
+    },
+    {
+      "slug": "skribble",
+      "name": "Skribble",
+      "category": "esignature",
+      "description": "List signature requests and get a report; create, remind, withdraw or delete requests in Skribble.",
+      "endpoint": "https://skribble.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Skribble API username"
+          },
+          {
+            "label": "Skribble API key"
+          },
+          {
+            "label": "Skribble region"
+          }
+        ],
+        "hint": "Create the API user and its key in the Skribble admin area (Authentication guide: api.docs.skribble.com/authentication). Your credentials are used only to call the Skribble Sign API on your behalf and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "skribble_list_signature_requests",
+          "type": "read",
+          "title": "List signature requests",
+          "description": "List signature requests, newest first, with optional filters by status, signer e-mail or title text. Sign API v2: GET /signature-requests."
+        },
+        {
+          "name": "skribble_get_signature_request",
+          "type": "read",
+          "title": "Get a signature request",
+          "description": "Get one signature request with its signers, their status (open, signed, declined), signing links and attachments. Sign API v2: GET /signature-requests/{SR_ID}."
+        },
+        {
+          "name": "skribble_get_signature_report",
+          "type": "read",
+          "title": "Get a signature report",
+          "description": "Get the signature report (evidence of who signed, when and how) for one signature request, as JSON or HTML. Sign API v2: GET /signature-requests/{SR_ID}/report."
+        },
+        {
+          "name": "skribble_list_signature_callbacks",
+          "type": "read",
+          "title": "List callbacks of a signature request",
+          "description": "List the callback events Skribble sent for one signature request (signed, declined, updated), to check a webhook. Sign API v2: GET /signature-requests/{SR_ID}/callbacks."
+        },
+        {
+          "name": "skribble_list_signature_activities",
+          "type": "read",
+          "title": "List signature activities",
+          "description": "List signature activities (signings) between two dates, for audit and billing checks. Sign API v2: GET /activities/signatures."
+        },
+        {
+          "name": "skribble_list_documents",
+          "type": "read",
+          "title": "List uploaded documents",
+          "description": "List the PDF documents uploaded to Skribble. A document id can start a signature request. Sign API v2: GET /documents."
+        },
+        {
+          "name": "skribble_get_document",
+          "type": "read",
+          "title": "Get an uploaded document",
+          "description": "Get one uploaded document by id (metadata, not the PDF bytes). Sign API v2: GET /documents/{DOC_ID}."
+        },
+        {
+          "name": "skribble_get_user_signature_qualities",
+          "type": "read",
+          "title": "Get signature qualities of a user",
+          "description": "Get which signature qualities (SES, AES, QES and so on) one Skribble user may use. Sign API v2: GET /user/signature-qualities."
+        },
+        {
+          "name": "skribble_get_system_health",
+          "type": "read",
+          "title": "Get Skribble system health",
+          "description": "Check whether the Skribble Sign API is up. Sign API v2: GET /management/health."
+        },
+        {
+          "name": "skribble_create_signature_request",
+          "type": "write",
+          "title": "Create a signature request (one signer)",
+          "description": "Create a signature request for ONE signer who needs no Skribble account (simple electronic signature). WARNING: this sends a real signing e-mail to the signer and creates a signature request that the customer pays for. Check the address and the document first. Give exactly one document source. Sign API v2: POST /signature-requests. Several signers: use skribble_create_signature_request_multi_signer."
+        },
+        {
+          "name": "skribble_create_signature_request_multi_signer",
+          "type": "write",
+          "title": "Create a signature request (several signers)",
+          "description": "Create one signature request for TWO OR MORE signers who need no Skribble account, sent to all of them at once. WARNING: this sends a real signing e-mail to the signer and creates a signature request that the customer pays for. Check the address and the document first. Give exactly one document source. Sign API v2: POST /signature-requests. Pro+ tool: needs an active Pro+ or Team plan for this server."
+        },
+        {
+          "name": "skribble_remind_signers",
+          "type": "write",
+          "title": "Remind the open signers",
+          "description": "WARNING: this e-mails a reminder to every signer who has not signed yet. Skribble allows one reminder per signer per hour. Sign API v2: POST /signature-requests/{SR_ID}/remind."
+        },
+        {
+          "name": "skribble_withdraw_signature_request",
+          "type": "write",
+          "title": "Withdraw a signature request",
+          "description": "WARNING: this cancels the signature request for ALL signers, who can no longer sign it, and they get a notice. It cannot be undone. Sign API v2: POST /signature-requests/{SR_ID}/withdraw."
+        },
+        {
+          "name": "skribble_delete_signature_request",
+          "type": "write",
+          "title": "Delete a signature request",
+          "description": "WARNING: an OPEN request you own is WITHDRAWN by this call, and all signers lose access to it. A withdrawn request is removed permanently once you are the last user with access. As a non-owner you only remove yourself. Check it with skribble_get_signature_request first. Sign API v2: DELETE /signature-requests/{SR_ID}."
+        },
+        {
+          "name": "skribble_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "skribble_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Skribble tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "skribble_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for Skribble (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "skribble_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Skribble subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run skribble_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which signature requests are still open, and who has not signed yet?",
+        "Show the signature report for the request with the NDA signed last week.",
+        "Send the contract PDF at this URL to jane@example.com for a simple e-signature.",
+        "Remind the signers who have not signed the offer yet."
+      ]
+    },
+    {
+      "slug": "contractsafe",
+      "name": "ContractSafe",
+      "category": "legal",
+      "description": "Search contracts and read files; update or create contracts and link documents in ContractSafe.",
+      "endpoint": "https://contractsafe.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "ContractSafe API key"
+          },
+          {
+            "label": "ContractSafe API secret"
+          }
+        ],
+        "hint": "Find both in ContractSafe → **Settings** (API). API access needs the Maximize plan, and an admin IP allow-list can block this server. Your key and secret are used only to call the API on your behalf and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "contractsafe_list_custom_fields",
+          "type": "read",
+          "title": "List custom fields",
+          "description": "List the active custom fields of the organization, with their names. Call this first to learn the field names for search, update and create. GET /customfields."
+        },
+        {
+          "name": "contractsafe_list_contracts",
+          "type": "read",
+          "title": "List contracts",
+          "description": "List contracts. Returns only the first page (10 items by default), even when more contracts match. date_updated narrows the list. Use contractsafe_get_contract for one contract. GET /contracts."
+        },
+        {
+          "name": "contractsafe_get_contract",
+          "type": "read",
+          "title": "Get contract",
+          "description": "Get the details and field values of one contract. GET /contracts/{uuid}."
+        },
+        {
+          "name": "contractsafe_search_contracts",
+          "type": "read",
+          "title": "Search contracts",
+          "description": "Search contracts by filters. Every filter is optional; the filters combine. Returns the first page only. Use contractsafe_list_custom_fields for custom field names. POST /search_contracts."
+        },
+        {
+          "name": "contractsafe_get_contract_file",
+          "type": "read",
+          "title": "Get contract file",
+          "description": "Return the original contract file. Images and PDFs are shown to the model (a PDF as its text when it has readable text). Other file types return metadata only. Files over 10 MB are not returned. GET /v2/contractfile/{uuid}."
+        },
+        {
+          "name": "contractsafe_list_attachments",
+          "type": "read",
+          "title": "List attachments",
+          "description": "List the external attachments of one contract. GET /attachments/{uuid}."
+        },
+        {
+          "name": "contractsafe_list_linked_documents",
+          "type": "read",
+          "title": "List linked documents",
+          "description": "List the internal documents linked to one contract. GET /linkeddocs/{uuid}."
+        },
+        {
+          "name": "contractsafe_list_folders",
+          "type": "read",
+          "title": "List folders",
+          "description": "List the top-level folders. Pass folder_id to list the subfolders of one folder. GET /folders or GET /folders/{folderid}."
+        },
+        {
+          "name": "contractsafe_update_contract",
+          "type": "write",
+          "title": "Update contract",
+          "description": "Update the tags, the folder and the custom field values of one contract. Only the fields you pass change. Changes the live record in ContractSafe. PATCH /contracts/{uuid}."
+        },
+        {
+          "name": "contractsafe_create_contract",
+          "type": "write",
+          "title": "Create contract",
+          "description": "Create one contract from one uploaded file, with optional folder, tags and custom fields. A new contract uses the account's contract quota. Send exactly one of file or content_base64. file: a file the user attached in the chat, or a public https link to the file. Never invent file contents, hashes or links. POST /create_contract."
+        },
+        {
+          "name": "contractsafe_upload_attachment",
+          "type": "write",
+          "title": "Upload attachment",
+          "description": "Upload one file as an external attachment of an existing contract. The file is added; no attachment is replaced. Send exactly one of file or content_base64. file: a file the user attached in the chat, or a public https link to the file. Never invent file contents, hashes or links. POST /upload_attachment/{uuid}."
+        },
+        {
+          "name": "contractsafe_link_documents",
+          "type": "write",
+          "title": "Link documents",
+          "description": "Link internal documents to one contract. Uses the internal document uuids from the account. POST /linkeddoc/{uuid}."
+        },
+        {
+          "name": "contractsafe_delete_contract",
+          "type": "write",
+          "title": "Delete contract",
+          "description": "WARNING: deletes one whole contract in ContractSafe. Check the uuid first. Only call this when the user asked to delete this contract. Set confirm to true. DELETE /contracts/{uuid}."
+        },
+        {
+          "name": "contractsafe_delete_attachment",
+          "type": "write",
+          "title": "Delete attachment",
+          "description": "WARNING: deletes one attachment of a contract in ContractSafe. Check the uuid first. Only call this when the user asked to delete this attachment. Set confirm to true. DELETE /attachment/{uuid}."
+        },
+        {
+          "name": "contractsafe_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "contractsafe_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the ContractSafe tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "contractsafe_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for ContractSafe (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "contractsafe_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid ContractSafe subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run contractsafe_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which contracts were updated this week, and who is the counterparty on each?",
+        "Find all active contracts with the custom field Renewal Type set to Auto-renew.",
+        "Show me the original file of the NDA with Acme Corp."
+      ]
+    },
+    {
+      "slug": "miva",
+      "name": "Miva",
+      "category": "ecommerce",
+      "description": "Read products, orders, customers and coupons; adjust stock and set prices in Miva.",
+      "endpoint": "https://miva.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "JSON API address"
+          },
+          {
+            "label": "Store code"
+          },
+          {
+            "label": "API access token"
+          },
+          {
+            "label": "Signing key (optional)",
+            "optional": true
+          }
+        ],
+        "hint": "Create the token in Miva Admin → **Users → API Tokens** and give it the functions you want the server to use. If the token signs requests, add its signing key too. Your token is used only to call your store on your behalf; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "miva_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List products with price, cost, code, SKU and active flag. Filter by exact code or SKU, by active flag, or by category codes (comma-separated). Use next_offset to page. Miva function: ProductList_Load_Query."
+        },
+        {
+          "name": "miva_list_orders",
+          "type": "read",
+          "title": "List orders",
+          "description": "List orders, newest first by default. Filter by order date (placed_since, Unix seconds), status, product code or shipping last name. Order rows carry no card data. Use next_offset to page. Miva function: OrderList_Load_Query."
+        },
+        {
+          "name": "miva_get_order",
+          "type": "read",
+          "title": "Get order",
+          "description": "Get one order by ID with its customer, items, charges, coupons, discounts and notes. Payment columns are never requested. Miva function: OrderList_Load_Query."
+        },
+        {
+          "name": "miva_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customer accounts with billing and shipping names, addresses, credit and dates. Use next_offset to page. Miva function: CustomerList_Load_Query."
+        },
+        {
+          "name": "miva_list_categories",
+          "type": "read",
+          "title": "List categories",
+          "description": "List store categories with their codes, names and display settings. Use next_offset to page. Miva function: CategoryList_Load_Query."
+        },
+        {
+          "name": "miva_list_coupons",
+          "type": "read",
+          "title": "List coupons",
+          "description": "List coupons with code, name, validity dates, usage limits and use count. Filter by exact code or active flag. Miva function: CouponList_Load_Query."
+        },
+        {
+          "name": "miva_list_price_groups",
+          "type": "read",
+          "title": "List price groups",
+          "description": "List price groups with their scope, discount and markup settings and validity dates. Miva function: PriceGroupList_Load_Query."
+        },
+        {
+          "name": "miva_list_subscriptions",
+          "type": "read",
+          "title": "List subscriptions",
+          "description": "List store subscriptions (recurring orders) with customer, product, status and next dates. Filter by status code, as the store uses it (for example A for active). Miva function: SubscriptionList_Load_Query."
+        },
+        {
+          "name": "miva_adjust_inventory",
+          "type": "write",
+          "title": "Adjust inventory",
+          "description": "Add to or subtract from the stock count of ONE product: a positive adjustment adds stock, a negative one removes it. It changes the count by the amount sent; it does not set an exact count. Give product_id or product_code. Miva function: ProductList_Adjust_Inventory."
+        },
+        {
+          "name": "miva_update_product_price",
+          "type": "write",
+          "title": "Update product price",
+          "description": "Set the selling price, and optionally the cost, of ONE product. Only the fields sent change. Give product_id or product_code. Miva function: Product_Update."
+        },
+        {
+          "name": "miva_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "miva_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Miva tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "miva_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for Miva (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "miva_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Miva subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run miva_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Show the 10 most recent orders in our Miva store.",
+        "Which active products do we have, and what are their prices?",
+        "Find order 1042 and list its items and charges.",
+        "Lower the price of product code SPRING-JACKET to 49.00."
+      ]
+    },
+    {
+      "slug": "absorb-lms",
+      "name": "Absorb LMS",
+      "category": "education",
+      "description": "Read users, courses and enrollments; manage users, enrollments and group members in Absorb LMS.",
+      "endpoint": "https://absorb-lms.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Absorb Integration API key"
+          },
+          {
+            "label": "OAuth Client ID"
+          },
+          {
+            "label": "OAuth Client Secret"
+          },
+          {
+            "label": "Portal region"
+          }
+        ],
+        "hint": "In Absorb, open **Client Settings → Integration API**. Copy an API key, the OAuth Client ID and the OAuth Client Secret. The client credentials give **broad administrative access** to your whole portal, not only to one user, so use a dedicated client and rotate it if you stop using this connection. We never ask for an administrator username or password."
+      },
+      "tools": [
+        {
+          "name": "absorb_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List users in the portal. Filter with OData, for example username eq 'ada', and page with the limit and offset. Absorb: GET /users."
+        },
+        {
+          "name": "absorb_get_user",
+          "type": "read",
+          "title": "Get user",
+          "description": "Get one user by id, with the department, supervisor and role flags. Absorb: GET /users/{userId}."
+        },
+        {
+          "name": "absorb_list_departments",
+          "type": "read",
+          "title": "List departments",
+          "description": "List the departments of the portal. Page with the limit and offset. Absorb: GET /departments."
+        },
+        {
+          "name": "absorb_get_department",
+          "type": "read",
+          "title": "Get department",
+          "description": "Get one department by id. Absorb: GET /departments/{id}."
+        },
+        {
+          "name": "absorb_list_groups",
+          "type": "read",
+          "title": "List groups",
+          "description": "List the user groups of the portal. Page with the limit and offset. Absorb: GET /groups."
+        },
+        {
+          "name": "absorb_get_group",
+          "type": "read",
+          "title": "Get group",
+          "description": "Get one user group by id. Absorb: GET /groups/{id}."
+        },
+        {
+          "name": "absorb_list_courses",
+          "type": "read",
+          "title": "List courses",
+          "description": "List the courses of the portal. Filter with OData and page with the limit and offset. Absorb: GET /courses."
+        },
+        {
+          "name": "absorb_get_course",
+          "type": "read",
+          "title": "Get course",
+          "description": "Get one course by id. Absorb: GET /courses/{courseId}."
+        },
+        {
+          "name": "absorb_list_course_enrollments",
+          "type": "read",
+          "title": "List course enrollments",
+          "description": "List the enrollments of one course, for example to see who has not completed it. Filter with OData. Absorb: GET /courses/{courseId}/enrollments."
+        },
+        {
+          "name": "absorb_list_user_enrollments",
+          "type": "read",
+          "title": "List user enrollments",
+          "description": "List the course enrollments of one user, with status and progress. Filter with OData. Absorb: GET /users/{userId}/enrollments."
+        },
+        {
+          "name": "absorb_get_user_course_enrollment",
+          "type": "read",
+          "title": "Get user course enrollment",
+          "description": "Get one user's enrollment in one course: status, progress and dates. Absorb: GET /users/{userId}/enrollments/{courseId}."
+        },
+        {
+          "name": "absorb_list_enrollment_credits",
+          "type": "read",
+          "title": "List enrollment credits",
+          "description": "List the training credits earned from one user's course enrollment. Absorb: GET /credits/users/{userId}/enrollments/{enrollmentId}."
+        },
+        {
+          "name": "absorb_list_instructor_led_courses",
+          "type": "read",
+          "title": "List instructor-led courses",
+          "description": "List the instructor-led courses (classroom or virtual sessions). Page with the limit and offset. Absorb: GET /instructor-led-courses."
+        },
+        {
+          "name": "absorb_list_user_certificates",
+          "type": "read",
+          "title": "List user certificates",
+          "description": "List the certificates one user has earned. Page with the limit and offset. Absorb: GET /users/{userId}/certificates."
+        },
+        {
+          "name": "absorb_get_certificate",
+          "type": "read",
+          "title": "Get certificate",
+          "description": "Get one certificate by id. Absorb: GET /certificates/{id}."
+        },
+        {
+          "name": "absorb_list_user_competencies",
+          "type": "read",
+          "title": "List user competencies",
+          "description": "List the competencies recorded for one user. Page with the limit and offset. Absorb: GET /users/{userId}/competencies."
+        },
+        {
+          "name": "absorb_get_learning_path",
+          "type": "read",
+          "title": "Get learning path",
+          "description": "Get the current learning path of one user. Absorb: GET /learning-path/{userId}."
+        },
+        {
+          "name": "absorb_list_ecommerce_transactions",
+          "type": "read",
+          "title": "List e-commerce transactions",
+          "description": "List e-commerce transactions, filtered by user, course or payment gateway transaction id. Absorb: GET /e-commerce/transactions."
+        },
+        {
+          "name": "absorb_get_ecommerce_transaction",
+          "type": "read",
+          "title": "Get e-commerce transaction",
+          "description": "Get one e-commerce transaction by id. Absorb: GET /e-commerce/transactions/{transactionId}."
+        },
+        {
+          "name": "absorb_list_portal_routes",
+          "type": "read",
+          "title": "List portal routes",
+          "description": "List the portal addresses (routes) of this portal, with the primary one. Absorb: GET /routes."
+        },
+        {
+          "name": "absorb_upsert_user",
+          "type": "write",
+          "title": "Create or update user",
+          "description": "Create a user, or update the user that matches the key: username, or externalId (then give the externalId). Changes an existing user when one matches. Absorb: POST /users."
+        },
+        {
+          "name": "absorb_enroll_user_in_course",
+          "type": "write",
+          "title": "Enroll user in course",
+          "description": "Enroll one user in one course. Set reEnroll to true to enroll again after completion. Multi-session instructor-led courses are not supported. Absorb: POST /users/{userId}/enrollments/{courseId}."
+        },
+        {
+          "name": "absorb_unenroll_enrollment",
+          "type": "write",
+          "title": "Unenroll enrollment",
+          "description": "Remove one enrollment, so the user loses access to the course. Absorb: POST /enrollments/unenroll with one id."
+        },
+        {
+          "name": "absorb_add_user_to_group",
+          "type": "write",
+          "title": "Add user to group",
+          "description": "Add one user to one user group. Absorb: POST /groups/{id}/users/assign."
+        },
+        {
+          "name": "absorb_remove_user_from_group",
+          "type": "write",
+          "title": "Remove user from group",
+          "description": "Remove one user from one user group. Absorb: POST /groups/{id}/users/unassign."
+        },
+        {
+          "name": "absorb_bulk_upload_users",
+          "type": "write",
+          "title": "Bulk create or update users",
+          "description": "Create or update up to 100 users in one call, matched by username or externalId. Changes existing users that match. Absorb: POST /users/upload. Pro+ tool: needs an active Pro+ or Team plan for this server."
+        },
+        {
+          "name": "absorb_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "absorb_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Absorb LMS tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "absorb_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for Absorb LMS (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "absorb_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Absorb LMS subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run absorb_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which learners have not completed the safety course, and when is their deadline?",
+        "Show the certificates Ada Lovelace has earned this year.",
+        "Enroll the new hires in the onboarding course, and add them to the Sales group.",
+        "List the departments and how many users each one has."
+      ]
+    },
+    {
+      "slug": "socket",
+      "name": "Socket",
+      "category": "security",
+      "description": "Read scans, alerts and package scores; set alert triage and repository settings in Socket.",
+      "endpoint": "https://socket.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Socket organization API token"
+          },
+          {
+            "label": "Organization slug"
+          }
+        ],
+        "hint": "Create the token in your Socket **organization settings** (API tokens). Give it the scopes that the tools need. The organization slug is the slug of the organization that owns the token. Your token is used only to call the API on your behalf and to derive a private account id; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "socket_list_organizations",
+          "type": "read",
+          "title": "List organizations",
+          "description": "List the Socket organizations that the API token can access, with each slug, plan and id. Use it to confirm the organization slug. Costs 1 quota unit. Socket API: GET /organizations."
+        },
+        {
+          "name": "socket_get_quota",
+          "type": "read",
+          "title": "Get API quota",
+          "description": "Show how much of the token's hourly quota is used, the maximum, and when the window refreshes. Free: costs no quota. Socket API: GET /quota."
+        },
+        {
+          "name": "socket_get_security_policy",
+          "type": "read",
+          "title": "Get security policy",
+          "description": "Read the organization security policy: the action for each alert type. Set custom_rules_only to see only the customized rules. Costs 1 quota unit. Socket API: GET /orgs/{org}/settings/security-policy."
+        },
+        {
+          "name": "socket_list_repositories",
+          "type": "read",
+          "title": "List repositories",
+          "description": "List the repositories that Socket monitors for the organization. Use the slug in the other repository and scan tools. Costs 1 quota unit. Socket API: GET /orgs/{org}/repos."
+        },
+        {
+          "name": "socket_get_repository",
+          "type": "read",
+          "title": "Get repository",
+          "description": "Read one repository: its settings, default branch and monitoring state. Costs 1 quota unit. Socket API: GET /orgs/{org}/repos/{repo_slug}."
+        },
+        {
+          "name": "socket_update_repository",
+          "type": "write",
+          "title": "Update repository settings",
+          "description": "Change the settings of one repository: its description, archived flag or default branch. Only the fields you pass are changed. Changing the archived flag changes which alerts Socket reports for it. Costs 1 quota unit. Socket API: POST /orgs/{org}/repos/{repo_slug}."
+        },
+        {
+          "name": "socket_list_full_scans",
+          "type": "read",
+          "title": "List full scans",
+          "description": "List the full scans (complete dependency snapshots) of the organization. Filter by repository, branch, pull request or commit. Costs 1 quota unit. Socket API: GET /orgs/{org}/full-scans."
+        },
+        {
+          "name": "socket_get_full_scan_metadata",
+          "type": "read",
+          "title": "Get full scan metadata",
+          "description": "Read the metadata of one full scan: repository, branch, commit, pull request and report links. Costs 1 quota unit. Socket API: GET /orgs/{org}/full-scans/{full_scan_id}/metadata."
+        },
+        {
+          "name": "socket_list_diff_scans",
+          "type": "read",
+          "title": "List diff scans",
+          "description": "List the diff scans (changes between two full scans) of the organization. Costs 1 quota unit. Socket API: GET /orgs/{org}/diff-scans."
+        },
+        {
+          "name": "socket_get_diff_scan",
+          "type": "read",
+          "title": "Get diff scan",
+          "description": "Read one diff scan: the changes between two full scans, with their alerts. Unchanged packages and license details are left out unless you ask for them. Costs 1 quota unit. Socket API: GET /orgs/{org}/diff-scans/{diff_scan_id}."
+        },
+        {
+          "name": "socket_list_alerts",
+          "type": "read",
+          "title": "List alerts",
+          "description": "List the latest alerts of the organization (Socket marks this endpoint Beta). Status takes one value. Severity, priority, alert type, repository, artifact type and branch take a comma-separated list. Artifact name takes one name. Keep reading while endCursor is not null, even when items is empty. Costs 10 quota units per call. Socket API: GET /orgs/{org}/alerts."
+        },
+        {
+          "name": "socket_get_alert",
+          "type": "read",
+          "title": "Get alert",
+          "description": "Read one organization alert by its alert key (from socket_list_alerts): type, severity, status, description, fix and locations. Costs 1 quota unit. Socket API: GET /v1/orgs/{org}/alerts/{alert_id}."
+        },
+        {
+          "name": "socket_list_alert_triage",
+          "type": "read",
+          "title": "List alert triage",
+          "description": "List the triage entries of the organization: the alerts that someone blocked, ignored, monitored or warned about. Costs 1 quota unit. Socket API: GET /orgs/{org}/triage/alerts."
+        },
+        {
+          "name": "socket_set_alert_triage",
+          "type": "write",
+          "title": "Set alert triage",
+          "description": "Set the triage state of ONE alert by its alert key: block, ignore, inherit, monitor or warn, with an optional note. Pass triage_uuid to change an existing entry. Changes what the organization sees for this alert. Costs 1 quota unit. Socket API: POST /orgs/{org}/triage/alerts."
+        },
+        {
+          "name": "socket_list_alert_policies",
+          "type": "read",
+          "title": "List alert policies",
+          "description": "List the alert policies of the organization: named rule sets with their repositories and baseline. Costs 1 quota unit. Socket API: GET /orgs/{org}/alert-policies."
+        },
+        {
+          "name": "socket_get_npm_package_score",
+          "type": "read",
+          "title": "Get npm package score",
+          "description": "Read the Socket scores of one npm package version: supplyChainRisk, quality, maintenance, vulnerability and license. Costs 1 quota unit. Socket API: GET /npm/{package}/{version}/score."
+        },
+        {
+          "name": "socket_get_npm_package_issues",
+          "type": "read",
+          "title": "Get npm package issues",
+          "description": "List the issues that Socket found in one npm package version. Costs 1 quota unit. Socket API: GET /npm/{package}/{version}/issues."
+        },
+        {
+          "name": "socket_search_package_in_repos",
+          "type": "read",
+          "title": "Find package in repositories",
+          "description": "Find the repositories of the organization where one package version was seen in the past 365 days (Beta). The results are history: a package seen last month may no longer be in use. Give a versioned package URL. Costs 10 quota units per call. Socket API: GET /orgs/{org}/historical/dependencies/deep-search."
+        },
+        {
+          "name": "socket_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "socket_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Socket tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "socket_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for Socket (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "socket_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Socket subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run socket_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which open alerts in our organization are critical, and in which repositories?",
+        "Show me the Socket score and issues for lodash 4.17.21.",
+        "Which repositories use the package axios@1.6.0?",
+        "Set the alert with this key to ignore, with a note that the package is not shipped."
+      ]
+    },
+    {
+      "slug": "learnster",
+      "name": "Learnster",
+      "category": "education",
+      "description": "Read learners, sessions and teams; manage team members, learner tags, session results in Learnster.",
+      "endpoint": "https://learnster.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Instance (the part before .learnster.com)"
+          },
+          {
+            "label": "Vendor id (a UUID)"
+          },
+          {
+            "label": "Client ID (a UUID)"
+          },
+          {
+            "label": "Client secret"
+          }
+        ],
+        "hint": "In Learnster Studio, open **Settings → Integrations → API** and create the client credentials. Ask your Learnster contact for the instance and the vendor id if you cannot find them. The credentials are used only to call the API for you and to derive a private account id."
+      },
+      "tools": [
+        {
+          "name": "learnster_list_students",
+          "type": "read",
+          "title": "List learners",
+          "description": "List the learners (vendor students) of the account: id, user fields and the active flag. Narrow with search or username. Learnster API: GET users/students/."
+        },
+        {
+          "name": "learnster_get_student",
+          "type": "read",
+          "title": "Get learner",
+          "description": "Get one learner by student id: user fields and the active flag. Learnster API: GET users/students/{id}/."
+        },
+        {
+          "name": "learnster_list_student_sessions",
+          "type": "read",
+          "title": "List a learner's sessions",
+          "description": "List the sessions (courses) one learner is enrolled in: session id, progress, passed and is_finished. The row id is the learner's participation id, used by learnster_mark_participant_passed. Learnster API: GET users/students/{id}/sessions/."
+        },
+        {
+          "name": "learnster_list_student_history",
+          "type": "read",
+          "title": "List a learner's history",
+          "description": "List the history entries of one learner (student history records). Learnster API: GET users/students/{id}/history/."
+        },
+        {
+          "name": "learnster_list_student_teams",
+          "type": "read",
+          "title": "List a learner's teams",
+          "description": "List the teams one learner belongs to. Learnster API: GET users/students/{id}/teams/."
+        },
+        {
+          "name": "learnster_list_student_tags",
+          "type": "read",
+          "title": "List a learner's tags",
+          "description": "List the tags assigned to one learner. Learnster API: GET users/students/{id}/tags/."
+        },
+        {
+          "name": "learnster_list_sessions",
+          "type": "read",
+          "title": "List sessions",
+          "description": "List the sessions (courses and learning events) of the account. Narrow with search. Learnster API: GET sessions/."
+        },
+        {
+          "name": "learnster_get_session",
+          "type": "read",
+          "title": "Get session",
+          "description": "Get one session by id: name, description, dates, deadlines and course settings. Learnster API: GET sessions/{id}/."
+        },
+        {
+          "name": "learnster_list_session_participants",
+          "type": "read",
+          "title": "List session participants",
+          "description": "List the participants of one session: participation id, learner and progress. Narrow with search or email. Learnster API: GET sessions/{id}/participants/."
+        },
+        {
+          "name": "learnster_list_teams",
+          "type": "read",
+          "title": "List teams",
+          "description": "List the teams of the account. Learnster API: GET teams/."
+        },
+        {
+          "name": "learnster_get_team",
+          "type": "read",
+          "title": "Get team",
+          "description": "Get one team by id, with its members and managers. Learnster API: GET teams/{id}/."
+        },
+        {
+          "name": "learnster_list_team_members",
+          "type": "read",
+          "title": "List team members",
+          "description": "List the members of one team (managers: learnster_list_team_managers). Learnster API: GET teams/{id}/members/."
+        },
+        {
+          "name": "learnster_list_team_managers",
+          "type": "read",
+          "title": "List team managers",
+          "description": "List the managers of one team. Learnster API: GET teams/{id}/managers/."
+        },
+        {
+          "name": "learnster_list_tags",
+          "type": "read",
+          "title": "List tags",
+          "description": "List the tags of the account. Learnster API: GET tags/."
+        },
+        {
+          "name": "learnster_list_tag_students",
+          "type": "read",
+          "title": "List learners with a tag",
+          "description": "List the learners that have one tag. Each row has an integer row id and the learner in student.id (a UUID): use student.id in tag writes. Learnster API: GET tags/{id}/users/."
+        },
+        {
+          "name": "learnster_list_custom_attributes",
+          "type": "read",
+          "title": "List custom attributes",
+          "description": "List the custom attributes defined in the account. An attribute can apply to learners, teams or enrolments, not only to learners. Learnster API: GET custom-attributes/."
+        },
+        {
+          "name": "learnster_list_roles",
+          "type": "read",
+          "title": "List assignable roles",
+          "description": "List the roles that can be assigned to learners in this account. Learnster API: GET roles/possible-choices/."
+        },
+        {
+          "name": "learnster_add_team_member",
+          "type": "write",
+          "title": "Add team member",
+          "description": "WRITE: add one learner to a team, as a member or as a manager. Learnster API: PUT teams/{id}/members/add-member/."
+        },
+        {
+          "name": "learnster_remove_team_member",
+          "type": "write",
+          "title": "Remove team member",
+          "description": "WRITE: remove one learner from a team (member or manager). Learnster API: PUT teams/{id}/members/remove-member/."
+        },
+        {
+          "name": "learnster_add_student_to_tag",
+          "type": "write",
+          "title": "Add tag to learner",
+          "description": "WRITE: give one tag to one learner. If the tag is linked to sessions, the learner may be enrolled in them (not tested live). Learnster API: POST tags/{id}/users/bulk/ with update_list of one id."
+        },
+        {
+          "name": "learnster_remove_student_from_tag",
+          "type": "write",
+          "title": "Remove tag from learner",
+          "description": "WRITE: take one tag away from one learner. If the tag is linked to sessions, the learner's enrolment there may be removed (not tested live). Learnster API: POST tags/{id}/users/bulk/ with remove_list of one id."
+        },
+        {
+          "name": "learnster_mark_participant_passed",
+          "type": "write",
+          "title": "Mark participant passed or failed",
+          "description": "WRITE: set the result of one participant in one session to passed or failed. The learner gets no e-mail unless send_notifications is true. Learnster API: POST sessions/{id}/participants/completion/passed/."
+        },
+        {
+          "name": "learnster_bulk_update_tag_students",
+          "type": "write",
+          "title": "Bulk add and remove tag",
+          "description": "WRITE, BULK (Pro+): give one tag and/or take it away from up to 100 learners in total in one call. If the tag is linked to sessions, enrolments may change (not tested live). Learnster API: POST tags/{id}/users/bulk/. Pro+ tool: needs an active Pro+ or Team plan for this server."
+        },
+        {
+          "name": "learnster_bulk_mark_participants",
+          "type": "write",
+          "title": "Bulk mark participants",
+          "description": "WRITE, BULK (Pro+): set the result of up to 100 participants of one session in one call (passed_ids, failed_ids). Learnster API: POST sessions/{id}/participants/completion/passed/. Pro+ tool: needs an active Pro+ or Team plan for this server."
+        },
+        {
+          "name": "learnster_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "learnster_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Learnster tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "learnster_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for Learnster (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "learnster_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Learnster subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run learnster_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which learners have not passed the safety session yet?",
+        "Show the sessions Anna is enrolled in and how far she has got.",
+        "Add Max to the Sales team as a member.",
+        "Mark these 12 participants as passed in the onboarding session."
+      ]
+    },
+    {
+      "slug": "insurup",
+      "name": "InsurUp",
+      "category": "fintech",
+      "description": "Read customers, offers and policies; create customers, offers and external policies in InsurUp.",
+      "endpoint": "https://insurup.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Client ID"
+          },
+          {
+            "label": "Client Secret"
+          }
+        ],
+        "hint": "Create the service account in the InsurUp Agent Panel → **Users** → **Create service account**. The Client Secret is shown only once. Connecting takes a few seconds while we check the pair with InsurUp. Your credentials are used only to call the API on your behalf and to derive a private account id; they are never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "insurup_whoami",
+          "type": "read",
+          "title": "Show the connected service account",
+          "description": "Return the service account this server uses (GET /agent-users/me). Call it first to confirm the connection. The answer should show isServiceAccount true."
+        },
+        {
+          "name": "insurup_get_customer",
+          "type": "read",
+          "title": "Get a customer",
+          "description": "Get one customer by InsurUp id (GET /api/customers/{customerId})."
+        },
+        {
+          "name": "insurup_find_customer",
+          "type": "read",
+          "title": "Find a customer by identity number",
+          "description": "Find one customer by TCKN (11 digits) or VKN (10 digits) (GET /api/customers/{TCKN|VKN}). A 404 means the agency has no such customer. Customer data is personal: read only what the task needs."
+        },
+        {
+          "name": "insurup_list_customers",
+          "type": "read",
+          "title": "List customers",
+          "description": "List customers of the agency with cursor paging (GraphQL customersNew). Pass pageInfo.endCursor as `after` to get the next page. Use `filter` to narrow the list."
+        },
+        {
+          "name": "insurup_list_proposals",
+          "type": "read",
+          "title": "List proposals",
+          "description": "List offers (proposals) of the agency with cursor paging (GraphQL proposalsNew). Each row shows the lowest and highest premium and the product counts."
+        },
+        {
+          "name": "insurup_get_proposal",
+          "type": "read",
+          "title": "Get a proposal",
+          "description": "Get one proposal (offer) by id, with its state and products (GET /api/proposals/{proposalId})."
+        },
+        {
+          "name": "insurup_get_proposal_product_coverage",
+          "type": "read",
+          "title": "Get the coverage of a proposal product",
+          "description": "Get the coverage (teminat) of one product of a proposal (GET /api/proposals/{proposalId}/products/{proposalProductId}/coverage). Take proposalProductId from insurup_get_proposal."
+        },
+        {
+          "name": "insurup_get_proposal_product_premiums",
+          "type": "read",
+          "title": "Get the premium of one installment",
+          "description": "Get the premium of one installment of a proposal product (GET .../premiums/{installmentNumber}). installmentNumber 1 is the single payment."
+        },
+        {
+          "name": "insurup_list_policies",
+          "type": "read",
+          "title": "List policies",
+          "description": "List policies of the agency with cursor paging (GraphQL policiesNew): one row per policy, with premiums, dates, insurer and policy number."
+        },
+        {
+          "name": "insurup_get_policy",
+          "type": "read",
+          "title": "Get a policy",
+          "description": "Get one policy by id (GET /api/policies/{policyId})."
+        },
+        {
+          "name": "insurup_get_policy_document",
+          "type": "read",
+          "title": "Get the policy PDF",
+          "description": "Download the policy document (GET /api/policies/{policyId}/document). Returns the PDF as base64 when it is at most 550000 bytes; larger files return only their size."
+        },
+        {
+          "name": "insurup_mernis_lookup",
+          "type": "read",
+          "title": "Look up a person or company (MERNIS)",
+          "description": "Look up a person (TCKN, optional birthDate), a company (VKN) or a foreign person (identity number and birthDate) through the national register via InsurUp (POST /api/customers/external-lookup). Each call may be billed to the agency and reads national identity data. Use it only when the agency may check this person."
+        },
+        {
+          "name": "insurup_tramer_lookup",
+          "type": "read",
+          "title": "Look up a vehicle by plate (TRAMER)",
+          "description": "Look up a vehicle by plate in TRAMER through InsurUp (POST /api/customers/{customerId}/vehicles/external-lookup). The customer must already exist in InsurUp with the identity data the lookup needs (birth date for a person, VKN for a company). Each call may be billed to the agency and reads vehicle and prior policy data. Returns model, chassis and the old policy."
+        },
+        {
+          "name": "insurup_create_customer",
+          "type": "write",
+          "title": "Create a customer",
+          "description": "Create one customer: individual (identityNumber), company (taxNumber and title) or foreign. Fails when the identity or tax number already exists: search with insurup_find_customer first. With fillMissingFields true, InsurUp fills missing fields from MERNIS (a lookup that may be billed and reads identity data). Returns the new customer id."
+        },
+        {
+          "name": "insurup_add_customer_vehicle",
+          "type": "write",
+          "title": "Add a vehicle to a customer",
+          "description": "Add one vehicle to a customer (POST /api/customers/{customerId}/vehicles). Use the brand and model codes from the vehicle parameter lists of InsurUp. Run insurup_tramer_lookup first when the vehicle data is not known."
+        },
+        {
+          "name": "insurup_create_proposal",
+          "type": "write",
+          "title": "Create a proposal (offer)",
+          "description": "Create one proposal (offer, teklif) for a customer's vehicle or property (POST /api/proposals). It does not buy a policy: purchase is not in this server. The vendor may bill the agency per offer; check the agency price list. Read the result with insurup_get_proposal."
+        },
+        {
+          "name": "insurup_record_external_policy",
+          "type": "write",
+          "title": "Record an external policy",
+          "description": "Record a policy that another agency or insurer issued (POST /policies/external). When insuranceCompanyId is set, a repeat of policyNumber + insuranceCompanyId + renewalNumber returns 400. Without insuranceCompanyId no duplicate check runs: a retry after a lost reply can add a second record, so check insurup_list_policies first. grossPremium must be at least netPremium. The PDF is a separate call (insurup_upload_policy_document)."
+        },
+        {
+          "name": "insurup_upload_policy_document",
+          "type": "write",
+          "title": "Upload the PDF of an external policy",
+          "description": "Upload the policy PDF to one policy (POST /policies/{policyId}/manual-document, form field \"file\"). Only one PDF per policy: the first upload stays and a second upload does not replace it. Send the PDF as base64, at most 550000 bytes decoded."
+        },
+        {
+          "name": "insurup_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "insurup_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the InsurUp tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "insurup_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for InsurUp (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "insurup_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid InsurUp subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run insurup_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which proposals did the agency create this month, and what are their lowest premiums?",
+        "Find the customer with TCKN 12345678901 and show their policies.",
+        "Record this external Kasko policy for the customer and attach its PDF.",
+        "Show the coverage and the premium of the first installment for a proposal."
+      ]
+    },
+    {
+      "slug": "dispatch-science",
+      "name": "Dispatch Science",
+      "category": "logistics",
+      "description": "Search orders, read items and routes; create, update, hold or confirm orders in Dispatch Science.",
+      "endpoint": "https://dispatch-science.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Account name (acme in acme.dsapp.io)"
+          },
+          {
+            "label": "API username"
+          },
+          {
+            "label": "API password"
+          }
+        ],
+        "hint": "The account name is the first part of your Dispatch Science web address, e.g. **acme** for acme.dsapp.io. Create the API user in Dispatch Science and make sure **API access** is enabled for it. Your Dispatch Science plan may charge for API access. Credentials are used only to call the API on your behalf and to derive a private account id."
+      },
+      "tools": [
+        {
+          "name": "dispatchscience_list_service_levels",
+          "type": "read",
+          "title": "List service levels",
+          "description": "List the service levels, with their vehicle types, that this account can use to create an order or a quote. Call it before creating orders. Dispatch Science: GET /api/v1/account/service-levels."
+        },
+        {
+          "name": "dispatchscience_list_parcel_types",
+          "type": "read",
+          "title": "List parcel types",
+          "description": "List the parcel types this account can use for order items. Dispatch Science: GET /api/v1/account/parcel-types."
+        },
+        {
+          "name": "dispatchscience_list_hold_exception_codes",
+          "type": "read",
+          "title": "List hold exception codes",
+          "description": "List the reasons this account can use to put an order on hold. Use the ids with dispatchscience_hold_order. Dispatch Science: GET /api/v1/account/hold-exception-codes."
+        },
+        {
+          "name": "dispatchscience_list_workflows",
+          "type": "read",
+          "title": "List account workflows",
+          "description": "List the account workflows (pickup and delivery steps). Dispatch Science: GET /api/v1/account/workflows."
+        },
+        {
+          "name": "dispatchscience_list_order_userfields",
+          "type": "read",
+          "title": "List order user fields",
+          "description": "List the custom order user field definitions of this account. Dispatch Science: GET /api/v1/account/userfields."
+        },
+        {
+          "name": "dispatchscience_get_order",
+          "type": "read",
+          "title": "Get an order",
+          "description": "Get one order: accounts, pickup and drop-off addresses and windows, contacts, service level, pieces, weight, charges and references. For live status and driver use dispatchscience_get_order_status. Dispatch Science: GET /api/v1/orders/{orderId}."
+        },
+        {
+          "name": "dispatchscience_get_order_status",
+          "type": "read",
+          "title": "Get an order status",
+          "description": "Get the live status of one order: driver, ETAs, pickup and delivery times, collected amounts, identity check and hold state. Dispatch Science: GET /api/v1/orders/{orderId}/status."
+        },
+        {
+          "name": "dispatchscience_find_order",
+          "type": "read",
+          "title": "Find an order by id or reference",
+          "description": "Find one order by its order id or one of its reference numbers. Use dispatchscience_search_orders for filtered lists. Dispatch Science: GET /api/v1/orders/search/{query}."
+        },
+        {
+          "name": "dispatchscience_search_orders",
+          "type": "read",
+          "title": "Search orders",
+          "description": "Search orders by a query. Match the query as the start, a part, or the whole value of the search fields. Returns one page of orders with a total count. Dispatch Science: POST /api/v1/orders/search."
+        },
+        {
+          "name": "dispatchscience_get_orders_items",
+          "type": "read",
+          "title": "Get items of several orders",
+          "description": "Get the items of several orders in one call. Dispatch Science: GET /api/v1/orders/items?orderIds=."
+        },
+        {
+          "name": "dispatchscience_get_order_items",
+          "type": "read",
+          "title": "Get items of an order",
+          "description": "Get the items of one order with their barcodes, parcel types and dimensions. Dispatch Science: GET /api/v1/orders/{orderId}/items."
+        },
+        {
+          "name": "dispatchscience_get_tracked_items_log",
+          "type": "read",
+          "title": "Get the tracked items log",
+          "description": "Get the scan log of the items of one order, with the missing items when asked. Dispatch Science: GET /api/v1/orders/{orderId}/trackeditemslog."
+        },
+        {
+          "name": "dispatchscience_get_order_userfields",
+          "type": "read",
+          "title": "Get order user fields",
+          "description": "Get the custom user field values of one order. Dispatch Science: GET /api/v1/userfields/{orderId}."
+        },
+        {
+          "name": "dispatchscience_get_order_item_userfields",
+          "type": "read",
+          "title": "Get order item user fields",
+          "description": "Get the custom user field values of the items of one order. Dispatch Science: GET /api/v1/userfields/{orderId}/items."
+        },
+        {
+          "name": "dispatchscience_get_quote",
+          "type": "read",
+          "title": "Get a price quote",
+          "description": "Get a price quote for an order without creating it. The response can list validation errors that block a real order. Dispatch Science: POST /api/v1/orders/quote."
+        },
+        {
+          "name": "dispatchscience_search_order_templates",
+          "type": "read",
+          "title": "Search order templates",
+          "description": "Search the order templates of this account by name or by reference number (search_fields: ReferenceNumber1, ReferenceNumber2, ReferenceNumber3). Dispatch Science: POST /api/v1/order-templates/search."
+        },
+        {
+          "name": "dispatchscience_list_containers",
+          "type": "read",
+          "title": "List route containers",
+          "description": "List the route containers (a day's plan) that match a date range and statuses. Dispatch Science: GET /api/v1/routes/containers."
+        },
+        {
+          "name": "dispatchscience_list_routes",
+          "type": "read",
+          "title": "List routes in a container",
+          "description": "List the routes of one route container. Dispatch Science: GET /api/v1/routes/routes."
+        },
+        {
+          "name": "dispatchscience_get_route",
+          "type": "read",
+          "title": "Get a route",
+          "description": "Get one route: its name, counts, dispatch state, orders and stops. Set only_route_metadata to skip the orders and stops. Dispatch Science: GET /api/v1/routes/{routeId}."
+        },
+        {
+          "name": "dispatchscience_create_order",
+          "type": "write",
+          "title": "Create an order",
+          "description": "Create one delivery order with pickup and drop-off addresses, windows, contacts, items and user fields. The response can list validationErrors that still need attention. Dispatch Science: POST /api/v1/orders."
+        },
+        {
+          "name": "dispatchscience_create_order_from_template",
+          "type": "write",
+          "title": "Create an order from a template",
+          "description": "Create one order from an order template id. Check the response for validationErrors. Dispatch Science: POST /api/v1/orders/from-template?orderTemplateId=."
+        },
+        {
+          "name": "dispatchscience_update_order",
+          "type": "write",
+          "title": "Update an order",
+          "description": "Change one order with JSON Patch operations, e.g. replace /notes. Dispatch Science: PATCH /api/v1/orders/{orderId}."
+        },
+        {
+          "name": "dispatchscience_hold_order",
+          "type": "write",
+          "title": "Put an order on hold",
+          "description": "Put one order on hold with a hold reason and notes. Use the ids from dispatchscience_list_hold_exception_codes. Dispatch Science: POST /api/v1/orders/{orderId}/hold."
+        },
+        {
+          "name": "dispatchscience_confirm_draft_order",
+          "type": "write",
+          "title": "Confirm a draft order",
+          "description": "Confirm one draft order so it becomes a live order. Dispatch Science: POST /api/v1/orders/{orderId}/confirm."
+        },
+        {
+          "name": "dispatchscience_add_order_items",
+          "type": "write",
+          "title": "Add items to an order",
+          "description": "Add items to one order. A parcel type that forbids custom dimensions refuses dimensions. Dispatch Science: POST /api/v1/orders/{orderId}/items."
+        },
+        {
+          "name": "dispatchscience_update_order_items",
+          "type": "write",
+          "title": "Update items of an order",
+          "description": "Change items of one order by item id: barcode, parcel type, description, weight and dimensions. Dispatch Science: PUT /api/v1/orders/{orderId}/items."
+        },
+        {
+          "name": "dispatchscience_update_order_userfields",
+          "type": "write",
+          "title": "Set order user fields",
+          "description": "Set the custom user field values of one order. Dispatch Science: PUT /api/v1/userfields/{orderId}."
+        },
+        {
+          "name": "dispatchscience_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "dispatchscience_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Dispatch Science tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "dispatchscience_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for Dispatch Science (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "dispatchscience_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Dispatch Science subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run dispatchscience_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Find order 12345 and show its items and tracked item log.",
+        "Create a delivery from our warehouse to this address for Monday morning.",
+        "Put order 12345 on hold with the damaged-goods reason and a note.",
+        "What is the status and tracked item log for order 12345?"
+      ]
     }
   ]
 }
