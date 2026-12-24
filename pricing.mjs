@@ -20,6 +20,11 @@ export const CONNECTIONS = { Free: 2, Pro: 3, "Pro+": 5, Team: 15 };
 export const connectionsOf = (p) => CONNECTIONS[p?.plan] ?? null;
 // Extra connections for Team (2026-12-19; = usefulapi-meter src/plans.ts EXTRA, Stripe usefulapi_team_extra_*): billed on the Team subscription.
 export const EXTRA = { monthly: 5, yearly: 50, calls: 5000, max: 35 };
+// Vendor accounts (sites, companies) one connection can use, on the servers in ACCOUNT_SERVERS (user 2026-12-24; = usefulapi-meter
+// src/plans.ts TIERS.accounts and EXTRA_ACCOUNT, Stripe usefulapi_account_extra_*): billed on the Pro+ or Team subscription.
+export const ACCOUNTS = { Free: 1, Pro: 1, "Pro+": 3, Team: 10 };
+export const EXTRA_ACCOUNT = { monthly: 10, yearly: 100 };
+export const ACCOUNT_SERVERS = ["bukku", "mindbody"];
 export const extraText = () => `extra connections $${EXTRA.monthly}/month ($${EXTRA.yearly}/year) each, +${EXTRA.calls.toLocaleString("en-US")} calls each`;
 export const connectionsText = (p) => (connectionsOf(p) ? `up to ${connectionsOf(p)} connections${p.plan === "Team" ? `; ${extraText()}` : ""}` : "");
 
