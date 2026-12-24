@@ -24,7 +24,18 @@ export const EXTRA = { monthly: 5, yearly: 50, calls: 5000, max: 35 };
 // src/plans.ts TIERS.accounts and EXTRA_ACCOUNT, Stripe usefulapi_account_extra_*): billed on the Pro+ or Team subscription.
 export const ACCOUNTS = { Free: 1, Pro: 1, "Pro+": 3, Team: 10 };
 export const EXTRA_ACCOUNT = { monthly: 10, yearly: 100 };
-export const ACCOUNT_SERVERS = ["bukku", "mindbody"];
+// = the fleet products with `login.accounts` in product.ts.
+export const ACCOUNT_SERVERS = [
+  "acuity-scheduling", "agencybloc", "bloomerang", "boxhero", "buildium", "bukku", "cin7-core", "copper", "deputy",
+  "edesk", "enchant", "encircle", "exaktime", "finale-inventory", "follow-up-boss", "freshdesk", "freshsales",
+  "hdphotohub", "hostaway", "housecall-pro", "inventory-planner", "jackrabbit-class", "jobnimbus", "keycrm",
+  "less-annoying-crm", "lexware-office", "linnworks", "loox", "loyverse", "mailchimp", "manychat", "mindbody",
+  "neon-crm", "nocrm-io", "oxygen-pelatologio", "php-point-of-sale", "propstack", "rackbeat", "recruitee",
+  "rotacloud", "salesdrive", "service-fusion", "servicebridge", "servicemonster", "sevdesk", "shiftbase",
+  "shopmonkey", "shoprenter", "simpletexting", "smartbill", "smartmoving", "smoobu", "stel-order", "street-co-uk",
+  "tamigo", "teamup-calendar", "telegram", "text-request", "transdirect", "unleashed-software", "wefact",
+  "woocommerce",
+];
 export const extraText = () => `extra connections $${EXTRA.monthly}/month ($${EXTRA.yearly}/year) each, +${EXTRA.calls.toLocaleString("en-US")} calls each`;
 export const connectionsText = (p) => (connectionsOf(p) ? `up to ${connectionsOf(p)} connections${p.plan === "Team" ? `; ${extraText()}` : ""}` : "");
 
