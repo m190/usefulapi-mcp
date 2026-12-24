@@ -80,19 +80,16 @@ remain between sessions; you can request their deletion at privacy@usefulapi.io.
 **Action settings.** Some servers have settings for risky actions, such as a bulk update: daily limits, a stop
 switch and a page where a person confirms an action. For each vendor account that uses them, we store:
 
-- the settings: the mode and limits of each action, the stop switch and the vendor ids that you chose (for
-  example channels, a tag and templates);
+- the settings: the limits of each action and the stop switch;
 - a short record of each settings change, stop, confirmation and plan change, without message text;
 - daily counters per action, and daily counters per recipient that contain only a one-way hash of the recipient;
-- duplicate keys made of the vendor record id and message id (for example a ticket id and the customer message
-  that the reply answers), so that the same message does not get two replies;
-- the action log: the time, the action, the vendor record id, the mode and the result of each action, without
-  message text;
-- for **Confirm each**, the confirmation request: the full action that the Confirm page shows (for example the
-  ticket, the customer's contact id, the subject and the full reply text), so that a person can check it before
-  it is sent;
-- settings links and confirmation links: a one-way hash of the link secret and, for a settings link, the list of
-  choices that the page shows (for example channel, tag and template names).
+- duplicate keys made of a vendor record id or a hash of the request (for example a campaign id), so that the same
+  action does not run twice;
+- the action log: the time, the action, the vendor record ids and the result of each action, without message text;
+- the confirmation request: the full action that the Confirm page shows (for example the tickets,
+  their new values and any message text, or a campaign and its audience), so that a person can check it before it
+  runs;
+- settings links and confirmation links: a one-way hash of the link secret.
 
 We use this data only to apply your settings, to show you the log and to prove what was allowed. It is keyed by
 an identifier of the vendor account, so every connection of the same vendor account shares it.
