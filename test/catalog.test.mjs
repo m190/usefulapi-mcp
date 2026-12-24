@@ -331,12 +331,14 @@ test("/pricing/ shows the shared plans from the manifest and is linked from ever
     assert.ok(html.includes(p.limit.replace(/\s*\/\s*month$/i, " a month").replace(/^(\S+) /, "<strong>$1</strong> ")), p.limit);
     if (!/free/i.test(p.plan)) assert.ok(html.includes(`${p.monthly}<span class="per">/mo</span></p><p class="yearly">billed monthly</p>`) && html.includes(`<p class="yearly">${p.yearly} billed yearly</p>`), p.plan);
   }
-  // Team (tier max; Max 2026-12-04..12-19): not in the servers' manifest rows; /pricing/ shows it with its prices.json amounts and the
-  // Autonomous access part, and every product page with a Pro+ row adds a Team row (Team is sold on every server).
+  // Team (tier max; Max 2026-12-04..12-19): not in the servers' manifest rows; /pricing/ shows it with its prices.json amounts,
+  // and every product page with a Pro+ row adds a Team row (Team is sold on every server).
   const max = maxPlan();
   assert.equal(max?.plan, "Team");
-  assert.ok(max && html.includes("<h2>Team</h2>") && html.includes(`${max.monthly}<span class="per">/mo</span></p><p class="yearly">billed monthly</p>`) && html.includes('id="autonomous-access"'));
-  assert.ok(read("terms/index.html").includes('id="action-settings-autonomous-access"'));
+  assert.ok(max && html.includes("<h2>Team</h2>") && html.includes(`${max.monthly}<span class="per">/mo</span></p><p class="yearly">billed monthly</p>`));
+  assert.ok(read("terms/index.html").includes('id="action-settings"'));
+  // Autonomous access is gone (user 2026-12-24): no page may describe it again.
+  for (const p of ["pricing", "terms", "privacy"]) assert.ok(!/autonomous access|unattended/i.test(read(`${p}/index.html`)), p);
   for (const tag of ["Recommended", "For automations", "For teams"]) assert.ok(html.includes(`<span class="tag">${tag}</span>`), tag);
   // Yearly saving (2026-12-04): computed from prices.json, shown on the switch, the cards and each product's price table.
   const c = (v) => Math.round(Number(String(v).replace(/[$,]/g, "")) * 100);

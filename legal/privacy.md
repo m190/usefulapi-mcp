@@ -3,7 +3,7 @@
 
 # Privacy Policy
 
-**Effective date:** 16 July 2026 · **Last updated:** 19 December 2026
+**Effective date:** 16 July 2026 · **Last updated:** 24 December 2026
 **Operator:** Alexandr Maximov, IČO 88788814, Jeseniova 1196, 130 00 Prague, Czech Republic
 ("UsefulAPI", "we", "us"). Contact: **privacy@usefulapi.io**.
 
@@ -77,17 +77,15 @@ endpoint names and next-allowed-request timestamps to limit repeated polling acr
 These records contain no API credentials, message contents or phone numbers. Cooldown records may
 remain between sessions; you can request their deletion at privacy@usefulapi.io.
 
-**Action settings (Autonomous access).** Some servers (at first eDesk) offer Autonomous access: risky actions,
-such as a reply to a customer, run only as the action settings of that vendor account allow. For each vendor
-account that uses them, we store:
+**Action settings.** Some servers have settings for risky actions, such as a bulk update: daily limits, a stop
+switch and a page where a person confirms an action. For each vendor account that uses them, we store:
 
-- the settings: the mode and limits of each action, the end of an Unattended permission, the stop switch, the
-  vendor ids that you chose (for example channels, a tag and templates) and the account identifier of the
-  person whose plan allowed an Unattended permission;
+- the settings: the mode and limits of each action, the stop switch and the vendor ids that you chose (for
+  example channels, a tag and templates);
 - a short record of each settings change, stop, confirmation and plan change, without message text;
 - daily counters per action, and daily counters per recipient that contain only a one-way hash of the recipient;
 - duplicate keys made of the vendor record id and message id (for example a ticket id and the customer message
-  that the reply answers), so that the same message does not get two automatic replies;
+  that the reply answers), so that the same message does not get two replies;
 - the action log: the time, the action, the vendor record id, the mode and the result of each action, without
   message text;
 - for **Confirm each**, the confirmation request: the full action that the Confirm page shows (for example the
@@ -159,7 +157,7 @@ how it keeps or uses that data.
 - Billing/accounting records: retained as required by Czech accounting and tax law (**up to 10
   years** for tax/VAT documentation).
 - Operational logs: retained about **30 days**, then rotated.
-- Action settings (Autonomous access): the settings are kept while the vendor account uses them; ask us to delete
+- Action settings: the settings are kept while the vendor account uses them; ask us to delete
   them at privacy@usefulapi.io. Confirmation requests (with the full action text) end after **15 minutes** and
   are deleted within about one more hour; settings links end after **30 minutes** and are deleted the same way.
   The action log is kept **24 hours** on Pro+ and **7 days** on Team (no log below Pro+). Records of settings

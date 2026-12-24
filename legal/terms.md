@@ -3,7 +3,7 @@
 
 # Terms of Service
 
-**Effective date:** 16 July 2026 · **Last updated:** 19 December 2026
+**Effective date:** 16 July 2026 · **Last updated:** 24 December 2026
 **Operator:** Alexandr Maximov, IČO 88788814, Jeseniova 1196, 130 00 Prague, Czech Republic
 ("UsefulAPI", "we", "us").
 
@@ -80,30 +80,19 @@ ensuring that they meet the conditions the ipapi.is terms set for contractors an
 and for their use of that data. No API account, licence, redistribution right or vendor endorsement
 is transferred or claimed.
 
-### Action settings (Autonomous access)
+### Action settings
 
-Some servers (at first eDesk) let you connect with **Autonomous access** until 19 December 2026. Since then a new
-connection cannot choose it, and the **Unattended** mode (actions without a person) is no longer offered. On an
-Autonomous access connection made before, risky actions, such as a reply to a customer, run only as the action
-settings of that vendor account allow, and they need an active Pro+ or Team plan. On a Full access connection, the
-same reply is a normal tool on every plan:
+Some servers have action settings for their risky actions: daily limits and a stop switch. A person sets and raises
+the settings on a UsefulAPI page that a one-time link opens. The settings apply to the vendor account (on some
+servers, to the vendor user or API key). Any connection of that account can lower a setting or turn on the stop
+switch, which blocks new calls of every action that the settings cover. A write that already runs can still finish.
+The action settings never offer actions that move money, unlock doors or change account access.
 
-- **Off** (the default): the action does not run.
-- **Confirm each** (Pro+ or Team): a person checks each action on a UsefulAPI page and clicks Confirm before it
-  runs. The page shows the full action. An Unattended permission set before 19 December 2026 works as Confirm each.
-
-A person sets and raises the settings on a UsefulAPI page that a one-time link opens. The settings apply to the
-vendor account (on some servers, to the vendor user or API key). Any Full access or Autonomous access connection of
-that account can lower a setting or turn on the stop switch, which blocks new calls of every action that the settings
-cover, also on Full access connections. A write that already runs can still finish. The action settings never offer actions that move money, unlock doors or change account
-access. Below Pro+, the actions do not run.
-
-**Pro+ actions.** A tool that changes many records in one call, or that sends a message to many people at once or
-in a way that cannot be taken back, can be a Pro+ action. Its description says so. A Pro+ action needs an active
-Pro+ or Team plan on every connection: on a Full access connection a person confirms each call on a UsefulAPI page;
-on an Autonomous access connection the action settings above apply. Each record that one call changes counts
-against the daily limit. On Free and Pro the tool is listed, but a call does not run it. An existing tool keeps its plan when paying
-customers used it in the 90 days before the change.
+**Pro+ actions.** A tool that changes many records in one call, or that sends a message to many people at once or in
+a way that cannot be taken back, can be a Pro+ action. Its description says so. A Pro+ action needs an active Pro+
+or Team plan, and a person confirms each call on a UsefulAPI page that shows the full action. Each record that one
+call changes counts against the daily limit. On Free and Pro the tool is listed, but a call does not run it. An
+existing tool keeps its plan when paying customers used it in the 90 days before the change.
 
 **Pro+ tools.** Some servers have tools that UsefulAPI computes over many records, such as reports, or tools that
 copy data between accounts or shops. Their description says so. A read-only one (for example a report) gives the
