@@ -40,6 +40,7 @@ On first connect you provide your **Smstools API client ID** and **API client se
 | `smstools_list_sent_messages` | read | List sent messages |
 | `smstools_list_inbox_messages` | read | List inbox messages |
 | `smstools_send_sms` | **write** | Send an SMS |
+| `smstools_send_voice_message` | **write** | Send a voice message |
 | `smstools_usage_status` | meta | Usage status (free-tier meter) |
 | `smstools_request_feature` | meta | Request a missing feature |
 | `smstools_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
