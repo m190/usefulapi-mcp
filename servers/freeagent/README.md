@@ -63,6 +63,7 @@ revoke access any time in FreeAgent (Settings → Approved apps).
 | `freeagent_list_estimates` | read | List estimates |
 | `freeagent_create_draft_estimate` | **write** | Create a draft estimate |
 | `freeagent_create_draft_invoice` | **write** | Create a draft invoice |
+| `freeagent_set_draft_invoice_payment_methods` | **write** | Set a draft invoice's online payment methods |
 | `freeagent_create_timeslip` | **write** | Log a timeslip |
 | `freeagent_start_timer` | **write** | Start a timeslip timer |
 | `freeagent_stop_timer` | **write** | Stop a timeslip timer |
