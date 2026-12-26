@@ -25,7 +25,7 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 
 <!-- connect:end (generated above, edit below) -->
 
-Connect with your WuBook ZaK property API key from Settings → Configurations → ZaK API. The Essentials Module and API activation by WuBook staff are required. This integration covers ZaK, not the Wired channel manager API. Inventory changes affect bookable availability and reservations; review writes before running them. Regenerating the API key creates a new usefulapi billing identity.
+Connect with your WuBook ZaK property API key from Settings → Configurations → ZaK API. The Essentials Module is required, WuBook staff must activate the API for the account, and the switch at the top right of that page must be on. This integration covers ZaK, not the Wired channel manager API. Inventory changes affect bookable availability and reservations; review writes before running them. Regenerating the API key creates a new usefulapi billing identity.
 
 ## Tools
 

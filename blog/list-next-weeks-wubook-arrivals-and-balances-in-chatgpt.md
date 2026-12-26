@@ -47,6 +47,6 @@ A guest record can have the name, address, contact details, birth data and billi
 
 ## What do I need?
 
-A WuBook ZaK property with the Essentials Module, and a ZaK API key. In ZaK, open **Settings → Configurations → ZaK API** and generate the key, which starts with wb_. If you do not see this page, check that the module is active, then ask WuBook for help. Leave the list of allowed IP addresses empty, because it can block this server. When you connect, you paste the key on the UsefulAPI page. One key gives access to one property. The key for the older Wired interface of WuBook does not work here.
+A WuBook ZaK property with the Essentials Module, and a ZaK API key. If the API is not active for your account yet, first ask the WuBook staff to activate it. Then open **Settings → Configurations → ZaK API** in ZaK, generate the key, which starts with wb_, and turn on the API with the switch at the top right. Leave the list of allowed IP addresses empty, because it can block this server. When you connect, you paste the key on the UsefulAPI page. One key gives access to one property. The key for the older Wired interface of WuBook does not work here.
 
 See the [WuBook setup steps](/wubook/) for ChatGPT, Claude, Cursor and other MCP clients.

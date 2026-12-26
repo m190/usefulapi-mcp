@@ -5,7 +5,7 @@ date: 2027-01-16
 products: wubook
 lang: es
 translation: list-next-weeks-wubook-arrivals-and-balances-in-chatgpt
-source: 3bacd578f1896d0b199d0f3d6e72543622a8983d82d715d82c9e89782e7fbcc9
+source: c3c43ad3da74eb82e1a04735c6de754d2347c66605057bff95fb3c106efa62c4
 ---
 Puedes preguntar a ChatGPT, Claude o Cursor qué huéspedes llegan en los próximos días y qué reservas todavía tienen un saldo pendiente. La IA lee las reservas de WuBook ZaK, el sistema de gestión hotelera de WuBook, y compara el precio con el pago registrado. Agrega `https://wubook.usefulapi.io/mcp` como conector y pregunta con tus propias palabras.
 
@@ -50,6 +50,6 @@ La ficha de un huésped puede tener nombre, dirección, datos de contacto, datos
 
 ## ¿Qué necesito?
 
-Un alojamiento en WuBook ZaK con el módulo Essentials y una clave de la API de ZaK. En ZaK, abre **Settings → Configurations → ZaK API** y genera la clave, que empieza por wb_. Si no ves esta página, comprueba que el módulo está activo y después pide ayuda a WuBook. Deja vacía la lista de direcciones IP permitidas, porque puede bloquear este servidor. Al conectarte, pega la clave en la página de UsefulAPI. Cada clave da acceso a un solo alojamiento. La clave de Wired, la interfaz anterior de WuBook, no funciona aquí.
+Un alojamiento en WuBook ZaK con el módulo Essentials y una clave de la API de ZaK. Si la API todavía no está activa en tu cuenta, pide primero al equipo de WuBook que la active. Después abre **Configuración Avanzada → Complementos → Zak API** en ZaK, genera la clave, que empieza por wb_, y activa la API con el interruptor de la esquina superior derecha. Deja vacía la lista de direcciones IP permitidas, porque puede bloquear este servidor. Al conectarte, pega la clave en la página de UsefulAPI. Cada clave da acceso a un solo alojamiento. La clave de Wired, la interfaz anterior de WuBook, no funciona aquí.
 
 Consulta los [pasos de configuración de WuBook](/wubook/) para ChatGPT, Claude, Cursor y otros clientes MCP.
