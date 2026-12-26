@@ -63,6 +63,10 @@ On first connect you provide an **agreement grant token** (e-conomic → All set
 | `economic_list_units` | read | List units |
 | `economic_list_layouts` | read | List layouts |
 | `economic_list_accounting_years` | read | List accounting years |
+| `economic_list_accounting_periods` | read | List accounting periods |
+| `economic_list_account_totals` | read | List account totals |
+| `economic_list_journal_entries` | read | List draft journal entries |
+| `economic_trial_balance` | read | Trial balance |
 | `economic_usage_status` | meta | Usage status (free-tier meter) |
 | `economic_request_feature` | meta | Request a missing feature |
 | `economic_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
