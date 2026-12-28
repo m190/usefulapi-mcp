@@ -1362,7 +1362,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Planning Center](servers/planning-center/) | scheduling | 29 | API token | [servers/planning-center/](servers/planning-center/) |
 | [ShipStation](servers/shipstation/) | shipping | 31 | API token | [servers/shipstation/](servers/shipstation/) |
 | [Amplitude](servers/amplitude/) | analytics | 16 | API token | [servers/amplitude/](servers/amplitude/) |
-| [ElevenLabs](servers/elevenlabs/) | speech-to-text | 14 | API token | [servers/elevenlabs/](servers/elevenlabs/) |
+| [ElevenLabs](servers/elevenlabs/) | speech-to-text | 17 | API token | [servers/elevenlabs/](servers/elevenlabs/) |
 | [Cloudways](servers/cloudways/) | paas | 26 | API token | [servers/cloudways/](servers/cloudways/) |
 | [Ploomes](servers/ploomes/) | crm | 32 | API token | [servers/ploomes/](servers/ploomes/) |
 | [Resend](servers/resend/) | email | 22 | API token | [servers/resend/](servers/resend/) |

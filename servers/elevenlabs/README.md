@@ -42,6 +42,9 @@ On first connect you provide your **ElevenLabs API key** (xi-api-key, from Profi
 | `elevenlabs_search_shared_voices` | read | Search the shared voice library |
 | `elevenlabs_list_speech_history` | read | List speech history |
 | `elevenlabs_get_speech_history_item` | read | Get a speech history item |
+| `elevenlabs_text_to_speech` | **write** | Generate speech from text |
+| `elevenlabs_get_speech_generation` | read | Get a speech generation |
+| `elevenlabs_list_speech_generations` | read | List speech generations |
 | `elevenlabs_delete_speech_history_item` | **write** | Delete a speech history item |
 | `elevenlabs_usage_status` | meta | Usage status (free-tier meter) |
 | `elevenlabs_request_feature` | meta | Request a missing feature |
