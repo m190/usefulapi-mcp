@@ -91446,7 +91446,7 @@
           "scope": "per company"
         }
       ],
-      "version": "1.17.0",
+      "version": "1.18.0",
       "login": {
         "kind": "upstream",
         "fields": [],
@@ -91572,6 +91572,48 @@
           "type": "write",
           "title": "Create purchase order",
           "description": "WRITE: creates a new purchase order to an EXISTING vendor with line items for existing items. The order date is required (today's date at T00:00:00 unless the user names another). The PO number is assigned automatically unless you pass one. Confirm the vendor, items, quantities and costs with the user before calling. POST /api/v2/purchaseorder."
+        },
+        {
+          "name": "sosinventory_update_item",
+          "type": "write",
+          "title": "Update item",
+          "description": "WRITE: changes the given fields of one existing item and keeps all others (the server reads the item, changes it, saves it and reads it back). Returns the old and new value of each field. The purchase cost here is the default cost on the item record: it does not revalue stock on hand (use sosinventory_create_adjustment with value_change for that). SOS's API cannot archive or reactivate an item; to hide one from new documents, set show_on_sales_forms and show_on_purchasing_forms to false. Send all changes of one item in one call, never in parallel calls: SOS cannot detect them, and the last one would undo the others. Confirm the changes with the user before calling. PUT /api/v2/item/{id}."
+        },
+        {
+          "name": "sosinventory_create_adjustment",
+          "type": "write",
+          "title": "Create inventory adjustment",
+          "description": "WRITE: corrects stock at one location: quantity up or down, cost value up or down, or both. SOS takes the CHANGE, not the counted total: for a count, read the item's on-hand quantity at that location (sosinventory_get_item with location) and pass counted minus on hand. A quantity change without value_change leaves the total cost value as it is, so the average unit cost changes; pass value_change (quantity_change x unit cost) to keep the unit cost. Confirm items, quantities and values with the user before calling. POST /api/v2/adjustment."
+        },
+        {
+          "name": "sosinventory_create_transfer",
+          "type": "write",
+          "title": "Create stock transfer",
+          "description": "WRITE: moves stock from one location to another, or between bins of one location (then every line needs from_bin and to_bin). SOS does not check the stock: it also saves a transfer of more units than the location has, so check on-hand quantities first (sosinventory_get_item with location). Confirm items, quantities and both locations with the user before calling. POST /api/v2/transfer."
+        },
+        {
+          "name": "sosinventory_create_build",
+          "type": "write",
+          "title": "Create build",
+          "description": "WRITE: builds finished units of an assembly: SOS removes the components from stock and adds the finished item. Without inputs, the server takes the components from the item's bill of materials, times the quantity. Pass inputs to use other components or quantities, or lots. Check component stock first and confirm the build with the user before calling. POST /api/v2/build."
+        },
+        {
+          "name": "sosinventory_create_shipment",
+          "type": "write",
+          "title": "Ship an order",
+          "description": "WRITE: ships an existing sales order or sales receipt: SOS removes the units from stock and marks the lines as shipped. Without lines, it ships everything that is still open on the order and leaves out items that SOS does not ship (services, fees). It refuses more units than are still open, so a repeated call does not ship twice. SOS does not check the stock on hand. Lot or serial tracked items need lot or serials on the line. Confirm with the user before calling. POST /api/v2/shipment."
+        },
+        {
+          "name": "sosinventory_update_transaction",
+          "type": "write",
+          "title": "Update transaction",
+          "description": "WRITE: edits one existing sales order, sales receipt, purchase order, shipment, build, adjustment or transfer and keeps everything else (the server reads it, changes it, saves it and reads it back). Changes header fields, line quantities, unit prices and line descriptions, or removes lines. Quantities change stock at once on shipments, adjustments and transfers. SOS recalculates totals. A quantity cannot go below what is already shipped or received. Build lines cannot be edited here: delete the build and create a new one. Get line ids from sosinventory_get_transaction, and confirm the changes with the user before calling. PUT /api/v2/{type}/{id}."
+        },
+        {
+          "name": "sosinventory_delete_transaction",
+          "type": "write",
+          "title": "Delete transaction",
+          "description": "WRITE, DESTRUCTIVE: permanently deletes one sales order, sales receipt, purchase order, shipment, build, adjustment or transfer. SOS reverses its effect on stock and has no undo. SOS's API cannot void a transaction, so this is not a void: for a record that must stay in the books, void it in SOS itself. Without confirm it only returns a preview. Show the preview to the user, then call again with confirm true and the number and version of the preview. It refuses a transaction that has invoices, shipments, receipts, payments or pick tickets. DELETE /api/v2/{type}/{id}."
         },
         {
           "name": "sosinventory_usage_status",

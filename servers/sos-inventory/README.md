@@ -51,6 +51,13 @@ Sign in with your SOS Inventory company account and approve access. The connecti
 | `sosinventory_create_item` | **write** | Create item |
 | `sosinventory_create_sales_order` | **write** | Create sales order |
 | `sosinventory_create_purchase_order` | **write** | Create purchase order |
+| `sosinventory_update_item` | **write** | Update item |
+| `sosinventory_create_adjustment` | **write** | Create inventory adjustment |
+| `sosinventory_create_transfer` | **write** | Create stock transfer |
+| `sosinventory_create_build` | **write** | Create build |
+| `sosinventory_create_shipment` | **write** | Ship an order |
+| `sosinventory_update_transaction` | **write** | Update transaction |
+| `sosinventory_delete_transaction` | **write** | Delete transaction |
 | `sosinventory_usage_status` | meta | Usage status (free-tier meter) |
 | `sosinventory_request_feature` | meta | Request a missing feature |
 | `sosinventory_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
