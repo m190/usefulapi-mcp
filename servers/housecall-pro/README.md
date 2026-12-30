@@ -41,6 +41,7 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `housecall_list_jobs` | read | List jobs |
 | `housecall_get_job` | read | Get one job |
 | `housecall_list_job_line_items` | read | List a job's line items |
+| `housecall_list_job_input_materials` | read | List a job's input materials |
 | `housecall_list_job_invoices` | read | List a job's invoices |
 | `housecall_list_invoices` | read | List invoices |
 | `housecall_list_estimates` | read | List estimates |
@@ -69,6 +70,8 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `housecall_dispatch_job` | **write** | Dispatch a job to employees |
 | `housecall_add_job_note` | **write** | Add a note to a job |
 | `housecall_add_job_line_item` | **write** | Add a line item to a job |
+| `housecall_add_job_input_material` | **write** | Add an input material to a job |
+| `housecall_update_job_input_material` | **write** | Change an input material of a job |
 | `housecall_add_job_appointment` | **write** | Add an appointment to a job |
 | `housecall_create_estimate` | **write** | Create an estimate |
 | `housecall_create_lead` | **write** | Create a lead |
