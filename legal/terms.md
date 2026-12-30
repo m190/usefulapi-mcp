@@ -3,7 +3,7 @@
 
 # Terms of Service
 
-**Effective date:** 16 July 2026 · **Last updated:** 24 December 2026
+**Effective date:** 16 July 2026 · **Last updated:** 30 December 2026
 **Operator:** Alexandr Maximov, IČO 88788814, Jeseniova 1196, 130 00 Prague, Czech Republic
 ("UsefulAPI", "we", "us").
 
@@ -141,7 +141,9 @@ personal data, our [Data Processing Agreement](/dpa/) applies and forms part of 
   notice when an account has more. A subscription that starts on or after 19 December 2026, 12:00 UTC,
   has the limit from **1 January 2027**; a subscription that started before has it from **1 February
   2027**. With the limit, a
-  new sign-in over it is refused; on Free there is a notice only. Connections that exist keep working.
+  new sign-in over it is refused; on Free there is a notice only. From **1 February 2027**, a paid plan
+  also stops the connections over its limit, for every subscription. The most recently used connections
+  stay active, up to the limit of the plan. A stopped connection works again when the plan has a free place.
   The person who pays can remove connections on a page that the notice links to; we first send a code
   to the billing email of the subscription.
 - **Person accounts:** on servers where the vendor names the signed-in user (Kommo, Chatwoot, Re:amaze,
