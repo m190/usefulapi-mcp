@@ -127,10 +127,10 @@ personal data, our [Data Processing Agreement](/dpa/) applies and forms part of 
   subscribe. You get Team when you ask the `<product>_upgrade` tool for plan "team". A Pro or Pro+
   subscription changes to Team in the same way as Pro to Pro+, on a Stripe page that shows the exact charge
   before you confirm.
-- **Extra connections (Team only):** the account that pays for Team can add up to 35 extra connections on a
-  server. Each one adds 1 connection and **5,000 tool calls per calendar month (UTC)**, for **USD 5 per month**
-  or **USD 50 per year** (the billing interval of the Team subscription), plus VAT where it applies. They are
-  part of the Team subscription: the same invoice, billing date, renewal and cancellation. You change the
+- **Extra connections (Pro+ and Team):** the account that pays for Pro+ or Team can add up to 35 extra
+  connections on a server. Each one adds 1 connection and **5,000 tool calls per calendar month (UTC)**, for **USD 5 per month**
+  or **USD 50 per year** (the billing interval of the subscription), plus VAT where it applies. They are
+  part of the plan's subscription: the same invoice, billing date, renewal and cancellation. You change the
   number on a UsefulAPI page that the `<product>_upgrade` tool (plan "connections") returns; the page shows
   the exact charge before you confirm. An addition charges the rest of the current period at once; a removal
   gives a prorated credit on the next invoice. If the payment fails, nothing changes.
