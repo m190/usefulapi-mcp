@@ -719,7 +719,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Hotjar](servers/hotjar/) | analytics | 7 | API token | [servers/hotjar/](servers/hotjar/) |
 | [Beamer](servers/beamer/) | communications | 20 | API token | [servers/beamer/](servers/beamer/) |
 | [Gavel](servers/gavel/) | documents | 8 | API token | [servers/gavel/](servers/gavel/) |
-| [Motion](servers/motion/) | project-management | 13 | API token | [servers/motion/](servers/motion/) |
+| [Motion](servers/motion/) | project-management | 14 | API token | [servers/motion/](servers/motion/) |
 | [Chatwoot](servers/chatwoot/) | support | 26 | API token | [servers/chatwoot/](servers/chatwoot/) |
 | [AcademyOcean](servers/academyocean/) | education | 21 | API token | [servers/academyocean/](servers/academyocean/) |
 | [Searchanise](servers/searchanise/) | ecommerce | 10 | API token | [servers/searchanise/](servers/searchanise/) |
