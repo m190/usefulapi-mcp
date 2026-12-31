@@ -1432,7 +1432,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Baremetrics](servers/baremetrics/) | analytics | 24 | API token | [servers/baremetrics/](servers/baremetrics/) |
 | [Workable](servers/workable/) | hr | 18 | API token | [servers/workable/](servers/workable/) |
 | [Bugsnag](servers/bugsnag/) | monitoring | 20 | API token | [servers/bugsnag/](servers/bugsnag/) |
-| [Toggl Track](servers/toggl-track/) | time-tracking | 18 | API token | [servers/toggl-track/](servers/toggl-track/) |
+| [Toggl Track](servers/toggl-track/) | time-tracking | 28 | API token | [servers/toggl-track/](servers/toggl-track/) |
 | [Loop Returns](servers/loop-returns/) | ecommerce | 16 | API token | [servers/loop-returns/](servers/loop-returns/) |
 | [Qwilr](servers/qwilr/) | documents | 12 | API token | [servers/qwilr/](servers/qwilr/) |
 | [Detrack](servers/detrack/) | logistics | 14 | API token | [servers/detrack/](servers/detrack/) |

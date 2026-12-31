@@ -36,17 +36,27 @@ On first connect you provide a **Toggl Track API token** (Profile settings in To
 | `toggl_get_me` | read | Get the current user |
 | `toggl_list_workspaces` | read | List workspaces |
 | `toggl_get_workspace_statistics` | read | Get workspace statistics |
+| `toggl_list_workspace_users` | read | List workspace users |
+| `toggl_list_groups` | read | List groups |
 | `toggl_list_time_entries` | read | List time entries |
+| `toggl_search_time_entries` | read | Search time entries (detailed report) |
+| `toggl_summary_report` | read | Get a summary report |
 | `toggl_get_current_time_entry` | read | Get the running time entry |
 | `toggl_list_projects` | read | List projects |
 | `toggl_get_project` | read | Get a project |
+| `toggl_list_tasks` | read | List tasks of a project |
 | `toggl_list_tags` | read | List tags |
 | `toggl_list_clients` | read | List clients |
 | `toggl_start_time_entry` | **write** | Start a time entry |
 | `toggl_stop_time_entry` | **write** | Stop a time entry |
 | `toggl_create_time_entry` | **write** | Add a time entry |
 | `toggl_create_project` | **write** | Create a project |
+| `toggl_update_project` | **write** | Update a project |
+| `toggl_create_task` | **write** | Create a task |
+| `toggl_update_task` | **write** | Update a task |
 | `toggl_create_tag` | **write** | Create a tag |
+| `toggl_create_client` | **write** | Create a client |
+| `toggl_update_client` | **write** | Update a client |
 | `toggl_usage_status` | meta | Usage status (free-tier meter) |
 | `toggl_request_feature` | meta | Request a missing feature |
 | `toggl_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
