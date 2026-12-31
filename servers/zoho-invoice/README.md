@@ -43,6 +43,31 @@ On first connect you sign in to Zoho Invoice and approve access. The server vali
 | `zohoinvoice_mark_invoice_sent` | **write** | Mark an invoice as sent |
 | `zohoinvoice_void_invoice` | **write** | Void an invoice |
 | `zohoinvoice_email_invoice` | **write** | Email an invoice to the customer |
+| `zohoinvoice_update_invoice` | **write** | Update a draft invoice |
+| `zohoinvoice_list_estimates` | read | List estimates |
+| `zohoinvoice_get_estimate` | read | Get an estimate |
+| `zohoinvoice_create_estimate` | **write** | Create an estimate draft |
+| `zohoinvoice_list_customer_payments` | read | List customer payments |
+| `zohoinvoice_get_customer_payment` | read | Get a customer payment |
+| `zohoinvoice_record_customer_payment` | **write** | Record a customer payment |
+| `zohoinvoice_list_expenses` | read | List expenses |
+| `zohoinvoice_get_expense` | read | Get an expense |
+| `zohoinvoice_create_expense` | **write** | Create an expense |
+| `zohoinvoice_list_credit_notes` | read | List credit notes |
+| `zohoinvoice_get_credit_note` | read | Get a credit note |
+| `zohoinvoice_list_recurring_invoices` | read | List recurring invoices |
+| `zohoinvoice_get_recurring_invoice` | read | Get a recurring invoice |
+| `zohoinvoice_create_recurring_invoice` | **write** | Create a recurring invoice |
+| `zohoinvoice_list_projects` | read | List projects |
+| `zohoinvoice_list_project_tasks` | read | List project tasks |
+| `zohoinvoice_list_time_entries` | read | List time entries |
+| `zohoinvoice_create_time_entry` | **write** | Log time on a task |
+| `zohoinvoice_list_taxes` | read | List taxes |
+| `zohoinvoice_list_currencies` | read | List currencies |
+| `zohoinvoice_create_contact` | **write** | Create a customer |
+| `zohoinvoice_update_contact` | **write** | Update a customer |
+| `zohoinvoice_create_item` | **write** | Create an item |
+| `zohoinvoice_update_item` | **write** | Update an item |
 | `zohoinvoice_usage_status` | meta | Usage status (free-tier meter) |
 | `zohoinvoice_request_feature` | meta | Request a missing feature |
 | `zohoinvoice_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

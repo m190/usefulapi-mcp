@@ -49,6 +49,26 @@ On first connect you provide a **keyCRM API key**, created in keyCRM under **Set
 | `keycrm_create_order` | **write** | Create a sales order |
 | `keycrm_add_order_tag` | **write** | Add a tag to an order |
 | `keycrm_remove_order_tag` | **write** | Remove a tag from an order |
+| `keycrm_list_pipelines` | read | List pipelines |
+| `keycrm_list_pipeline_statuses` | read | List pipeline statuses |
+| `keycrm_create_pipeline_card` | **write** | Create a pipeline card |
+| `keycrm_update_pipeline_card` | **write** | Update a pipeline card |
+| `keycrm_list_payment_methods` | read | List payment methods |
+| `keycrm_list_delivery_services` | read | List delivery services |
+| `keycrm_list_expense_types` | read | List expense types |
+| `keycrm_list_tasks` | read | List tasks |
+| `keycrm_get_task` | read | Get a task |
+| `keycrm_create_task` | **write** | Create a task |
+| `keycrm_update_task` | **write** | Update a task |
+| `keycrm_list_companies` | read | List companies |
+| `keycrm_create_company` | **write** | Create a company |
+| `keycrm_update_company` | **write** | Update a company |
+| `keycrm_create_product` | **write** | Create a product |
+| `keycrm_update_buyer` | **write** | Update a buyer |
+| `keycrm_add_order_payment` | **write** | Add a payment to an order |
+| `keycrm_update_order_payment` | **write** | Update a payment of an order |
+| `keycrm_add_order_expense` | **write** | Add an expense to an order |
+| `keycrm_update_order_expense` | **write** | Cancel or edit an expense of an order |
 | `keycrm_usage_status` | meta | Usage status (free-tier meter) |
 | `keycrm_request_feature` | meta | Request a missing feature |
 | `keycrm_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

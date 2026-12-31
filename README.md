@@ -916,7 +916,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [OfficeGest](servers/officegest/) | accounting | 20 | API token | [servers/officegest/](servers/officegest/) |
 | [Cuéntica](servers/cuentica/) | accounting | 22 | API token | [servers/cuentica/](servers/cuentica/) |
 | [SUMIT](servers/sumit/) | accounting | 16 | API token | [servers/sumit/](servers/sumit/) |
-| [keyCRM](servers/keycrm/) | crm | 20 | API token | [servers/keycrm/](servers/keycrm/) |
+| [keyCRM](servers/keycrm/) | crm | 40 | API token | [servers/keycrm/](servers/keycrm/) |
 | [Wise](servers/wise-tutoring/) | education | 15 | API token | [servers/wise-tutoring/](servers/wise-tutoring/) |
 | [Faktuo](servers/faktuo/) | billing | 6 | API token | [servers/faktuo/](servers/faktuo/) |
 | [Rechnio](servers/rechnio/) | accounting | 10 | API token | [servers/rechnio/](servers/rechnio/) |
@@ -1219,7 +1219,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Projul](servers/projul/) | project-management | 24 | API token | [servers/projul/](servers/projul/) |
 | [HelpSpot](servers/helpspot/) | support | 16 | API token | [servers/helpspot/](servers/helpspot/) |
 | [Financial Cents](servers/financial-cents/) | accounting-practice | 19 | API token | [servers/financial-cents/](servers/financial-cents/) |
-| [Zoho Invoice](servers/zoho-invoice/) | billing | 14 | OAuth | [servers/zoho-invoice/](servers/zoho-invoice/) |
+| [Zoho Invoice](servers/zoho-invoice/) | billing | 39 | OAuth | [servers/zoho-invoice/](servers/zoho-invoice/) |
 | [WiziShop](servers/wizishop/) | ecommerce | 12 | API token | [servers/wizishop/](servers/wizishop/) |
 | [Arketa](servers/arketa/) | scheduling | 15 | API token | [servers/arketa/](servers/arketa/) |
 | [Facturama](servers/facturama/) | tax | 15 | API token | [servers/facturama/](servers/facturama/) |
@@ -1338,7 +1338,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Koyeb](servers/koyeb/) | paas | 30 | API token | [servers/koyeb/](servers/koyeb/) |
 | [Rollbar](servers/rollbar/) | observability | 19 | API token | [servers/rollbar/](servers/rollbar/) |
 | [Everhour](servers/everhour/) | time-tracking | 21 | API token | [servers/everhour/](servers/everhour/) |
-| [WooCommerce](servers/woocommerce/) | ecommerce | 19 | API token | [servers/woocommerce/](servers/woocommerce/) |
+| [WooCommerce](servers/woocommerce/) | ecommerce | 38 | API token | [servers/woocommerce/](servers/woocommerce/) |
 | [Ghost](servers/ghost/) | membership | 18 | API token | [servers/ghost/](servers/ghost/) |
 | [Supabase](servers/supabase/) | devtools | 23 | API token | [servers/supabase/](servers/supabase/) |
 | [Fakturoid](servers/fakturoid/) | accounting | 18 | API token | [servers/fakturoid/](servers/fakturoid/) |

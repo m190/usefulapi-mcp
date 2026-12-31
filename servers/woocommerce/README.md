@@ -48,6 +48,25 @@ On first connect you provide your **store address**, a **consumer key** (ck_…)
 | `woocommerce_update_product_stock` | **write** | Update product stock |
 | `woocommerce_update_order_status` | **write** | Update order status |
 | `woocommerce_add_order_note` | **write** | Add an order note |
+| `woocommerce_create_product` | **write** | Create a product |
+| `woocommerce_update_product` | **write** | Update a product |
+| `woocommerce_list_product_variations` | read | List product variations |
+| `woocommerce_list_product_categories` | read | List product categories |
+| `woocommerce_create_product_category` | **write** | Create a product category |
+| `woocommerce_list_product_tags` | read | List product tags |
+| `woocommerce_create_product_tag` | **write** | Create a product tag |
+| `woocommerce_create_coupon` | **write** | Create a coupon |
+| `woocommerce_update_coupon` | **write** | Update a coupon |
+| `woocommerce_list_product_reviews` | read | List product reviews |
+| `woocommerce_update_product_review_status` | **write** | Update a product review status |
+| `woocommerce_preview_order_refund` | read | Preview an order refund |
+| `woocommerce_create_order_refund` | **write** | Create an order refund |
+| `woocommerce_list_order_refunds` | read | List order refunds |
+| `woocommerce_list_shipping_zones` | read | List shipping zones |
+| `woocommerce_list_shipping_methods` | read | List shipping methods of a zone |
+| `woocommerce_list_tax_rates` | read | List tax rates |
+| `woocommerce_list_tax_classes` | read | List tax classes |
+| `woocommerce_list_payment_gateways` | read | List payment gateways |
 | `woocommerce_usage_status` | meta | Usage status (free-tier meter) |
 | `woocommerce_request_feature` | meta | Request a missing feature |
 | `woocommerce_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
