@@ -53,6 +53,18 @@ On first connect you sign in to Trello and approve access. The server validates 
 | `trello_add_card_comment` | **write** | Comment on a card |
 | `trello_create_list` | **write** | Create a list |
 | `trello_update_list` | **write** | Update a list |
+| `trello_create_checklist` | **write** | Create a checklist |
+| `trello_add_checklist_item` | **write** | Add a checklist item |
+| `trello_set_checklist_item_state` | **write** | Set a checklist item state |
+| `trello_create_board` | **write** | Create a board |
+| `trello_create_label` | **write** | Create a label |
+| `trello_add_card_label` | **write** | Add a label to a card |
+| `trello_list_board_custom_fields` | read | List board custom fields |
+| `trello_get_card_custom_fields` | read | Get card custom field values |
+| `trello_set_card_custom_field` | **write** | Set a card custom field |
+| `trello_list_card_attachments` | read | List card attachments |
+| `trello_add_card_url_attachment` | **write** | Attach a URL to a card |
+| `trello_copy_card` | **write** | Copy a card |
 | `trello_usage_status` | meta | Usage status (free-tier meter) |
 | `trello_request_feature` | meta | Request a missing feature |
 | `trello_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

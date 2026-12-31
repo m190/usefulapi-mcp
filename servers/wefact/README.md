@@ -40,6 +40,13 @@ On first connect you provide your **WeFact API key** (Settings → API; the API 
 | `wefact_list_products` | read | List products |
 | `wefact_get_product` | read | Get a product |
 | `wefact_list_subscriptions` | read | List subscriptions |
+| `wefact_list_quotes` | read | List price quotes |
+| `wefact_get_quote` | read | Get a price quote |
+| `wefact_list_creditors` | read | List suppliers |
+| `wefact_get_creditor` | read | Get a supplier |
+| `wefact_list_creditor_invoices` | read | List supplier invoices |
+| `wefact_get_creditor_invoice` | read | Get a supplier invoice |
+| `wefact_get_subscription` | read | Get a subscription |
 | `wefact_usage_status` | meta | Usage status (free-tier meter) |
 | `wefact_request_feature` | meta | Request a missing feature |
 | `wefact_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

@@ -49,12 +49,26 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `feegow_list_patient_dependents` | read | List patient dependents |
 | `feegow_list_proposals` | read | List proposals (quotes) |
 | `feegow_list_invoices` | read | List invoices (receivables and payables) |
+| `feegow_list_suppliers` | read | List suppliers |
+| `feegow_list_financial_categories` | read | List financial categories |
+| `feegow_list_cost_centers` | read | List cost centers |
+| `feegow_list_current_accounts` | read | List current accounts |
+| `feegow_list_medical_transfers` | read | List medical transfers (repasses) |
+| `feegow_list_sales` | read | List sales |
+| `feegow_list_private_price_tables` | read | List private price tables |
+| `feegow_list_procedure_groups` | read | List procedure groups |
+| `feegow_list_procedure_bundles` | read | List procedure bundles |
+| `feegow_list_proposals_by_date` | read | List proposals by date |
+| `feegow_get_proposal_url` | read | Get proposal link |
+| `feegow_list_report_types` | read | List report types |
+| `feegow_generate_report` | read | Generate report |
 | `feegow_create_appointment` | **write** | Create appointment |
 | `feegow_reschedule_appointment` | **write** | Reschedule appointment |
 | `feegow_cancel_appointment` | **write** | Cancel appointment |
 | `feegow_update_appointment_status` | **write** | Update appointment status |
 | `feegow_create_patient` | **write** | Create patient |
 | `feegow_update_patient` | **write** | Update patient |
+| `feegow_create_proposal` | **write** | Create proposal |
 | `feegow_usage_status` | meta | Usage status (free-tier meter) |
 | `feegow_request_feature` | meta | Request a missing feature |
 | `feegow_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

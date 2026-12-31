@@ -98999,7 +98999,7 @@
       "transport": "streamable-http",
       "auth": "oauth",
       "status": "live",
-      "version": "1.14.1",
+      "version": "1.15.1",
       "pricing": [
         {
           "plan": "Free",
@@ -99024,7 +99024,7 @@
             "label": "Feegow API token"
           }
         ],
-        "hint": "The clinic's **master user** creates it in Feegow Clinic: **Configurações → Outras Configurações → API Pública → Gerar novo Token**. Use the padlock next to the token to limit what it may do (a separate token for this connection is recommended). Patient and appointment records are health data. Only connect records you are authorized to process through your chosen AI client and its LLM provider; those records, contacts and financial details can reach them. API credentials are not sent to the LLM. Tools can create, move, cancel or change appointments (potentially notifying patients through the clinic’s SMS/email/WhatsApp automation) and create or update patient registration details. No payments, clinical record changes or prescriptions are exposed. Writes are never automatically retried. Revoke the dedicated token to stop access. Billing identity uses a visible clinic CNPJ or the token; changing token permissions, units or keys may change it."
+        "hint": "The clinic's **master user** creates it in Feegow Clinic: **Configurações → Outras Configurações → API Pública → Gerar novo Token**. Use the padlock next to the token to limit what it may do (a separate token for this connection is recommended). Patient and appointment records are health data. Only connect records you are authorized to process through your chosen AI client and its LLM provider; those records, contacts and financial details can reach them. API credentials are not sent to the LLM. Tools can create, move, cancel or change appointments (potentially notifying patients through the clinic’s SMS/email/WhatsApp automation) create or update patient registration details, and create proposals (quotes). No payments, clinical record changes or prescriptions are exposed. Writes are never automatically retried. Revoke the dedicated token to stop access. Billing identity uses a visible clinic CNPJ or the token; changing token permissions, units or keys may change it."
       },
       "tools": [
         {
@@ -99148,6 +99148,84 @@
           "description": "Financial invoices (contas) in a date range: receivables (C) or payables (D), with value, description, payer/payee, invoice number and payment details. Optionally one unit, invoice or appointment. Financial data. GET /financial/list-invoice."
         },
         {
+          "name": "feegow_list_suppliers",
+          "type": "read",
+          "title": "List suppliers",
+          "description": "The clinic's suppliers (fornecedores): id, name, CNPJ, address and city. Financial master data, read only. GET /financial/list-suppliers."
+        },
+        {
+          "name": "feegow_list_financial_categories",
+          "type": "read",
+          "title": "List financial categories",
+          "description": "Financial categories (plano de contas): id, name, position, parent id and type (income or expense). Give category_id for one category. Paged: pass next_page. POST /core/financial/base/financial-category."
+        },
+        {
+          "name": "feegow_list_cost_centers",
+          "type": "read",
+          "title": "List cost centers",
+          "description": "The clinic's cost centers (centros de custo): id and name. Paged: pass next_page. POST /core/financial/base/cost-center."
+        },
+        {
+          "name": "feegow_list_current_accounts",
+          "type": "read",
+          "title": "List current accounts",
+          "description": "The clinic's bank and cash accounts (contas correntes): id, name, account type, unit and whether the API is enabled. Filter by account_type or unit_id. Paged: pass next_page. POST /core/financial/base/current-accounts."
+        },
+        {
+          "name": "feegow_list_medical_transfers",
+          "type": "read",
+          "title": "List medical transfers (repasses)",
+          "description": "Medical transfers (repasses) in a date range, with amounts in CENTS. Feegow's reference has no field list, so the reply is passed on as sent. Financial data, read only. GET /financial/list-medical-transfer."
+        },
+        {
+          "name": "feegow_list_sales",
+          "type": "read",
+          "title": "List sales",
+          "description": "Sales (invoices) in a date range for one unit: invoice id, timestamp, amount and type. Filter by an exact amount. Financial data, read only. GET /financial/list-sales."
+        },
+        {
+          "name": "feegow_list_private_price_tables",
+          "type": "read",
+          "title": "List private price tables",
+          "description": "Private price tables (tabelas particulares): id and name. Use the id as price_table_id in the procedure, appointment and patient tools. GET /patient/list-privates."
+        },
+        {
+          "name": "feegow_list_procedure_groups",
+          "type": "read",
+          "title": "List procedure groups",
+          "description": "Procedure groups (grupos de procedimentos) with their member procedures and modality. Give group_id for one group. GET /procedures/groups."
+        },
+        {
+          "name": "feegow_list_procedure_bundles",
+          "type": "read",
+          "title": "List procedure bundles",
+          "description": "Procedure bundles (pacotes) with their procedures and bundle prices in CENTS. Filter by procedure_id or bundle_id. GET /procedures/bundles."
+        },
+        {
+          "name": "feegow_list_proposals_by_date",
+          "type": "read",
+          "title": "List proposals by date",
+          "description": "Proposals (quotes) created or last changed on one day, optionally for one patient, with their procedures, payment text and other expenses. Values in reais (R$). GET /proposal/list-dates."
+        },
+        {
+          "name": "feegow_get_proposal_url",
+          "type": "read",
+          "title": "Get proposal link",
+          "description": "The Feegow link of one proposal (proposta_id). It returns the link only, not the proposal's data; use feegow_list_proposals_by_date for the data. GET /proposal/proposal-url."
+        },
+        {
+          "name": "feegow_list_report_types",
+          "type": "read",
+          "title": "List report types",
+          "description": "Reports the token may run: id, category, name, the file id (Arquivo) and whether it is enabled. Pass the file id to feegow_generate_report. GET /reports/list."
+        },
+        {
+          "name": "feegow_generate_report",
+          "type": "read",
+          "title": "Generate report",
+          "description": "Runs one report from feegow_list_report_types for optional dates and returns its rows. With both dates the range may be at most 60 days. Read only, but rows can hold patient names and phones (health data, LGPD). POST /reports/generate."
+        },
+        {
           "name": "feegow_create_appointment",
           "type": "write",
           "title": "Create appointment",
@@ -99182,6 +99260,12 @@
           "type": "write",
           "title": "Update patient",
           "description": "WRITE: changes a patient's registration data. Only the fields you pass are sent; they overwrite stored values. CPF can only be set when absent, never replaced after registration (vendor rejects a different existing CPF). Health data (LGPD). Feegow caches reads for 5 minutes (use fresh=true in feegow_get_patient to see the change). POST /patient/edit."
+        },
+        {
+          "name": "feegow_create_proposal",
+          "type": "write",
+          "title": "Create proposal",
+          "description": "WRITE: creates a new proposal (quote) for a patient, with its procedures and values in reais (R$). Each call creates a new proposal, so ask the user before. POST /proposal/create."
         },
         {
           "name": "feegow_usage_status",
@@ -131560,7 +131644,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -131612,6 +131696,48 @@
           "type": "read",
           "title": "List subscriptions",
           "description": "List recurring subscriptions (abonnementen) with customer, product, price and next invoice date. Default status: active. WeFact action: subscription/list."
+        },
+        {
+          "name": "wefact_list_quotes",
+          "type": "read",
+          "title": "List price quotes",
+          "description": "List price quotes (offertes) with customer, amounts, status, quote date and archived flag. Filter by status, archived flag, quote date or change date. WeFact action: pricequote/list."
+        },
+        {
+          "name": "wefact_get_quote",
+          "type": "read",
+          "title": "Get a price quote",
+          "description": "Get one price quote with its customer, lines, totals, status, sent date and archived flag. Give identifier or quote_code. WeFact action: pricequote/show."
+        },
+        {
+          "name": "wefact_list_creditors",
+          "type": "read",
+          "title": "List suppliers",
+          "description": "List suppliers (creditors) with supplier code, name, email and last change. Search with searchfor and pick fields with searchat. WeFact action: creditor/list."
+        },
+        {
+          "name": "wefact_get_creditor",
+          "type": "read",
+          "title": "Get a supplier",
+          "description": "Get one supplier (creditor) with address, tax number, bank account, invoice term and comment. Give identifier or creditor_code. WeFact action: creditor/show."
+        },
+        {
+          "name": "wefact_list_creditor_invoices",
+          "type": "read",
+          "title": "List supplier invoices",
+          "description": "List purchase invoices from suppliers (inkoopfacturen) with supplier, amounts, invoice date and payment due date. Search or filter by change date. WeFact action: creditinvoice/list."
+        },
+        {
+          "name": "wefact_get_creditor_invoice",
+          "type": "read",
+          "title": "Get a supplier invoice",
+          "description": "Get one purchase invoice from a supplier with its supplier, amounts, paid and outstanding amounts, dates and status. Give identifier or creditor_invoice_code. WeFact action: creditinvoice/show."
+        },
+        {
+          "name": "wefact_get_subscription",
+          "type": "read",
+          "title": "Get a subscription",
+          "description": "Get one recurring subscription with its customer, product, description, price, billing period, start, end and next invoice date. Give the identifier. WeFact action: subscription/show."
         },
         {
           "name": "wefact_usage_status",
@@ -225906,7 +226032,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.3.0",
+      "version": "1.4.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -225975,7 +226101,91 @@
           "name": "discord_send_message",
           "type": "write",
           "title": "Send a message",
-          "description": "Post a text message to a channel as the bot. Visible to everyone in the channel. Mentions do not ping @everyone or roles. Optionally reply to a message. Discord API: POST /channels/{channel_id}/messages."
+          "description": "WRITE: post a text message to a channel as the bot. Visible to everyone in the channel. Mentions do not ping @everyone or roles. Optionally reply to a message. Ask the user before sending. Discord API: POST /channels/{channel_id}/messages."
+        },
+        {
+          "name": "discord_edit_message",
+          "type": "write",
+          "title": "Edit a bot message",
+          "description": "WRITE: change the text of a message the bot posted. The bot cannot edit other users' messages. Mentions do not ping. Returns the saved message. Ask the user before editing. Discord API: PATCH /channels/{channel_id}/messages/{message_id}."
+        },
+        {
+          "name": "discord_add_reaction",
+          "type": "write",
+          "title": "Add a reaction",
+          "description": "WRITE: add one emoji reaction from the bot to a message. It only adds; it does not remove reactions. Ask the user before reacting. Discord API: PUT /channels/{channel_id}/messages/{message_id}/reactions/{emoji}/@me."
+        },
+        {
+          "name": "discord_list_active_threads",
+          "type": "read",
+          "title": "List active threads",
+          "description": "List the active threads of a server, public and private, that the bot can see, newest id first. Returns the threads and the bot's thread members. Discord API: GET /guilds/{guild_id}/threads/active."
+        },
+        {
+          "name": "discord_create_thread",
+          "type": "write",
+          "title": "Create a thread",
+          "description": "WRITE: start a thread. With message_id, make a thread from that message: public, or an announcement thread in an announcement channel (one thread per message). Without message_id, create a thread in the channel; thread_type 11 is public (default), 12 is private. Ask the user before creating. Discord API: POST /channels/{channel_id}/messages/{message_id}/threads or POST /channels/{channel_id}/threads."
+        },
+        {
+          "name": "discord_list_roles",
+          "type": "read",
+          "title": "List server roles",
+          "description": "List the roles of a server: id, name, color, position and permissions bitfield. Use the role ids with discord_add_role_to_member. Discord API: GET /guilds/{guild_id}/roles."
+        },
+        {
+          "name": "discord_add_role_to_member",
+          "type": "write",
+          "title": "Add a role to a member",
+          "description": "WRITE: give one role to one server member. A role can give the member permissions in the server, so ask the user before. Needs the MANAGE_ROLES permission. Discord API: PUT /guilds/{guild_id}/members/{user_id}/roles/{role_id}."
+        },
+        {
+          "name": "discord_remove_role_from_member",
+          "type": "write",
+          "title": "Remove a role from a member",
+          "description": "WRITE: remove one role from one server member. The member loses the permissions that role gives, so ask the user before. Needs the MANAGE_ROLES permission. Does not delete the role. Discord API: DELETE /guilds/{guild_id}/members/{user_id}/roles/{role_id}."
+        },
+        {
+          "name": "discord_list_guild_members",
+          "type": "read",
+          "title": "List server members",
+          "description": "List the members of a server, in user id order. Needs the bot's Server Members privileged intent. Use after with the last user id to get the next page. Discord API: GET /guilds/{guild_id}/members."
+        },
+        {
+          "name": "discord_get_guild_member",
+          "type": "read",
+          "title": "Get a server member",
+          "description": "Get one server member by user id: nickname, roles, join time and the public user object. Discord API: GET /guilds/{guild_id}/members/{user_id}."
+        },
+        {
+          "name": "discord_search_guild_members",
+          "type": "read",
+          "title": "Search server members",
+          "description": "Search the members of a server whose username or nickname starts with the given text. Returns up to limit members. Discord API: GET /guilds/{guild_id}/members/search."
+        },
+        {
+          "name": "discord_list_scheduled_events",
+          "type": "read",
+          "title": "List scheduled events",
+          "description": "List the scheduled events of a server: name, times, status, and the channel or location. Discord API: GET /guilds/{guild_id}/scheduled-events."
+        },
+        {
+          "name": "discord_get_scheduled_event",
+          "type": "read",
+          "title": "Get a scheduled event",
+          "description": "Get one scheduled event by id: name, description, times, status, entity type and location or channel. Discord API: GET /guilds/{guild_id}/scheduled-events/{event_id}."
+        },
+        {
+          "name": "discord_create_scheduled_event",
+          "type": "write",
+          "title": "Create a scheduled event",
+          "description": "WRITE: create a scheduled event in a server, visible to its members. Voice: needs channel_id. External: needs location and scheduled_end_time. Ask the user before creating. Discord API: POST /guilds/{guild_id}/scheduled-events."
+        },
+        {
+          "name": "discord_create_text_channel",
+          "type": "write",
+          "title": "Create a text channel",
+          "description": "WRITE: create a text channel in a server. Sets no permission overwrites, so the server's default permissions apply. Needs the MANAGE_CHANNELS permission. Ask the user before creating. Discord API: POST /guilds/{guild_id}/channels."
         },
         {
           "name": "discord_usage_status",
@@ -294891,11 +295101,11 @@
           "scope": "per user"
         }
       ],
-      "version": "1.2.0",
+      "version": "1.3.1",
       "login": {
         "kind": "upstream",
         "fields": [],
-        "hint": "This server reads your boards, lists, cards and workspaces, and can create and update cards and lists and add comments when you ask it to. You can revoke access any time in your Atlassian account's connected apps."
+        "hint": "This server reads your boards, lists, cards and workspaces, and can create and update cards, lists and boards, add checklists, labels, comments and attachments, and set custom field values when you ask it to. You can revoke access any time in your Atlassian account's connected apps."
       },
       "tools": [
         {
@@ -294992,31 +295202,103 @@
           "name": "trello_create_card",
           "type": "write",
           "title": "Create a card",
-          "description": "Create a card in a list. Name and list id are required. Optional description, position, due date (ISO 8601), member ids and label ids. Trello API: POST /cards."
+          "description": "WRITE: Create a card in a list. Name and list id are required. Optional description, position, due date (ISO 8601), member ids and label ids. Ask the user before calling this tool. Trello API: POST /cards."
         },
         {
           "name": "trello_update_card",
           "type": "write",
           "title": "Update a card",
-          "description": "Change one card: name, description, list (moves it), due date, completion, member ids, label ids, position, or closed (true archives it, false restores it). Member and label lists REPLACE the current ones. Send at least one field. Trello API: PUT /cards/{id}."
+          "description": "WRITE: Change one card: name, description, list (moves it), due date, completion, member ids, label ids, position, or closed (true archives it, false restores it). Member and label lists REPLACE the current ones. Send at least one field. Ask the user before calling this tool. Trello API: PUT /cards/{id}."
         },
         {
           "name": "trello_add_card_comment",
           "type": "write",
           "title": "Comment on a card",
-          "description": "Add a comment to a card. The comment appears in the card activity and notifies its members. Trello API: POST /cards/{id}/actions/comments."
+          "description": "WRITE: Add a comment to a card. The comment appears in the card activity and notifies its members. Ask the user before calling this tool. Trello API: POST /cards/{id}/actions/comments."
         },
         {
           "name": "trello_create_list",
           "type": "write",
           "title": "Create a list",
-          "description": "Create a list (column) on a board. Trello API: POST /lists."
+          "description": "WRITE: Create a list (column) on a board. Ask the user before calling this tool. Trello API: POST /lists."
         },
         {
           "name": "trello_update_list",
           "type": "write",
           "title": "Update a list",
-          "description": "Rename, move, or archive a list (closed true archives it, false restores it). Send at least one field. Trello API: PUT /lists/{id}."
+          "description": "WRITE: Rename, move, or archive a list (closed true archives it, false restores it). Send at least one field. Ask the user before calling this tool. Trello API: PUT /lists/{id}."
+        },
+        {
+          "name": "trello_create_checklist",
+          "type": "write",
+          "title": "Create a checklist",
+          "description": "WRITE: Add a new checklist to a card. The name and position are optional. Ask the user before calling this tool. Trello API: POST /checklists."
+        },
+        {
+          "name": "trello_add_checklist_item",
+          "type": "write",
+          "title": "Add a checklist item",
+          "description": "WRITE: Add an item to a checklist. Optional checked state and position. Ask the user before calling this tool. Trello API: POST /checklists/{id}/checkItems."
+        },
+        {
+          "name": "trello_set_checklist_item_state",
+          "type": "write",
+          "title": "Set a checklist item state",
+          "description": "WRITE: Mark one checklist item on a card complete or incomplete. The item is read first and its name, checklist, position, due date and member are sent back unchanged. Ask the user before calling this tool. Trello API: GET and PUT /cards/{id}/checkItem/{idCheckItem}."
+        },
+        {
+          "name": "trello_create_board",
+          "type": "write",
+          "title": "Create a board",
+          "description": "WRITE: Create a board, optionally in a workspace. Visibility is \"private\" or \"org\" (workspace members); public boards are not offered. Ask the user before calling this tool. Trello API: POST /boards."
+        },
+        {
+          "name": "trello_create_label",
+          "type": "write",
+          "title": "Create a label",
+          "description": "WRITE: Create a label on a board with a name and a color. Send color null for no color. Ask the user before calling this tool. Trello API: POST /boards/{id}/labels."
+        },
+        {
+          "name": "trello_add_card_label",
+          "type": "write",
+          "title": "Add a label to a card",
+          "description": "WRITE: Add one existing label to a card. The card keeps its other labels. Ask the user before calling this tool. Trello API: POST /cards/{id}/idLabels."
+        },
+        {
+          "name": "trello_list_board_custom_fields",
+          "type": "read",
+          "title": "List board custom fields",
+          "description": "List the custom field definitions of a board: name, type (text, number, date, checkbox or list) and the options of list fields. The board needs the Custom Fields Power-Up, or the list is empty. Trello API: GET /boards/{id}/customFields."
+        },
+        {
+          "name": "trello_get_card_custom_fields",
+          "type": "read",
+          "title": "Get card custom field values",
+          "description": "Get the custom field values set on one card. Each value names its custom field id and holds the text, number, date, checkbox or option id. Trello API: GET /cards/{id}/customFieldItems."
+        },
+        {
+          "name": "trello_set_card_custom_field",
+          "type": "write",
+          "title": "Set a card custom field",
+          "description": "WRITE: Set the value of one custom field on a card. It replaces the card's current value for that field. Send exactly one value: text, number, date, checked or option_id. Ask the user before calling this tool. Trello API: PUT /cards/{idCard}/customField/{idCustomField}/item."
+        },
+        {
+          "name": "trello_list_card_attachments",
+          "type": "read",
+          "title": "List card attachments",
+          "description": "List the attachments of one card: name, URL, mime type and date added. Trello API: GET /cards/{id}/attachments."
+        },
+        {
+          "name": "trello_add_card_url_attachment",
+          "type": "write",
+          "title": "Attach a URL to a card",
+          "description": "WRITE: Attach a web link (URL) to a card. Only the link is stored, no file is uploaded. Ask the user before calling this tool. Trello API: POST /cards/{id}/attachments."
+        },
+        {
+          "name": "trello_copy_card",
+          "type": "write",
+          "title": "Copy a card",
+          "description": "WRITE: Copy a card into a list, on any board. Pick the parts to copy with keep_from_source. Ask the user before calling this tool. Trello API: POST /cards with idCardSource."
         },
         {
           "name": "trello_usage_status",

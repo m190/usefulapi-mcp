@@ -43,6 +43,20 @@ On first connect you provide a Discord **bot token** (Developer Portal, your app
 | `discord_list_pinned_messages` | read | List pinned messages |
 | `discord_get_user` | read | Get a user |
 | `discord_send_message` | **write** | Send a message |
+| `discord_edit_message` | **write** | Edit a bot message |
+| `discord_add_reaction` | **write** | Add a reaction |
+| `discord_list_active_threads` | read | List active threads |
+| `discord_create_thread` | **write** | Create a thread |
+| `discord_list_roles` | read | List server roles |
+| `discord_add_role_to_member` | **write** | Add a role to a member |
+| `discord_remove_role_from_member` | **write** | Remove a role from a member |
+| `discord_list_guild_members` | read | List server members |
+| `discord_get_guild_member` | read | Get a server member |
+| `discord_search_guild_members` | read | Search server members |
+| `discord_list_scheduled_events` | read | List scheduled events |
+| `discord_get_scheduled_event` | read | Get a scheduled event |
+| `discord_create_scheduled_event` | **write** | Create a scheduled event |
+| `discord_create_text_channel` | **write** | Create a text channel |
 | `discord_usage_status` | meta | Usage status (free-tier meter) |
 | `discord_request_feature` | meta | Request a missing feature |
 | `discord_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

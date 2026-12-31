@@ -539,7 +539,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [ReciPal](servers/recipal/) | food-beverage | 34 | OAuth | [servers/recipal/](servers/recipal/) |
 | [Aryeo](servers/aryeo/) | real-estate | 28 | OAuth | [servers/aryeo/](servers/aryeo/) |
 | [Jisr](servers/jisr/) | hr | 20 | OAuth | [servers/jisr/](servers/jisr/) |
-| [Feegow](servers/feegow/) | healthcare | 30 | OAuth | [servers/feegow/](servers/feegow/) |
+| [Feegow](servers/feegow/) | healthcare | 44 | OAuth | [servers/feegow/](servers/feegow/) |
 | [Stamped](servers/stamped/) | ecommerce | 15 | OAuth | [servers/stamped/](servers/stamped/) |
 | [Channable](servers/channable/) | ecommerce | 17 | OAuth | [servers/channable/](servers/channable/) |
 | [DecoNetwork](servers/deconetwork/) | ecommerce | 9 | OAuth | [servers/deconetwork/](servers/deconetwork/) |
@@ -744,7 +744,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Slottable](servers/slottable/) | scheduling | 15 | API token | [servers/slottable/](servers/slottable/) |
 | [Scrada](servers/scrada/) | accounting | 24 | API token | [servers/scrada/](servers/scrada/) |
 | [Brandboom](servers/brandboom/) | commerce | 12 | API token | [servers/brandboom/](servers/brandboom/) |
-| [WeFact](servers/wefact/) | billing | 11 | API token | [servers/wefact/](servers/wefact/) |
+| [WeFact](servers/wefact/) | billing | 18 | API token | [servers/wefact/](servers/wefact/) |
 | [DeskTime](servers/desktime/) | time-tracking | 14 | API token | [servers/desktime/](servers/desktime/) |
 | [resOS](servers/resos/) | scheduling | 23 | API token | [servers/resos/](servers/resos/) |
 | [Getform](servers/getform/) | forms-surveys | 6 | API token | [servers/getform/](servers/getform/) |
@@ -1367,7 +1367,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Ploomes](servers/ploomes/) | crm | 32 | API token | [servers/ploomes/](servers/ploomes/) |
 | [Resend](servers/resend/) | email | 22 | API token | [servers/resend/](servers/resend/) |
 | [Nango](servers/nango/) | devtools | 14 | API token | [servers/nango/](servers/nango/) |
-| [Discord](servers/discord/) | chat | 14 | API token | [servers/discord/](servers/discord/) |
+| [Discord](servers/discord/) | chat | 28 | API token | [servers/discord/](servers/discord/) |
 | [GitHub](servers/github/) | devtools | 25 | API token | [servers/github/](servers/github/) |
 | [Shopify](servers/shopify/) | ecommerce | 14 | API token | [servers/shopify/](servers/shopify/) |
 | [Attio](servers/attio/) | crm | 20 | API token | [servers/attio/](servers/attio/) |
@@ -1791,7 +1791,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Gem](servers/gem/) | hr | 23 | API token | [servers/gem/](servers/gem/) |
 | [Publer](servers/publer/) | marketing | 24 | API token | [servers/publer/](servers/publer/) |
 | [Fly.io](servers/flyio/) | paas | 12 | API token | [servers/flyio/](servers/flyio/) |
-| [Trello](servers/trello/) | project-management | 24 | OAuth | [servers/trello/](servers/trello/) |
+| [Trello](servers/trello/) | project-management | 36 | OAuth | [servers/trello/](servers/trello/) |
 | [Spaceship](servers/spaceship/) | dns | 11 | API token | [servers/spaceship/](servers/spaceship/) |
 | [Shortcut](servers/shortcut/) | project-management | 19 | API token | [servers/shortcut/](servers/shortcut/) |
 | [Crawlbase](servers/crawlbase/) | data | 7 | API token | [servers/crawlbase/](servers/crawlbase/) |
