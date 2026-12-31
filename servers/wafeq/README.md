@@ -48,6 +48,35 @@ On first connect you provide a **Wafeq API key** (Settings → API Keys; one key
 | `wafeq_list_journal_line_items` | read | List journal lines |
 | `wafeq_create_contact` | **write** | Create a contact |
 | `wafeq_create_invoice` | **write** | Create a draft invoice |
+| `wafeq_list_credit_notes` | read | List credit notes |
+| `wafeq_get_credit_note` | read | Get a credit note |
+| `wafeq_list_debit_notes` | read | List debit notes |
+| `wafeq_get_debit_note` | read | Get a debit note |
+| `wafeq_list_quotes` | read | List quotes |
+| `wafeq_get_quote` | read | Get a quote |
+| `wafeq_create_quote` | **write** | Create a draft quote |
+| `wafeq_list_expenses` | read | List expenses |
+| `wafeq_get_expense` | read | Get an expense |
+| `wafeq_list_bank_accounts` | read | List bank accounts |
+| `wafeq_get_bank_account` | read | Get a bank account |
+| `wafeq_list_bank_ledger_transactions` | read | List bank ledger transactions |
+| `wafeq_get_bank_ledger_transaction` | read | Get a bank ledger transaction |
+| `wafeq_list_bank_statement_transactions` | read | List bank statement transactions |
+| `wafeq_get_bank_statement_transaction` | read | Get a bank statement transaction |
+| `wafeq_list_manual_journals` | read | List manual journals |
+| `wafeq_get_manual_journal` | read | Get a manual journal |
+| `wafeq_list_projects` | read | List projects |
+| `wafeq_get_project` | read | Get a project |
+| `wafeq_list_cost_centers` | read | List cost centers |
+| `wafeq_get_cost_center` | read | Get a cost center |
+| `wafeq_list_branches` | read | List branches |
+| `wafeq_get_branch` | read | Get a branch |
+| `wafeq_list_purchase_orders` | read | List purchase orders |
+| `wafeq_get_purchase_order` | read | Get a purchase order |
+| `wafeq_get_trial_balance` | read | Get the trial balance |
+| `wafeq_get_profit_and_loss` | read | Get the profit and loss report |
+| `wafeq_get_balance_sheet` | read | Get the balance sheet |
+| `wafeq_create_bill` | **write** | Create a draft bill |
 | `wafeq_usage_status` | meta | Usage status (free-tier meter) |
 | `wafeq_request_feature` | meta | Request a missing feature |
 | `wafeq_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

@@ -54,6 +54,30 @@ keys in config files.
 | `pipedrive_create_person` | **write** | Create person |
 | `pipedrive_create_activity` | **write** | Create activity |
 | `pipedrive_add_note` | **write** | Add note |
+| `pipedrive_update_deal` | **write** | Update deal |
+| `pipedrive_update_person` | **write** | Update person |
+| `pipedrive_update_organization` | **write** | Update organization |
+| `pipedrive_update_activity` | **write** | Update activity |
+| `pipedrive_update_deal_product` | **write** | Update deal product |
+| `pipedrive_create_organization` | **write** | Create organization |
+| `pipedrive_add_deal_product` | **write** | Add product to deal |
+| `pipedrive_add_deal_follower` | **write** | Add deal follower |
+| `pipedrive_create_lead` | **write** | Create lead |
+| `pipedrive_list_leads` | read | List leads |
+| `pipedrive_get_lead` | read | Get lead |
+| `pipedrive_update_lead` | **write** | Update lead |
+| `pipedrive_list_lead_labels` | read | List lead labels |
+| `pipedrive_list_products` | read | List products |
+| `pipedrive_list_deal_products` | read | List deal products |
+| `pipedrive_list_projects` | read | List projects |
+| `pipedrive_get_project` | read | Get project |
+| `pipedrive_list_project_boards` | read | List project boards |
+| `pipedrive_get_project_board` | read | Get project board |
+| `pipedrive_list_project_phases` | read | List project phases |
+| `pipedrive_get_project_phase` | read | Get project phase |
+| `pipedrive_list_files` | read | List files |
+| `pipedrive_list_activity_types` | read | List activity types |
+| `pipedrive_list_fields` | read | List fields |
 | `pipedrive_usage_status` | meta | Usage status (free-tier meter) |
 | `pipedrive_request_feature` | meta | Request a missing feature |
 | `pipedrive_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

@@ -118,7 +118,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Particle Health](servers/particlehealth/) | health-data | 15 | API token | [servers/particlehealth/](servers/particlehealth/) |
 | [People Data Labs](servers/peopledatalabs/) | data-enrichment | 13 | API token | [servers/peopledatalabs/](servers/peopledatalabs/) |
 | [Persona](servers/persona/) | fraud-detection | 18 | API token | [servers/persona/](servers/persona/) |
-| [Pipedrive](servers/pipedrive/) | crm | 23 | API token | [servers/pipedrive/](servers/pipedrive/) |
+| [Pipedrive](servers/pipedrive/) | crm | 47 | API token | [servers/pipedrive/](servers/pipedrive/) |
 | [Plausible](servers/plausible-analytics/) | analytics | 12 | API token | [servers/plausible-analytics/](servers/plausible-analytics/) |
 | [Polar](servers/polar-sh/) | billing | 30 | API token | [servers/polar-sh/](servers/polar-sh/) |
 | [Portkey](servers/portkey/) | ai-infra | 20 | API token | [servers/portkey/](servers/portkey/) |
@@ -1568,7 +1568,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [MiniCRM](servers/minicrm/) | crm | 12 | API token | [servers/minicrm/](servers/minicrm/) |
 | [FGO](servers/fgo/) | accounting | 11 | API token | [servers/fgo/](servers/fgo/) |
 | [theMarketer](servers/themarketer/) | email-marketing | 12 | API token | [servers/themarketer/](servers/themarketer/) |
-| [Wafeq](servers/wafeq/) | accounting | 19 | API token | [servers/wafeq/](servers/wafeq/) |
+| [Wafeq](servers/wafeq/) | accounting | 48 | API token | [servers/wafeq/](servers/wafeq/) |
 | [Fireberry](servers/fireberry/) | crm | 11 | API token | [servers/fireberry/](servers/fireberry/) |
 | [Shiprocket](servers/shiprocket/) | shipping | 17 | API token | [servers/shiprocket/](servers/shiprocket/) |
 | [Gallabox](servers/gallabox/) | messaging | 16 | API token | [servers/gallabox/](servers/gallabox/) |
