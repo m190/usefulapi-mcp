@@ -59,6 +59,20 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `invoiceninja_create_expense` | **write** | Create an expense |
 | `invoiceninja_create_task` | **write** | Create a task / log time |
 | `invoiceninja_create_project` | **write** | Create a project |
+| `invoiceninja_get_task` | read | Get one task |
+| `invoiceninja_get_project` | read | Get one project |
+| `invoiceninja_get_expense` | read | Get one expense |
+| `invoiceninja_get_vendor` | read | Get one vendor |
+| `invoiceninja_get_product` | read | Get one product |
+| `invoiceninja_get_payment` | read | Get one payment |
+| `invoiceninja_get_recurring_invoice` | read | Get one recurring invoice |
+| `invoiceninja_list_credits` | read | List credits |
+| `invoiceninja_get_credit` | read | Get one credit |
+| `invoiceninja_update_quote` | **write** | Update a quote |
+| `invoiceninja_create_product` | **write** | Create a product |
+| `invoiceninja_update_product` | **write** | Update a product |
+| `invoiceninja_update_task` | **write** | Update a task |
+| `invoiceninja_create_vendor` | **write** | Create a vendor |
 | `invoiceninja_usage_status` | meta | Usage status (free-tier meter) |
 | `invoiceninja_request_feature` | meta | Request a missing feature |
 | `invoiceninja_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
