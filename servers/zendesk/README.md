@@ -54,6 +54,19 @@ keys in config files.
 | `zendesk_create_ticket` | **write** | Create ticket |
 | `zendesk_update_ticket` | **write** | Update ticket |
 | `zendesk_add_ticket_comment` | **write** | Add ticket comment |
+| `zendesk_search_articles` | read | Search help center articles |
+| `zendesk_list_articles` | read | List help center articles |
+| `zendesk_get_article` | read | Get help center article |
+| `zendesk_get_macro` | read | Get macro |
+| `zendesk_preview_macro` | read | Preview macro on ticket |
+| `zendesk_list_ticket_audits` | read | List ticket audits |
+| `zendesk_list_organization_memberships` | read | List organization memberships |
+| `zendesk_create_organization` | **write** | Create organization |
+| `zendesk_update_organization` | **write** | Update organization |
+| `zendesk_create_end_user` | **write** | Create end user |
+| `zendesk_update_end_user` | **write** | Update end user |
+| `zendesk_add_ticket_tags` | **write** | Add ticket tags |
+| `zendesk_remove_ticket_tags` | **write** | Remove ticket tags |
 | `zendesk_usage_status` | meta | Usage status (free-tier meter) |
 | `zendesk_request_feature` | meta | Request a missing feature |
 | `zendesk_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

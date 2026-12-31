@@ -152,7 +152,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Vital](servers/vital/) | health-data | 25 | API token | [servers/vital/](servers/vital/) |
 | [WHOOP](servers/whoop/) | health-data | 14 | API token | [servers/whoop/](servers/whoop/) |
 | [YouCanBook.me](servers/youcanbookme/) | calendar | 26 | API token | [servers/youcanbookme/](servers/youcanbookme/) |
-| [Zendesk](servers/zendesk/) | support | 23 | API token | [servers/zendesk/](servers/zendesk/) |
+| [Zendesk](servers/zendesk/) | support | 36 | API token | [servers/zendesk/](servers/zendesk/) |
 | [Fillout](servers/fillout/) | forms-surveys | 13 | API token | [servers/fillout/](servers/fillout/) |
 | [Checkfront](servers/checkfront/) | calendar | 24 | API token | [servers/checkfront/](servers/checkfront/) |
 | [Breeze ChMS](servers/breeze-chms/) | membership | 28 | API token | [servers/breeze-chms/](servers/breeze-chms/) |
@@ -2091,6 +2091,11 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [InsurUp](servers/insurup/) | fintech | 22 | API token | [servers/insurup/](servers/insurup/) |
 | [Dispatch Science](servers/dispatch-science/) | logistics | 31 | API token | [servers/dispatch-science/](servers/dispatch-science/) |
 | [Melhor Envio](servers/melhor-envio/) | shipping | 26 | OAuth | [servers/melhor-envio/](servers/melhor-envio/) |
+| [CleanCloud](servers/cleancloud/) | retail | 25 | API token | [servers/cleancloud/](servers/cleancloud/) |
+| [Blikk](servers/blikk/) | time-tracking | 23 | API token | [servers/blikk/](servers/blikk/) |
+| [easyVerein](servers/easyverein/) | membership | 14 | API token | [servers/easyverein/](servers/easyverein/) |
+| [ViDay](servers/viday/) | scheduling | 19 | API token | [servers/viday/](servers/viday/) |
+| [Roomsy](servers/roomsy/) | property-management | 16 | API token | [servers/roomsy/](servers/roomsy/) |
 
 _More servers land here as they launch — each is a folder with its own README + `server.json`,
 and a tile on the [portal](https://usefulapi.io)._

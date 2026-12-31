@@ -23504,19 +23504,97 @@
           "name": "zendesk_create_ticket",
           "type": "write",
           "title": "Create ticket",
-          "description": "MUTATING: create a new support ticket. `subject` and `comment_body` are required; the comment becomes the ticket's first message. Zendesk REST: POST /tickets.json."
+          "description": "WRITE:create a new support ticket. `subject` and `comment_body` are required; the comment becomes the ticket's first message. Zendesk REST: POST /tickets.json."
         },
         {
           "name": "zendesk_update_ticket",
           "type": "write",
           "title": "Update ticket",
-          "description": "MUTATING: update an existing ticket. Provide the ticket `id` plus at least one field to change (status, priority, assignee_id, group_id, type, tags, or a comment). Zendesk REST: PUT /tickets/{id}.json."
+          "description": "WRITE:update an existing ticket. Provide the ticket `id` plus at least one field to change (status, priority, assignee_id, group_id, type, tags, or a comment). Zendesk REST: PUT /tickets/{id}.json."
         },
         {
           "name": "zendesk_add_ticket_comment",
           "type": "write",
           "title": "Add ticket comment",
-          "description": "MUTATING: add a comment to a ticket. `public` defaults to true (a reply visible to the requester); set it false for an internal agent note. Convenience over PUT /tickets/{id}.json."
+          "description": "WRITE:add a comment to a ticket. `public` defaults to true (a reply visible to the requester); set it false for an internal agent note. Convenience over PUT /tickets/{id}.json."
+        },
+        {
+          "name": "zendesk_search_articles",
+          "type": "read",
+          "title": "Search help center articles",
+          "description": "Search Help Center articles by text, with optional locale, label, section or category filters. Zendesk REST: GET /help_center/articles/search.json."
+        },
+        {
+          "name": "zendesk_list_articles",
+          "type": "read",
+          "title": "List help center articles",
+          "description": "List Help Center articles, with optional locale and label filters (offset pagination). Zendesk REST: GET /help_center/articles.json."
+        },
+        {
+          "name": "zendesk_get_article",
+          "type": "read",
+          "title": "Get help center article",
+          "description": "Fetch one Help Center article with its body by id, optionally in one locale. Zendesk REST: GET /help_center/articles/{id}.json or /help_center/{locale}/articles/{id}.json."
+        },
+        {
+          "name": "zendesk_get_macro",
+          "type": "read",
+          "title": "Get macro",
+          "description": "Fetch one macro with its actions by id. Zendesk REST: GET /macros/{id}.json."
+        },
+        {
+          "name": "zendesk_preview_macro",
+          "type": "read",
+          "title": "Preview macro on ticket",
+          "description": "Preview one macro on one ticket: returns the full ticket as it would look after the macro. The ticket is not changed. Zendesk REST: GET /tickets/{id}/macros/{macro_id}/apply.json."
+        },
+        {
+          "name": "zendesk_list_ticket_audits",
+          "type": "read",
+          "title": "List ticket audits",
+          "description": "List the audit log of a ticket: one audit per update, with its comments and change events. Zendesk REST: GET /tickets/{id}/audits.json."
+        },
+        {
+          "name": "zendesk_list_organization_memberships",
+          "type": "read",
+          "title": "List organization memberships",
+          "description": "List which organizations users belong to. Give user_id or organization_id to filter, or neither for all. Zendesk REST: GET /organization_memberships.json."
+        },
+        {
+          "name": "zendesk_create_organization",
+          "type": "write",
+          "title": "Create organization",
+          "description": "WRITE: create a new organization. The name must be unique in the account. Ask the user before calling this. Zendesk REST: POST /organizations.json."
+        },
+        {
+          "name": "zendesk_update_organization",
+          "type": "write",
+          "title": "Update organization",
+          "description": "WRITE: change an organization's name, details, notes, domain names, group or external id. Domain names REPLACE the full list, so send all of them. Ask the user before calling this. Zendesk REST: PUT /organizations/{id}.json."
+        },
+        {
+          "name": "zendesk_create_end_user",
+          "type": "write",
+          "title": "Create end user",
+          "description": "WRITE: create an end user (a customer), never an agent or admin. Zendesk may email the new address to verify it; set skip_verify_email to true to stop that. Ask the user before calling this. Zendesk REST: POST /users.json."
+        },
+        {
+          "name": "zendesk_update_end_user",
+          "type": "write",
+          "title": "Update end user",
+          "description": "WRITE: change an end user's name, external id, notes or details. Email, phone and organization are not changed here: Zendesk adds a secondary email or phone on update. Agents and admins are refused. Ask the user before calling this. Zendesk REST: PUT /users/{id}.json."
+        },
+        {
+          "name": "zendesk_add_ticket_tags",
+          "type": "write",
+          "title": "Add ticket tags",
+          "description": "WRITE: add one or more tags to a ticket. Tags already on the ticket stay. Zendesk refuses closed tickets. Ask the user before calling this. Zendesk REST: PUT /tickets/{id}/tags.json."
+        },
+        {
+          "name": "zendesk_remove_ticket_tags",
+          "type": "write",
+          "title": "Remove ticket tags",
+          "description": "WRITE: remove one or more tags from a ticket. Other tags stay. Zendesk refuses closed tickets. Ask the user before calling this. Zendesk REST: DELETE /tickets/{id}/tags.json."
         },
         {
           "name": "zendesk_usage_status",
@@ -23543,7 +23621,7 @@
           "description": "Cancel every paid Zendesk subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run zendesk_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.42.0",
+      "version": "1.43.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -337569,6 +337647,819 @@
         "Which labels are still pending and which are posted?",
         "Track these three labels and tell me which were delivered.",
         "Cancel label 0a1b2c with reason 2, after you check it can be cancelled."
+      ]
+    },
+    {
+      "slug": "cleancloud",
+      "name": "CleanCloud",
+      "category": "retail",
+      "description": "Read orders, garments, customers and invoices; update orders and customers in CleanCloud.",
+      "endpoint": "https://cleancloud.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "CleanCloud store API key"
+          }
+        ],
+        "hint": "In CleanCloud, open **More → Store Settings → Developer → API**, select **Reveal**, and copy the key. The API needs a Grow or Grow+ plan. Each store has its own key. The key is used only to call the API on your behalf."
+      },
+      "tools": [
+        {
+          "name": "cleancloud_get_price_lists",
+          "type": "read",
+          "title": "List price lists",
+          "description": "All active price lists of the store, with their ids. Vendor function: getPriceLists."
+        },
+        {
+          "name": "cleancloud_get_products",
+          "type": "read",
+          "title": "List products",
+          "description": "Active products and their prices. Pass a price list id to see one list. Vendor function: getProducts."
+        },
+        {
+          "name": "cleancloud_get_inventory",
+          "type": "read",
+          "title": "List inventory",
+          "description": "Current stock levels of all inventory products. Vendor function: getInventory."
+        },
+        {
+          "name": "cleancloud_get_business_accounts",
+          "type": "read",
+          "title": "List business accounts",
+          "description": "Business accounts set up on the store. Vendor function: getBusinessAccounts."
+        },
+        {
+          "name": "cleancloud_get_customer",
+          "type": "read",
+          "title": "Get customer",
+          "description": "One customer by id, or the customers who signed up in a date range (at most 31 days). Vendor function: getCustomer."
+        },
+        {
+          "name": "cleancloud_get_subscription",
+          "type": "read",
+          "title": "Get customer subscription",
+          "description": "The subscription on one customer account. Vendor function: getSubscription."
+        },
+        {
+          "name": "cleancloud_get_pickups",
+          "type": "read",
+          "title": "List repeat pickups",
+          "description": "The repeat pickup schedules of one customer. Vendor function: getPickups."
+        },
+        {
+          "name": "cleancloud_get_messages",
+          "type": "read",
+          "title": "List customer messages",
+          "description": "The message history with one customer. The optional limit sets how many messages come back. Vendor function: getMessages."
+        },
+        {
+          "name": "cleancloud_get_orders",
+          "type": "read",
+          "title": "List or get orders",
+          "description": "Orders of the store, filtered by order id, customer, route, date range, last update or status. Vendor function: getOrders."
+        },
+        {
+          "name": "cleancloud_get_garments",
+          "type": "read",
+          "title": "List garments in order",
+          "description": "All garments of one order. Vendor function: getGarments."
+        },
+        {
+          "name": "cleancloud_get_garment",
+          "type": "read",
+          "title": "Get garment by barcode",
+          "description": "One garment of an order, by its barcode. Vendor function: getGarment."
+        },
+        {
+          "name": "cleancloud_get_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "Invoices created in the store. Filter by customer, business account or date range. Vendor function: getInvoices."
+        },
+        {
+          "name": "cleancloud_get_payments",
+          "type": "read",
+          "title": "List payments",
+          "description": "Payments received in the store. Filter by customer or date range. Vendor function: getPayments."
+        },
+        {
+          "name": "cleancloud_get_pickup_dates",
+          "type": "read",
+          "title": "List pickup dates for a route",
+          "description": "Available pickup and delivery dates with the free slots of one route. Vendor function: getDates."
+        },
+        {
+          "name": "cleancloud_get_pickup_slots",
+          "type": "read",
+          "title": "List pickup slots for a route day",
+          "description": "Free pickup and delivery time slots of one route on one day. Vendor function: getSlots."
+        },
+        {
+          "name": "cleancloud_get_route",
+          "type": "read",
+          "title": "Find route for a location",
+          "description": "The route number for a latitude and longitude, or for a street address. Vendor function: getRoute."
+        },
+        {
+          "name": "cleancloud_get_summary_metrics",
+          "type": "read",
+          "title": "Get summary metrics for a date range",
+          "description": "The store summary metrics for a date range, from the vendor report endpoint. Vendor function: summaryReport."
+        },
+        {
+          "name": "cleancloud_add_customer",
+          "type": "write",
+          "title": "Create customer",
+          "description": "Create one customer account. The answer holds the new customer id. Vendor function: addCustomer."
+        },
+        {
+          "name": "cleancloud_update_customer",
+          "type": "write",
+          "title": "Update customer",
+          "description": "Change the details of one customer. Only the fields given are changed. Vendor function: updateCustomer."
+        },
+        {
+          "name": "cleancloud_update_order",
+          "type": "write",
+          "title": "Update order status, stage, notes or times",
+          "description": "Change the status, plant stage, notes or pickup/delivery times of one order. Prices and payments are not changed here. Vendor function: updateOrder."
+        },
+        {
+          "name": "cleancloud_update_garment",
+          "type": "write",
+          "title": "Update garment details",
+          "description": "Change the notes, colours, conveyor location or custom status of one garment. Vendor function: updateGarment."
+        },
+        {
+          "name": "cleancloud_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "cleancloud_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the CleanCloud tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "cleancloud_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for CleanCloud (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Pro+ or Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "cleancloud_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid CleanCloud subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run cleancloud_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which orders are ready to deliver today, and which customers are waiting for them?",
+        "Show me the store summary metrics for last week, day by day.",
+        "Add jane@example.com as a new customer, with her address and phone number.",
+        "Move order 4521 to Cleaned and ready to deliver, and add a note that the stain is still visible."
+      ]
+    },
+    {
+      "slug": "blikk",
+      "name": "Blikk",
+      "category": "time-tracking",
+      "description": "Read projects, time reports, invoices and tasks; create time reports and tasks in Blikk.",
+      "endpoint": "https://blikk.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Application ID"
+          },
+          {
+            "label": "Application secret"
+          }
+        ],
+        "hint": "Create the application in Blikk: the cog icon → **Integrationer** → **API-applikationer** → **Lägg till**. Only an administrator can create it. Delete the application in Blikk to end access."
+      },
+      "tools": [
+        {
+          "name": "blikk_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List customers, suppliers and other contacts. Filter by name or customer number, phone, tag, or a change since a date. Blikk API: GET /v1/Core/Contacts."
+        },
+        {
+          "name": "blikk_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Get one contact with its addresses, contact persons and invoicing details. Blikk API: GET /v1/Core/Contacts/{id}."
+        },
+        {
+          "name": "blikk_list_projects",
+          "type": "read",
+          "title": "List projects",
+          "description": "List projects with their number, name, customer, status and category. Filter by text, tag or a change date range. Blikk API: GET /v1/Core/Projects."
+        },
+        {
+          "name": "blikk_get_project",
+          "type": "read",
+          "title": "Get a project",
+          "description": "Get one project by its id, with its customer, dates, budget fields and members. Blikk API: GET /v1/Core/Projects/{projectId}."
+        },
+        {
+          "name": "blikk_get_project_by_number",
+          "type": "read",
+          "title": "Get a project by order number",
+          "description": "Get one project by its order (project) number, for example 100-5. Blikk API: GET /v1/Core/Projects/order/{orderNumber}."
+        },
+        {
+          "name": "blikk_get_project_time_calculation",
+          "type": "read",
+          "title": "Get project time totals",
+          "description": "Get the reported, invoiced and remaining time and amounts of one project. Blikk API: GET /v1/Core/Projects/{projectId}/TimeCalculation."
+        },
+        {
+          "name": "blikk_list_tasks",
+          "type": "read",
+          "title": "List tasks",
+          "description": "List tasks in the task boards, with project, members, dates and completion. Blikk API: GET /v1/Core/Tasks."
+        },
+        {
+          "name": "blikk_list_time_reports",
+          "type": "read",
+          "title": "List time reports",
+          "description": "List reported time (time reports) by date range, user or change date. Each row has hours, invoiceable hours, activity and invoice status. For one project, filter the rows by their project yourself. Blikk API: GET /v1/Core/TimeReports."
+        },
+        {
+          "name": "blikk_get_time_report",
+          "type": "read",
+          "title": "Get a time report",
+          "description": "Get one time report with its project, user, activity, time code and invoice link. Blikk API: GET /v1/Core/TimeReports/{id}."
+        },
+        {
+          "name": "blikk_create_time_report",
+          "type": "write",
+          "title": "Create a time report",
+          "description": "Report time for one user on one date. Needs the user id, activity id, time code id and time article id (see blikk_list_users, blikk_list_activities, blikk_list_time_codes, blikk_list_articles). Blikk API: POST /v1/Core/TimeReports."
+        },
+        {
+          "name": "blikk_create_task",
+          "type": "write",
+          "title": "Create a task",
+          "description": "Create one task, optionally in a project, with members, dates and an estimate. Blikk API: POST /v1/Core/Tasks."
+        },
+        {
+          "name": "blikk_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List customer invoices, optionally of one customer, created since a date, or with an id greater than sinceId. To read all invoices, page with page. Blikk API: GET /v1/core/invoices."
+        },
+        {
+          "name": "blikk_get_invoice",
+          "type": "read",
+          "title": "Get an invoice",
+          "description": "Get one invoice with its rows, amounts, VAT, status and customer. Blikk API: GET /v1/core/invoices/{id}."
+        },
+        {
+          "name": "blikk_list_opportunities",
+          "type": "read",
+          "title": "List opportunities",
+          "description": "List sales opportunities with their customer, status, estimated value and closing date. Blikk API: GET /v1/Core/Opportunities."
+        },
+        {
+          "name": "blikk_list_offers",
+          "type": "read",
+          "title": "List offers",
+          "description": "List offers (quotes) with their number, state, customer and dates. Filter by number, state or opportunity. Blikk API: GET /v1/Core/Offers."
+        },
+        {
+          "name": "blikk_list_users",
+          "type": "read",
+          "title": "List users",
+          "description": "List the users of the Blikk account (employees and consultants) with their role and license. Use the ids in time reports and tasks. Blikk API: GET /v1/Admin/Users."
+        },
+        {
+          "name": "blikk_list_activities",
+          "type": "read",
+          "title": "List activities",
+          "description": "List the activities that a time report can use (ids for blikk_create_time_report). Blikk API: GET /v1/Admin/Activities."
+        },
+        {
+          "name": "blikk_list_time_codes",
+          "type": "read",
+          "title": "List time codes",
+          "description": "List the time codes that a time report can use (ids for blikk_create_time_report). Blikk API: GET /v1/Admin/TimeCodes."
+        },
+        {
+          "name": "blikk_list_articles",
+          "type": "read",
+          "title": "List articles",
+          "description": "List articles (services, materials, equipment, allowances and time articles) with their prices and VAT. Use a time article id in blikk_create_time_report. Blikk API: GET /v1/Admin/Articles."
+        },
+        {
+          "name": "blikk_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "blikk_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Blikk tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "blikk_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for Blikk (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Pro+ or Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "blikk_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Blikk subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run blikk_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which projects are open, and who is the customer on each?",
+        "How many hours did each consultant report on project 100-5 this month?",
+        "List the invoices that were created in the last 30 days.",
+        "Create a task called 'Send offer draft' in project 100-5 for Anna, due 2027-01-15."
+      ]
+    },
+    {
+      "slug": "easyverein",
+      "name": "easyVerein",
+      "category": "membership",
+      "description": "Read members, contacts, events and bookings; create and update contacts in easyVerein.",
+      "endpoint": "https://easyverein.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "easyVerein API key"
+          }
+        ],
+        "hint": "Create it in easyVerein under **Einstellungen › API** (an admin with the account-management write right). Keys last **30 days**: when one expires, create a new key and connect again. Your key is used only to call the easyVerein API on your behalf; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "easyverein_list_members",
+          "type": "read",
+          "title": "List members",
+          "description": "List association members with membership number, join and resignation dates, blocked state and a short contact. Filter by membership number or search the text fields. easyVerein API: GET /member/."
+        },
+        {
+          "name": "easyverein_get_member",
+          "type": "read",
+          "title": "Get a member",
+          "description": "Get one member with all its fields: dates, membership number, groups, custom fields and the linked contact. easyVerein API: GET /member/{id}/."
+        },
+        {
+          "name": "easyverein_list_member_groups",
+          "type": "read",
+          "title": "List member groups",
+          "description": "List the member groups of the association (Mitgliedergruppen). easyVerein API: GET /member-group/."
+        },
+        {
+          "name": "easyverein_list_contacts",
+          "type": "read",
+          "title": "List contacts",
+          "description": "List contacts (people and companies with their addresses). A member is linked to a contact. Filter by company name or search the text fields. easyVerein API: GET /contact-details/."
+        },
+        {
+          "name": "easyverein_get_contact",
+          "type": "read",
+          "title": "Get a contact",
+          "description": "Get one contact with all its fields: name, addresses, emails, phones, groups and custom fields. easyVerein API: GET /contact-details/{id}/."
+        },
+        {
+          "name": "easyverein_create_contact",
+          "type": "write",
+          "title": "Create a contact",
+          "description": "Create one contact (a person or a company). Give at least a first name, a family name or a company name. Creates a record; it sends no email. easyVerein API: POST /contact-details/."
+        },
+        {
+          "name": "easyverein_update_contact",
+          "type": "write",
+          "title": "Update a contact",
+          "description": "Change some fields of one contact. Only the fields you give are changed; the rest stay as they are. Does not change groups, memberships or balances. easyVerein API: PATCH /contact-details/{id}/."
+        },
+        {
+          "name": "easyverein_list_events",
+          "type": "read",
+          "title": "List events",
+          "description": "List calendar events (Termine) with start, end, location and whether they are canceled. Filter by a start date range. easyVerein API: GET /event/."
+        },
+        {
+          "name": "easyverein_list_bookings",
+          "type": "read",
+          "title": "List bookings",
+          "description": "List bookings (Buchungen, the bank and cash ledger lines) with date, amount, description and receiver. Filter by an exclusive date range. easyVerein API: GET /booking/."
+        },
+        {
+          "name": "easyverein_get_booking",
+          "type": "read",
+          "title": "Get a booking",
+          "description": "Get one booking with its amount, date, description, bank account, billing account and booking project. easyVerein API: GET /booking/{id}/."
+        },
+        {
+          "name": "easyverein_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "easyverein_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the easyVerein tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "easyverein_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for easyVerein (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Pro+ or Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "easyverein_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid easyVerein subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run easyverein_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which members joined this year, and who resigned?",
+        "Find the contact record for Erika Mustermann and show her email address.",
+        "Show the bookings from last month with their amounts.",
+        "List the events starting in the next two weeks."
+      ]
+    },
+    {
+      "slug": "viday",
+      "name": "ViDay",
+      "category": "scheduling",
+      "description": "Read appointments, classes, clients, passes and sales; run sales reports in ViDay.",
+      "endpoint": "https://viday.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "ViDay client id"
+          },
+          {
+            "label": "ViDay client secret"
+          }
+        ],
+        "hint": "In ViDay, open **Integraciones › API** and create an integration. Choose only the permissions you want this server to read. Leave the IP address list empty, unless you know this server's address. Each integration gets its own secret, and the secret is shown once."
+      },
+      "tools": [
+        {
+          "name": "viday_get_me",
+          "type": "read",
+          "title": "Current credential and business",
+          "description": "The business this credential belongs to (name, time zone, currency), the scopes it has, its centers' ids and its rate limit. Good first call. ViDay API: GET /v1/me. Needs no scope."
+        },
+        {
+          "name": "viday_list_centers",
+          "type": "read",
+          "title": "List centers",
+          "description": "List the business's centers (locations) with address, phone and time zone. Needs business:read. ViDay API: GET /v1/centers."
+        },
+        {
+          "name": "viday_get_center",
+          "type": "read",
+          "title": "Get a center",
+          "description": "Get one center by id. Needs business:read. ViDay API: GET /v1/centers/{center_id}."
+        },
+        {
+          "name": "viday_list_services",
+          "type": "read",
+          "title": "List services",
+          "description": "List the services and classes the business sells, with price (cents), VAT rate, duration and capacity. type = appointment or class. Needs catalog:read. ViDay API: GET /v1/services."
+        },
+        {
+          "name": "viday_list_passes",
+          "type": "read",
+          "title": "List passes",
+          "description": "List the pass templates (bonos) the business sells, with price (cents), number of sessions and validity. Needs catalog:read. ViDay API: GET /v1/passes."
+        },
+        {
+          "name": "viday_list_products",
+          "type": "read",
+          "title": "List products",
+          "description": "List the retail products the business sells, with price (cents) and VAT rate. Needs catalog:read. ViDay API: GET /v1/products."
+        },
+        {
+          "name": "viday_list_clients",
+          "type": "read",
+          "title": "List clients",
+          "description": "List the business's clients with name, email, phone, city and status. Personal data: use only what the task needs. Needs clients:read. ViDay API: GET /v1/clients."
+        },
+        {
+          "name": "viday_get_client",
+          "type": "read",
+          "title": "Get a client",
+          "description": "Get one client's record (name, email, phone, address, status). Personal data. Needs clients:read. ViDay API: GET /v1/clients/{client_id}."
+        },
+        {
+          "name": "viday_list_appointments",
+          "type": "read",
+          "title": "List appointments",
+          "description": "List appointments in a date range (at most 93 days). Rows carry the client id, not the name: use viday_get_client or viday_list_clients for names. Needs appointments:read. ViDay API: GET /v1/appointments."
+        },
+        {
+          "name": "viday_list_class_sessions",
+          "type": "read",
+          "title": "List class sessions",
+          "description": "List the scheduled class sessions in a date range (at most 93 days), with capacity, booked and waitlist counts. Needs classes:read. ViDay API: GET /v1/class-sessions."
+        },
+        {
+          "name": "viday_list_class_bookings",
+          "type": "read",
+          "title": "List class bookings",
+          "description": "List seats booked or waitlisted in classes. Give a date range (at most 93 days) or a class_session_id. Rows carry the client id, not the name. Needs classes:read. ViDay API: GET /v1/class-bookings."
+        },
+        {
+          "name": "viday_list_client_passes",
+          "type": "read",
+          "title": "List passes sold to clients",
+          "description": "List the passes (bonos) bought by clients, with sessions used and remaining, validity dates and status. Rows carry the client id. Needs client-passes:read. ViDay API: GET /v1/client-passes."
+        },
+        {
+          "name": "viday_list_sales",
+          "type": "read",
+          "title": "List sales",
+          "description": "List sales (tickets) in a date range (at most 93 days): lines with item type and name, VAT per rate, totals in cents, paid and pending amounts. A correction has a negative amount and points to the sale it corrects. Needs sales:read. ViDay API: GET /v1/sales."
+        },
+        {
+          "name": "viday_list_invoices",
+          "type": "read",
+          "title": "List invoices",
+          "description": "List invoices in a date range (at most 93 days): number, issue date, type (full, simplified or corrective), recipient tax id on full invoices, totals and VAT, and the Verifactu status. No PDF. Needs invoices:read. ViDay API: GET /v1/invoices."
+        },
+        {
+          "name": "viday_sales_report",
+          "type": "read",
+          "title": "Sales report",
+          "description": "Sales totals for a date range (at most 366 days), computed here from every sale in the range in ONE call: count, total, paid and pending in cents, per professional (default, biggest total first) or per month. Corrections count with their negative amount. Records in another currency, without an amount or without a date are left out and counted. Free plan: the last 7 days of the range. Needs sales:read. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Team show every row."
+        },
+        {
+          "name": "viday_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "viday_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the ViDay tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "viday_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for ViDay (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Pro+ or Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "viday_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid ViDay subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run viday_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which appointments are booked for tomorrow at each center, and who is the professional?",
+        "How many sales and how much money did each professional take in November?",
+        "Which clients have a pass with no sessions left, and when does it expire?",
+        "List the class sessions this week that still have free places or a waitlist."
+      ]
+    },
+    {
+      "slug": "roomsy",
+      "name": "Roomsy",
+      "category": "property-management",
+      "description": "Read bookings, arrivals, departures, rates and charges of a property in Roomsy.",
+      "endpoint": "https://roomsy.usefulapi.io/mcp",
+      "transport": "streamable-http",
+      "auth": "token",
+      "status": "live",
+      "pricing": [
+        {
+          "plan": "Free",
+          "limit": "50 tool calls / month",
+          "monthly": "$0"
+        },
+        {
+          "plan": "Pro",
+          "limit": "10,000 tool calls / month",
+          "scope": "per user"
+        },
+        {
+          "plan": "Pro+",
+          "limit": "100,000 tool calls / month",
+          "scope": "per user"
+        }
+      ],
+      "version": "1.0.0",
+      "login": {
+        "kind": "key",
+        "fields": [
+          {
+            "label": "Roomsy API key"
+          }
+        ],
+        "hint": "Find it in Roomsy → **Settings → Other → API Access**: turn on Enable API Access, then copy **Your API Key**. API access needs the Pro plan or above. Your key is used only to call the API on your behalf; it is never shown to anyone."
+      },
+      "tools": [
+        {
+          "name": "roomsy_get_property",
+          "type": "read",
+          "title": "Get the property",
+          "description": "Get the property record that this API key belongs to. Roomsy API: POST /api/v2/booking/get_company_data."
+        },
+        {
+          "name": "roomsy_list_room_types",
+          "type": "read",
+          "title": "List room types",
+          "description": "List the room types of the property with their ids (the ids are needed for rate plans and the average daily rate). Roomsy API: POST /api/v2/room_type/get_room_types."
+        },
+        {
+          "name": "roomsy_list_rooms",
+          "type": "read",
+          "title": "List rooms",
+          "description": "List the rooms of the property with their room types. Roomsy API: POST /api/v2/room_type/get_rooms."
+        },
+        {
+          "name": "roomsy_get_average_daily_rate",
+          "type": "read",
+          "title": "Get average daily rate",
+          "description": "Get the average daily rate (ADR) of one room type and rate plan for a date range. Roomsy API: POST /api/v2/room_type/get_adr."
+        },
+        {
+          "name": "roomsy_list_rate_plans",
+          "type": "read",
+          "title": "List rate plans",
+          "description": "List the rate plans of one room type. Roomsy API: POST /api/v2/rates/get_rate_plans."
+        },
+        {
+          "name": "roomsy_check_availability",
+          "type": "read",
+          "title": "Check availability",
+          "description": "Check which room types have free rooms for a stay. Counts are sent as strings. Roomsy API: POST /api/v2/booking/check_room_type_availability."
+        },
+        {
+          "name": "roomsy_list_bookings",
+          "type": "read",
+          "title": "List bookings",
+          "description": "List the property's bookings as the API returns them. The spec documents no date filter, so the answer can be long. Roomsy API: POST /api/v2/booking/show_bookings."
+        },
+        {
+          "name": "roomsy_get_booking",
+          "type": "read",
+          "title": "Get a booking",
+          "description": "Get the details of one booking by its id. Roomsy API: POST /api/v2/booking/get_booking_detail."
+        },
+        {
+          "name": "roomsy_get_booking_charges",
+          "type": "read",
+          "title": "Get booking charges",
+          "description": "Get the charges on one booking (folio lines). Roomsy API: POST /api/v2/booking/get_booking_charges."
+        },
+        {
+          "name": "roomsy_get_booking_payments",
+          "type": "read",
+          "title": "Get booking payments",
+          "description": "Get the payments recorded on one booking. Roomsy API: POST /api/v2/booking/get_booking_payments."
+        },
+        {
+          "name": "roomsy_list_arrivals",
+          "type": "read",
+          "title": "List arrivals",
+          "description": "List today's arrivals of the property. Roomsy API: POST /api/v2/booking/arrivals."
+        },
+        {
+          "name": "roomsy_list_departures",
+          "type": "read",
+          "title": "List departures",
+          "description": "List today's departures of the property. Roomsy API: POST /api/v2/booking/departures."
+        },
+        {
+          "name": "roomsy_usage_status",
+          "type": "meta",
+          "title": "Usage status (free-tier meter)",
+          "description": "Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter."
+        },
+        {
+          "name": "roomsy_request_feature",
+          "type": "meta",
+          "title": "Request a missing feature",
+          "description": "Tell UsefulAPI that the user needs something the Roomsy tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter."
+        },
+        {
+          "name": "roomsy_upgrade",
+          "type": "meta",
+          "title": "Upgrade to Pro, Pro+ or Team",
+          "description": "Get a paid plan for Roomsy (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan \"monthly\" or \"yearly\". Pro+: 100,000 tool calls a month, for automations and heavy use — plan \"plus\" or \"plus_yearly\". Team: 100,000 tool calls a month, for teams: up to 15 connections, and extra connections that add 5,000 calls a month each — plan \"team\" or \"team_yearly\" (\"max\" and \"max_yearly\" are older names of the same plan). A Pro+ or Team subscriber adds or removes extra connections with plan \"connections\" (a page shows the price and the exact charge before the user confirms). Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Team links (each changes the subscription in place) and a Pro+ subscriber the Team link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan \"monthly\". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter."
+        },
+        {
+          "name": "roomsy_cancel_subscription",
+          "type": "meta",
+          "title": "Cancel the paid plan",
+          "description": "Cancel every paid Roomsy subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run roomsy_upgrade later to undo the cancel before the period ends. Does not count against the meter."
+        }
+      ],
+      "examples": [
+        "Which rooms are free from 3 to 6 July for two adults?",
+        "List today's arrivals and departures.",
+        "What is the average daily rate of the double room in August?",
+        "Show the charges and payments on booking 1234."
       ]
     }
   ]
