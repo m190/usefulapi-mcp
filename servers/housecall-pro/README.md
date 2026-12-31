@@ -62,6 +62,13 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `housecall_list_estimate_option_line_items` | read | List an estimate option's line items |
 | `housecall_list_lead_sources` | read | List lead sources |
 | `housecall_list_customer_addresses` | read | List a customer's addresses |
+| `housecall_list_checklists` | read | List checklists of jobs or estimates |
+| `housecall_list_events` | read | List calendar events |
+| `housecall_get_event` | read | Get one calendar event |
+| `housecall_list_routes` | read | List routes for one day |
+| `housecall_list_service_zones` | read | List service zones |
+| `housecall_list_pipeline_statuses` | read | List pipeline statuses |
+| `housecall_list_price_forms` | read | List price book price forms |
 | `housecall_create_customer` | **write** | Create a customer |
 | `housecall_update_customer` | **write** | Update a customer |
 | `housecall_create_customer_address` | **write** | Add an address to a customer |
@@ -75,6 +82,15 @@ They're validated, stored per-user, and scoped to you — no keys in config file
 | `housecall_add_job_appointment` | **write** | Add an appointment to a job |
 | `housecall_create_estimate` | **write** | Create an estimate |
 | `housecall_create_lead` | **write** | Create a lead |
+| `housecall_add_job_tag` | **write** | Add a tag to a job |
+| `housecall_update_job_line_item` | **write** | Change a line item of a job |
+| `housecall_update_job_appointment` | **write** | Change an appointment of a job |
+| `housecall_add_estimate_option` | **write** | Add an option to an estimate |
+| `housecall_schedule_estimate_option` | **write** | Schedule an estimate option |
+| `housecall_create_price_book_material` | **write** | Create a price book material |
+| `housecall_update_price_book_material` | **write** | Change a price book material |
+| `housecall_create_tag` | **write** | Create a tag |
+| `housecall_create_job_type` | **write** | Create a job type |
 | `housecall_usage_status` | meta | Usage status (free-tier meter) |
 | `housecall_request_feature` | meta | Request a missing feature |
 | `housecall_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
