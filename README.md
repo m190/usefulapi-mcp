@@ -1368,7 +1368,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Resend](servers/resend/) | email | 22 | API token | [servers/resend/](servers/resend/) |
 | [Nango](servers/nango/) | devtools | 14 | API token | [servers/nango/](servers/nango/) |
 | [Discord](servers/discord/) | chat | 28 | API token | [servers/discord/](servers/discord/) |
-| [GitHub](servers/github/) | devtools | 25 | API token | [servers/github/](servers/github/) |
+| [GitHub](servers/github/) | devtools | 40 | API token | [servers/github/](servers/github/) |
 | [Shopify](servers/shopify/) | ecommerce | 14 | API token | [servers/shopify/](servers/shopify/) |
 | [Attio](servers/attio/) | crm | 20 | API token | [servers/attio/](servers/attio/) |
 | [Upstash](servers/upstash/) | data | 15 | API token | [servers/upstash/](servers/upstash/) |
@@ -1391,7 +1391,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Klaviyo](servers/klaviyo/) | email-marketing | 23 | API token | [servers/klaviyo/](servers/klaviyo/) |
 | [Kiwify](servers/kiwify/) | digital-commerce | 20 | API token | [servers/kiwify/](servers/kiwify/) |
 | [Atlassian Jira](servers/atlassian-jira/) | project-management | 23 | OAuth | [servers/atlassian-jira/](servers/atlassian-jira/) |
-| [Azure DevOps](servers/azure-devops/) | devops | 16 | API token | [servers/azure-devops/](servers/azure-devops/) |
+| [Azure DevOps](servers/azure-devops/) | devops | 35 | API token | [servers/azure-devops/](servers/azure-devops/) |
 | [X (Twitter)](servers/twitter-x/) | marketing | 17 | API token | [servers/twitter-x/](servers/twitter-x/) |
 | [Stytch](servers/stytch/) | security | 11 | API token | [servers/stytch/](servers/stytch/) |
 | [LiveAgent](servers/liveagent/) | support | 21 | API token | [servers/liveagent/](servers/liveagent/) |

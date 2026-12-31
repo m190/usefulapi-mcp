@@ -54,6 +54,21 @@ On first connect you provide a **GitHub personal access token** (Settings → De
 | `github_create_issue` | **write** | Create an issue |
 | `github_add_issue_comment` | **write** | Add an issue comment |
 | `github_update_issue` | **write** | Update an issue |
+| `github_add_issue_labels` | **write** | Add labels to an issue |
+| `github_add_issue_assignees` | **write** | Add assignees to an issue |
+| `github_list_labels` | read | List labels |
+| `github_list_milestones` | read | List milestones |
+| `github_compare_commits` | read | Compare two commits |
+| `github_create_branch` | **write** | Create a branch |
+| `github_get_file` | read | Get a file |
+| `github_write_file` | **write** | Create or update a file |
+| `github_create_pull_request_review` | **write** | Create a pull request review |
+| `github_request_pull_request_reviewers` | **write** | Request pull request reviewers |
+| `github_merge_pull_request` | **write** | Merge a pull request |
+| `github_dispatch_workflow` | **write** | Run a workflow |
+| `github_list_gists` | read | List gists |
+| `github_get_gist` | read | Get a gist |
+| `github_create_release` | **write** | Create a release |
 | `github_usage_status` | meta | Usage status (free-tier meter) |
 | `github_request_feature` | meta | Request a missing feature |
 | `github_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

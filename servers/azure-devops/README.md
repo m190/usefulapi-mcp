@@ -35,16 +35,35 @@ On first connect you provide your **organization name** (the part after dev.azur
 |------|------|--------------|
 | `azuredevops_list_projects` | read | List projects |
 | `azuredevops_get_project` | read | Get a project |
+| `azuredevops_list_teams` | read | List teams |
 | `azuredevops_list_repositories` | read | List repositories |
+| `azuredevops_list_branches` | read | List branches |
+| `azuredevops_list_commits` | read | List commits |
+| `azuredevops_get_commit` | read | Get a commit |
+| `azuredevops_get_file` | read | Get a file |
+| `azuredevops_list_folder` | read | List a folder |
 | `azuredevops_list_pull_requests` | read | List pull requests |
 | `azuredevops_get_pull_request` | read | Get a pull request |
+| `azuredevops_list_pull_request_threads` | read | List pull request comment threads |
 | `azuredevops_list_build_definitions` | read | List pipelines |
 | `azuredevops_list_builds` | read | List builds |
 | `azuredevops_get_build` | read | Get a build |
+| `azuredevops_list_iterations` | read | List iterations |
+| `azuredevops_list_iteration_work_items` | read | List iteration work items |
 | `azuredevops_query_work_items` | read | Query work items |
 | `azuredevops_get_work_items` | read | Get work items |
+| `azuredevops_list_work_item_comments` | read | List work item comments |
 | `azuredevops_create_work_item` | **write** | Create a work item |
+| `azuredevops_update_work_item` | **write** | Update a work item |
+| `azuredevops_add_work_item_comment` | **write** | Add a work item comment |
+| `azuredevops_link_work_items` | **write** | Link two work items |
+| `azuredevops_create_pull_request` | **write** | Create a pull request |
+| `azuredevops_add_pull_request_reviewer` | **write** | Add a pull request reviewer |
 | `azuredevops_create_pull_request_comment` | **write** | Comment on a pull request |
+| `azuredevops_queue_build` | **write** | Queue a pipeline run |
+| `azuredevops_list_wikis` | read | List wikis |
+| `azuredevops_list_wiki_pages` | read | List wiki pages |
+| `azuredevops_get_wiki_page` | read | Get a wiki page |
 | `azuredevops_usage_status` | meta | Usage status (free-tier meter) |
 | `azuredevops_request_feature` | meta | Request a missing feature |
 | `azuredevops_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
