@@ -46,6 +46,22 @@ On first connect you provide your **ElevenLabs API key** (xi-api-key, from Profi
 | `elevenlabs_get_speech_generation` | read | Get a speech generation |
 | `elevenlabs_list_speech_generations` | read | List speech generations |
 | `elevenlabs_delete_speech_history_item` | **write** | Delete a speech history item |
+| `elevenlabs_list_agents` | read | List agents |
+| `elevenlabs_get_agent` | read | Get an agent |
+| `elevenlabs_update_agent` | **write** | Update an agent |
+| `elevenlabs_list_agent_conversations` | read | List agent conversations |
+| `elevenlabs_get_agent_conversation` | read | Get an agent conversation with transcript |
+| `elevenlabs_list_knowledge_base_documents` | read | List knowledge base documents |
+| `elevenlabs_add_knowledge_base_text` | **write** | Add a text knowledge base document |
+| `elevenlabs_add_knowledge_base_url` | **write** | Add a web page knowledge base document |
+| `elevenlabs_list_pronunciation_dictionaries` | read | List pronunciation dictionaries |
+| `elevenlabs_get_pronunciation_dictionary` | read | Get a pronunciation dictionary |
+| `elevenlabs_create_pronunciation_dictionary` | **write** | Create a pronunciation dictionary |
+| `elevenlabs_list_phone_numbers` | read | List phone numbers |
+| `elevenlabs_get_usage_over_time` | read | Get usage over time |
+| `elevenlabs_list_studio_projects` | read | List Studio projects |
+| `elevenlabs_get_studio_project` | read | Get a Studio project |
+| `elevenlabs_start_outbound_call` | **write** | Start an outbound phone call |
 | `elevenlabs_usage_status` | meta | Usage status (free-tier meter) |
 | `elevenlabs_request_feature` | meta | Request a missing feature |
 | `elevenlabs_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

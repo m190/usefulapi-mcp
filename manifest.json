@@ -26738,7 +26738,7 @@
           "name": "housecall_invoice_report",
           "type": "read",
           "title": "Invoice aging and weekly invoice report",
-          "description": "Who owes money and for how long, computed here in ONE call: every open or pending_payment invoice aged by days past due_at (not yet due, 1-30, 31-60, 61-90, over 90 days) per customer (the customer of the invoice's job), customers with the most money overdue first, plus the 25 most overdue invoices. With from and to, also per week (Monday start, UTC): invoices issued (by invoice_date, voided and canceled left out; Housecall Pro filters invoices only by creation, so invoices created up to 31 days before or after the period are read) and money received (payments with paid_at in the week, on invoices still open, paid since from, or issued around the period; a payment on an invoice that was later voided and issued outside that window is not seen). Reads at most 3,000 invoices per list and looks up at most 100 jobs for customer names; complete is false when there were more. Housecall Pro: GET /invoices, GET /jobs/{id}. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Team show every row."
+          "description": "Who owes money and for how long, computed in ONE call: every open or pending_payment invoice aged by days past due_at (not yet due, 1-30, 31-60, 61-90, over 90 days) per customer (the customer of the invoice's job), customers with the most money overdue first, plus the 25 most overdue invoices. With from and to, also per week (Monday start, UTC): invoices issued (by invoice_date, voided and canceled left out; Housecall Pro filters invoices only by creation, so invoices created up to 31 days before or after the period are read) and money received (payments with paid_at in the week, on invoices still open, paid since from, or issued around the period; a payment on an invoice that was later voided and issued outside that window is not seen). Reads at most 3,000 invoices per list and looks up at most 100 jobs for customer names; complete is false when there were more. Housecall Pro: GET /invoices, GET /jobs/{id}. Report: on the Free plan each list shows only its first 5 rows; Pro, Pro+ and Team show every row."
         },
         {
           "name": "housecall_list_tags",
@@ -26999,7 +26999,7 @@
           "description": "Cancel every paid Housecall Pro subscription of the caller (Pro, Pro+ or Team) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run housecall_upgrade later to undo the cancel before the period ends. Does not count against the meter."
         }
       ],
-      "version": "1.53.0",
+      "version": "1.53.1",
       "login": {
         "kind": "key",
         "fields": [
@@ -225140,7 +225140,7 @@
           "scope": "per user"
         }
       ],
-      "version": "1.4.0",
+      "version": "1.5.0",
       "login": {
         "kind": "key",
         "fields": [
@@ -225209,7 +225209,7 @@
           "name": "elevenlabs_text_to_speech",
           "type": "write",
           "title": "Generate speech from text",
-          "description": "Generate an MP3 from a script with a chosen voice and model, and return a download link (content_url). WRITE: each generation spends ElevenLabs credits per character, so confirm the text and the voice with the user, then call it once. It waits up to about 20 seconds; if the audio is not ready it returns the generation id for elevenlabs_get_speech_generation. ElevenLabs API: POST /v1/flows/text-to-speech."
+          "description": "WRITE: generate an MP3 from a script with a chosen voice and model, and return a download link (content_url). Each generation spends ElevenLabs credits per character, so confirm the text and the voice with the user, then call it once. It waits up to about 20 seconds; if the audio is not ready it returns the generation id for elevenlabs_get_speech_generation. ElevenLabs API: POST /v1/flows/text-to-speech."
         },
         {
           "name": "elevenlabs_get_speech_generation",
@@ -225227,7 +225227,103 @@
           "name": "elevenlabs_delete_speech_history_item",
           "type": "write",
           "title": "Delete a speech history item",
-          "description": "Delete one speech history item from this account. The generated audio for that item is removed and cannot be recovered. ElevenLabs API: DELETE /v1/history/{history_item_id}."
+          "description": "WRITE: delete one speech history item from this account. The generated audio for that item is removed and cannot be recovered. ElevenLabs API: DELETE /v1/history/{history_item_id}."
+        },
+        {
+          "name": "elevenlabs_list_agents",
+          "type": "read",
+          "title": "List agents",
+          "description": "List the conversational agents of this account: id, name, tags and dates. Filter by name text or tags, sort, and page with next_cursor. ElevenLabs API: GET /v1/convai/agents."
+        },
+        {
+          "name": "elevenlabs_get_agent",
+          "type": "read",
+          "title": "Get an agent",
+          "description": "Get one conversational agent by id: name, tags, conversation config (prompt, voice, language, LLM), platform settings and phone numbers. ElevenLabs API: GET /v1/convai/agents/{agent_id}."
+        },
+        {
+          "name": "elevenlabs_update_agent",
+          "type": "write",
+          "title": "Update an agent",
+          "description": "WRITE: change a live agent's name, tags, conversation config, platform settings or version note. The tool reads the agent first; plain objects merge into the current settings, lists and values replace them. Ask the user before you call it. ElevenLabs API: PATCH /v1/convai/agents/{agent_id}."
+        },
+        {
+          "name": "elevenlabs_list_agent_conversations",
+          "type": "read",
+          "title": "List agent conversations",
+          "description": "List conversations with this account's agents, newest first: conversation id, agent, status, start time and result. Filter by agent, result, start time or transcript text. For the transcript, use elevenlabs_get_agent_conversation. ElevenLabs API: GET /v1/convai/conversations."
+        },
+        {
+          "name": "elevenlabs_get_agent_conversation",
+          "type": "read",
+          "title": "Get an agent conversation with transcript",
+          "description": "Get one agent conversation with its transcript: each turn with its role (user or agent), message and time in the call in seconds. The audio is not returned. ElevenLabs API: GET /v1/convai/conversations/{conversation_id}."
+        },
+        {
+          "name": "elevenlabs_list_knowledge_base_documents",
+          "type": "read",
+          "title": "List knowledge base documents",
+          "description": "List the knowledge base documents of this account: id, name, type (file, url, text or folder) and folder. Filter by name text, type or folder, and page with next_cursor. ElevenLabs API: GET /v1/convai/knowledge-base."
+        },
+        {
+          "name": "elevenlabs_add_knowledge_base_text",
+          "type": "write",
+          "title": "Add a text knowledge base document",
+          "description": "WRITE: add a knowledge base document made from text you give. Each call creates a new document, so list the documents first to avoid duplicates. It does not attach the document to any agent. ElevenLabs API: POST /v1/convai/knowledge-base/text."
+        },
+        {
+          "name": "elevenlabs_add_knowledge_base_url",
+          "type": "write",
+          "title": "Add a web page knowledge base document",
+          "description": "WRITE: add a knowledge base document made by scraping one web page. Each call creates a new document, so list the documents first to avoid duplicates. It does not attach the document to any agent. ElevenLabs API: POST /v1/convai/knowledge-base/url."
+        },
+        {
+          "name": "elevenlabs_list_pronunciation_dictionaries",
+          "type": "read",
+          "title": "List pronunciation dictionaries",
+          "description": "List the pronunciation dictionaries this account can use: id, name, description, latest version and rule count. Sort, include archived ones, and page with next_cursor. ElevenLabs API: GET /v1/pronunciation-dictionaries."
+        },
+        {
+          "name": "elevenlabs_get_pronunciation_dictionary",
+          "type": "read",
+          "title": "Get a pronunciation dictionary",
+          "description": "Get one pronunciation dictionary by id: name, description, latest version id, rule count and its rules. ElevenLabs API: GET /v1/pronunciation-dictionaries/{pronunciation_dictionary_id}."
+        },
+        {
+          "name": "elevenlabs_create_pronunciation_dictionary",
+          "type": "write",
+          "title": "Create a pronunciation dictionary",
+          "description": "WRITE: create a pronunciation dictionary from rules. An alias rule says other text instead of a word; a phoneme rule gives the sound spelling of a word. The new dictionary creates no audio. ElevenLabs API: POST /v1/pronunciation-dictionaries/add-from-rules."
+        },
+        {
+          "name": "elevenlabs_list_phone_numbers",
+          "type": "read",
+          "title": "List phone numbers",
+          "description": "List the phone numbers imported to this account for calls: id, number, label, provider and the agent assigned to each. Filter by provider or agent. Use an id with elevenlabs_start_outbound_call. ElevenLabs API: GET /v1/convai/phone-numbers."
+        },
+        {
+          "name": "elevenlabs_get_usage_over_time",
+          "type": "read",
+          "title": "Get usage over time",
+          "description": "Get credit usage over a time range, in time buckets and grouped (for example by product type). Returns columns and rows. It gives credits, not characters: use elevenlabs_get_subscription for the character count. ElevenLabs API: POST /v1/workspace/analytics/query/usage-by-product-over-time."
+        },
+        {
+          "name": "elevenlabs_list_studio_projects",
+          "type": "read",
+          "title": "List Studio projects",
+          "description": "List the Studio projects of this account with their metadata, such as id, name and title. ElevenLabs API: GET /v1/studio/projects."
+        },
+        {
+          "name": "elevenlabs_get_studio_project",
+          "type": "read",
+          "title": "Get a Studio project",
+          "description": "Get one Studio project by id with its details: name, title, author, description, language, default voices and model. ElevenLabs API: GET /v1/studio/projects/{project_id}."
+        },
+        {
+          "name": "elevenlabs_start_outbound_call",
+          "type": "write",
+          "title": "Start an outbound phone call",
+          "description": "WRITE: an agent calls a real phone number and spends ElevenLabs credits. Call it first without confirm: it reads the phone number, returns a preview with a confirm_code, and places no call. Call again with confirm true and that confirm_code only after the user confirms the details. ElevenLabs API: POST /v1/convai/twilio/outbound-call or /v1/convai/sip-trunk/outbound-call."
         },
         {
           "name": "elevenlabs_usage_status",
