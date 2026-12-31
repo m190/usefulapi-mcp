@@ -46,6 +46,18 @@ On first connect you sign in to Atlassian and approve access to a Confluence sit
 | `confluence_create_page` | **write** | Create page |
 | `confluence_update_page` | **write** | Update page |
 | `confluence_add_comment` | **write** | Add comment |
+| `confluence_list_page_labels` | read | List page labels |
+| `confluence_add_page_labels` | **write** | Add page labels |
+| `confluence_list_child_pages` | read | List child pages |
+| `confluence_list_page_descendants` | read | List page descendants |
+| `confluence_list_blog_posts` | read | List blog posts |
+| `confluence_get_blog_post` | read | Get blog post |
+| `confluence_create_blog_post` | **write** | Create blog post |
+| `confluence_list_blog_post_attachments` | read | List blog post attachments |
+| `confluence_list_tasks` | read | List tasks |
+| `confluence_get_page_restrictions` | read | Get page restrictions |
+| `confluence_add_inline_comment` | **write** | Add inline comment |
+| `confluence_copy_page` | **write** | Copy page |
 | `confluence_usage_status` | meta | Usage status (free-tier meter) |
 | `confluence_request_feature` | meta | Request a missing feature |
 | `confluence_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

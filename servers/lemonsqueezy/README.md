@@ -55,6 +55,19 @@ On first connect you'll paste your Lemon Squeezy API key. It's validated, stored
 | `lemonsqueezy_refund_order` | **write** | Refund an order |
 | `lemonsqueezy_activate_license_key` | **write** | Activate a license key |
 | `lemonsqueezy_deactivate_license_key` | **write** | Deactivate a license key instance |
+| `lemonsqueezy_list_discount_redemptions` | read | List discount redemptions |
+| `lemonsqueezy_list_order_items` | read | List order items |
+| `lemonsqueezy_list_subscription_items` | read | List subscription items |
+| `lemonsqueezy_get_subscription_item_usage` | read | Get subscription item usage |
+| `lemonsqueezy_list_files` | read | List files |
+| `lemonsqueezy_list_checkouts` | read | List checkouts |
+| `lemonsqueezy_list_affiliates` | read | List affiliates |
+| `lemonsqueezy_create_customer` | **write** | Create customer |
+| `lemonsqueezy_update_customer` | **write** | Update customer |
+| `lemonsqueezy_create_discount` | **write** | Create discount |
+| `lemonsqueezy_create_usage_record` | **write** | Record usage |
+| `lemonsqueezy_generate_order_invoice` | **write** | Generate order invoice |
+| `lemonsqueezy_generate_subscription_invoice` | **write** | Generate subscription invoice |
 | `lemonsqueezy_usage_status` | meta | Usage status (free-tier meter) |
 | `lemonsqueezy_request_feature` | meta | Request a missing feature |
 | `lemonsqueezy_upgrade` | meta | Upgrade to Pro, Pro+ or Team |

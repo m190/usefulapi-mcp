@@ -85,7 +85,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [KnowledgeOwl](servers/knowledgeowl/) | knowledge-base | 28 | API token | [servers/knowledgeowl/](servers/knowledgeowl/) |
 | [Lambda Labs](servers/lambda-labs/) | ai-infra | 19 | API token | [servers/lambda-labs/](servers/lambda-labs/) |
 | [Laravel Forge](servers/laravel-forge/) | devops | 29 | API token | [servers/laravel-forge/](servers/laravel-forge/) |
-| [Lemon Squeezy](servers/lemonsqueezy/) | payments | 26 | API token | [servers/lemonsqueezy/](servers/lemonsqueezy/) |
+| [Lemon Squeezy](servers/lemonsqueezy/) | payments | 39 | API token | [servers/lemonsqueezy/](servers/lemonsqueezy/) |
 | [Linear](servers/linear/) | project-management | 12 | OAuth | [servers/linear/](servers/linear/) |
 | [Lob](servers/lob/) | direct-mail | 24 | API token | [servers/lob/](servers/lob/) |
 | [Loops](servers/loops/) | email | 14 | API token | [servers/loops/](servers/loops/) |
@@ -341,7 +341,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [Abstract API](servers/abstract-api/) | analytics | 18 | API token | [servers/abstract-api/](servers/abstract-api/) |
 | [Oblio](servers/oblio/) | billing | 22 | API token | [servers/oblio/](servers/oblio/) |
 | [SmartAccounts](servers/smartaccounts/) | billing | 22 | API token | [servers/smartaccounts/](servers/smartaccounts/) |
-| [Propstack](servers/propstack/) | crm | 23 | API token | [servers/propstack/](servers/propstack/) |
+| [Propstack](servers/propstack/) | crm | 27 | API token | [servers/propstack/](servers/propstack/) |
 | [Trumpia](servers/trumpia/) | communications | 26 | API token | [servers/trumpia/](servers/trumpia/) |
 | [Order Desk](servers/order-desk/) | ecommerce | 19 | API token | [servers/order-desk/](servers/order-desk/) |
 | [SimplyRETS](servers/simplyrets/) | real-estate | 14 | API token | [servers/simplyrets/](servers/simplyrets/) |
@@ -1639,7 +1639,7 @@ from Claude, Cursor, or any MCP client. No local install, no key-juggling: autho
 | [EchtPost](servers/echtpost/) | direct-mail | 22 | OAuth | [servers/echtpost/](servers/echtpost/) |
 | [Manifestly](servers/manifestly-checklists/) | project-management | 23 | API token | [servers/manifestly-checklists/](servers/manifestly-checklists/) |
 | [Gomag](servers/gomag/) | ecommerce | 21 | API token | [servers/gomag/](servers/gomag/) |
-| [Atlassian Confluence](servers/confluence/) | knowledge-base | 17 | OAuth | [servers/confluence/](servers/confluence/) |
+| [Atlassian Confluence](servers/confluence/) | knowledge-base | 29 | OAuth | [servers/confluence/](servers/confluence/) |
 | [SendFox](servers/sendfox/) | email-marketing | 38 | API token | [servers/sendfox/](servers/sendfox/) |
 | [Mailrelay](servers/mailrelay/) | email-marketing | 27 | API token | [servers/mailrelay/](servers/mailrelay/) |
 | [Coassemble](servers/coassemble/) | education | 21 | API token | [servers/coassemble/](servers/coassemble/) |

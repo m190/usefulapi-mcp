@@ -35,6 +35,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `propstack_list_contacts` | read | List or search contacts |
 | `propstack_get_contact` | read | Get contact |
 | `propstack_list_properties` | read | List or search properties |
+| `propstack_list_search_profiles` | read | List search profiles of a contact |
+| `propstack_find_properties_for_contact` | read | Find properties for a contact's search profiles |
 | `propstack_get_property` | read | Get property |
 | `propstack_list_projects` | read | List projects |
 | `propstack_list_deals` | read | List deals |
@@ -51,6 +53,8 @@ Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.i
 | `propstack_update_task` | **write** | Update task |
 | `propstack_create_deal` | **write** | Create deal |
 | `propstack_update_deal` | **write** | Update deal |
+| `propstack_create_search_profile` | **write** | Create search profile |
+| `propstack_update_search_profile` | **write** | Update search profile |
 | `propstack_usage_status` | meta | Usage status (free-tier meter) |
 | `propstack_request_feature` | meta | Request a missing feature |
 | `propstack_upgrade` | meta | Upgrade to Pro, Pro+ or Team |
