@@ -53,6 +53,11 @@ On first connect you provide your **STEL Order APIKEY**. Find it in STEL Order u
 | `stelorder_update_client` | **write** | Update a client |
 | `stelorder_create_contact` | **write** | Create a contact |
 | `stelorder_create_sales_estimate` | **write** | Create a sales estimate |
+| `stelorder_list_incidents` | read | List incidents |
+| `stelorder_get_incident` | read | Get an incident |
+| `stelorder_list_incident_types` | read | List incident types |
+| `stelorder_list_incident_states` | read | List incident states |
+| `stelorder_create_incident` | **write** | Create an incident |
 | `stelorder_send_document` | **write** | Email a document |
 | `stelorder_list_payment_options` | read | List payment options |
 | `stelorder_record_invoice_payment` | **write** | Record an invoice payment |
