@@ -47,6 +47,8 @@ On first connect you sign in to Fatture in Cloud and approve access. The server 
 | `fattureincloud_get_issued_document` | read | Get an issued document |
 | `fattureincloud_list_received_documents` | read | List received documents |
 | `fattureincloud_get_received_document` | read | Get a received document |
+| `fattureincloud_list_pending_received_documents` | read | List received documents to register |
+| `fattureincloud_get_pending_received_document` | read | Get a received document to register |
 | `fattureincloud_get_document_file` | read | Read a document's PDF or attached file |
 | `fattureincloud_list_cashbook_entries` | read | List cashbook entries |
 | `fattureincloud_list_settings` | read | List company settings |
